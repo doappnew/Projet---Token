@@ -380,3 +380,13 @@ img { max-width: 100%; }
 .aq-stepper small { color: var(--muted); font-size: 12px; }
 
 .aq-whale-img { width: clamp(90px, 18vw, 170px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+
+/* Aqua Hunt : salle de jeu en plein écran, toujours en paysage (tourné de 90° si le téléphone est en portrait) */
+.aq-playing .gs-top, .aq-playing .aq-bar, .aq-playing .aq-msg, .aq-playing .aq-rotate, .aq-playing .aq-foot { display: none; }
+.aq-playing .aq-main { width: 100%; max-width: none; padding: 0; }
+.aq-playing .aq-play { display: block; }
+.aq-playing .aq-canvas-wrap { position: fixed; inset: 0; z-index: 30; border: 0; border-radius: 0; background: #0a3d7a url(/assets/aqua/art/background.webp) center / cover; }
+.aq-playing .aq-canvas { width: min(100vw, calc(100dvh * 1.613)); height: auto; }
+.aq-playing .aq-canvas-wrap.rot { inset: auto; left: 0; top: 0; width: 100dvh; height: 100dvw; transform-origin: top left; transform: translateX(100dvw) rotate(90deg); }
+.aq-playing .aq-canvas-wrap.rot .aq-canvas { width: min(100dvh, calc(100dvw * 1.613)); }
+.aq-playing .aq-fab { display: flex; position: fixed; right: 8px; bottom: 8px; gap: 8px; z-index: 40; }

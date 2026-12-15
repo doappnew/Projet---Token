@@ -188,7 +188,7 @@ function drawFish(ctx, f, time) {
   const sprite=aquaSprites[species];
   ctx.save(); ctx.translate(f.x,f.y+bob); ctx.rotate(roll); ctx.scale(dir*(1+swim),1-swim*.45);
   if(sprite?.complete && sprite.naturalWidth) {
-    const w=s*(f.boss?2.5:2.3), h=w/1.45; // l'image fait 1,45 de large pour 1 de haut ; sa largeur visible reste proche de la zone de tir (rayon 1,05 s)
+    const w=s*(f.boss?2.8:2.75), h=w/1.45; // l'image fait 1,45 de large pour 1 de haut ; sa largeur visible reste proche de la zone de tir (rayon 1,05 s)
     if(f.boss){ctx.shadowColor='rgba(43,177,255,.75)';ctx.shadowBlur=14;}
     const sheet = species==='clownfish' && !f.boss ? aquaSheets.clownfish : null;
     if(sheet?.complete && sheet.naturalWidth){ // 8 images en boucle, décalées par poisson
@@ -348,6 +348,24 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [busy, setBusy] = useState(false);
   const [sound, setSound] = useState(false);
   const soundRef = useRef(false);
+  const [portrait, setPortrait] = useState(false);
+  const rotRef = useRef(false);
+  rotRef.current = portrait;
+  useEffect(() => {
+    const f = () => setPortrait(window.innerHeight > window.innerWidth);
+    f(); window.addEventListener('resize', f); window.addEventListener('orientationchange', f);
+    return () => { window.removeEventListener('resize', f); window.removeEventListener('orientationchange', f); };
+  }, []);
+  // Plein écran + paysage sur téléphone (doit partir d'un geste du joueur). Sinon le CSS tourne le jeu de 90°.
+  const enterFull = () => {
+    try {
+      if (!window.matchMedia('(pointer: coarse)').matches) return;
+      const el = document.documentElement;
+      if (document.fullscreenElement || !el.requestFullscreen) return;
+      Promise.resolve(el.requestFullscreen()).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+    } catch { /* facultatif */ }
+  };
+  useEffect(() => () => { try { if (document.fullscreenElement) document.exitFullscreen(); screen.orientation?.unlock?.(); } catch { /* facultatif */ } }, []);
   const audioRef = useRef(null);
   soundRef.current = sound;
 
@@ -385,6 +403,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
   const start = async () => {
     if (busy) return;
+    enterFull();
     setBusy(true); setError('');
     try {
       const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, packs } });
@@ -418,7 +437,10 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
     const toGame = (e) => {
       const r = canvas.getBoundingClientRect();
-      return { x: Math.round(Math.min(W, Math.max(0, ((e.clientX - r.left) / r.width) * W))), y: Math.round(Math.min(H, Math.max(0, ((e.clientY - r.top) / r.height) * H))) };
+      // portrait : le jeu est tourné de 90° (sens horaire), les axes sont échangés
+      const u = rotRef.current ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+      const v = rotRef.current ? (r.right - e.clientX) / r.width : (e.clientY - r.top) / r.height;
+      return { x: Math.round(Math.min(W, Math.max(0, u * W))), y: Math.round(Math.min(H, Math.max(0, v * H))) };
     };
     const fishAt = (p) => {
       let best = null, bd = Infinity;
@@ -538,6 +560,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const retry = () => { const p = g.current?.pending; if (p) finish(p); else loadState(); };
 
   const inPlay = screen === 'playing' || screen === 'paused' || screen === 'sending';
+  useEffect(() => { if (inPlay) return; try { if (document.fullscreenElement) document.exitFullscreen(); screen.orientation?.unlock?.(); } catch { /* facultatif */ } }, [inPlay]);
   const cur = info && levelConfig(level);
   const levelInfo = info?.levels?.[level - 1];
   const weapon = info?.weapons?.[info.weapon];
@@ -621,7 +644,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <span>🌊 {cur ? cur.name : ''}</span>
               <button className="ghost-btn" onClick={screen === 'paused' ? resume : pause} disabled={screen === 'sending'}>{screen === 'paused' ? '▶ Reprendre' : '⏸ Pause'}</button>
             </div>
-            <div className="aq-canvas-wrap">
+            <div className={`aq-canvas-wrap${portrait ? ' rot' : ''}`}>
               <canvas ref={canvasRef} width={W} height={H} className="aq-canvas" aria-label="Jeu Aqua Hunt : déplace le viseur et touche pour tirer" />
               {screen === 'paused' && <div className="aq-overlay"><h2>Pause</h2><button className="gold-btn" onClick={resume}>Reprendre</button></div>}
               {screen === 'sending' && <div className="aq-overlay"><h2>Calcul du résultat…</h2><p>Le serveur vérifie ta partie.</p></div>}
