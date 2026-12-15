@@ -7,7 +7,7 @@
 // Règles pour garder le déterminisme : aucun Math.random, aucun Date, aucun Math.sin/cos (leur dernier bit
 // peut changer d'un moteur à l'autre). Uniquement + - * / sqrt floor, qui donnent le même résultat partout.
 
-export const W = 1000, H = 620;
+export const W = 1240, H = 620;
 export const TICK = 1 / 60;
 export const MAX_TICKS = 9000;       // 150 s de jeu
 export const MIN_SHOT_GAP = 12;      // 5 tirs par seconde au maximum

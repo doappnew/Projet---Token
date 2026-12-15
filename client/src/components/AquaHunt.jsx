@@ -42,14 +42,38 @@ function drawCoral(ctx, x, y, scale, hue, time) {
   ctx.restore();
 }
 // Caustiques : fines ondulations de lumière, purement décoratives
-function drawWaterCaustics(ctx, time) {
-  ctx.lineWidth = 2;
-  for (let i = 0; i < 7; i++) {
-    const x = (i * 151 + Math.sin(time * 0.32 + i) * 34) % W;
-    const y = 70 + (i % 3) * 115 + Math.cos(time * 0.22 + i) * 16;
-    ctx.strokeStyle = `rgba(130,235,255,${0.05 + (i % 3) * 0.016})`;
-    ctx.beginPath(); ctx.ellipse(x, y, 34 + (i % 2) * 18, 9, Math.sin(time * 0.18 + i), 0, Math.PI * 2); ctx.stroke();
+// Eau : réseau de lumière (caustiques) qui ondule + particules en suspension
+let causticTile = null;
+function getCaustics() {
+  if (causticTile || typeof document === 'undefined') return causticTile;
+  const sz = 256, c = document.createElement('canvas'); c.width = c.height = sz;
+  const x = c.getContext('2d'), im = x.createImageData(sz, sz), T = Math.PI * 2;
+  for (let j = 0; j < sz; j++) for (let i = 0; i < sz; i++) {
+    const u = (i / sz) * T, v = (j / sz) * T;
+    const a = Math.sin(u * 2 + Math.sin(v * 3) * 1.2) + Math.sin(v * 2 + Math.sin(u * 3 + 1) * 1.2) + Math.sin((u + v) * 3) * 0.6;
+    const t = Math.pow(1 - Math.min(1, Math.abs(a) * 1.5), 3), k = (j * sz + i) * 4;
+    im.data[k] = 205; im.data[k + 1] = 246; im.data[k + 2] = 255; im.data[k + 3] = t * 255;
   }
+  x.putImageData(im, 0, 0); return (causticTile = c);
+}
+function drawWater(ctx, time) {
+  const tile = getCaustics();
+  if (tile) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const ts = 520, layers = [[0.07, 12, 5, 1], [0.045, -9, 7, 0.75]];
+    for (const [alpha, vx, vy, sc] of layers) {
+      ctx.globalAlpha = alpha; const size = ts * sc;
+      const ox = ((time * vx) % size + size) % size, oy = ((time * vy) % size + size) % size;
+      for (let x = -ox; x < W; x += size) for (let y = -oy; y < H; y += size) ctx.drawImage(tile, x, y, size, size);
+    }
+    ctx.restore();
+  }
+  ctx.save(); ctx.fillStyle = '#e8fbff';
+  for (let i = 0; i < 60; i++) { // neige marine : petites particules qui dérivent lentement
+    const x = (i * 97 + Math.sin(time * 0.25 + i) * 22) % W, y = (i * 53 + time * (5 + (i % 5) * 2)) % H;
+    ctx.globalAlpha = 0.12 + (i % 4) * 0.05; ctx.beginPath(); ctx.arc(x, y, 0.8 + (i % 3) * 0.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
 }
 // Couches fixes : eau lumineuse, récifs colorés, épave, corail au premier plan. Dessinées UNE fois par type de niveau puis recopiées.
 const bgCache = {};
@@ -142,7 +166,7 @@ const artReady = (n) => !!(aquaArt[n] && aquaArt[n].complete && aquaArt[n].natur
 function drawBackground(ctx, time, level = 1) {
   const deep = level >= 4;
   if (artReady('background')) ctx.drawImage(aquaArt.background, 0, 0, W, H); else ctx.drawImage(staticBackground(level), 0, 0);
-  if (artReady('background') && deep) { ctx.fillStyle = 'rgba(2,12,40,.42)'; ctx.fillRect(0, 0, W, H); } // niveaux profonds : même décor, plus sombre
+  if (artReady('background') && deep) { ctx.fillStyle = 'rgba(2,12,40,.22)'; ctx.fillRect(0, 0, W, H); } // niveaux profonds : même décor, plus sombre
   // faisceaux de lumière
   for (let i = 0; i < 11; i++) {
     const x = 40 + i * 95 + Math.sin(time * 0.18 + i) * 20;
@@ -166,16 +190,18 @@ function drawBackground(ctx, time, level = 1) {
 
 function drawObstacle(ctx, o) {
   ctx.save(); ctx.translate(o.x, o.y);
-  if (o.kind === 'rock') {
-    const g = ctx.createRadialGradient(-o.r * 0.3, -o.r * 0.4, 2, 0, 0, o.r * 1.1); g.addColorStop(0, '#7fa7b8'); g.addColorStop(.55, '#3f6a82'); g.addColorStop(1, '#1d3d55');
-    ctx.fillStyle = g; ctx.strokeStyle = 'rgba(150,230,235,.55)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(-o.r, o.r * 0.25); ctx.bezierCurveTo(-o.r * 1.05, -o.r * 0.7, -o.r * 0.3, -o.r * 1.05, o.r * 0.25, -o.r * 0.9); ctx.bezierCurveTo(o.r * 0.95, -o.r * 0.8, o.r * 1.1, o.r * 0.1, o.r * 0.7, o.r * 0.72); ctx.quadraticCurveTo(0, o.r * 0.95, -o.r, o.r * 0.25); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = 'rgba(70,200,120,.55)'; ctx.beginPath(); ctx.ellipse(-o.r * 0.2, -o.r * 0.78, o.r * 0.5, o.r * 0.14, -.2, 0, Math.PI * 2); ctx.fill();
-  } else {
-    ctx.strokeStyle = '#ff8fbd'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-    for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0, o.r * 0.65); ctx.quadraticCurveTo(i * o.r * 0.4, 0, i * o.r * 0.25, -o.r * (0.65 + Math.abs(i) * 0.08)); ctx.stroke(); }
-    ctx.fillStyle = '#ffb4d3'; ctx.beginPath(); ctx.arc(0, o.r * 0.55, 8, 0, Math.PI * 2); ctx.fill();
-  }
+  const sh = ctx.createRadialGradient(0, o.r * 0.8, 1, 0, o.r * 0.8, o.r * 1.1); sh.addColorStop(0, 'rgba(0,25,70,.4)'); sh.addColorStop(1, 'rgba(0,25,70,0)');
+  ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, o.r * 0.8, o.r * 1.1, o.r * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+  const rock = o.kind === 'rock';
+  const g = ctx.createRadialGradient(-o.r * 0.35, -o.r * 0.45, 2, 0, 0, o.r * 1.15);
+  if (rock) { g.addColorStop(0, '#88a9b8'); g.addColorStop(.55, '#46738c'); g.addColorStop(1, '#1f4058'); }
+  else { g.addColorStop(0, '#ffb08a'); g.addColorStop(.5, '#d2587a'); g.addColorStop(1, '#6e2450'); }
+  ctx.fillStyle = g; ctx.beginPath();
+  ctx.moveTo(-o.r, o.r * 0.3); ctx.bezierCurveTo(-o.r * 1.05, -o.r * 0.75, -o.r * 0.3, -o.r * 1.05, o.r * 0.25, -o.r * 0.92); ctx.bezierCurveTo(o.r * 0.95, -o.r * 0.8, o.r * 1.1, o.r * 0.1, o.r * 0.7, o.r * 0.74); ctx.quadraticCurveTo(0, o.r * 0.95, -o.r, o.r * 0.3); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,20,40,.35)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.save(); ctx.clip(); ctx.strokeStyle = rock ? 'rgba(10,30,50,.45)' : 'rgba(80,10,40,.35)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+  for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-o.r * 0.7 + k * o.r * 0.38, -o.r * 0.5); ctx.quadraticCurveTo(-o.r * 0.4 + k * o.r * 0.3, o.r * 0.1, -o.r * 0.6 + k * o.r * 0.4, o.r * 0.6); ctx.stroke(); }
+  ctx.restore();
   ctx.restore();
 }
 let showBossLabel = true;
@@ -209,10 +235,12 @@ function drawFish(ctx, f, time) {
   if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
 }
 const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 34;
-const barrelLen = () => (artReady('cannon') ? 250 * (aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth) - 20 : 185);
-function barrelTip(pointer) {
-  const dx = pointer.x - LAUNCHER_X, dy = pointer.y - LAUNCHER_Y, len = Math.hypot(dx, dy) || 1;
-  return { x: LAUNCHER_X + (dx / len) * barrelLen(), y: LAUNCHER_Y + (dy / len) * barrelLen() };
+const CANNON_W = 170; // largeur d'affichage du canon : plus petite = canon plus court
+const barrelLen = () => (artReady('cannon') ? CANNON_W * (aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth) - 18 : 120);
+const ANG_MIN = -Math.PI * 0.94, ANG_MAX = -Math.PI * 0.06; // le canon ne pointe jamais vers le bas
+const angleTo = (p) => Math.min(ANG_MAX, Math.max(ANG_MIN, Math.atan2(p.y - LAUNCHER_Y, p.x - LAUNCHER_X)));
+function barrelTip(angle) {
+  return { x: LAUNCHER_X + Math.cos(angle) * barrelLen(), y: LAUNCHER_Y + Math.sin(angle) * barrelLen() };
 }
 // Le tireur : un plongeur à côté du pistolet, dont les bras tiennent la crosse. Purement décoratif.
 function drawShooter(ctx, aim, time, recoil) {
@@ -230,10 +258,10 @@ function drawShooter(ctx, aim, time, recoil) {
   ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(cx + look * 6 - 5, cy - 67, 6, 3, -.4, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
-function drawHarpoonLauncher(ctx, pointer, time, fired=false, recoil=0) {
-  const bx=W/2, by=H+34, dx=pointer.x-bx, dy=pointer.y-by, angle=Math.atan2(dy,dx)+Math.PI/2;
+function drawHarpoonLauncher(ctx, angleRad, time, fired=false, recoil=0) {
+  const bx=W/2, by=H+34, angle=angleRad+Math.PI/2, pointer={x:bx+Math.cos(angleRad)*200,y:by+Math.sin(angleRad)*200};
   ctx.save();ctx.translate(bx,by);ctx.rotate(angle);ctx.scale(1.3,1.3);ctx.translate(0,Math.max(0,recoil)*9); // recul vers l'arrière du canon
-  if (artReady('cannon')) { ctx.scale(1 / 1.3, 1 / 1.3); const cw = 250, ch = cw * aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth; ctx.drawImage(aquaArt.cannon, -cw / 2, -ch + 20, cw, ch); ctx.restore(); return; }
+  if (artReady('cannon')) { ctx.scale(1 / 1.3, 1 / 1.3); const cw = CANNON_W, ch = cw * aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth; ctx.drawImage(aquaArt.cannon, -cw / 2, -ch + 20, cw, ch); ctx.restore(); return; }
   // blue-and-gold diver's harpoon launcher, anchored below the playfield
   const body=ctx.createLinearGradient(-22,0,22,0);body.addColorStop(0,'#06345f');body.addColorStop(.45,'#28cfff');body.addColorStop(1,'#06305b');
   ctx.shadowColor='#20cfff';ctx.shadowBlur=18;ctx.fillStyle='#08284b';ctx.beginPath();rrect(ctx,-27,-106,54,124,18);ctx.fill();ctx.shadowBlur=0;
@@ -328,7 +356,7 @@ function drawHud(ctx, s, sim, hk) {
   });
   ctx.restore();
   // en bas à droite : score (décalé pour laisser la place aux boutons pause / quitter sur petit écran)
-  ctx.save(); ctx.translate(W - (hk > 1.15 ? 150 : 0), H); ctx.scale(hk, hk);
+  ctx.save(); ctx.translate(W - 150, H); ctx.scale(hk, hk);
   hudPanel(ctx, -186, -58, 176, 48, false);
   ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '900 19px "Arial Black", system-ui'; ctx.fillText(`Score : ${sim.score}`, -20, -34);
   ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 13px system-ui'; ctx.fillText(`★ ${sim.captured} capture${sim.captured > 1 ? 's' : ''}`, -20, -16);
@@ -349,10 +377,11 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [sound, setSound] = useState(false);
   const soundRef = useRef(false);
   const [portrait, setPortrait] = useState(false);
+  const [fill, setFill] = useState(true);
   const rotRef = useRef(false);
   rotRef.current = portrait;
   useEffect(() => {
-    const f = () => setPortrait(window.innerHeight > window.innerWidth);
+    const f = () => { const por = window.innerHeight > window.innerWidth; setPortrait(por); const a = por ? window.innerHeight / window.innerWidth : window.innerWidth / window.innerHeight; setFill(a >= 1.55 && a <= 2.7); };
     f(); window.addEventListener('resize', f); window.addEventListener('orientationchange', f);
     return () => { window.removeEventListener('resize', f); window.removeEventListener('orientationchange', f); };
   }, []);
@@ -433,7 +462,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     const canvas = canvasRef.current, ctx = canvas.getContext('2d');
     const s = g.current; let raf = 0;
     s.paused = false; s.last = 0;
-    say('Vise les poissons et protège tes munitions.');
+    say('Touche un poisson pour le viser, puis appuie sur TIR.');
 
     const toGame = (e) => {
       const r = canvas.getBoundingClientRect();
@@ -457,22 +486,33 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       if (!f || f.x < 0 || f.x > W) { s.lock = null; return s.pointer; }
       return { x: Math.round(Math.min(W, Math.max(0, f.x))), y: Math.round(Math.min(H, Math.max(0, f.y))) };
     };
-    const onDown = (e) => {
-      e.preventDefault();
-      s.pointer = toGame(e);
-      const hit = fishAt(s.pointer); if (hit) s.lock = hit.id; // toucher un poisson le verrouille
-      const p = aimPoint();
+    const FIRE = { x: W / 2 + 175, y: H - 52, r: 46 }; // bouton TIR, à droite du canon
+    const inFire = (p) => Math.hypot(p.x - FIRE.x, p.y - FIRE.y) <= FIRE.r + 14;
+    const tryFire = () => {
       const sim = s.sim;
       if (s.paused || sim.status !== 'playing') return;
       if (sim.tick - sim.lastShotTick < MIN_SHOT_GAP) return; // même règle que le serveur
+      const p = aimPoint();
       const shot = { t: sim.tick, x: p.x, y: p.y };
       s.shots.push(shot); s.queue = (s.queue || []).concat(shot);
       // effets décoratifs : ils n'influencent ni la simulation ni les tirs envoyés au serveur
-      const tip = barrelTip(p);
+      const tip = barrelTip(s.ang);
       s.projectiles.push({ x: tip.x, y: tip.y, tx: p.x, ty: p.y, age: 0, life: 0.14 });
       s.recoil = 1; s.muzzle = 0.12; s.muzzlePos = tip;
     };
-    const onMove = (e) => { s.pointer = toGame(e); if (!s.paused) { const hit = fishAt(s.pointer); if (hit) s.lock = hit.id; } };
+    s.tryFire = tryFire; s.fireId = null; s.FIRE = FIRE;
+    const onDown = (e) => {
+      e.preventDefault();
+      const p = toGame(e);
+      if (inFire(p)) { s.fireId = e.pointerId; s.fireHeld = true; try { canvas.setPointerCapture(e.pointerId); } catch { /* facultatif */ } tryFire(); return; }
+      s.pointer = p;
+      const hit = fishAt(p); if (hit) s.lock = hit.id; // toucher un poisson le verrouille : le canon le suit
+    };
+    const onMove = (e) => { if (e.pointerId === s.fireId) return; s.pointer = toGame(e); if (!s.paused) { const hit = fishAt(s.pointer); if (hit) s.lock = hit.id; } };
+    const onUp = (e) => { if (e.pointerId === s.fireId) { s.fireId = null; s.fireHeld = false; } };
+    const onKey = (e) => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); tryFire(); } };
+    window.addEventListener('keydown', onKey);
+    canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
     const onHide = () => { if (document.hidden) { s.paused = true; setScreen('paused'); } };
     canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove);
     const noMenu = (e) => e.preventDefault(); canvas.addEventListener('contextmenu', noMenu);
@@ -493,6 +533,15 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
     const frame = (ts) => {
       const sim = s.sim;
+      // résolution du canvas adaptée à la taille réelle à l'écran (net sur téléphone)
+      if (!s.frameN || s.frameN % 30 === 0) {
+        const res = Math.min(2.5, Math.max(1, (canvas.clientWidth || W) * (window.devicePixelRatio || 1) / W));
+        const pw = Math.round(W * res);
+        if (canvas.width !== pw) { canvas.width = pw; canvas.height = Math.round(H * res); }
+        s.res = res;
+      }
+      ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+      if (s.ang === undefined) s.ang = angleTo(s.pointer);
       if (!s.paused && sim.status === 'playing') {
         const dt = Math.min(0.1, (ts - (s.last || ts)) / 1000); s.last = ts; s.acc += dt;
         let n = 0;
@@ -510,10 +559,16 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       } else s.last = ts;
 
       const aim = aimPoint(); s.aim = aim;
+      { // le canon tourne en douceur vers la cible (vitesse limitée : plus de tremblement)
+        const dtf = Math.min(0.05, Math.max(0.001, (ts - (s.lastFrame || ts)) / 1000)); s.lastFrame = ts;
+        let d = angleTo(aim) - s.ang; const maxStep = 5.5 * dtf; d = Math.max(-maxStep, Math.min(maxStep, d * Math.min(1, dtf * 14)));
+        s.ang += d;
+        if (s.fireHeld) tryFire();
+      }
       drawBackground(ctx, sim.time, sim.level);
-      drawWaterCaustics(ctx, sim.time);
+      drawWater(ctx, sim.time);
       sim.obstacles.forEach((o) => drawObstacle(ctx, o));
-      drawHarpoonLauncher(ctx, aim, sim.time, false, s.recoil);
+      drawHarpoonLauncher(ctx, s.ang, sim.time, false, s.recoil);
       sim.fish.forEach((f) => drawFish(ctx, f, sim.time));
       s.rings.forEach((r) => { ctx.strokeStyle = r.blocked ? '#ff8a8a' : '#ffe58a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, r.y, 18 * (1 - r.life / 0.18), 0, Math.PI * 2); ctx.stroke(); });
       s.projectiles.forEach((q) => { // balle traçante (décorative)
@@ -528,6 +583,21 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         ctx.beginPath(); ctx.arc(s.muzzlePos.x, s.muzzlePos.y, 12 + (0.12 - s.muzzle) * 110, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
       s.particles.forEach((p) => { ctx.fillStyle = `rgba(255,220,120,${p.life * 2})`; ctx.fillRect(p.x, p.y, 4, 4); });
+      { // bouton TIR (à droite du canon) : on vise avec le doigt, on tire avec lui
+        const F = s.FIRE, held = !!s.fireHeld, k = held ? 0.93 : 1;
+        ctx.save(); ctx.translate(F.x, F.y); ctx.scale(k, k);
+        ctx.shadowColor = 'rgba(0,10,40,.55)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+        ctx.fillStyle = '#7a4b00'; ctx.beginPath(); ctx.arc(0, 0, F.r + 5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        const bg = ctx.createLinearGradient(0, -F.r, 0, F.r); bg.addColorStop(0, '#ffe27a'); bg.addColorStop(1, '#d68a10');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, F.r + 3, 0, Math.PI * 2); ctx.fill();
+        const rg = ctx.createRadialGradient(-F.r * 0.3, -F.r * 0.4, 3, 0, 0, F.r);
+        rg.addColorStop(0, held ? '#ff8a6a' : '#ffb089'); rg.addColorStop(0.55, held ? '#e0261a' : '#f2402a'); rg.addColorStop(1, '#8c0e10');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, F.r - 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, -4, 16, 0, Math.PI * 2);
+        ctx.moveTo(0, -28); ctx.lineTo(0, -12); ctx.moveTo(0, 4); ctx.lineTo(0, 20); ctx.moveTo(-24, -4); ctx.lineTo(-8, -4); ctx.moveTo(8, -4); ctx.lineTo(24, -4); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText('TIR', 0, 34);
+        ctx.restore();
+      }
       const p = aim;
       if (s.lock != null) { // anneau de verrouillage autour du poisson suivi
         const lf = sim.fish.find((q) => q.id === s.lock);
@@ -550,6 +620,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('keydown', onKey); canvas.removeEventListener('pointerup', onUp); canvas.removeEventListener('pointercancel', onUp);
       canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('contextmenu', noMenu);
       document.removeEventListener('visibilitychange', onHide);
     };
@@ -627,8 +698,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
                 <button className="ghost-btn wide" onClick={() => setShop(true)}>Atelier d’équipement</button>
                 <h3 className="aq-h3">Comment jouer</h3>
                 <ol className="aq-how">
-                  <li>Déplace le viseur au doigt ou à la souris.</li>
-                  <li>Touche l’écran pour tirer : chaque tir coûte une munition.</li>
+                  <li>Touche l’écran pour déplacer le viseur et verrouiller un poisson.</li>
+                  <li>Touche un poisson pour le viser, puis appuie sur le bouton TIR : chaque tir coûte une munition.</li>
                   <li>Vise un peu devant les poissons rapides.</li>
                   <li>Les pièces sont virtuelles, sans valeur réelle. Elles servent à t’équiper.</li>
                 </ol>
@@ -644,8 +715,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <span>🌊 {cur ? cur.name : ''}</span>
               <button className="ghost-btn" onClick={screen === 'paused' ? resume : pause} disabled={screen === 'sending'}>{screen === 'paused' ? '▶ Reprendre' : '⏸ Pause'}</button>
             </div>
-            <div className={`aq-canvas-wrap${portrait ? ' rot' : ''}`}>
-              <canvas ref={canvasRef} width={W} height={H} className="aq-canvas" aria-label="Jeu Aqua Hunt : déplace le viseur et touche pour tirer" />
+            <div className={`aq-canvas-wrap${portrait ? ' rot' : ''}${fill ? ' fill' : ''}`}>
+              <canvas ref={canvasRef} width={W} height={H} className="aq-canvas" aria-label="Jeu Aqua Hunt : touche un poisson pour le viser, appuie sur le bouton TIR pour tirer" />
               {screen === 'paused' && <div className="aq-overlay"><h2>Pause</h2><button className="gold-btn" onClick={resume}>Reprendre</button></div>}
               {screen === 'sending' && <div className="aq-overlay"><h2>Calcul du résultat…</h2><p>Le serveur vérifie ta partie.</p></div>}
             </div>
