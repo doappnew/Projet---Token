@@ -167,8 +167,10 @@ function drawBackground(ctx, time, level = 1) {
 function drawObstacle(ctx, o) {
   ctx.save(); ctx.translate(o.x, o.y);
   if (o.kind === 'rock') {
-    ctx.fillStyle = '#355c72'; ctx.strokeStyle = '#79d9db'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(-o.r, -o.r * 0.2); ctx.lineTo(-o.r * 0.6, -o.r * 0.85); ctx.lineTo(o.r * 0.25, -o.r); ctx.lineTo(o.r, 0); ctx.lineTo(o.r * 0.55, o.r * 0.75); ctx.lineTo(-o.r * 0.55, o.r * 0.65); ctx.closePath(); ctx.fill(); ctx.stroke();
+    const g = ctx.createRadialGradient(-o.r * 0.3, -o.r * 0.4, 2, 0, 0, o.r * 1.1); g.addColorStop(0, '#7fa7b8'); g.addColorStop(.55, '#3f6a82'); g.addColorStop(1, '#1d3d55');
+    ctx.fillStyle = g; ctx.strokeStyle = 'rgba(150,230,235,.55)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-o.r, o.r * 0.25); ctx.bezierCurveTo(-o.r * 1.05, -o.r * 0.7, -o.r * 0.3, -o.r * 1.05, o.r * 0.25, -o.r * 0.9); ctx.bezierCurveTo(o.r * 0.95, -o.r * 0.8, o.r * 1.1, o.r * 0.1, o.r * 0.7, o.r * 0.72); ctx.quadraticCurveTo(0, o.r * 0.95, -o.r, o.r * 0.25); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(70,200,120,.55)'; ctx.beginPath(); ctx.ellipse(-o.r * 0.2, -o.r * 0.78, o.r * 0.5, o.r * 0.14, -.2, 0, Math.PI * 2); ctx.fill();
   } else {
     ctx.strokeStyle = '#ff8fbd'; ctx.lineWidth = 9; ctx.lineCap = 'round';
     for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0, o.r * 0.65); ctx.quadraticCurveTo(i * o.r * 0.4, 0, i * o.r * 0.25, -o.r * (0.65 + Math.abs(i) * 0.08)); ctx.stroke(); }
@@ -243,6 +245,96 @@ function drawHarpoonLauncher(ctx, pointer, time, fired=false, recoil=0) {
   if(fired){ctx.save();ctx.globalAlpha=.7;ctx.strokeStyle='#7cf4ff';ctx.lineWidth=4;ctx.shadowColor='#43eaff';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(bx,H-70);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();ctx.restore();}
 }
 
+// ---------- Interface du jeu : panneaux bleu nuit à liseré, logo AQUA HUNT, barre d'armes ----------
+function hudPanel(ctx, x, y, w, h, gold) {
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#2a43a0'); g.addColorStop(1, '#0f1d5a');
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,20,.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+  ctx.fillStyle = g; ctx.beginPath(); rrect(ctx, x, y, w, h, 13); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = gold ? '#f5c542' : '#5c86ff'; ctx.lineWidth = 2; ctx.beginPath(); rrect(ctx, x, y, w, h, 13); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 13, y + 3); ctx.lineTo(x + w - 13, y + 3); ctx.stroke();
+}
+function hudCrown(ctx, x, y, k) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = '#ffc83a'; ctx.strokeStyle = '#7a4b00'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(1, 6); ctx.lineTo(6, 10); ctx.lineTo(12, 1); ctx.lineTo(18, 10); ctx.lineTo(23, 6); ctx.lineTo(20, 20); ctx.lineTo(4, 20); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+function hudCoin(ctx, x, y, r) {
+  const g = ctx.createRadialGradient(x - r * .3, y - r * .3, 1, x, y, r); g.addColorStop(0, '#fff3a0'); g.addColorStop(.6, '#ffc425'); g.addColorStop(1, '#c98400');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = '#a35f00'; ctx.font = `900 ${r * 1.1}px system-ui`; ctx.textAlign = 'center'; ctx.fillText('$', x, y + r * .38);
+}
+function hudLogo(ctx) {
+  ctx.save(); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  ctx.font = 'italic 900 42px Impact, "Arial Black", system-ui'; ctx.lineWidth = 8; ctx.strokeStyle = '#06226e'; ctx.strokeText('AQUA', W / 2 - 4, 40);
+  let g = ctx.createLinearGradient(0, 12, 0, 42); g.addColorStop(0, '#f2feff'); g.addColorStop(1, '#2aa0ff'); ctx.fillStyle = g; ctx.fillText('AQUA', W / 2 - 4, 40);
+  ctx.font = 'italic 900 48px Impact, "Arial Black", system-ui'; ctx.lineWidth = 9; ctx.strokeStyle = '#5c1c00'; ctx.strokeText('HUNT', W / 2 + 2, 84);
+  g = ctx.createLinearGradient(0, 46, 0, 84); g.addColorStop(0, '#fffbc0'); g.addColorStop(.5, '#ffc83a'); g.addColorStop(1, '#ff7a0e'); ctx.fillStyle = g; ctx.fillText('HUNT', W / 2 + 2, 84);
+  ctx.restore();
+}
+function hudWeapon(ctx, cx, cy, k, on) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-Math.PI / 4); ctx.lineCap = 'round';
+  if (on) { ctx.shadowColor = '#5ee6ff'; ctx.shadowBlur = 10; }
+  ctx.strokeStyle = on ? '#ffd25a' : '#c9a24a'; ctx.lineWidth = 4 + k * 0.7; ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(10, 0); ctx.stroke();
+  ctx.fillStyle = on ? '#eef6ff' : '#9fb6d6'; ctx.beginPath(); ctx.moveTo(21 + k, 0); ctx.lineTo(8, -6 - k); ctx.lineTo(11, 0); ctx.lineTo(8, 6 + k); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,230,255,.9)'; ctx.lineWidth = 2; for (let i = 0; i <= k; i++) { ctx.beginPath(); ctx.moveTo(-15 - i * 3, -3 - i); ctx.lineTo(-22 - i * 3, -5 - i * 1.5); ctx.moveTo(-15 - i * 3, 3 + i); ctx.lineTo(-22 - i * 3, 5 + i * 1.5); ctx.stroke(); }
+  ctx.restore();
+}
+function drawHud(ctx, s, sim, hk) {
+  const cfg = levelConfig(sim.level), left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
+  ctx.textBaseline = 'alphabetic';
+  // en haut à gauche : marque + niveau / objectif / progression / temps
+  ctx.save(); ctx.scale(hk, hk);
+  hudPanel(ctx, 10, 10, 168, 34, true); hudCrown(ctx, 20, 17, 0.8);
+  ctx.textAlign = 'left'; ctx.font = '900 18px "Arial Black", system-ui'; ctx.fillStyle = '#ffe9a8'; ctx.fillText('ORQIVANA', 48, 33);
+  hudPanel(ctx, 10, 52, 200, 62, false);
+  ctx.fillStyle = '#ffd86b'; ctx.font = '900 16px system-ui'; ctx.fillText(`Niveau : ${sim.level}`, 22, 73);
+  ctx.fillStyle = '#a9dff3'; ctx.textAlign = 'right'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`${left} s`, 198, 73);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '12px system-ui'; ctx.fillText(`Objectif : 🐠 ${Math.min(sim.captured, cfg.target)}/${cfg.target}${cfg.boss ? ' + 🐋' : ' poissons'}`, 22, 90);
+  ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(22, 98, 176, 8);
+  ctx.fillStyle = '#4ff0a8'; ctx.fillRect(22, 98, 176 * Math.min(1, sim.captured / cfg.target), 8);
+  ctx.restore();
+  // logo (grand écran)
+  if (hk <= 1.2) hudLogo(ctx);
+  // en haut à droite : pièces, munitions, baleine
+  ctx.save(); ctx.translate(W, 0); ctx.scale(hk, hk);
+  hudPanel(ctx, -176, 10, 166, 34, false); hudCoin(ctx, -156, 27, 11);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '900 17px "Arial Black", system-ui'; ctx.fillText(String((s.wallet || 0) + sim.score), -138, 33);
+  hudPanel(ctx, -176, 52, 166, 34, false);
+  ctx.fillStyle = '#a9dff3'; ctx.font = 'bold 11px system-ui'; ctx.fillText('MUNITIONS', -166, 74);
+  ctx.textAlign = 'right'; ctx.fillStyle = sim.ammo <= 10 ? '#ff9a9a' : '#8fffd1'; ctx.font = '900 18px "Arial Black", system-ui'; ctx.fillText(String(sim.ammo), -20, 75);
+  const boss = sim.fish.find((f) => f.boss);
+  if (boss) {
+    const pct = Math.max(0, boss.hp / boss.maxHp);
+    hudPanel(ctx, -250, 94, 240, 48, false);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#ffe3e3'; ctx.font = 'bold 13px system-ui'; ctx.fillText(`❤️ ${boss.enraged ? 'Baleine en colère' : 'Baleine Géante'}`, -240, 113);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '900 13px system-ui'; ctx.fillText(`${Math.round(pct * 100)}%`, -20, 113);
+    ctx.fillStyle = '#2a0a1a'; ctx.beginPath(); rrect(ctx, -240, 120, 220, 12, 6); ctx.fill();
+    const bg = ctx.createLinearGradient(0, 120, 0, 132); bg.addColorStop(0, boss.enraged ? '#ff9a9a' : '#ff6a6a'); bg.addColorStop(1, '#c80d1c');
+    ctx.fillStyle = bg; ctx.beginPath(); rrect(ctx, -240, 120, Math.max(8, 220 * pct), 12, 6); ctx.fill();
+    ctx.strokeStyle = '#ffb3b3'; ctx.lineWidth = 1.5; ctx.beginPath(); rrect(ctx, -240, 120, 220, 12, 6); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.font = '10px system-ui'; ctx.fillText(`part dans ${Math.max(0, Math.ceil(boss.escape - boss.age))} s`, -240, 140);
+  }
+  ctx.restore();
+  // en bas à gauche : barre d'armes (équipée en or, plus fortes en grisé)
+  ctx.save(); ctx.translate(0, H); ctx.scale(hk, hk);
+  WEAPONS.forEach((wp, k) => {
+    const x = 10 + k * 66, y = -78, on = k === sim.weapon, locked = k > sim.weapon;
+    const g = ctx.createLinearGradient(0, y, 0, y + 68); g.addColorStop(0, on ? '#2450c8' : '#1d3a9c'); g.addColorStop(1, '#0a1650');
+    ctx.save(); if (on) { ctx.shadowColor = '#ffd23a'; ctx.shadowBlur = 14; }
+    ctx.fillStyle = g; ctx.beginPath(); rrect(ctx, x, y, 60, 68, 12); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = on ? '#ffd23a' : '#3f66d8'; ctx.lineWidth = on ? 3 : 2; ctx.beginPath(); rrect(ctx, x, y, 60, 68, 12); ctx.stroke();
+    ctx.globalAlpha = locked ? 0.4 : 1; hudWeapon(ctx, x + 30, y + 27, k, on); ctx.globalAlpha = 1;
+    ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui'; ctx.fillText(['Débutant', 'Récif', 'Abyssal', 'Titan'][k], x + 30, y + 54);
+    ctx.fillStyle = '#ffd86b'; ctx.font = '10px system-ui'; ctx.fillText(`Niv ${k + 1}`, x + 30, y + 64);
+  });
+  ctx.restore();
+  // en bas à droite : score (décalé pour laisser la place aux boutons pause / quitter sur petit écran)
+  ctx.save(); ctx.translate(W - (hk > 1.15 ? 150 : 0), H); ctx.scale(hk, hk);
+  hudPanel(ctx, -186, -58, 176, 48, false);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '900 19px "Arial Black", system-ui'; ctx.fillText(`Score : ${sim.score}`, -20, -34);
+  ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 13px system-ui'; ctx.fillText(`★ ${sim.captured} capture${sim.captured > 1 ? 's' : ''}`, -20, -16);
+  ctx.restore();
+}
+
 export default function AquaHunt({ token, onExit, onProgress }) {
   const canvasRef = useRef(null), msgRef = useRef(null), wrapRef = useRef(null);
   const g = useRef(null); // tout l'état de jeu rapide vit ici, pas dans React
@@ -297,7 +389,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     try {
       const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, packs } });
       const sim = createSim({ seed: s.seed, level: s.level, weapon: s.weapon, ammo: s.ammo });
-      g.current = { lock: null, aim: { x: W / 2, y: H / 2 }, sessionId: s.sessionId, sim, shots: [], pending: null, particles: [], rings: [], projectiles: [], recoil: 0, muzzle: 0, muzzlePos: null, acc: 0, last: 0, pointer: { x: W / 2, y: H / 2 }, paused: false, done: false };
+      g.current = { lock: null, aim: { x: W / 2, y: H / 2 }, sessionId: s.sessionId, wallet: s.coins, sim, shots: [], pending: null, particles: [], rings: [], projectiles: [], recoil: 0, muzzle: 0, muzzlePos: null, acc: 0, last: 0, pointer: { x: W / 2, y: H / 2 }, paused: false, done: false };
       setInfo((i) => (i ? { ...i, coins: s.coins } : i));
       setScreen('playing');
     } catch (e) { setError(e.message); } finally { setBusy(false); }
@@ -399,7 +491,6 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       drawBackground(ctx, sim.time, sim.level);
       drawWaterCaustics(ctx, sim.time);
       sim.obstacles.forEach((o) => drawObstacle(ctx, o));
-      drawShooter(ctx, aim, sim.time, s.recoil);
       drawHarpoonLauncher(ctx, aim, sim.time, false, s.recoil);
       sim.fish.forEach((f) => drawFish(ctx, f, sim.time));
       s.rings.forEach((r) => { ctx.strokeStyle = r.blocked ? '#ff8a8a' : '#ffe58a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, r.y, 18 * (1 - r.life / 0.18), 0, Math.PI * 2); ctx.stroke(); });
@@ -423,56 +514,12 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       }
       ctx.save(); ctx.strokeStyle = '#fff1a6'; ctx.shadowColor = '#52dcff'; ctx.shadowBlur = 15; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2); ctx.moveTo(p.x - 28, p.y); ctx.lineTo(p.x - 8, p.y); ctx.moveTo(p.x + 8, p.y); ctx.lineTo(p.x + 28, p.y); ctx.moveTo(p.x, p.y - 28); ctx.lineTo(p.x, p.y - 8); ctx.moveTo(p.x, p.y + 8); ctx.lineTo(p.x, p.y + 28); ctx.stroke(); ctx.restore();
-      // Informations : taille agrandie sur petit écran pour rester lisibles (jamais cachées par le décor)
+      // Interface (style Aqua Hunt) : agrandie sur petit écran pour rester lisible
       if (!s.frameN || s.frameN % 30 === 0) s.cssW = canvas.clientWidth || W;
       s.frameN = (s.frameN || 0) + 1;
       const hk = Math.min(1.7, Math.max(1, (0.6 * W) / s.cssW));
-      showBossLabel = hk <= 1.2;
-      const cfg = levelConfig(sim.level);
-      const left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
-      const panel = (x, y, w, h) => { ctx.fillStyle = 'rgba(4,22,58,.82)'; ctx.beginPath(); rrect(ctx, x, y, w, h, 12); ctx.fill(); ctx.strokeStyle = '#e7b84c'; ctx.lineWidth = 2; ctx.stroke(); };
-      // en haut à gauche : niveau, objectif, progression, temps
-      ctx.save(); ctx.scale(hk, hk);
-      panel(10, 10, 232, 74);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#ffd86b'; ctx.font = 'bold 16px system-ui'; ctx.fillText(`NIVEAU ${sim.level}`, 22, 31);
-      ctx.fillStyle = '#fff'; ctx.font = '13px system-ui'; ctx.fillText(`Objectif : ${cfg.target} poissons${cfg.boss ? ' + baleine' : ''}`, 22, 50);
-      ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(22, 58, 130, 9);
-      ctx.fillStyle = '#4ff0a8'; ctx.fillRect(22, 58, 130 * Math.min(1, sim.captured / cfg.target), 9);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`${sim.captured}/${cfg.target}`, 160, 67);
-      ctx.fillStyle = '#a9dff3'; ctx.textAlign = 'right'; ctx.fillText(`${left} s`, 232, 31);
-      ctx.restore();
-      // titre du jeu (grand écran)
-      if (hk <= 1.2) { ctx.save(); ctx.textAlign = 'center'; ctx.font = 'italic 900 34px system-ui'; ctx.lineWidth = 6; ctx.strokeStyle = '#07366e'; ctx.lineJoin = 'round'; ctx.strokeText('AQUA HUNT', W / 2, 40); ctx.fillStyle = '#ffd24a'; ctx.fillText('AQUA HUNT', W / 2, 40); ctx.restore(); }
-      // en haut à droite : munitions et pièces gagnées
-      ctx.save(); ctx.translate(W, 0); ctx.scale(hk, hk);
-      panel(-212, 10, 202, 74);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#a9dff3'; ctx.font = '12px system-ui'; ctx.fillText('MUNITIONS', -198, 29);
-      ctx.fillStyle = sim.ammo <= 10 ? '#ff9a9a' : '#8fffd1'; ctx.font = 'bold 20px system-ui'; ctx.fillText(String(sim.ammo), -198, 52);
-      ctx.fillStyle = '#ffd86b'; ctx.font = 'bold 14px system-ui'; ctx.fillText(`🪙 ${sim.score}`, -198, 74);
-      ctx.textAlign = 'right'; ctx.fillStyle = '#a9dff3'; ctx.font = '11px system-ui'; ctx.fillText('pièces gagnées', -20, 74);
-      ctx.restore();
-      // en bas à gauche : barre d'armes (arme équipée en or, plus fortes en grisé)
-      ctx.save(); ctx.translate(0, H); ctx.scale(hk, hk);
-      WEAPONS.forEach((wp, k) => {
-        const x = 10 + k * 62, y = -64, on = k === sim.weapon, locked = k > sim.weapon;
-        ctx.fillStyle = on ? 'rgba(10,60,120,.95)' : 'rgba(4,22,58,.72)'; ctx.beginPath(); rrect(ctx, x, y, 56, 56, 10); ctx.fill();
-        ctx.strokeStyle = on ? '#ffd24a' : 'rgba(231,184,76,.4)'; ctx.lineWidth = on ? 3 : 1.5; ctx.stroke();
-        ctx.globalAlpha = locked ? 0.35 : 1; ctx.fillStyle = on ? '#8af7ff' : '#58b6d8';
-        ctx.beginPath(); rrect(ctx, x + 22, y + 8, 12, 26, 5); ctx.fill(); ctx.fillStyle = '#e7b84c'; ctx.fillRect(x + 19, y + 20, 18, 4);
-        ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(['Débutant', 'Récif', 'Abyssal', 'Titan'][k], x + 28, y + 46); ctx.fillStyle = '#ffd86b'; ctx.fillText(`Niv ${k + 1}`, x + 28, y + 55);
-      });
-      ctx.restore();
-      const boss = sim.fish.find((f) => f.boss);
-      if (boss) { // sur petit écran la barre de la baleine passe sous les deux autres panneaux
-        const by = hk > 1.2 ? 10 + 82 * hk : 52;
-        ctx.save(); ctx.translate(W / 2, by); ctx.scale(hk, hk);
-        ctx.fillStyle = 'rgba(4,22,58,.85)'; ctx.fillRect(-150, 0, 300, 46);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText(`BOSS · BALEINE · part dans ${Math.max(0, Math.ceil(boss.escape - boss.age))} s`, 0, 19);
-        ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(-125, 28, 250, 9);
-        ctx.fillStyle = boss.enraged ? '#ff7a7a' : '#ffb84a'; ctx.fillRect(-125, 28, 250 * Math.max(0, boss.hp / boss.maxHp), 9);
-        ctx.restore();
-      }
+      showBossLabel = false; // la barre de la baleine du bandeau suffit
+      drawHud(ctx, s, sim, hk);
       ctx.textAlign = 'left';
 
       if (sim.status !== 'playing' && !s.done) { s.done = true; finish({ sessionId: s.sessionId, shots: s.shots, endTick: sim.tick }); return; }
