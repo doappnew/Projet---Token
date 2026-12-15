@@ -7,7 +7,7 @@ export const GAMES = [
     text: 'Réponds vite et juste : 6 catégories, 4 niveaux, des modes Solo, Chrono, Survie et un défi chaque jour.',
   },
   {
-    id: 'aqua', available: true, icon: '🐋', image: null,
+    id: 'aqua', available: true, icon: '🐋', image: 'aqua/blue-whale',
     title: 'ORQIVANA Aqua Hunt', tagline: 'Expédition sous-marine',
     text: 'Vise, tire et capture les poissons de ton océan privé. Évite les coraux, affronte les baleines et améliore ton lanceur.',
   },

@@ -343,7 +343,10 @@ img { max-width: 100%; }
 .aq-play { display: grid; gap: 8px; }
 .aq-bar { display: flex; align-items: center; justify-content: space-between; font-weight: 800; }
 .aq-canvas-wrap { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #061631; }
-.aq-canvas { display: block; width: 100%; height: auto; max-height: calc(100dvh - 150px); object-fit: contain; touch-action: none; cursor: crosshair; margin: 0 auto; }
+.aq-canvas-wrap { display: grid; place-items: center; }
+/* Le canvas a exactement la taille du dessin (pas de bandes) : le point touché correspond au point visé */
+.aq-canvas { display: block; width: min(100%, calc((100dvh - 150px) * 1.613)); height: auto; aspect-ratio: 1000 / 620; touch-action: none; cursor: crosshair; }
+.aq-fab { display: none; }
 .aq-overlay { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; background: rgba(4, 9, 29, .78); }
 .aq-msg { min-height: 20px; color: #cfe2ff; font-size: 13px; }
 .aq-box { max-width: 560px; margin: 24px auto; padding: 22px; display: grid; gap: 12px; text-align: center; }
@@ -359,7 +362,14 @@ img { max-width: 100%; }
 .aq-weapon { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #2b397b; }
 .aq-weapon small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .aq-foot { text-align: center; color: #8091c4; font-size: 11px; padding: 10px 14px 16px; }
-@media (max-height: 460px) and (orientation: landscape) { .aq-canvas { max-height: calc(100dvh - 90px); } .aq-foot { display: none; } .aq-hero { padding: 10px; } }
+@media (max-height: 460px) and (orientation: landscape) {
+  .aq-foot { display: none; } .aq-hero { padding: 10px; }
+  /* En jeu sur téléphone couché : tout l'écran sert à l'océan, pause et sortie passent en boutons flottants */
+  .aq-playing .gs-top, .aq-playing .aq-bar, .aq-playing .aq-msg, .aq-playing .aq-rotate { display: none; }
+  .aq-playing .aq-main { padding: 4px; }
+  .aq-playing .aq-canvas { width: min(100%, calc((100dvh - 8px) * 1.613)); }
+  .aq-playing .aq-fab { display: flex; position: fixed; right: 8px; bottom: 8px; gap: 8px; z-index: 5; }
+}
 
 .aq-rotate { display: none; text-align: center; color: var(--gold2); font-weight: 700; font-size: 13px; }
 @media (max-width: 600px) and (orientation: portrait) { .aq-rotate { display: block; } }
@@ -368,3 +378,5 @@ img { max-width: 100%; }
 .aq-stepper div { text-align: center; display: grid; gap: 2px; }
 .aq-stepper b { font-size: 20px; color: var(--gold2); }
 .aq-stepper small { color: var(--muted); font-size: 12px; }
+
+.aq-whale-img { width: clamp(90px, 18vw, 170px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }

@@ -8,22 +8,83 @@ import { W, H, TICK, MIN_SHOT_GAP, levelConfig, createSim, step } from '../../..
 
 const rand = (a, b) => a + Math.random() * (b - a); // effets visuels seulement (jamais la simulation)
 
-function drawBackground(ctx, time) {
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#071b43'); g.addColorStop(0.55, '#06365b'); g.addColorStop(1, '#03152f');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 9; i++) {
-    const x = (i * 137 + Math.sin(time * 0.25 + i) * 30) % W;
-    ctx.fillStyle = 'rgba(69,205,255,.055)';
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 30, 0); ctx.lineTo(x + 130, H); ctx.lineTo(x + 80, H); ctx.fill();
-  }
-  for (let i = 0; i < 36; i++) {
-    const x = (i * 79 + Math.sin(time * 0.4 + i) * 20) % W, y = H - ((time * 18 + i * 47) % H);
-    ctx.fillStyle = 'rgba(180,240,255,.28)'; ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.fillStyle = 'rgba(18,115,128,.3)';
-  for (let i = 0; i < 13; i++) { const x = i * 85 - 10; ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + 8, H - 50 - (i % 4) * 13); ctx.lineTo(x + 20, H); ctx.fill(); }
+const AQUA_SPECIES = ['clownfish','blue-tang','yellow-tang','butterflyfish','lionfish','grouper','barracuda','pufferfish','sunfish','manta-ray','sea-turtle','hammerhead','reef-shark','moray-eel','anglerfish'];
+const aquaSprites = {};
+// Les 16 illustrations ne sont chargées qu'à l'ouverture d'Aqua Hunt ; en attendant, un dessin géométrique les remplace.
+function loadSprites() {
+  if (typeof Image === 'undefined') return;
+  [...AQUA_SPECIES, 'blue-whale'].forEach((name) => {
+    if (aquaSprites[name]) return;
+    const img = new Image(); img.decoding = 'async'; img.src = `/assets/aqua/${name}.webp`; aquaSprites[name] = img;
+  });
 }
+// ctx.roundRect n'existe pas sur les anciens Android/WebView : repli avec des arcs
+function rrect(ctx, x, y, w, h, r) {
+  if (typeof ctx.roundRect === 'function') { ctx.roundRect(x, y, w, h, r); return; }
+  const k = Math.min(r, w / 2, h / 2);
+  ctx.moveTo(x + k, y); ctx.arcTo(x + w, y, x + w, y + h, k); ctx.arcTo(x + w, y + h, x, y + h, k);
+  ctx.arcTo(x, y + h, x, y, k); ctx.arcTo(x, y, x + w, y, k); ctx.closePath();
+}
+function drawCoral(ctx, x, y, scale, hue, time) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const color = `hsl(${hue},78%,58%)`;
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 8;
+  for (let i = -2; i <= 2; i++) {
+    const sway = Math.sin(time * 1.2 + i) * 5;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(i * 7, -22, i * 13 + sway, -38, i * 15 + sway, -58 - Math.abs(i) * 5); ctx.stroke();
+    ctx.beginPath(); ctx.arc(i * 15 + sway, -58 - Math.abs(i) * 5, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+// Couches fixes (dégradés, récifs lointains, épave, rochers) : dessinées une fois par type de niveau puis recopiées.
+const bgCache = {};
+function staticBackground(level) {
+  const deep = level >= 4, wreck = level >= 3, key = (deep ? 2 : 0) + (wreck ? 1 : 0);
+  if (bgCache[key]) return bgCache[key];
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, deep ? '#06132e' : '#0878ad'); g.addColorStop(0.42, deep ? '#092d50' : '#08709a'); g.addColorStop(1, '#03172c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(510, 5, 8, 510, 10, deep ? 260 : 540);
+  glow.addColorStop(0, 'rgba(117,237,255,.38)'); glow.addColorStop(1, 'rgba(20,142,208,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(3,35,57,.62)'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 100); ctx.quadraticCurveTo(100, H - 180, 220, H - 92); ctx.quadraticCurveTo(350, H - 155, 470, H - 70); ctx.lineTo(570, H); ctx.fill();
+  ctx.fillStyle = 'rgba(4,43,62,.72)'; ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W, H - 125); ctx.quadraticCurveTo(850, H - 220, 740, H - 95); ctx.quadraticCurveTo(650, H - 140, 560, H - 55); ctx.lineTo(480, H); ctx.fill();
+  if (wreck) {
+    ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = '#071b2b'; ctx.beginPath(); ctx.moveTo(120, 405); ctx.lineTo(300, 425); ctx.lineTo(360, 470); ctx.lineTo(165, 470); ctx.closePath(); ctx.fill();
+    ctx.fillRect(220, 300, 9, 130); ctx.fillRect(275, 330, 7, 100); ctx.beginPath(); ctx.moveTo(228, 305); ctx.lineTo(310, 380); ctx.lineTo(228, 380); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  ctx.fillStyle = '#102f43'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 42); ctx.quadraticCurveTo(65, H - 112, 155, H - 38); ctx.lineTo(220, H); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W, H - 52); ctx.quadraticCurveTo(920, H - 145, 830, H - 36); ctx.lineTo(770, H); ctx.fill();
+  return (bgCache[key] = c);
+}
+const BUBBLE_FILL = [0, 1, 2, 3].map((k) => `rgba(197,246,255,${0.18 + k * 0.08})`);
+function drawBackground(ctx, time, level = 1) {
+  const deep = level >= 4;
+  ctx.drawImage(staticBackground(level), 0, 0);
+  // faisceaux de lumière
+  for (let i = 0; i < 11; i++) {
+    const x = 40 + i * 95 + Math.sin(time * 0.18 + i) * 20;
+    ctx.fillStyle = `rgba(116,225,255,${deep ? 0.025 : 0.055})`;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 18, 0); ctx.lineTo(x + 155, H); ctx.lineTo(x + 88, H); ctx.closePath(); ctx.fill();
+  }
+  drawCoral(ctx, 42, H - 20, 1.1, deep ? 275 : 18, time); drawCoral(ctx, 115, H - 10, 0.8, deep ? 190 : 320, time);
+  drawCoral(ctx, 910, H - 18, 1.15, deep ? 185 : 28, time); drawCoral(ctx, 845, H - 8, 0.75, deep ? 260 : 48, time);
+  for (let i = 0; i < 45; i++) {
+    const x = (i * 83 + Math.sin(time * 0.32 + i) * 19) % W, y = H - ((time * 20 + i * 59) % (H + 20));
+    ctx.fillStyle = BUBBLE_FILL[i % 4]; ctx.beginPath(); ctx.arc(x, y, 1.3 + (i % 4) * 0.65, 0, Math.PI * 2); ctx.fill();
+  }
+  if (deep) { // lueurs des profondeurs (sans flou coûteux : deux cercles superposés)
+    for (let i = 0; i < 22; i++) {
+      const x = (i * 47 + Math.sin(time * 0.5 + i) * 30) % W, y = (i * 71 + time * 12) % H, r = 2 + (i % 3);
+      ctx.fillStyle = 'rgba(71,235,255,.16)'; ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(120,245,255,.6)'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
 function drawObstacle(ctx, o) {
   ctx.save(); ctx.translate(o.x, o.y);
   if (o.kind === 'rock') {
@@ -36,29 +97,38 @@ function drawObstacle(ctx, o) {
   }
   ctx.restore();
 }
+let showBossLabel = true;
 function drawFish(ctx, f, time) {
-  const dir = f.vx >= 0 ? 1 : -1, s = f.size, hue = f.hue;
-  const bob = Math.sin(time * 2 + f.phase * 6.28) * (f.boss ? 5 : 3);
-  ctx.save(); ctx.translate(f.x, f.y + bob); ctx.scale(dir, 1);
-  ctx.shadowBlur = f.boss ? 28 : 14; ctx.shadowColor = `hsl(${hue},100%,60%)`;
-  const grad = ctx.createLinearGradient(-s, -s / 2, s, s / 2);
-  grad.addColorStop(0, `hsl(${hue},95%,75%)`); grad.addColorStop(1, `hsl(${(hue + 55) % 360},85%,38%)`);
-  ctx.fillStyle = grad;
-  ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.58, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-s * 0.72, 0); ctx.lineTo(-s * 1.35, -s * 0.55); ctx.lineTo(-s * 1.3, s * 0.55); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.beginPath(); ctx.ellipse(s * 0.2, -s * 0.2, s * 0.35, s * 0.12, -0.2, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#06162d'; ctx.beginPath(); ctx.arc(s * 0.55, -s * 0.08, Math.max(2, s * 0.075), 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s * 0.57, -s * 0.11, Math.max(1, s * 0.025), 0, Math.PI * 2); ctx.fill();
-  if (f.boss) {
-    ctx.strokeStyle = f.enraged ? '#ff7a7a' : '#ffe08a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, s * 1.1, s * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+  const dir=f.vx>=0?1:-1, s=f.size, bob=Math.sin(time*2+f.phase*6.28)*(f.boss?5:3);
+  // Species are selected from the deterministic hue generated by the shared simulation.
+  const species=f.boss?'blue-whale':AQUA_SPECIES[Math.min(AQUA_SPECIES.length-1,Math.floor((f.hue/360)*AQUA_SPECIES.length))];
+  const sprite=aquaSprites[species];
+  ctx.save(); ctx.translate(f.x,f.y+bob); ctx.scale(dir,1);
+  if(sprite?.complete && sprite.naturalWidth) {
+    const w=s*(f.boss?2.7:2.6), h=w/1.45; // l'image fait 1,45 de large pour 1 de haut ; sa largeur visible reste proche de la zone de tir (rayon 1,05 s)
+    if(f.boss){ctx.shadowColor='rgba(43,177,255,.75)';ctx.shadowBlur=14;}
+    ctx.drawImage(sprite,-w/2,-h/2,w,h);
+  } else {
+    const grad=ctx.createLinearGradient(-s,-s/2,s,s/2); grad.addColorStop(0,`hsl(${f.hue},95%,75%)`);grad.addColorStop(1,`hsl(${(f.hue+55)%360},85%,38%)`);
+    ctx.fillStyle=grad;ctx.beginPath();ctx.ellipse(0,0,s,s*.58,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-s*.72,0);ctx.lineTo(-s*1.35,-s*.55);ctx.lineTo(-s*1.3,s*.55);ctx.closePath();ctx.fill();
   }
+  if(f.boss){ctx.strokeStyle=f.enraged?'#ff7777':'rgba(105,218,255,.9)';ctx.lineWidth=3;ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(0,0,s*1.3,s*.95,0,0,Math.PI*2);ctx.stroke();}
   ctx.restore();
-  if (f.boss) { ctx.fillStyle = '#ffda72'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(f.enraged ? 'BALEINE EN COLÈRE' : 'BALEINE', f.x, f.y - s * 0.95); ctx.textAlign = 'left'; }
-  if (f.hp < f.maxHp || f.boss) {
-    const bw = f.size * 1.8, bh = 5, x = f.x - bw / 2, y = f.y - f.size * 0.8;
-    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x, y, bw, bh);
-    ctx.fillStyle = f.boss ? '#ffb84a' : '#68f4ba'; ctx.fillRect(x, y, bw * Math.max(0, f.hp / f.maxHp), bh);
-  }
+  if(f.boss&&showBossLabel){ctx.fillStyle='#e9faff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.shadowColor='#159cff';ctx.shadowBlur=12;ctx.fillText(f.enraged?'BALEINE EN COLÈRE':'BALEINE GÉANTE',f.x,f.y-s*1.2);ctx.shadowBlur=0;ctx.textAlign='left';}
+  if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
+}
+function drawHarpoonLauncher(ctx, pointer, time, fired=false) {
+  const bx=W/2, by=H+34, dx=pointer.x-bx, dy=pointer.y-by, angle=Math.atan2(dy,dx)+Math.PI/2;
+  ctx.save();ctx.translate(bx,by);ctx.rotate(angle);
+  // blue-and-gold diver's harpoon launcher, anchored below the playfield
+  const body=ctx.createLinearGradient(-22,0,22,0);body.addColorStop(0,'#06345f');body.addColorStop(.45,'#28cfff');body.addColorStop(1,'#06305b');
+  ctx.shadowColor='#20cfff';ctx.shadowBlur=18;ctx.fillStyle='#08284b';ctx.beginPath();rrect(ctx,-27,-106,54,124,18);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle=body;ctx.beginPath();rrect(ctx,-19,-120,38,122,13);ctx.fill();
+  ctx.fillStyle='#f6bd45';ctx.fillRect(-20,-87,40,9);ctx.fillRect(-24,-28,48,8);
+  ctx.fillStyle='#a9f5ff';ctx.fillRect(-5,-132,10,35);ctx.fillStyle='#fff';ctx.fillRect(-2,-142,4,22);
+  ctx.fillStyle='#0b3158';ctx.beginPath();rrect(ctx,-37,-8,74,43,12);ctx.fill();ctx.strokeStyle='#e7b84c';ctx.lineWidth=3;ctx.stroke();
+  ctx.restore();
+  if(fired){ctx.save();ctx.globalAlpha=.7;ctx.strokeStyle='#7cf4ff';ctx.lineWidth=4;ctx.shadowColor='#43eaff';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(bx,H-70);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();ctx.restore();}
 }
 
 export default function AquaHunt({ token, onExit, onProgress }) {
@@ -86,6 +156,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       o.frequency.value = f; v.gain.value = 0.05; o.connect(v); v.connect(a.destination); o.start(); o.stop(a.currentTime + d);
     } catch { /* le son est facultatif */ }
   };
+
+  useEffect(() => { loadSprites(); }, []);
 
   const loadState = useCallback(async () => {
     setScreen('loading'); setError('');
@@ -188,31 +260,44 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         s.rings = s.rings.filter((r) => (r.life -= dts) > 0);
       } else s.last = ts;
 
-      drawBackground(ctx, sim.time);
+      drawBackground(ctx, sim.time, sim.level);
       sim.obstacles.forEach((o) => drawObstacle(ctx, o));
+      drawHarpoonLauncher(ctx, s.pointer, sim.time, s.rings.length > 0);
       sim.fish.forEach((f) => drawFish(ctx, f, sim.time));
       s.rings.forEach((r) => { ctx.strokeStyle = r.blocked ? '#ff8a8a' : '#ffe58a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, r.y, 18 * (1 - r.life / 0.18), 0, Math.PI * 2); ctx.stroke(); });
       s.particles.forEach((p) => { ctx.fillStyle = `rgba(255,220,120,${p.life * 2})`; ctx.fillRect(p.x, p.y, 4, 4); });
       const p = s.pointer;
       ctx.save(); ctx.strokeStyle = '#fff1a6'; ctx.shadowColor = '#52dcff'; ctx.shadowBlur = 15; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2); ctx.moveTo(p.x - 28, p.y); ctx.lineTo(p.x - 8, p.y); ctx.moveTo(p.x + 8, p.y); ctx.lineTo(p.x + 28, p.y); ctx.moveTo(p.x, p.y - 28); ctx.lineTo(p.x, p.y - 8); ctx.moveTo(p.x, p.y + 8); ctx.lineTo(p.x, p.y + 28); ctx.stroke(); ctx.restore();
+      // Informations : taille agrandie sur petit écran pour rester lisibles (jamais cachées par le décor)
+      if (!s.frameN || s.frameN % 30 === 0) s.cssW = canvas.clientWidth || W;
+      s.frameN = (s.frameN || 0) + 1;
+      const hk = Math.min(1.7, Math.max(1, (0.6 * W) / s.cssW));
+      showBossLabel = hk <= 1.2;
       const cfg = levelConfig(sim.level);
-      ctx.fillStyle = 'rgba(2,10,31,.68)'; ctx.fillRect(14, 12, 280, 44);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'left';
-      ctx.fillText(`OBJECTIF : ${sim.captured}/${cfg.target}${cfg.boss ? ' + BALEINE' : ''}`, 26, 41);
-      ctx.fillStyle = sim.ammo <= 5 ? '#ff9a9a' : '#8fffd1'; ctx.textAlign = 'right'; ctx.fillText(`MUNITIONS : ${sim.ammo}`, W - 20, 41); ctx.textAlign = 'left';
-      const boss = sim.fish.find((f) => f.boss);
-      if (boss) {
-        ctx.fillStyle = 'rgba(2,10,31,.78)'; ctx.fillRect(350, 12, 300, 44);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText(`BOSS · BALEINE · part dans ${Math.max(0, Math.ceil(boss.escape - boss.age))} s`, 500, 29);
-        ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(375, 36, 250, 8);
-        ctx.fillStyle = boss.enraged ? '#ff7a7a' : '#ffb84a'; ctx.fillRect(375, 36, 250 * Math.max(0, boss.hp / boss.maxHp), 8);
-        ctx.textAlign = 'left';
-      }
       const left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
-      ctx.fillStyle = 'rgba(2,10,31,.5)'; ctx.fillRect(0, H - 30, W, 30);
-      ctx.fillStyle = '#a9dff3'; ctx.font = '14px system-ui'; ctx.fillText(`Temps restant : ${left} s  •  Vise avec ton doigt ou ta souris, touche pour tirer`, 18, H - 10);
+      ctx.save(); ctx.scale(hk, hk);
+      ctx.fillStyle = 'rgba(2,10,31,.7)'; ctx.fillRect(10, 10, 250, 58);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 17px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(`CAPTURES : ${sim.captured}/${cfg.target}${cfg.boss ? ' + BALEINE' : ''}`, 20, 34);
+      ctx.fillStyle = '#a9dff3'; ctx.font = '13px system-ui'; ctx.fillText(`Temps restant : ${left} s`, 20, 57);
+      ctx.restore();
+      ctx.save(); ctx.translate(W, 0); ctx.scale(hk, hk);
+      ctx.fillStyle = 'rgba(2,10,31,.7)'; ctx.fillRect(-190, 10, 180, 40);
+      ctx.fillStyle = sim.ammo <= 5 ? '#ff9a9a' : '#8fffd1'; ctx.font = 'bold 17px system-ui'; ctx.textAlign = 'right';
+      ctx.fillText(`MUNITIONS : ${sim.ammo}`, -20, 36); ctx.restore();
+      const boss = sim.fish.find((f) => f.boss);
+      if (boss) { // sur petit écran la barre de la baleine passe sous les deux autres panneaux
+        const by = hk > 1.2 ? 10 + 66 * hk : 10;
+        ctx.save(); ctx.translate(W / 2, by); ctx.scale(hk, hk);
+        ctx.fillStyle = 'rgba(2,10,31,.78)'; ctx.fillRect(-150, 0, 300, 46);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`BOSS · BALEINE · part dans ${Math.max(0, Math.ceil(boss.escape - boss.age))} s`, 0, 19);
+        ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(-125, 28, 250, 9);
+        ctx.fillStyle = boss.enraged ? '#ff7a7a' : '#ffb84a'; ctx.fillRect(-125, 28, 250 * Math.max(0, boss.hp / boss.maxHp), 9);
+        ctx.restore();
+      }
+      ctx.textAlign = 'left';
 
       if (sim.status !== 'playing' && !s.done) { s.done = true; finish({ sessionId: s.sessionId, shots: s.shots, endTick: sim.tick }); return; }
       raf = requestAnimationFrame(frame);
@@ -229,13 +314,14 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const pause = () => { if (g.current) g.current.paused = true; setScreen('paused'); };
   const retry = () => { const p = g.current?.pending; if (p) finish(p); else loadState(); };
 
+  const inPlay = screen === 'playing' || screen === 'paused' || screen === 'sending';
   const cur = info && levelConfig(level);
   const levelInfo = info?.levels?.[level - 1];
   const weapon = info?.weapons?.[info.weapon];
   const cost = packs * (info?.ammoPack?.price || 0);
 
   return (
-    <div className="aq-page">
+    <div className={`aq-page${inPlay ? ' aq-playing' : ''}`}>
       <header className="gs-top">
         <Logo onClick={onExit} />
         <div className="gs-user">
@@ -262,7 +348,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         {screen === 'menu' && info && (
           <div className="aq-menu">
             <div className="aq-hero">
-              <span className="aq-whale" aria-hidden="true">🐋</span>
+              <img className="aq-whale-img" src="/assets/aqua/blue-whale.webp" alt="" width="160" height="110" />
               <div>
                 <p className="eyebrow">AQUA HUNT · EXPÉDITION SOUS-MARINE</p>
                 <h1>Niveau {level} : {cur.name}</h1>
@@ -316,6 +402,10 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <canvas ref={canvasRef} width={W} height={H} className="aq-canvas" aria-label="Jeu Aqua Hunt : déplace le viseur et touche pour tirer" />
               {screen === 'paused' && <div className="aq-overlay"><h2>Pause</h2><button className="gold-btn" onClick={resume}>Reprendre</button></div>}
               {screen === 'sending' && <div className="aq-overlay"><h2>Calcul du résultat…</h2><p>Le serveur vérifie ta partie.</p></div>}
+            </div>
+            <div className="aq-fab">
+              <button className="round" onClick={screen === 'paused' ? resume : pause} disabled={screen === 'sending'} aria-label={screen === 'paused' ? 'Reprendre' : 'Pause'}>{screen === 'paused' ? '▶' : '⏸'}</button>
+              <button className="round" onClick={endNow} disabled={screen === 'sending'} aria-label="Quitter la partie">✕</button>
             </div>
             <p className="aq-rotate">↻ Tourne ton téléphone en paysage pour un plus grand océan.</p>
             <p className="aq-msg" ref={msgRef} role="status" />
