@@ -35,6 +35,13 @@ export const GROUP = 3;              // chaque espèce sort par groupes de 3
 // ÉCONOMIE : un poisson abattu rapporte EXACTEMENT les pièces que ses balles ont coûté, plus un bonus de 10 %
 // (au moins 1 pièce). Les balles perdues (ratées, bloquées) et celles tirées sur un poisson qui s'échappe sont perdues.
 export const BONUS = 0.10;
+// Stratégie : taux de bonus selon le poisson et le pistolet. Les gros poissons (taille >= BIG_SIZE) et les baleines
+// paient mieux quand on les abat avec un gros pistolet : il faut CALCULER quel pistolet utiliser sur quel poisson.
+export const BIG_SIZE = 90;
+export const BIG_RATE = [0.10, 0.12, 0.18, 0.30];   // bonus par pistolet sur un gros poisson
+export const GOLD_RATE = 2.0;                        // poisson doré : la mise revient ×3 (petit, rapide, fragile)
+export const ARMOR_RATE = 0.35;                      // poisson blindé : récompense plus forte, mais piège (voir ARMOR)
+export const ARMOR = 2;                              // dégâts retirés à chaque balle : le pistolet débutant (puissance 1) ne fait RIEN
 export const TOUGH_HP = 3.5;        // les poissons « têtus » ont 3,5 fois plus de résistance : on y laisse beaucoup de pièces
 
 // Espèces : l'ordre est celui des illustrations du client. hp = résistance en « balles de 1 dégât » (le pistolet débutant : 1 balle = 1 dégât), speed = multiplicateur de vitesse,
@@ -118,7 +125,7 @@ function makeFish(sim, speciesIndex, x, y, dir, speed, tough = false) {
   return {
     id: sim.nextId++, species: speciesIndex, x, y, vx: dir * speed, vy: range(sim, -20, 20), size, hp, maxHp: hp,
     value: 0, boss: false, hue: speciesIndex * 24, phase: rnd(sim),
-    zigzag: rnd(sim) > 0.55, escape: range(sim, 14, 22), age: 0, enraged: false, paid: 0, tough,
+    zigzag: rnd(sim) > 0.55, escape: range(sim, 14, 22), age: 0, enraged: false, paid: 0, bonusAcc: 0, tough, gold: false, armor: 0,
   };
 }
 function makeWhale(sim) {
@@ -126,17 +133,23 @@ function makeWhale(sim) {
   const dir = rnd(sim) > 0.5 ? 1 : -1;
   return {
     id: sim.nextId++, species: -1, x: dir > 0 ? -size : W + size, y: range(sim, 130, H - 200), vx: dir * range(sim, 52, 66), vy: range(sim, -10, 10),
-    size, hp, maxHp: hp, value: 0, boss: true, hue: 195, phase: rnd(sim), zigzag: false, escape: 9999, age: 0, enraged: false, paid: 0,
+    size, hp, maxHp: hp, value: 0, boss: true, hue: 195, phase: rnd(sim), zigzag: false, escape: 9999, age: 0, enraged: false, paid: 0, bonusAcc: 0, tough: false, gold: false, armor: 0,
   };
 }
 // Un groupe de 3 poissons de la MÊME espèce, entrant du même côté, l'un derrière l'autre
 function spawnGroup(sim) {
-  const cfg = levelConfig(sim.level), idx = pickSpecies(sim), sp = SPECIES[idx];
+  const cfg = levelConfig(sim.level);
+  const roll = rnd(sim);
+  const gold = roll < 0.13;                                              // poissons dorés : encouragent à jouer
+  const armor = !gold && sim.level >= 2 && roll < 0.13 + Math.min(0.2, 0.08 + sim.level * 0.02); // poissons blindés : le piège
+  const idx = gold ? Math.floor(rnd(sim) * 4) : pickSpecies(sim), sp = SPECIES[idx];  // les dorés sont de petites espèces
   const fromLeft = rnd(sim) > 0.5, dir = fromLeft ? 1 : -1;
-  const tough = rnd(sim) < Math.min(0.4, 0.18 + sim.level * 0.03); // des groupes entiers de poissons têtus
-  const speed = range(sim, cfg.speed[0], cfg.speed[1]) * sp.speed, baseY = range(sim, 110, H - 150);
+  const tough = !gold && !armor && rnd(sim) < Math.min(0.4, 0.18 + sim.level * 0.03); // des groupes entiers de poissons têtus
+  const speed = range(sim, cfg.speed[0], cfg.speed[1]) * sp.speed * (gold ? 1.35 : 1), baseY = range(sim, 110, H - 150);
   for (let i = 0; i < sp.group; i++) {
     const f = makeFish(sim, idx, 0, 0, dir, speed * range(sim, 0.94, 1.06), tough);
+    if (gold) f.gold = true;
+    if (armor) { f.armor = ARMOR; f.hp = f.maxHp = Math.round(f.maxHp * 0.8); }
     f.x = fromLeft ? -f.size - i * f.size * 1.5 : W + f.size + i * f.size * 1.5;
     f.y = Math.min(H - 85, Math.max(90, baseY + (i - (sp.group - 1) / 2) * range(sim, 30, 60)));
     sim.fish.push(f);
@@ -173,15 +186,18 @@ function fire(sim, x, y, w) {
       if (d2 < lim * lim && d2 < best) { target = f; best = d2; }
     }
     if (target) {
-      target.hp -= gun.power; target.paid += gun.cost; // seules les balles qui touchent comptent pour sa récompense
-      emit(sim, { type: 'hit', x, y, w: wi, id: target.id });
+      const dmg = Math.max(0, gun.power - target.armor); // blindage : un pistolet trop faible ne fait rien
+      const big = target.boss || target.size >= BIG_SIZE;
+      const rate = target.gold ? GOLD_RATE : target.armor ? ARMOR_RATE : big ? BIG_RATE[wi] : BONUS;
+      target.hp -= dmg; target.paid += gun.cost; target.bonusAcc += gun.cost * rate; // seules les balles qui touchent comptent
+      emit(sim, { type: 'hit', x, y, w: wi, id: target.id, dmg });
       if (target.boss && !target.enraged && target.hp > 0 && target.hp <= target.maxHp / 2) { target.enraged = true; target.vx *= 1.5; emit(sim, { type: 'phase' }); }
       if (target.hp <= 0) {
         sim.fish = sim.fish.filter((f) => f !== target);
-        target.value = target.paid + Math.max(1, Math.round(target.paid * BONUS)); // pièces payées + 10 %
+        target.value = target.paid + Math.max(1, Math.round(target.bonusAcc)); // pièces payées + bonus (10 % de base)
         sim.captured += 1; sim.score += target.value; sim.budget += target.value; // l'argent gagné est tout de suite utilisable
         if (target.boss) { sim.bossKills += 1; sim.bossKilled = true; }
-        emit(sim, { type: 'capture', value: target.value, boss: target.boss, x: target.x, y: target.y, species: target.species, size: target.size });
+        emit(sim, { type: 'capture', value: target.value, gold: target.gold, armor: target.armor, boss: target.boss, x: target.x, y: target.y, species: target.species, size: target.size });
       }
     } else emit(sim, { type: 'miss' });
   } else emit(sim, { type: 'blocked' });

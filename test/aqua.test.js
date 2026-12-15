@@ -285,3 +285,20 @@ test('mode développeur : jamais bloqué, recharge sans attente ; un joueur norm
   } finally { delete process.env.DEV_USERNAMES; }
   t.close();
 });
+
+test('stratégie : poissons dorés (mise ×3), poissons blindés (piège) et bonus des gros pistolets sur les gros poissons', async () => {
+  const { createSim: mk, step: st, ARMOR, MIN_SHOT_GAP: GAP } = await import('../shared/aquaSim.js');
+  const kill = (mut, w) => { // abat un poisson placé devant le tireur et rend la partie
+    const sim = mk({ seed: 1, level: 2, weapon: 3, budget: 5000 }); sim.emit = false;
+    sim.fish = [Object.assign({ id: 99, species: 0, x: 600, y: 300, vx: 0, vy: 0, size: 60, hp: 10, maxHp: 10, boss: false, tough: false, gold: false, armor: 0, paid: 0, bonusAcc: 0, age: 0, escape: 999, phase: 0, hue: 0, zigzag: false, enraged: false, value: 0 }, mut)];
+    let guard = 0;
+    while (sim.fish.some((f) => f.id === 99) && guard++ < 400) { st(sim, [{ t: sim.tick, x: 600, y: 300, w }]); for (let i = 0; i < GAP; i++) st(sim); sim.fish.forEach((f) => { if (f.id !== 99) f.x = -9999; }); }
+    return sim;
+  };
+  const normal = kill({}, 0); assert.equal(normal.score, 10 + 1);                  // 10 balles à 1 pièce : +10 %
+  const gold = kill({ gold: true }, 0); assert.equal(gold.score, 30);              // doré : mise ×3
+  const armored = kill({ armor: ARMOR }, 0); assert.equal(armored.captured, 0);    // débutant : 0 dégât, pièces perdues
+  assert.ok(armored.spent > 100);
+  const big = kill({ size: 120, hp: 24, maxHp: 24 }, 3); assert.equal(big.score, 20 + 6); // Titan : 2 balles de 10, bonus 30 %
+  const bigSmallGun = kill({ size: 120, hp: 24, maxHp: 24 }, 0); assert.equal(bigSmallGun.score, 24 + 2); // débutant : 24 balles, bonus 10 %
+});

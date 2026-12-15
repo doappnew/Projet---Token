@@ -220,30 +220,43 @@ function makeAudio() {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
   const ctx = new AC(), master = ctx.createGain(), comp = ctx.createDynamicsCompressor();
   master.connect(comp); comp.connect(ctx.destination);
-  const music = ctx.createGain(); music.gain.value = 0.9; music.connect(master);
+  const music = ctx.createGain(); music.gain.value = 0.75; music.connect(master);
   const delay = ctx.createDelay(1.5), fb = ctx.createGain(), wet = ctx.createGain(); // écho doux, comme une grande salle
   delay.delayTime.value = 0.42; fb.gain.value = 0.38; wet.gain.value = 0.55; delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(music);
   const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.6, ctx.sampleRate), nd = noiseBuf.getChannelData(0);
   for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  const CH = [[110, 220, 261.63, 329.63], [87.31, 174.61, 220, 261.63], [130.81, 196, 261.63, 329.63], [98, 196, 246.94, 293.66]]; // La m, Fa, Do, Sol
-  const PENTA = [440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+  // Musique entraînante mais douce : 104 battements/minute, do majeur, basse ronde, marimba qui joue, petit charleston
+  const BPM = 104, S16 = 60 / BPM / 4;
+  const CH = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]]; // Do, La m, Fa, Sol (demi-tons autour de do)
+  const ROOT = [130.81, 110, 87.31, 98];                         // basses : do, la, fa, sol
+  const semi = (n) => 261.63 * 2 ** (n / 12);
   let timer = 0, nextT = 0, step = 0, on = true;
   const pad = (f, t, dur) => {
     const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-    o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1100;
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.085, t + 1.4); g.gain.setValueAtTime(0.085, t + dur - 1.2); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.6);
-    o.connect(lp); lp.connect(g); g.connect(music); o.start(t); o.stop(t + dur + 0.7);
+    o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1400;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05, t + 0.6); g.gain.setValueAtTime(0.05, t + dur - 0.6); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(music); o.start(t); o.stop(t + dur + 0.1);
   };
-  const pluck = (f, t) => {
-    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
-    o.connect(g); g.connect(music); g.connect(delay); o.start(t); o.stop(t + 1.7);
+  const mallet = (f, t, vol = 0.2) => { // marimba : sinus + harmonique qui s'éteint vite
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 4;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(g); o2.connect(g); g.connect(music); g.connect(delay); o.start(t); o2.start(t); o.stop(t + 0.55); o2.stop(t + 0.55);
   };
+  const bass = (f, t, dur) => {
+    const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 500;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.34, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(lp); lp.connect(g); g.connect(music); o.start(t); o.stop(t + dur + 0.05);
+  };
+  const ARP = [0, 2, 1, 2, 0, 2, 1, 2, 0, 1, 2, 1, 2, 1, 0, 1]; // motif sur les notes de l'accord
   const tickMusic = () => {
-    while (nextT < ctx.currentTime + 1.2) {
-      if (step % 8 === 0) CH[(step / 8) % 4].forEach((f, i) => pad(f, nextT + i * 0.05, 4));
-      if (Math.random() < 0.62) pluck(PENTA[Math.floor(Math.random() * PENTA.length)], nextT);
-      nextT += 0.5; step += 1;
+    while (nextT < ctx.currentTime + 0.8) {
+      const bar = Math.floor(step / 16) % 4, k = step % 16, ch = CH[bar];
+      if (k === 0) { ch.forEach((n, i) => pad(semi(n), nextT + i * 0.02, S16 * 16)); }
+      if (k % 4 === 0) { tone(nextT, 120, 42, 0.16, 0.5, 'sine'); }                                  // grosse caisse douce sur chaque temps
+      if (k % 4 === 2) noise(nextT, 0.04, 'highpass', 7500, 0.12);                                   // charleston sur les contretemps
+      if (k === 4 || k === 12) noise(nextT, 0.09, 'bandpass', 2200, 0.18, 1.2);                      // caisse claire légère
+      if (k % 8 === 0 || k === 6 || k === 14) bass(ROOT[bar], nextT, S16 * 3);
+      if (step % 2 === 0 || Math.random() < 0.3) mallet(semi(ch[ARP[k]] + (k % 4 === 3 ? 24 : 12)), nextT + (step % 2 ? S16 * 0.02 : 0));
+      nextT += S16; step += 1;
     }
   };
   const noise = (t, dur, type, freq, vol, q = 1) => {
@@ -279,6 +292,19 @@ function makeAudio() {
 const GUN_NAMES = ['Débutant', 'Récif', 'Abyssal', 'Titan'];
 const GUN_FILTER = ['none', 'hue-rotate(-55deg) saturate(1.1)', 'hue-rotate(65deg) saturate(1.15)', 'hue-rotate(150deg) saturate(1.3) brightness(1.05)'];
 const GUN_GLOW = ['#35dfff', '#4de3c0', '#b58cff', '#ff6a3c'];
+const fxSprites = {};
+function fireSprite(col) { // boule de feu pré-dessinée (beaucoup plus rapide qu'un dégradé par particule)
+  if (fxSprites[col]) return fxSprites[col];
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, `rgba(${col},.9)`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return (fxSprites[col] = c);
+}
+let coinSprite = null;
+function getCoinSprite() {
+  if (coinSprite) return coinSprite;
+  coinSprite = document.createElement('canvas'); coinSprite.width = coinSprite.height = 48; const x = coinSprite.getContext('2d');
+  x.shadowColor = '#ffd23a'; x.shadowBlur = 6; hudCoin(x, 24, 24, 13); return coinSprite;
+}
 function drawFish(ctx, f, time) {
   const dir=f.vx>=0?1:-1, s=f.size;
   const phase=time*(f.boss?1.05:2.8)+f.phase*6.28;
@@ -305,17 +331,21 @@ function drawFish(ctx, f, time) {
   }
   if(f.boss){ctx.strokeStyle=f.enraged?'#ff7777':'rgba(105,218,255,.9)';ctx.lineWidth=3;ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(0,0,s*1.3,s*.95,0,0,Math.PI*2);ctx.stroke();}
   ctx.restore();
+  if(f.gold){ctx.save();ctx.globalCompositeOperation='lighter';const gl=.35+Math.sin(time*7+f.phase*6)*.15;const gg=ctx.createRadialGradient(f.x,f.y,s*.3,f.x,f.y,s*1.7);gg.addColorStop(0,`rgba(255,214,70,${gl})`);gg.addColorStop(1,'rgba(255,214,70,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(f.x,f.y,s*1.7,0,Math.PI*2);ctx.fill();ctx.restore();ctx.save();ctx.fillStyle='#ffe27a';ctx.font='900 14px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#6b4500';ctx.strokeText('DORÉ ×3',f.x,f.y-s*1.05-8);ctx.fillText('DORÉ ×3',f.x,f.y-s*1.05-8);ctx.textAlign='left';ctx.restore();}
+  if(f.armor){ctx.save();ctx.strokeStyle='rgba(190,205,225,.9)';ctx.lineWidth=4;ctx.setLineDash([14,6]);ctx.lineDashOffset=-time*18;ctx.beginPath();ctx.ellipse(f.x,f.y,s*1.45,s*.95,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#dfe8f5';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('BLINDÉ · gros pistolet',f.x,f.y-s*1.05-8);ctx.textAlign='left';ctx.restore();}
   if(f.tough){ctx.save();ctx.strokeStyle=`rgba(255,70,50,${.55+Math.sin(time*6+f.phase*6)*.25})`;ctx.lineWidth=3;ctx.shadowColor='#ff2a1a';ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(f.x,f.y,s*1.45,s*.95,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#ffb0a0';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('TÊTU',f.x,f.y-s*1.05-8);ctx.textAlign='left';ctx.restore();}
   if(f.boss&&showBossLabel){ctx.fillStyle='#e9faff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.shadowColor='#159cff';ctx.shadowBlur=12;ctx.fillText(f.enraged?'BALEINE EN COLÈRE':'BALEINE GÉANTE',f.x,f.y-s*1.2);ctx.shadowBlur=0;ctx.textAlign='left';}
   if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
 }
-const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 34;
-const CANNON_W = 170; // largeur d'affichage du canon : plus petite = canon plus court
-const barrelLen = () => (artReady('cannon') ? CANNON_W * (aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth) - 18 : 120);
+const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 12;
+const GUN_LEN = [84, 92, 102, 114];       // longueur du canon par pistolet (courts : ils ne cachent plus l'écran)
+const GUN_BODY = [20, 24, 28, 34];        // épaisseur
+const BULLET_R = [5, 7.5, 11, 16];        // la balle grossit avec le pistolet
+const barrelLen = (g = 0) => GUN_LEN[g];
 const ANG_MIN = -Math.PI * 0.94, ANG_MAX = -Math.PI * 0.06; // le canon ne pointe jamais vers le bas
 const angleTo = (p) => Math.min(ANG_MAX, Math.max(ANG_MIN, Math.atan2(p.y - LAUNCHER_Y, p.x - LAUNCHER_X)));
-function barrelTip(angle) {
-  return { x: LAUNCHER_X + Math.cos(angle) * barrelLen(), y: LAUNCHER_Y + Math.sin(angle) * barrelLen() };
+function barrelTip(angle, g = 0) {
+  return { x: LAUNCHER_X + Math.cos(angle) * barrelLen(g), y: LAUNCHER_Y + Math.sin(angle) * barrelLen(g) };
 }
 // Le tireur : un plongeur à côté du pistolet, dont les bras tiennent la crosse. Purement décoratif.
 function drawShooter(ctx, aim, time, recoil) {
@@ -333,21 +363,41 @@ function drawShooter(ctx, aim, time, recoil) {
   ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(cx + look * 6 - 5, cy - 67, 6, 3, -.4, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
-function drawHarpoonLauncher(ctx, angleRad, time, fired=false, recoil=0, gun=0) {
-  const bx=W/2, by=H+34, angle=angleRad+Math.PI/2, pointer={x:bx+Math.cos(angleRad)*200,y:by+Math.sin(angleRad)*200};
-  ctx.save();ctx.translate(bx,by);ctx.rotate(angle);ctx.scale(1.3,1.3);ctx.translate(0,Math.max(0,recoil)*9); // recul vers l'arrière du canon
-  if (artReady('cannon')) { ctx.scale(1 / 1.3, 1 / 1.3); const cw = CANNON_W, ch = cw * aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth;
-    if (gun > 0) { try { ctx.filter = GUN_FILTER[gun]; } catch { /* facultatif */ } ctx.shadowColor = GUN_GLOW[gun]; ctx.shadowBlur = 10 + gun * 4; }
-    ctx.drawImage(aquaArt.cannon, -cw / 2, -ch + 20, cw, ch); ctx.restore(); return; }
-  // blue-and-gold diver's harpoon launcher, anchored below the playfield
-  const body=ctx.createLinearGradient(-22,0,22,0);body.addColorStop(0,'#06345f');body.addColorStop(.45,'#28cfff');body.addColorStop(1,'#06305b');
-  ctx.shadowColor='#20cfff';ctx.shadowBlur=18;ctx.fillStyle='#08284b';ctx.beginPath();rrect(ctx,-27,-106,54,124,18);ctx.fill();ctx.shadowBlur=0;
-  ctx.fillStyle=body;ctx.beginPath();rrect(ctx,-19,-120,38,122,13);ctx.fill();
-  ctx.fillStyle='#f6bd45';ctx.fillRect(-20,-87,40,9);ctx.fillRect(-24,-28,48,8);
-  ctx.fillStyle='#a9f5ff';ctx.fillRect(-5,-132,10,35);ctx.fillStyle='#fff';ctx.fillRect(-2,-142,4,22);
-  ctx.fillStyle='#0b3158';ctx.beginPath();rrect(ctx,-37,-8,74,43,12);ctx.fill();ctx.strokeStyle='#e7b84c';ctx.lineWidth=3;ctx.stroke();
-  ctx.restore();
-  if(fired){ctx.save();ctx.globalAlpha=.7;ctx.strokeStyle='#7cf4ff';ctx.lineWidth=4;ctx.shadowColor='#43eaff';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(bx,H-70);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();ctx.restore();}
+// Pistolets : bois café, laiton, ornements qui s'enrichissent avec la puissance. Chaque pistolet est dessiné UNE fois
+// dans un canvas (plus rapide qu'à chaque image), pointé vers le haut, pivot en bas au centre.
+const gunCache = [];
+const GUN_SCALE = 2, GUN_PW = 120, GUN_PH = 190, GUN_PIVOT = 150; // taille du canvas et position du pivot (px de jeu)
+function buildGun(g) {
+  const c = document.createElement('canvas'); c.width = GUN_PW * GUN_SCALE; c.height = GUN_PH * GUN_SCALE;
+  const x = c.getContext('2d'); x.scale(GUN_SCALE, GUN_SCALE); x.translate(GUN_PW / 2, GUN_PIVOT);
+  const len = GUN_LEN[g], bw = GUN_BODY[g], hw = bw / 2;
+  const wood = x.createLinearGradient(-hw, 0, hw, 0); wood.addColorStop(0, '#8a5a36'); wood.addColorStop(0.3, '#6b3f22'); wood.addColorStop(0.7, '#4a2812'); wood.addColorStop(1, '#2c160a');
+  const brass = x.createLinearGradient(-hw, 0, hw, 0); brass.addColorStop(0, '#fbe08a'); brass.addColorStop(0.5, '#c8923a'); brass.addColorStop(1, '#7a5518');
+  // canon (légèrement effilé)
+  x.fillStyle = wood; x.beginPath(); x.moveTo(-hw, -8); x.lineTo(-hw + 2, -len); x.lineTo(hw - 2, -len); x.lineTo(hw, -8); x.closePath(); x.fill();
+  x.strokeStyle = 'rgba(0,0,0,.45)'; x.lineWidth = 1.2; x.stroke();
+  x.fillStyle = 'rgba(255,220,170,.22)'; x.fillRect(-hw + 3, -len + 6, 3, len - 22); // reflet du bois
+  // bagues de laiton
+  x.fillStyle = brass; [-30, -len * 0.55].forEach((y) => { x.fillRect(-hw - 1.5, y, bw + 3, 5); });
+  // bouche
+  x.fillStyle = brass; x.beginPath(); x.moveTo(-hw + 1, -len + 9); x.lineTo(-hw + 3, -len - 4); x.lineTo(hw - 3, -len - 4); x.lineTo(hw - 1, -len + 9); x.closePath(); x.fill();
+  x.fillStyle = '#140a04'; x.beginPath(); x.ellipse(0, -len - 4, hw - 5, 2.6, 0, 0, Math.PI * 2); x.fill();
+  // ornements par pistolet
+  if (g >= 1) { x.fillStyle = brass; x.beginPath(); rrect(x, hw + 2, -len * 0.62, 7, len * 0.34, 3); x.fill(); x.fillStyle = '#2a1608'; x.beginPath(); x.arc(hw + 5.5, -len * 0.62, 3, 0, 7); x.fill(); } // lunette
+  if (g >= 2) { x.fillStyle = '#3a1f0e'; x.beginPath(); rrect(x, -hw - 9, -len * 0.5, 8, len * 0.3, 3); x.fill(); x.strokeStyle = '#d9a441'; x.lineWidth = 1.5; x.stroke(); x.fillStyle = '#ffb347'; x.fillRect(-2, -len * 0.45, 4, len * 0.25); } // chargeur + fente de braise
+  if (g >= 3) { x.fillStyle = brass; x.beginPath(); x.moveTo(-hw - 6, -len + 4); x.lineTo(-hw - 2, -len + 24); x.lineTo(-hw + 1, -len + 4); x.closePath(); x.fill(); x.beginPath(); x.moveTo(hw + 6, -len + 4); x.lineTo(hw + 2, -len + 24); x.lineTo(hw - 1, -len + 4); x.closePath(); x.fill(); x.fillStyle = '#ff7a2a'; x.beginPath(); x.arc(0, -len * 0.35, 4.5, 0, 7); x.fill(); x.strokeStyle = '#ffe9a8'; x.lineWidth = 1.5; x.stroke(); }
+  // culasse / socle
+  const base = x.createRadialGradient(-6, 10, 2, 0, 14, 30); base.addColorStop(0, '#8a5a36'); base.addColorStop(1, '#2c160a');
+  x.fillStyle = base; x.beginPath(); x.arc(0, 14, bw * 0.95 + 4, Math.PI, 0); x.lineTo(bw * 0.95 + 4, 40); x.lineTo(-bw * 0.95 - 4, 40); x.closePath(); x.fill();
+  x.strokeStyle = brass; x.lineWidth = 3; x.beginPath(); x.arc(0, 14, bw * 0.95 + 4, Math.PI, 0); x.stroke();
+  x.fillStyle = brass; x.beginPath(); x.arc(0, 14, 5, 0, 7); x.fill();
+  return c;
+}
+function drawHarpoonLauncher(ctx, angleRad, time, fired = false, recoil = 0, gun = 0) {
+  const sprite = gunCache[gun] || (gunCache[gun] = buildGun(gun));
+  ctx.save(); ctx.translate(LAUNCHER_X, LAUNCHER_Y); ctx.rotate(angleRad + Math.PI / 2); ctx.translate(0, Math.max(0, recoil) * 11); // recul
+  if (gun >= 3) { ctx.globalAlpha = 0.25 + Math.max(0, recoil) * 0.4; ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.arc(0, -GUN_LEN[3] * 0.35, 16, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+  ctx.drawImage(sprite, -GUN_PW / 2, -GUN_PIVOT, GUN_PW, GUN_PH); ctx.restore();
 }
 
 // ---------- Interface du jeu : panneaux bleu nuit à liseré, logo AQUA HUNT, barre d'armes ----------
@@ -391,12 +441,13 @@ function drawHud(ctx, s, sim, hk) {
   ctx.save(); ctx.scale(hk, hk);
   hudPanel(ctx, 10, 10, 168, 34, true); hudCrown(ctx, 20, 17, 0.8);
   ctx.textAlign = 'left'; ctx.font = '900 18px "Arial Black", system-ui'; ctx.fillStyle = '#ffe9a8'; ctx.fillText('ORQIVANA', 48, 33);
-  hudPanel(ctx, 10, 52, 200, 62, false);
+  hudPanel(ctx, 10, 52, 200, 80, false);
   ctx.fillStyle = '#ffd86b'; ctx.font = '900 16px system-ui'; ctx.fillText(`Niveau : ${sim.level}`, 22, 73);
   ctx.fillStyle = '#a9dff3'; ctx.textAlign = 'right'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`${left} s`, 198, 73);
   ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '12px system-ui'; ctx.fillText(`Objectif : 🐠 ${Math.min(sim.captured, cfg.target)}/${cfg.target}${cfg.boss ? ' + 🐋' : ' poissons'}`, 22, 90);
   ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(22, 98, 176, 8);
   ctx.fillStyle = '#4ff0a8'; ctx.fillRect(22, 98, 176 * Math.min(1, sim.captured / cfg.target), 8);
+  ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`Gagné : ${sim.score} · Dépensé : ${sim.spent}`, 22, 122);
   ctx.restore();
   // logo (grand écran)
   if (hk <= 1.2) hudLogo(ctx);
@@ -436,12 +487,6 @@ function drawHud(ctx, s, sim, hk) {
     ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui'; ctx.fillText(GUN_NAMES[k], x + 30, y + 54);
     ctx.fillStyle = locked ? '#8fa0c8' : '#ffd86b'; ctx.font = 'bold 10px system-ui'; ctx.fillText(locked ? '🔒' : `${wp.cost} 🪙`, x + 30, y + 65);
   });
-  ctx.restore();
-  // en bas à droite : score (décalé pour laisser la place aux boutons pause / quitter sur petit écran)
-  ctx.save(); ctx.translate(W - 200, H); ctx.scale(hk, hk);
-  hudPanel(ctx, -186, -58, 176, 48, false);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '900 19px "Arial Black", system-ui'; ctx.fillText(`Gagné : ${sim.score}`, -20, -34);
-  ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 13px system-ui'; ctx.fillText(`★ ${sim.captured} capture${sim.captured > 1 ? 's' : ''}`, -20, -16);
   ctx.restore();
 }
 
@@ -593,6 +638,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       return { x: Math.round(Math.min(W, Math.max(0, f.x))), y: Math.round(Math.min(H, Math.max(0, f.y))) };
     };
     const FIRE = { x: W / 2 + 175, y: H - 52, r: 46 }; // bouton TIR, à droite du canon
+    const SWITCH = { x: W / 2 + 272, y: H - 46, r: 36 }; // bouton CHANGER DE PISTOLET, juste à côté du bouton TIR
+    const inSwitch = (p) => Math.hypot(p.x - SWITCH.x, p.y - SWITCH.y) <= SWITCH.r + 12;
     const inFire = (p) => Math.hypot(p.x - FIRE.x, p.y - FIRE.y) <= FIRE.r + 14;
     const tryFire = () => {
       const sim = s.sim;
@@ -604,9 +651,13 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const shot = { t: sim.tick, x: p.x, y: p.y, w: s.gun };
       s.shots.push(shot); s.queue = (s.queue || []).concat(shot);
       // effets décoratifs : ils n'influencent ni la simulation ni les tirs envoyés au serveur
-      const tip = barrelTip(s.ang);
-      s.projectiles.push({ x: tip.x, y: tip.y, tx: p.x, ty: p.y, age: 0, life: 0.14, w: s.gun });
-      s.recoil = 1; s.muzzle = 0.12; s.muzzlePos = tip;
+      const tip = barrelTip(s.ang, s.gun);
+      s.projectiles.push({ x: tip.x, y: tip.y, tx: p.x, ty: p.y, age: 0, life: 0.1 + s.gun * 0.005, w: s.gun });
+      s.recoil = 1; s.muzzle = 0.12; s.muzzlePos = tip; s.muzzleG = s.gun;
+      s.shake = 0.1 + s.gun * 0.05; s.shakeAmp = 2 + s.gun * 2.2; // secousse de l'écran : on SENT le tir
+      try { navigator.vibrate?.(12 + s.gun * 14); } catch { /* facultatif */ }
+      sfx('shot', s.gun); // le son part tout de suite, pas au pas de simulation suivant
+      burstFire(tip.x, tip.y, 0.5 + s.gun * 0.25); // flammes à la bouche du pistolet
     };
     const pickGun = (k) => {
       if (k > s.sim.weapon) { say('Pistolet verrouillé : achète-le dans l’atelier avec tes pièces.'); return; }
@@ -617,18 +668,20 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       for (let k = 0; k < WEAPONS.length; k++) if (p.x >= (10 + k * 66) * hk && p.x <= (70 + k * 66) * hk && p.y >= H - 78 * hk && p.y <= H - 10 * hk) return k;
       return -1;
     };
-    s.tryFire = tryFire; s.fireId = null; s.FIRE = FIRE;
+    const cycleGun = () => { const n = s.sim.weapon + 1; if (n <= 1) { say('Un seul pistolet : achète-en d’autres dans l’atelier.'); return; } pickGun((s.gun + 1) % n); };
+    s.tryFire = tryFire; s.fireId = null; s.FIRE = FIRE; s.SWITCH = SWITCH;
     const onDown = (e) => {
       e.preventDefault();
       const p = toGame(e);
       if (inFire(p)) { s.fireId = e.pointerId; s.fireHeld = true; try { canvas.setPointerCapture(e.pointerId); } catch { /* facultatif */ } tryFire(); return; }
+      if (inSwitch(p)) { cycleGun(); return; }
       const gk = gunAt(p); if (gk >= 0) { pickGun(gk); return; }
       s.pointer = p;
       const hit = fishAt(p); if (hit) s.lock = hit.id; // toucher un poisson le verrouille : le canon le suit
     };
     const onMove = (e) => { if (e.pointerId === s.fireId) return; s.pointer = toGame(e); if (!s.paused) { const hit = fishAt(s.pointer); if (hit) s.lock = hit.id; } };
     const onUp = (e) => { if (e.pointerId === s.fireId) { s.fireId = null; s.fireHeld = false; } };
-    const onKey = (e) => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); tryFire(); } else if (/^Digit[1-4]$/.test(e.code)) pickGun(Number(e.code.slice(5)) - 1); };
+    const onKey = (e) => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); tryFire(); } else if (/^Digit[1-4]$/.test(e.code)) pickGun(Number(e.code.slice(5)) - 1); else if (e.code === 'KeyQ' || e.code === 'Tab') { e.preventDefault(); cycleGun(); } };
     window.addEventListener('keydown', onKey);
     canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp);
     const onHide = () => { if (document.hidden) { s.paused = true; setScreen('paused'); } };
@@ -638,10 +691,10 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
     // Feu à l'impact : particules additives (blanc jaune → orange → rouge) + étincelles
     const burstFire = (x, y, k) => {
-      for (let i = 0; i < Math.round(14 * k); i++) { const a = rand(0, 6.283), v = rand(20, 120) * k; s.fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - rand(10, 50), life: 0, max: rand(0.35, 0.7), r: rand(7, 15) * Math.sqrt(k), kind: 'fire' }); }
-      for (let i = 0; i < Math.round(8 * k); i++) { const a = rand(0, 6.283), v = rand(90, 240) * k; s.fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rand(0.25, 0.5), r: rand(1.5, 3), kind: 'spark' }); }
+      for (let i = 0; i < Math.round(9 * k); i++) { const a = rand(0, 6.283), v = rand(20, 120) * k; s.fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - rand(10, 50), life: 0, max: rand(0.35, 0.7), r: rand(7, 15) * Math.sqrt(k), kind: 'fire' }); }
+      for (let i = 0; i < Math.round(6 * k); i++) { const a = rand(0, 6.283), v = rand(90, 240) * k; s.fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rand(0.25, 0.5), r: rand(1.5, 3), kind: 'spark' }); }
       s.fx.push({ x, y, vx: 0, vy: 0, life: 0, max: 0.22, r: 16 * k, kind: 'flash' });
-      if (s.fx.length > 400) s.fx.splice(0, s.fx.length - 400);
+      if (s.fx.length > 160) s.fx.splice(0, s.fx.length - 160);
     };
     // Pièces qui jaillissent du poisson puis volent vers le compteur ; le total n'augmente qu'à leur arrivée
     const burstCoins = (ev) => {
@@ -655,9 +708,9 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     };
     const handleEvents = (sim) => {
       for (const ev of sim.events) {
-        if (ev.type === 'shot') { s.rings.push({ x: ev.x, y: ev.y, life: 0.18, blocked: ev.blocked }); sfx(ev.blocked ? 'dry' : 'shot', ev.w || 0); }
+        if (ev.type === 'shot') { s.rings.push({ x: ev.x, y: ev.y, life: 0.18, blocked: ev.blocked }); if (ev.blocked) sfx('dry'); }
         else if (ev.type === 'hit') { burstFire(ev.x, ev.y, 1 + (ev.w || 0) * 0.35); sfx('hit', ev.w || 0); }
-        else if (ev.type === 'capture') { burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); sfx('win'); }
+        else if (ev.type === 'capture') { if (ev.gold) say('Poisson doré : ta mise revient ×3 !'); burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); sfx('win'); }
         else if (ev.type === 'miss') say('Raté ! Anticipe la trajectoire du poisson.');
         else if (ev.type === 'blocked') say('Obstacle ! Trouve un angle de tir dégagé.');
         else if (ev.type === 'boss') say('Une baleine approche : elle résiste, vise-la plusieurs fois !');
@@ -670,7 +723,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const sim = s.sim;
       // résolution du canvas adaptée à la taille réelle à l'écran (net sur téléphone)
       if (!s.frameN || s.frameN % 30 === 0) {
-        const res = Math.min(2.5, Math.max(1, (canvas.clientWidth || W) * (window.devicePixelRatio || 1) / W));
+        const res = Math.min(1.6, Math.max(1, (canvas.clientWidth || W) * (window.devicePixelRatio || 1) / W));
         const pw = Math.round(W * res);
         if (canvas.width !== pw) { canvas.width = pw; canvas.height = Math.round(H * res); }
         s.res = res;
@@ -710,25 +763,26 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         s.ang += d;
         if (s.fireHeld) tryFire();
       }
+      ctx.save(); if (s.shake > 0) { const a = s.shakeAmp * Math.min(1, s.shake * 8); ctx.translate((Math.random() - .5) * 2 * a, (Math.random() - .5) * 2 * a); s.shake -= Math.min(0.05, (ts - (s.lastFrameS || ts)) / 1000); } s.lastFrameS = ts;
       drawBackground(ctx, sim.time, sim.level);
       drawWater(ctx, sim.time);
       sim.obstacles.forEach((o) => drawObstacle(ctx, o));
       drawHarpoonLauncher(ctx, s.ang, sim.time, false, s.recoil, s.gun);
       sim.fish.forEach((f) => drawFish(ctx, f, sim.time));
       s.rings.forEach((r) => { ctx.strokeStyle = r.blocked ? '#ff8a8a' : '#ffe58a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, r.y, 18 * (1 - r.life / 0.18), 0, Math.PI * 2); ctx.stroke(); });
-      s.projectiles.forEach((q) => { // balle verte « glauque » avec traînée lumineuse (décorative)
-        const t = Math.min(1, q.age / q.life), x = q.x + (q.tx - q.x) * t, y = q.y + (q.ty - q.y) * t, a = Math.atan2(q.ty - q.y, q.tx - q.x), k = 1 + (q.w || 0) * 0.3;
+      s.projectiles.forEach((q) => { // balle verte « glauque » : plus le pistolet est puissant, plus elle est grosse
+        const t = Math.min(1, q.age / q.life), x = q.x + (q.tx - q.x) * t, y = q.y + (q.ty - q.y) * t, a = Math.atan2(q.ty - q.y, q.tx - q.x), r = BULLET_R[q.w || 0];
         ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.globalCompositeOperation = 'lighter';
-        const tr = ctx.createLinearGradient(-60 * k, 0, 0, 0); tr.addColorStop(0, 'rgba(40,200,150,0)'); tr.addColorStop(1, 'rgba(70,235,170,.75)');
-        ctx.fillStyle = tr; ctx.beginPath(); ctx.moveTo(-60 * k, 0); ctx.lineTo(-2, -4 * k); ctx.lineTo(-2, 4 * k); ctx.closePath(); ctx.fill();
-        ctx.globalCompositeOperation = 'source-over'; ctx.shadowColor = '#2fe0a0'; ctx.shadowBlur = 16;
-        const bg = ctx.createLinearGradient(0, -5 * k, 0, 5 * k); bg.addColorStop(0, '#b9ffe0'); bg.addColorStop(.5, '#3fd9a0'); bg.addColorStop(1, '#128a68');
-        ctx.fillStyle = bg; ctx.beginPath(); rrect(ctx, -9 * k, -4.5 * k, 20 * k, 9 * k, 4.5 * k); ctx.fill();
-        ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(235,255,245,.9)'; ctx.fillRect(1 * k, -2 * k, 7 * k, 3 * k); ctx.restore();
+        const tl = r * 9, tr = ctx.createLinearGradient(-tl, 0, 0, 0); tr.addColorStop(0, 'rgba(40,200,150,0)'); tr.addColorStop(1, q.w >= 3 ? 'rgba(255,160,60,.85)' : 'rgba(70,235,170,.8)');
+        ctx.fillStyle = tr; ctx.beginPath(); ctx.moveTo(-tl, 0); ctx.lineTo(-2, -r * 0.9); ctx.lineTo(-2, r * 0.9); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 0.5; ctx.drawImage(fireSprite(q.w >= 3 ? '255,150,50' : '70,235,170'), -r * 2.4, -r * 2.4, r * 4.8, r * 4.8); ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+        const bg = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 1, 0, 0, r * 1.2); bg.addColorStop(0, '#e9fff4'); bg.addColorStop(.45, '#3fd9a0'); bg.addColorStop(1, '#0f7a5a');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.5, r, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       });
       if (s.muzzle > 0 && s.muzzlePos) { // flash de bouche au bout du canon
         ctx.save(); ctx.globalAlpha = Math.min(1, s.muzzle * 10); ctx.fillStyle = '#c9fbff'; ctx.shadowColor = '#35dfff'; ctx.shadowBlur = 18;
-        ctx.beginPath(); ctx.arc(s.muzzlePos.x, s.muzzlePos.y, 12 + (0.12 - s.muzzle) * 110, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.beginPath(); ctx.arc(s.muzzlePos.x, s.muzzlePos.y, (12 + (s.muzzleG || 0) * 5) + (0.12 - s.muzzle) * 130, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
       { // feu d'impact (additif) : blanc-jaune → orange → rouge qui s'éteint
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -736,8 +790,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           const u = p.life / p.max;
           if (p.kind === 'fire') {
             const r = p.r * (1 - u * 0.5), col = u < 0.3 ? '255,235,150' : u < 0.65 ? '255,140,40' : '230,50,20';
-            const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); gr.addColorStop(0, `rgba(${col},${0.85 * (1 - u)})`); gr.addColorStop(1, `rgba(${col},0)`);
-            ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill();
+            ctx.globalAlpha = 1 - u; ctx.drawImage(fireSprite(col), p.x - r, p.y - r, r * 2, r * 2); ctx.globalAlpha = 1;
           } else if (p.kind === 'spark') {
             ctx.fillStyle = `rgba(255,${200 - u * 100},80,${1 - u})`; ctx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
           } else {
@@ -746,14 +799,14 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         }
         ctx.restore();
         for (const c of s.coins) { // pièces d'or qui tournent
-          const sx = Math.abs(Math.cos(c.age * 11 + c.spin)); ctx.save(); ctx.translate(c.x, c.y); ctx.scale(Math.max(0.25, sx), 1);
-          ctx.shadowColor = '#ffd23a'; ctx.shadowBlur = 8; hudCoin(ctx, 0, 0, 10); ctx.restore();
+          const sx = Math.max(0.25, Math.abs(Math.cos(c.age * 11 + c.spin))); ctx.drawImage(getCoinSprite(), c.x - 17 * sx, c.y - 17, 34 * sx, 34);
         }
         for (const f of s.floats) { // « +valeur » qui monte
           const u = f.age / 1.1; ctx.save(); ctx.globalAlpha = 1 - u * u; ctx.textAlign = 'center'; ctx.font = `900 ${f.big ? 30 : 22}px "Arial Black", system-ui`;
           ctx.lineWidth = 5; ctx.strokeStyle = '#5c3300'; ctx.strokeText(f.text, f.x, f.y - u * 50); ctx.fillStyle = '#ffd23a'; ctx.fillText(f.text, f.x, f.y - u * 50); ctx.restore();
         }
       }
+      ctx.restore();
       { // bouton TIR (à droite du canon) : on vise avec le doigt, on tire avec lui
         const F = s.FIRE, held = !!s.fireHeld, k = held ? 0.93 : 1;
         ctx.save(); ctx.translate(F.x, F.y); ctx.scale(k, k);
@@ -767,6 +820,17 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, -4, 16, 0, Math.PI * 2);
         ctx.moveTo(0, -28); ctx.lineTo(0, -12); ctx.moveTo(0, 4); ctx.lineTo(0, 20); ctx.moveTo(-24, -4); ctx.lineTo(-8, -4); ctx.moveTo(8, -4); ctx.lineTo(24, -4); ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.font = '900 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText('TIR', 0, 27); ctx.font = 'bold 12px system-ui'; ctx.fillStyle = '#fff3b0'; ctx.fillText(`-${WEAPONS[s.gun].cost} 🪙`, 0, 41);
+        ctx.restore();
+      }
+      { // bouton CHANGER DE PISTOLET : marron et laiton, avec le pistolet actuel et son prix
+        const B = s.SWITCH, owned = sim.weapon + 1, nx = (s.gun + 1) % owned;
+        ctx.save(); ctx.translate(B.x, B.y);
+        ctx.fillStyle = '#2c160a'; ctx.beginPath(); ctx.arc(0, 0, B.r + 4, 0, Math.PI * 2); ctx.fill();
+        const bg = ctx.createLinearGradient(0, -B.r, 0, B.r); bg.addColorStop(0, '#fbe08a'); bg.addColorStop(1, '#a87420'); ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, B.r + 2, 0, Math.PI * 2); ctx.fill();
+        const rg = ctx.createRadialGradient(-8, -10, 3, 0, 0, B.r); rg.addColorStop(0, '#8a5a36'); rg.addColorStop(1, '#3a1f0e'); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, B.r - 3, 0, Math.PI * 2); ctx.fill();
+        const gs = gunCache[s.gun] || (gunCache[s.gun] = buildGun(s.gun)); ctx.save(); ctx.rotate(Math.PI / 4); ctx.scale(0.36, 0.36); ctx.drawImage(gs, -GUN_PW / 2, -GUN_PIVOT + 20, GUN_PW, GUN_PH); ctx.restore();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#ffe9a8'; ctx.font = '900 10px system-ui'; ctx.fillText(owned > 1 ? `↻ ${GUN_NAMES[s.gun].toUpperCase()}` : GUN_NAMES[s.gun].toUpperCase(), 0, -B.r - 10);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.fillText(`${WEAPONS[s.gun].cost} 🪙/balle`, 0, B.r - 8);
         ctx.restore();
       }
       const p = aim;
