@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   xpToReach, xpForNext, levelFromXp, rankFromLevel, progress,
-  judgeAnswer, scoreForAnswer, xpForAnswer, shuffledOrder, QUESTION_SECONDS,
+  judgeAnswer, scoreForAnswer, xpForAnswer, shuffledOrder, MODES,
 } from '../server/game/rules.js';
 
 test('XP cumulé : valeurs de référence', () => {
@@ -43,18 +43,19 @@ test('progression dans le niveau', () => {
 });
 
 test('réponse juste, fausse et hors délai', () => {
-  assert.deepEqual(judgeAnswer({ chosenIndex: 2, correctIndex: 2, elapsedMs: 3000 }), { correct: true, timedOut: false });
-  assert.equal(judgeAnswer({ chosenIndex: 1, correctIndex: 2, elapsedMs: 3000 }).correct, false);
-  const late = judgeAnswer({ chosenIndex: 2, correctIndex: 2, elapsedMs: QUESTION_SECONDS * 1000 + 10_000 });
+  assert.deepEqual(judgeAnswer({ chosenIndex: 2, correctIndex: 2, elapsedMs: 3000, seconds: 15 }), { correct: true, timedOut: false });
+  assert.equal(judgeAnswer({ chosenIndex: 1, correctIndex: 2, elapsedMs: 3000, seconds: 15 }).correct, false);
+  const late = judgeAnswer({ chosenIndex: 2, correctIndex: 2, elapsedMs: 25_000, seconds: 15 });
   assert.deepEqual(late, { correct: false, timedOut: true });
-  assert.equal(judgeAnswer({ chosenIndex: -1, correctIndex: 0, elapsedMs: 1000 }).correct, false);
+  assert.equal(judgeAnswer({ chosenIndex: -1, correctIndex: 0, elapsedMs: 1000, seconds: 15 }).correct, false);
 });
 
 test('score : 100 à 150 par bonne réponse, 0 sinon', () => {
   assert.equal(scoreForAnswer(false, 1000), 0);
   assert.equal(scoreForAnswer(true, 0), 150);
-  assert.equal(scoreForAnswer(true, QUESTION_SECONDS * 1000), 100);
-  assert.equal(scoreForAnswer(true, QUESTION_SECONDS * 1000 + 2000), 100);
+  assert.equal(scoreForAnswer(true, 15_000), 100);
+  assert.equal(scoreForAnswer(true, 17_000), 100);
+  assert.equal(scoreForAnswer(true, 5_000, 10), 125);
 });
 
 test('XP par réponse selon le niveau', () => {
@@ -69,4 +70,11 @@ test('mélange : permutation de 0..3', () => {
   for (let i = 0; i < 200; i++) {
     assert.deepEqual([...shuffledOrder()].sort(), [0, 1, 2, 3]);
   }
+});
+
+test('modes : réglages', () => {
+  assert.equal(MODES.solo.seconds, 15);
+  assert.equal(MODES.chrono.totalSeconds, 60);
+  assert.equal(MODES.survie.lives, 3);
+  assert.equal(judgeAnswer({ chosenIndex: 1, correctIndex: 1, elapsedMs: 14_000, seconds: 10 }).timedOut, true);
 });

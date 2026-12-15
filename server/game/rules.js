@@ -3,9 +3,15 @@ export const LEVELS = ['debutant', 'intermediaire', 'avance', 'expert'];
 export const CATEGORIES = ['culture', 'afrique', 'sciences', 'sport', 'histoire', 'crypto'];
 export const XP_PER_CORRECT = { debutant: 10, intermediaire: 15, avance: 20, expert: 30 };
 export const DAILY_XP_CAP = 600;
-export const QUESTIONS_PER_GAME = 10;
-export const QUESTION_SECONDS = 20;
 export const GRACE_MS = 2500; // marge pour la latence du réseau
+
+// Réglages par mode. Les temps courts rendent la recherche sur un second appareil peu rentable.
+export const MODES = {
+  solo:   { count: 10, seconds: 15, lives: null, totalSeconds: null },
+  chrono: { count: 30, seconds: 10, lives: null, totalSeconds: 60 },
+  survie: { count: 30, seconds: 10, lives: 3, totalSeconds: null },
+};
+export const MODE_IDS = Object.keys(MODES);
 
 // XP pour passer du niveau n au niveau n+1 : 200 + 50n
 export const xpForNext = (n) => 200 + 50 * n;
@@ -34,17 +40,17 @@ export function progress(xp) {
 }
 
 // Résultat d'une réponse : correct seulement si dans le temps imparti
-export function judgeAnswer({ chosenIndex, correctIndex, elapsedMs }) {
-  const inTime = elapsedMs <= QUESTION_SECONDS * 1000 + GRACE_MS;
+export function judgeAnswer({ chosenIndex, correctIndex, elapsedMs, seconds }) {
+  const inTime = elapsedMs <= seconds * 1000 + GRACE_MS;
   const correct = inTime && chosenIndex === correctIndex;
   return { correct, timedOut: !inTime };
 }
 
 // Points de partie : 100 par bonne réponse + bonus de rapidité jusqu'à 50
-export function scoreForAnswer(correct, elapsedMs) {
+export function scoreForAnswer(correct, elapsedMs, seconds = 15) {
   if (!correct) return 0;
-  const left = Math.max(0, QUESTION_SECONDS * 1000 - elapsedMs);
-  return 100 + Math.round((left / (QUESTION_SECONDS * 1000)) * 50);
+  const left = Math.max(0, seconds * 1000 - elapsedMs);
+  return 100 + Math.round((left / (seconds * 1000)) * 50);
 }
 
 export const xpForAnswer = (correct, level) => (correct ? XP_PER_CORRECT[level] || 0 : 0);

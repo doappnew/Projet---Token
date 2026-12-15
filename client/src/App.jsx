@@ -3,8 +3,13 @@ import { api, readToken, saveToken } from './api.js';
 import Auth from './components/Auth.jsx';
 import Hub from './components/Hub.jsx';
 import Game from './components/Game.jsx';
+import Orientation from './components/Orientation.jsx';
 
 export default function App() {
+  return <Orientation><Main /></Orientation>;
+}
+
+function Main() {
   const [server, setServer] = useState('vérification…');
   const [token, setToken] = useState(readToken());
   const [player, setPlayer] = useState(null);
@@ -35,11 +40,13 @@ export default function App() {
     return (
       <Game
         token={token}
-        category={playing}
+        category={playing.category}
+        mode={playing.mode}
+        key={`${playing.category}-${playing.mode}`}
         onFinished={refreshProgress}
         onExit={() => { setPlaying(null); refreshProgress(); }}
       />
     );
   }
-  return <Hub token={token} player={player} setPlayer={setPlayer} progress={progress} onPlay={setPlaying} onLogout={logout} />;
+  return <Hub token={token} player={player} setPlayer={setPlayer} progress={progress} onPlay={(category, mode) => setPlaying({ category, mode })} onLogout={logout} />;
 }

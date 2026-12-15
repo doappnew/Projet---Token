@@ -11,3 +11,11 @@ export const CATEGORIES = {
   crypto:   { label: 'Crypto & Web3',         color: '#27d3c3', icon: 'M12 2l8 4.500v9L12 20l-8-4.500v-9zM12 20v-9M4 6.500l8 4.500 8-4.500' },
 };
 export const CATEGORY_IDS = Object.keys(CATEGORIES);
+
+export const MODES = [
+  { id: 'solo',    label: 'Solo',    hint: '10 questions',          icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+  { id: 'chrono',  label: 'Chrono',  hint: '60 secondes',           icon: 'M12 6v6l4 2M12 3a9 9 0 100 18 9 9 0 000-18zM9 1h6' },
+  { id: 'survie',  label: 'Survie',  hint: '3 vies',                icon: 'M12 21s-8-5-8-11a4.500 4.500 0 018-2.500A4.500 4.500 0 0120 10c0 6-8 11-8 11z' },
+  { id: 'duel',    label: 'Duel',    hint: 'Bientôt', soon: true,   icon: 'M5 19L19 5M14 5h5v5M5 5l14 14' },
+  { id: 'tournoi', label: 'Tournoi', hint: 'Bientôt', soon: true,   icon: 'M8 4h8v5a4 4 0 01-8 0zM6 5H3v2a3 3 0 003 3M18 5h3v2a3 3 0 01-3 3M12 13v4M8 21h8' },
+];
