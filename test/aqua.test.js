@@ -265,3 +265,23 @@ test('niveaux sans fin : la difficulté monte après le niveau 5 et la baleine d
   assert.equal(st2.body.levels.length, 6);
   t.close();
 });
+
+test('mode développeur : jamais bloqué, recharge sans attente ; un joueur normal reste soumis aux règles', async () => {
+  const t = await setup();
+  process.env.DEV_USERNAMES = `x, ${t.alice.username}`;
+  try {
+    t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 3, weapon: 0, max_level: 1 }); // sous le minimum
+    assert.equal((await t.call(t.alice, 'GET', '/api/aqua/state')).body.dev, true);
+    const r1 = await t.call(t.alice, 'POST', '/api/aqua/refill', {});
+    const r2 = await t.call(t.alice, 'POST', '/api/aqua/refill', {}); // aucune attente
+    assert.equal(r1.status, 200); assert.equal(r2.status, 200);
+    assert.equal(r2.body.coins, 3 + 2 * 5000);
+    t.fake.db.aqua_wallets[0].coins = 3;
+    const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 }); // remis à niveau automatiquement
+    assert.equal(s.status, 201); assert.equal(s.body.budget, 1000);
+    // un autre joueur n'est pas développeur
+    const st = await t.call(t.bob, 'GET', '/api/aqua/state');
+    assert.equal(st.body.dev, false);
+  } finally { delete process.env.DEV_USERNAMES; }
+  t.close();
+});

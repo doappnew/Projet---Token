@@ -854,7 +854,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
                 <p className="muted">{info.maxLevel} niveau{info.maxLevel > 1 ? 'x' : ''} débloqué{info.maxLevel > 1 ? 's' : ''} · gagne pour ouvrir le suivant, il n’y a pas de dernier océan.</p>
                 <p className="muted">Tu pars avec <b>{info.coins} 🪙</b> (mises de côté pendant la partie, le reste t’est rendu). Chaque balle en coûte {info.weapons.map((w) => w.cost).join(', ')} selon le pistolet ; chaque poisson capturé t’en rapporte.</p>
                 {error && <p className="aq-err" role="alert">{error}</p>}
-                {info.coins < (info.minBudget || 0) ? (
+                {info.dev && <button className="ghost-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `🛠 Mode développeur : +${info.devRefill ?? 5000} 🪙`}</button>}
+                {info.coins < (info.minBudget || 0) && !info.dev ? (
                   <div className="aq-refill">
                     <p><b>Plus assez de pièces pour jouer.</b> Il te faut au moins {info.minBudget} 🪙 : recharge pour revenir dans le jeu.</p>
                     <button className="gold-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `Recharger +${info.refill?.amount ?? 150} 🪙`}</button>

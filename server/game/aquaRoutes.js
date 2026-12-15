@@ -12,6 +12,10 @@ const MAX_SESSION_AGE_MS = 2 * 60 * 60 * 1000;   // une partie non terminée apr
 // Recharge TEMPORAIRE et gratuite (attente entre deux recharges). Elle sera remplacée par une recharge payée en Pi,
 // avec montant décidé par le serveur et paiement vérifié, quand l'application sera validée par Pi.
 export const REFILL = { amount: 150, cooldownMin: 60 };
+// Mode développeur : les pseudos listés dans la variable d'environnement DEV_USERNAMES (séparés par des virgules,
+// définie sur le serveur, jamais côté navigateur) ne sont jamais bloqués : recharge sans attente, solde remis à niveau.
+export const DEV = { refill: 5000, floor: 1000 };
+const devNames = () => (process.env.DEV_USERNAMES || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
 const TOLERANCE_S = 5;                           // marge sur la durée minimale d'une partie
 
 // Limite simple : 10 sessions lancées par minute et par joueur
@@ -31,6 +35,11 @@ setInterval(() => {
 export const aquaXp = ({ captures, won, boss }) => Math.min(120, captures * 3 + (won ? 20 : 0) + (boss ? 30 : 0));
 
 export function registerAquaRoutes(app, { supabase, requireAuth }) {
+  const isDev = async (playerId) => {
+    const names = devNames(); if (!names.length) return false;
+    const { data } = await supabase.from('players').select('username').eq('id', playerId).single();
+    return !!data?.username && names.includes(String(data.username).toLowerCase());
+  };
   const wallet = async (playerId) => {
     const { data, error } = await supabase.rpc('aqua_wallet', { p_player: playerId });
     const w = data?.[0];
@@ -42,7 +51,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     const w = await wallet(req.playerId);
     if (!w) return res.status(500).json({ error: 'database_error' });
     res.json({
-      ...w,
+      ...w, dev: await isDev(req.playerId), devRefill: DEV.refill,
       weapons: WEAPONS.map((x, i) => ({ id: i, name: x.name, power: x.power, cost: x.cost, price: x.price })),
       minBudget: MIN_BUDGET, refill: REFILL,
       levels: Array.from({ length: Math.max(5, w.maxLevel) }, (_, i) => {
@@ -65,6 +74,12 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
   });
 
   app.post('/api/aqua/refill', requireAuth, async (req, res) => {
+    if (await isDev(req.playerId)) { // développeur : pas d'attente, pas de condition
+      const { data, error } = await supabase.rpc('aqua_earn', { p_player: req.playerId, p_amount: DEV.refill });
+      if (error) return res.status(500).json({ error: 'database_error' });
+      const w = await wallet(req.playerId);
+      return res.json({ coins: w ? w.coins : data, granted: DEV.refill, dev: true });
+    }
     const { data, error } = await supabase.rpc('aqua_refill', {
       p_player: req.playerId, p_amount: REFILL.amount, p_below: MIN_BUDGET, p_cooldown_minutes: REFILL.cooldownMin,
     });
@@ -86,6 +101,9 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     // Le joueur joue avec TOUTES ses pièces : elles sont mises de côté au départ (donc brûlées si la partie n'est jamais
     // terminée), chaque balle en consomme (selon le lanceur), chaque capture en rapporte, le reste est rendu à la fin.
     // Sous le minimum, il faut recharger avant de jouer.
+    if (w.coins < DEV.floor && await isDev(req.playerId)) { // développeur : jamais bloqué
+      await supabase.rpc('aqua_earn', { p_player: req.playerId, p_amount: DEV.floor - w.coins }); w.coins = DEV.floor;
+    }
     if (w.coins < MIN_BUDGET) return res.status(409).json({ error: 'not_enough_coins', needRefill: true });
     const budget = w.coins;
     const { data: left } = await supabase.rpc('aqua_spend', { p_player: req.playerId, p_amount: budget });
