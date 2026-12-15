@@ -49,28 +49,91 @@ function drawWaterCaustics(ctx, time) {
     ctx.beginPath(); ctx.ellipse(x, y, 34 + (i % 2) * 18, 9, Math.sin(time * 0.18 + i), 0, Math.PI * 2); ctx.stroke();
   }
 }
-// Couches fixes (dégradés, récifs lointains, épave, rochers) : dessinées une fois par type de niveau puis recopiées.
+// Couches fixes : eau lumineuse, récifs colorés, épave, corail au premier plan. Dessinées UNE fois par type de niveau puis recopiées.
 const bgCache = {};
+function seeded(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const CORAL_COLORS = ['#ff5fa2', '#ff8a3d', '#a64dff', '#ffd23f', '#3ee0d0', '#ff4d6d', '#7b5cff'];
+function branchCoral(ctx, rnd, x, y, len, ang, depth, color, w) {
+  if (depth === 0 || len < 6) return;
+  const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+  const n = depth > 2 ? 2 : 3;
+  for (let k = 0; k < n; k++) branchCoral(ctx, rnd, x2, y2, len * (0.66 + rnd() * 0.1), ang + (k - (n - 1) / 2) * (0.62 + rnd() * 0.2), depth - 1, color, Math.max(2, w * 0.7));
+}
+function brainCoral(ctx, x, y, r, color) {
+  ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.72, 0, Math.PI, 0); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 2;
+  for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.ellipse(x, y, r * k / 4, r * 0.72 * k / 4, 0, Math.PI, 0); ctx.stroke(); }
+}
+function tubeCoral(ctx, rnd, x, y, color) {
+  for (let k = 0; k < 4; k++) {
+    const tx = x + (k - 1.5) * 15, th = 40 + rnd() * 50;
+    ctx.fillStyle = color; ctx.beginPath(); rrect(ctx, tx - 7, y - th, 14, th, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(40,0,60,.55)'; ctx.beginPath(); ctx.ellipse(tx, y - th + 3, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function fanCoral(ctx, x, y, r, color) {
+  ctx.strokeStyle = color; ctx.lineWidth = 3;
+  for (let k = -7; k <= 7; k++) { const a = -Math.PI / 2 + k * 0.17; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(x, y, r * 0.66, -Math.PI * 0.9, -Math.PI * 0.1); ctx.stroke();
+}
+function drawReefCluster(ctx, rnd, x, y, sc) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  const c = () => CORAL_COLORS[Math.floor(rnd() * CORAL_COLORS.length)];
+  brainCoral(ctx, -40, 0, 34, c());
+  branchCoral(ctx, rnd, 10, 0, 46, -Math.PI / 2 - 0.2, 4, c(), 9);
+  branchCoral(ctx, rnd, 55, 0, 36, -Math.PI / 2 + 0.3, 4, c(), 8);
+  tubeCoral(ctx, rnd, -95, 0, c());
+  fanCoral(ctx, 100, 0, 52, c());
+  ctx.restore();
+}
+function drawWreck(ctx, deep) {
+  ctx.save(); ctx.globalAlpha = deep ? 0.7 : 0.85; ctx.fillStyle = deep ? '#06101c' : '#0a3566'; ctx.strokeStyle = deep ? '#17406a' : '#3f9bd6'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(150, 470); ctx.lineTo(190, 372); ctx.quadraticCurveTo(330, 350, 460, 388); ctx.lineTo(500, 470); ctx.closePath(); ctx.fill(); ctx.stroke(); // coque
+  ctx.fillRect(255, 238, 9, 140); ctx.fillRect(345, 268, 8, 112);                                                                                       // mâts
+  ctx.beginPath(); ctx.moveTo(264, 244); ctx.lineTo(336, 300); ctx.lineTo(264, 316); ctx.closePath(); ctx.fill();                                      // voile déchirée
+  ctx.strokeStyle = deep ? '#0b1f33' : '#14507c'; ctx.lineWidth = 3;
+  for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(215 + k * 45, 382); ctx.lineTo(205 + k * 46, 462); ctx.stroke(); }                           // membrures
+  ctx.restore();
+}
 function staticBackground(level) {
-  const deep = level >= 4, wreck = level >= 3, key = (deep ? 2 : 0) + (wreck ? 1 : 0);
+  const deep = level >= 4, key = deep ? 1 : 0;
   if (bgCache[key]) return bgCache[key];
   const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d'), rnd = seeded(deep ? 77 : 33);
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, deep ? '#06132e' : '#0878ad'); g.addColorStop(0.42, deep ? '#092d50' : '#08709a'); g.addColorStop(1, '#03172c');
+  if (deep) { g.addColorStop(0, '#07173a'); g.addColorStop(0.5, '#0a2f63'); g.addColorStop(1, '#04162e'); }
+  else { g.addColorStop(0, '#34c6f0'); g.addColorStop(0.35, '#1a95d8'); g.addColorStop(0.75, '#0d5fa8'); g.addColorStop(1, '#093d7a'); }
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const glow = ctx.createRadialGradient(510, 5, 8, 510, 10, deep ? 260 : 540);
-  glow.addColorStop(0, 'rgba(117,237,255,.38)'); glow.addColorStop(1, 'rgba(20,142,208,0)');
+  const glow = ctx.createRadialGradient(520, 0, 10, 520, 0, deep ? 330 : 640);
+  glow.addColorStop(0, deep ? 'rgba(90,200,255,.35)' : 'rgba(215,255,255,.75)'); glow.addColorStop(1, 'rgba(60,180,240,0)');
   ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(3,35,57,.62)'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 100); ctx.quadraticCurveTo(100, H - 180, 220, H - 92); ctx.quadraticCurveTo(350, H - 155, 470, H - 70); ctx.lineTo(570, H); ctx.fill();
-  ctx.fillStyle = 'rgba(4,43,62,.72)'; ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W, H - 125); ctx.quadraticCurveTo(850, H - 220, 740, H - 95); ctx.quadraticCurveTo(650, H - 140, 560, H - 55); ctx.lineTo(480, H); ctx.fill();
-  if (wreck) {
-    ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = '#071b2b'; ctx.beginPath(); ctx.moveTo(120, 405); ctx.lineTo(300, 425); ctx.lineTo(360, 470); ctx.lineTo(165, 470); ctx.closePath(); ctx.fill();
-    ctx.fillRect(220, 300, 9, 130); ctx.fillRect(275, 330, 7, 100); ctx.beginPath(); ctx.moveTo(228, 305); ctx.lineTo(310, 380); ctx.lineTo(228, 380); ctx.closePath(); ctx.fill(); ctx.restore();
-  }
-  ctx.fillStyle = '#102f43'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 42); ctx.quadraticCurveTo(65, H - 112, 155, H - 38); ctx.lineTo(220, H); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W, H - 52); ctx.quadraticCurveTo(920, H - 145, 830, H - 36); ctx.lineTo(770, H); ctx.fill();
+  drawWreck(ctx, deep);
+  // récif lointain : collines violettes/bleues avec petits coraux
+  ctx.fillStyle = deep ? 'rgba(14,34,84,.9)' : 'rgba(40,70,170,.55)';
+  ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 170); ctx.quadraticCurveTo(160, H - 250, 330, H - 150); ctx.quadraticCurveTo(520, H - 230, 700, H - 140); ctx.quadraticCurveTo(860, H - 210, W, H - 150); ctx.lineTo(W, H); ctx.fill();
+  for (let k = 0; k < 9; k++) { ctx.save(); ctx.globalAlpha = 0.7; branchCoral(ctx, rnd, 50 + k * 110 + rnd() * 30, H - 140 - rnd() * 40, 40 + rnd() * 22, -Math.PI / 2, 3, deep ? '#3a4fc0' : CORAL_COLORS[(k * 3) % 7], 11); ctx.restore(); }
+  // sable
+  const sand = ctx.createLinearGradient(0, H - 95, 0, H); sand.addColorStop(0, deep ? '#1d3b55' : '#d8b878'); sand.addColorStop(1, deep ? '#0a1a2c' : '#a98345');
+  ctx.fillStyle = sand; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H - 62); ctx.quadraticCurveTo(250, H - 100, 500, H - 70); ctx.quadraticCurveTo(760, H - 96, W, H - 58); ctx.lineTo(W, H); ctx.fill();
+  // premier plan : amas de coraux colorés (gauche, droite, un petit au centre-gauche)
+  drawReefCluster(ctx, rnd, 110, H - 22, 1.05);
+  drawReefCluster(ctx, rnd, 905, H - 18, 1.1);
+  drawReefCluster(ctx, rnd, 330, H - 8, 0.62);
+  drawReefCluster(ctx, rnd, 700, H - 8, 0.6);
+  if (deep) { ctx.fillStyle = 'rgba(2,10,31,.28)'; ctx.fillRect(0, 0, W, H); }
   return (bgCache[key] = c);
+}
+// Algues qui ondulent (seule partie animée du décor, très légère)
+function drawSeaweed(ctx, time, deep) {
+  ctx.lineCap = 'round';
+  for (let k = 0; k < 9; k++) {
+    const bx = 20 + k * 118 + (k % 2) * 30, h = 70 + (k % 3) * 34;
+    ctx.strokeStyle = deep ? '#17806f' : (k % 2 ? '#34c46a' : '#1fa05c'); ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(bx, H - 18);
+    ctx.quadraticCurveTo(bx + Math.sin(time * 1.1 + k) * 18, H - 18 - h * 0.5, bx + Math.sin(time * 1.1 + k + 1.4) * 26, H - 18 - h); ctx.stroke();
+  }
 }
 const BUBBLE_FILL = [0, 1, 2, 3].map((k) => `rgba(197,246,255,${0.18 + k * 0.08})`);
 function drawBackground(ctx, time, level = 1) {
@@ -82,8 +145,7 @@ function drawBackground(ctx, time, level = 1) {
     ctx.fillStyle = `rgba(116,225,255,${deep ? 0.025 : 0.055})`;
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 18, 0); ctx.lineTo(x + 155, H); ctx.lineTo(x + 88, H); ctx.closePath(); ctx.fill();
   }
-  drawCoral(ctx, 42, H - 20, 1.1, deep ? 275 : 18, time); drawCoral(ctx, 115, H - 10, 0.8, deep ? 190 : 320, time);
-  drawCoral(ctx, 910, H - 18, 1.15, deep ? 185 : 28, time); drawCoral(ctx, 845, H - 8, 0.75, deep ? 260 : 48, time);
+  drawSeaweed(ctx, time, deep);
   for (let i = 0; i < 45; i++) {
     const x = (i * 83 + Math.sin(time * 0.32 + i) * 19) % W, y = H - ((time * 20 + i * 59) % (H + 20));
     ctx.fillStyle = BUBBLE_FILL[i % 4]; ctx.beginPath(); ctx.arc(x, y, 1.3 + (i % 4) * 0.65, 0, Math.PI * 2); ctx.fill();
@@ -361,26 +423,43 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       showBossLabel = hk <= 1.2;
       const cfg = levelConfig(sim.level);
       const left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
-      ctx.save(); ctx.translate(0, H); ctx.scale(hk, hk);
-      ctx.fillStyle = 'rgba(2,10,31,.75)'; ctx.fillRect(10, -50, 190, 40);
-      ctx.fillStyle = '#f6bd45'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'left';
-      ctx.fillText(WEAPONS[sim.weapon].name, 20, -34); ctx.fillStyle = '#a9dff3'; ctx.font = '12px system-ui'; ctx.fillText(`Puissance ${WEAPONS[sim.weapon].power}`, 20, -17);
-      ctx.restore();
+      const panel = (x, y, w, h) => { ctx.fillStyle = 'rgba(4,22,58,.82)'; ctx.beginPath(); rrect(ctx, x, y, w, h, 12); ctx.fill(); ctx.strokeStyle = '#e7b84c'; ctx.lineWidth = 2; ctx.stroke(); };
+      // en haut à gauche : niveau, objectif, progression, temps
       ctx.save(); ctx.scale(hk, hk);
-      ctx.fillStyle = 'rgba(2,10,31,.7)'; ctx.fillRect(10, 10, 250, 58);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 17px system-ui'; ctx.textAlign = 'left';
-      ctx.fillText(`CAPTURES : ${sim.captured}/${cfg.target}${cfg.boss ? ' + BALEINE' : ''}`, 20, 34);
-      ctx.fillStyle = '#a9dff3'; ctx.font = '13px system-ui'; ctx.fillText(`Temps restant : ${left} s`, 20, 57);
+      panel(10, 10, 232, 74);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#ffd86b'; ctx.font = 'bold 16px system-ui'; ctx.fillText(`NIVEAU ${sim.level}`, 22, 31);
+      ctx.fillStyle = '#fff'; ctx.font = '13px system-ui'; ctx.fillText(`Objectif : ${cfg.target} poissons${cfg.boss ? ' + baleine' : ''}`, 22, 50);
+      ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(22, 58, 130, 9);
+      ctx.fillStyle = '#4ff0a8'; ctx.fillRect(22, 58, 130 * Math.min(1, sim.captured / cfg.target), 9);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`${sim.captured}/${cfg.target}`, 160, 67);
+      ctx.fillStyle = '#a9dff3'; ctx.textAlign = 'right'; ctx.fillText(`${left} s`, 232, 31);
       ctx.restore();
+      // titre du jeu (grand écran)
+      if (hk <= 1.2) { ctx.save(); ctx.textAlign = 'center'; ctx.font = 'italic 900 34px system-ui'; ctx.lineWidth = 6; ctx.strokeStyle = '#07366e'; ctx.lineJoin = 'round'; ctx.strokeText('AQUA HUNT', W / 2, 40); ctx.fillStyle = '#ffd24a'; ctx.fillText('AQUA HUNT', W / 2, 40); ctx.restore(); }
+      // en haut à droite : munitions et pièces gagnées
       ctx.save(); ctx.translate(W, 0); ctx.scale(hk, hk);
-      ctx.fillStyle = 'rgba(2,10,31,.7)'; ctx.fillRect(-190, 10, 180, 40);
-      ctx.fillStyle = sim.ammo <= 5 ? '#ff9a9a' : '#8fffd1'; ctx.font = 'bold 17px system-ui'; ctx.textAlign = 'right';
-      ctx.fillText(`MUNITIONS : ${sim.ammo}`, -20, 36); ctx.restore();
+      panel(-212, 10, 202, 74);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#a9dff3'; ctx.font = '12px system-ui'; ctx.fillText('MUNITIONS', -198, 29);
+      ctx.fillStyle = sim.ammo <= 10 ? '#ff9a9a' : '#8fffd1'; ctx.font = 'bold 20px system-ui'; ctx.fillText(String(sim.ammo), -198, 52);
+      ctx.fillStyle = '#ffd86b'; ctx.font = 'bold 14px system-ui'; ctx.fillText(`🪙 ${sim.score}`, -198, 74);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#a9dff3'; ctx.font = '11px system-ui'; ctx.fillText('pièces gagnées', -20, 74);
+      ctx.restore();
+      // en bas à gauche : barre d'armes (arme équipée en or, plus fortes en grisé)
+      ctx.save(); ctx.translate(0, H); ctx.scale(hk, hk);
+      WEAPONS.forEach((wp, k) => {
+        const x = 10 + k * 62, y = -64, on = k === sim.weapon, locked = k > sim.weapon;
+        ctx.fillStyle = on ? 'rgba(10,60,120,.95)' : 'rgba(4,22,58,.72)'; ctx.beginPath(); rrect(ctx, x, y, 56, 56, 10); ctx.fill();
+        ctx.strokeStyle = on ? '#ffd24a' : 'rgba(231,184,76,.4)'; ctx.lineWidth = on ? 3 : 1.5; ctx.stroke();
+        ctx.globalAlpha = locked ? 0.35 : 1; ctx.fillStyle = on ? '#8af7ff' : '#58b6d8';
+        ctx.beginPath(); rrect(ctx, x + 22, y + 8, 12, 26, 5); ctx.fill(); ctx.fillStyle = '#e7b84c'; ctx.fillRect(x + 19, y + 20, 18, 4);
+        ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(['Débutant', 'Récif', 'Abyssal', 'Titan'][k], x + 28, y + 46); ctx.fillStyle = '#ffd86b'; ctx.fillText(`Niv ${k + 1}`, x + 28, y + 55);
+      });
+      ctx.restore();
       const boss = sim.fish.find((f) => f.boss);
       if (boss) { // sur petit écran la barre de la baleine passe sous les deux autres panneaux
-        const by = hk > 1.2 ? 10 + 66 * hk : 10;
+        const by = hk > 1.2 ? 10 + 82 * hk : 52;
         ctx.save(); ctx.translate(W / 2, by); ctx.scale(hk, hk);
-        ctx.fillStyle = 'rgba(2,10,31,.78)'; ctx.fillRect(-150, 0, 300, 46);
+        ctx.fillStyle = 'rgba(4,22,58,.85)'; ctx.fillRect(-150, 0, 300, 46);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
         ctx.fillText(`BOSS · BALEINE · part dans ${Math.max(0, Math.ceil(boss.escape - boss.age))} s`, 0, 19);
         ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(-125, 28, 250, 9);
