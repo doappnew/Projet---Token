@@ -116,7 +116,8 @@ test('triche : tirs trop rapprochés, partie trop courte, tirs en trop, session 
   // partie annoncée de 100 s alors qu'à peine une seconde s'est écoulée
   assert.equal((await fin(t.alice, id, { shots: [], endTick: 6000 })).status, 400);
   assert.equal(t.fake.db.aqua_sessions[0].status, 'rejected');
-  assert.equal(t.fake.db.aqua_wallets[0].coins, 120);
+  assert.equal(t.fake.db.aqua_wallets[0].coins, 0); // partie rejetée : les pièces mises de côté ne sont pas rendues
+  t.fake.db.aqua_wallets[0].coins = 300;
 
   // cadence impossible : deux tirs au même pas
   const s2 = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
@@ -125,13 +126,14 @@ test('triche : tirs trop rapprochés, partie trop courte, tirs en trop, session 
   assert.equal(r2.status, 400);
   assert.equal(t.fake.db.aqua_sessions[1].reject_reason, 'tir_cadence');
 
+  t.fake.db.aqua_wallets[0].coins = 300;
   // plus de balles que de pièces : le solde ne peut pas devenir négatif
   const s3 = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   backdate(t, s3.body.sessionId, 160);
   const many = Array.from({ length: s3.body.budget + 5 }, (_, i) => ({ t: 20 + i * MIN_SHOT_GAP, x: 10, y: 10 }));
   const r3 = await fin(t.alice, s3.body.sessionId, { shots: many, endTick: 20 + many.length * MIN_SHOT_GAP + 5 });
   assert.equal(r3.status, 400);
-  assert.equal(t.fake.db.aqua_wallets[0].coins, 120);
+  assert.equal(t.fake.db.aqua_wallets[0].coins, 0);
   t.close();
 });
 
@@ -159,7 +161,16 @@ test('niveaux verrouillés, atelier : prix décidés par le serveur ; les paquet
   const p = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, packs: 2 }); // champ ignoré
   assert.equal(p.status, 201);
   assert.equal(p.body.budget, 120);
-  assert.equal(p.body.coins, 120); // rien n'est débité au départ
+  assert.equal(p.body.coins, 0); // les pièces sont mises de côté pendant la partie
+  // plus assez de pièces : impossible de lancer, il faut recharger
+  const poor = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
+  assert.equal(poor.status, 409); assert.equal(poor.body.error, 'not_enough_coins'); assert.equal(poor.body.needRefill, true);
+  // recharge temporaire : seulement si trop pauvre, une fois par période
+  const rf = await t.call(t.alice, 'POST', '/api/aqua/refill', {});
+  assert.equal(rf.status, 200); assert.equal(rf.body.coins, 150);
+  assert.equal((await t.call(t.alice, 'POST', '/api/aqua/refill', {})).body.error, 'refill_not_needed');
+  t.fake.db.aqua_wallets[0].coins = 0;
+  assert.equal((await t.call(t.alice, 'POST', '/api/aqua/refill', {})).body.error, 'refill_wait');
   // l'arme demandée est inconnue / le prix envoyé par le client est ignoré
   assert.equal((await t.call(t.alice, 'POST', '/api/aqua/shop/weapon', { weapon: 7, price: 0 })).status, 400);
   t.fake.db.aqua_wallets[0].coins = 1000;

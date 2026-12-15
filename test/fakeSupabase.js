@@ -104,6 +104,13 @@ export function createFake(seed = {}) {
       w.max_level = Math.max(w.max_level, a.p_won ? a.p_level + 1 : 1);
       return [{ settled: true, coins: w.coins, max_level: w.max_level }];
     },
+    aqua_refill: ({ p_player, p_amount, p_below, p_cooldown_minutes }) => {
+      const w = wallet(p_player);
+      if (w.coins >= p_below) return [{ result: 'not_needed', coins: w.coins, next_at: null }];
+      if (w.last_refill && w.last_refill + p_cooldown_minutes * 60000 > Date.now()) return [{ result: 'wait', coins: w.coins, next_at: new Date(w.last_refill + p_cooldown_minutes * 60000).toISOString() }];
+      w.coins += p_amount; w.last_refill = Date.now();
+      return [{ result: 'ok', coins: w.coins, next_at: null }];
+    },
     category_counts: () => {
       const m = {};
       db.questions.filter((q) => q.status === 'publiee').forEach((q) => { m[q.category] = (m[q.category] || 0) + 1; });

@@ -10,6 +10,40 @@ const rand = (a, b) => a + Math.random() * (b - a); // effets visuels seulement 
 
 const AQUA_SPECIES = ['clownfish','blue-tang','yellow-tang','butterflyfish','lionfish','grouper','barracuda','pufferfish','sunfish','manta-ray','sea-turtle','hammerhead','reef-shark','moray-eel','anglerfish'];
 const aquaSprites = {};
+// Musique du jeu : composée par le code (aucune piste copiée), boucle ambiante sous-marine.
+const midi = (m) => 440 * 2 ** ((m - 69) / 12);
+const CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]; // La mineur, Fa, Do, Sol
+function tone(a, dest, f, t, dur, type, vol) {
+  const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.05, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+}
+const music = {
+  ctx: null, master: null, timer: 0, step: 0, next: 0,
+  start(ctx) {
+    if (this.timer) return;
+    this.ctx = ctx; if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    this.master = ctx.createGain(); this.master.gain.value = 0.0001; this.master.connect(ctx.destination);
+    this.master.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 2);
+    this.next = ctx.currentTime + 0.1; this.step = 0;
+    const eighth = 60 / 96 / 2;
+    this.timer = setInterval(() => {
+      while (this.next < ctx.currentTime + 0.6) { this.play(this.step++, this.next); this.next += eighth; }
+    }, 150);
+  },
+  play(i, t) {
+    const a = this.ctx, d = this.master, bar = Math.floor(i / 8) % 4, k = i % 8, ch = CHORDS[bar];
+    if (k === 0) { tone(a, d, midi(ch[0] - 24), t, 1.5, 'sine', 0.16); ch.forEach((n) => tone(a, d, midi(n), t, 3.2, 'sine', 0.035)); }
+    if (k === 4) tone(a, d, midi(ch[0] - 24), t, 0.7, 'sine', 0.1);
+    tone(a, d, midi(ch[[0, 1, 2, 1, 2, 1, 0, 2][k]] + 12), t, 0.5, 'triangle', 0.06);
+    if (k === 5 && (i * 7) % 5 < 2) tone(a, d, midi(ch[2] + 24), t, 0.25, 'sine', 0.04);
+  },
+  stop() {
+    if (!this.timer) return;
+    clearInterval(this.timer); this.timer = 0;
+    try { const t = this.ctx.currentTime; this.master.gain.cancelScheduledValues(t); this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), t); this.master.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); const m = this.master; setTimeout(() => m.disconnect(), 900); } catch { /* facultatif */ }
+  },
+};
 const aquaArt = {}; // décors peints optionnels : /assets/aqua/art/{background,foreground,cannon}.webp (repli : dessin vectoriel)
 const aquaSheets = {}; // planches image par image (4 colonnes x 2 lignes), cosmétiques ; repli : illustration fixe
 // Les 16 illustrations ne sont chargées qu'à l'ouverture d'Aqua Hunt ; en attendant, un dessin géométrique les remplace.
@@ -162,6 +196,15 @@ function drawSeaweed(ctx, time, deep) {
   }
 }
 const BUBBLE_FILL = [0, 1, 2, 3].map((k) => `rgba(197,246,255,${0.18 + k * 0.08})`);
+function waitAssets(onProgress) {
+  loadSprites();
+  const imgs = [...Object.values(aquaSprites), aquaSheets.clownfish, aquaArt.background, aquaArt.foreground, aquaArt.cannon].filter(Boolean);
+  let done = 0;
+  return Promise.all(imgs.map((im) => new Promise((r) => {
+    const ok = () => { done += 1; onProgress(done / imgs.length); r(); };
+    if (im.complete) ok(); else { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); }
+  })));
+}
 const artReady = (n) => !!(aquaArt[n] && aquaArt[n].complete && aquaArt[n].naturalWidth);
 function drawBackground(ctx, time, level = 1) {
   const deep = level >= 4;
@@ -383,8 +426,9 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [sound, setSound] = useState(false);
-  const soundRef = useRef(false);
+  const [sound, setSound] = useState(() => { try { return localStorage.getItem('aq_sound') !== '0'; } catch { return true; } });
+  const [pct, setPct] = useState(0);
+  const soundRef = useRef(true);
   const [portrait, setPortrait] = useState(false);
   const [fill, setFill] = useState(true);
   const rotRef = useRef(false);
@@ -403,15 +447,27 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       Promise.resolve(el.requestFullscreen()).then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
     } catch { /* facultatif */ }
   };
-  useEffect(() => () => { try { if (document.fullscreenElement) document.exitFullscreen(); screen.orientation?.unlock?.(); } catch { /* facultatif */ } }, []);
+  useEffect(() => () => { try { if (document.fullscreenElement) document.exitFullscreen(); window.screen.orientation?.unlock?.(); } catch { /* facultatif */ } }, []);
   const audioRef = useRef(null);
   soundRef.current = sound;
+  const audioCtx = () => audioRef.current || (audioRef.current = new (window.AudioContext || window.webkitAudioContext)());
+  const toggleSound = (on) => { setSound(on); try { localStorage.setItem('aq_sound', on ? '1' : '0'); } catch { /* facultatif */ } };
+  // La musique suit l'écran : elle joue pendant le chargement et la partie, se coupe au menu, au résultat et au son coupé.
+  useEffect(() => {
+    const want = sound && (screen === 'boot' || screen === 'playing' || screen === 'paused' || screen === 'sending');
+    try { if (want) music.start(audioCtx()); else music.stop(); } catch { /* facultatif */ }
+  }, [sound, screen]);
+  useEffect(() => {
+    const vis = () => { const c = audioRef.current; if (!c) return; if (document.hidden) c.suspend().catch(() => {}); else if (music.timer) c.resume().catch(() => {}); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { document.removeEventListener('visibilitychange', vis); music.stop(); };
+  }, []);
 
   const say = (t) => { if (msgRef.current) msgRef.current.textContent = t; };
   const beep = (f, d = 0.07) => {
     if (!soundRef.current) return;
     try {
-      const a = audioRef.current || (audioRef.current = new (window.AudioContext || window.webkitAudioContext)());
+      const a = audioCtx();
       const o = a.createOscillator(), v = a.createGain();
       o.frequency.value = f; v.gain.value = 0.05; o.connect(v); v.connect(a.destination); o.start(); o.stop(a.currentTime + d);
     } catch { /* le son est facultatif */ }
@@ -443,12 +499,30 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     if (busy) return;
     enterFull();
     setBusy(true); setError('');
+    try { if (sound) audioCtx().resume().catch(() => {}); } catch { /* le son est facultatif */ }
+    let timer = 0;
     try {
+      setPct(0); setScreen('boot');
+      let target = 0, shown = 0;
+      timer = setInterval(() => { shown = Math.min(target, shown + 2); setPct(Math.round(shown)); }, 35); // 0 -> 100 % en au moins ~1,8 s
       const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level } });
+      target = 15;
+      await waitAssets((f) => { target = Math.max(target, 15 + f * 80); });
       const sim = createSim({ seed: s.seed, level: s.level, weapon: s.weapon, budget: s.budget });
       g.current = { lock: null, aim: { x: W / 2, y: H / 2 }, sessionId: s.sessionId, gun: s.weapon, pend: 0, pulse: 0, coins: [], fx: [], floats: [], hk: 1, hk2: 0, sim, shots: [], pending: null, particles: [], rings: [], projectiles: [], recoil: 0, muzzle: 0, muzzlePos: null, acc: 0, last: 0, pointer: { x: W / 2, y: H / 2 }, paused: false, done: false };
+      target = 100;
+      await new Promise((r) => { const w = setInterval(() => { if (shown >= 100) { clearInterval(w); r(); } }, 40); });
       setInfo((i) => (i ? { ...i, coins: s.coins } : i));
       setScreen('playing');
+    } catch (e) { setError(e.message); if (e.code === 'not_enough_coins') loadState(); else setScreen('menu'); }
+    finally { clearInterval(timer); setBusy(false); }
+  };
+
+  const refill = async () => {
+    setBusy(true); setError('');
+    try {
+      const d = await api('/api/aqua/refill', { method: 'POST', token, body: {} });
+      setInfo((i) => (i ? { ...i, coins: d.coins } : i));
     } catch (e) { setError(e.message); } finally { setBusy(false); }
   };
 
@@ -705,7 +779,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const retry = () => { const p = g.current?.pending; if (p) finish(p); else loadState(); };
 
   const inPlay = screen === 'playing' || screen === 'paused' || screen === 'sending';
-  useEffect(() => { if (inPlay) return; try { if (document.fullscreenElement) document.exitFullscreen(); screen.orientation?.unlock?.(); } catch { /* facultatif */ } }, [inPlay]);
+  useEffect(() => { if (inPlay) return; try { if (document.fullscreenElement) document.exitFullscreen(); window.screen.orientation?.unlock?.(); } catch { /* facultatif */ } }, [inPlay]);
   const cur = info && levelConfig(level);
   const levelInfo = info?.levels?.[level - 1];
   const weapon = info?.weapons?.[info.weapon];
@@ -755,9 +829,17 @@ export default function AquaHunt({ token, onExit, onProgress }) {
                   <button className="round" onClick={() => setLevel((l) => Math.min(info.maxLevel, l + 1))} disabled={level >= info.maxLevel} aria-label="Niveau suivant">›</button>
                 </div>
                 <p className="muted">{info.maxLevel} niveau{info.maxLevel > 1 ? 'x' : ''} débloqué{info.maxLevel > 1 ? 's' : ''} · gagne pour ouvrir le suivant, il n’y a pas de dernier océan.</p>
-                <p className="muted">Tu pars avec <b>{Math.max(info.coins, info.minBudget || 0)} 🪙</b>. Chaque balle en coûte {info.weapons.map((w) => w.cost).join(', ')} selon le pistolet ; chaque poisson capturé t’en rapporte.</p>
+                <p className="muted">Tu pars avec <b>{info.coins} 🪙</b> (mises de côté pendant la partie, le reste t’est rendu). Chaque balle en coûte {info.weapons.map((w) => w.cost).join(', ')} selon le pistolet ; chaque poisson capturé t’en rapporte.</p>
                 {error && <p className="aq-err" role="alert">{error}</p>}
-                <button className="gold-btn wide" disabled={busy} onClick={start}>{busy ? 'Préparation…' : 'PLONGER DANS L’OCÉAN →'}</button>
+                {info.coins < (info.minBudget || 0) ? (
+                  <div className="aq-refill">
+                    <p><b>Plus assez de pièces pour jouer.</b> Il te faut au moins {info.minBudget} 🪙 : recharge pour revenir dans le jeu.</p>
+                    <button className="gold-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `Recharger +${info.refill?.amount ?? 150} 🪙`}</button>
+                    <small className="muted">Recharge gratuite temporaire, une fois par heure. La recharge officielle arrivera plus tard.</small>
+                  </div>
+                ) : (
+                  <button className="gold-btn wide" disabled={busy} onClick={start}>{busy ? 'Préparation…' : 'PLONGER DANS L’OCÉAN →'}</button>
+                )}
               </section>
 
               <section className="panel">
@@ -772,7 +854,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
                   <li>Vise un peu devant les poissons rapides.</li>
                   <li>Les pièces sont virtuelles, sans valeur réelle. Elles servent à t’équiper.</li>
                 </ol>
-                <label className="aq-sound"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Son</label>
+                <label className="aq-sound"><input type="checkbox" checked={sound} onChange={(e) => toggleSound(e.target.checked)} /> Musique et sons</label>
               </section>
             </div>
           </div>
@@ -782,6 +864,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           <div className="aq-play" ref={wrapRef}>
             <div className="aq-bar">
               <span>🌊 {cur ? cur.name : ''}</span>
+              <button className="ghost-btn" onClick={() => toggleSound(!sound)} aria-label="Musique">{sound ? '🔊' : '🔇'}</button>
               <button className="ghost-btn" onClick={screen === 'paused' ? resume : pause} disabled={screen === 'sending'}>{screen === 'paused' ? '▶ Reprendre' : '⏸ Pause'}</button>
             </div>
             <div className={`aq-canvas-wrap${portrait ? ' rot' : ''}${fill ? ' fill' : ''}`}>
@@ -795,6 +878,17 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             </div>
             <p className="aq-rotate">↻ Tourne ton téléphone en paysage pour un plus grand océan.</p>
             <p className="aq-msg" ref={msgRef} role="status" />
+          </div>
+        )}
+
+        {screen === 'boot' && (
+          <div className="panel aq-box aq-boot" role="status" aria-live="polite">
+            <img className="aq-whale-img" src="/assets/aqua/blue-whale.webp" alt="" width="160" height="110" />
+            <p className="eyebrow">AQUA HUNT</p>
+            <h2>Chargement du jeu…</h2>
+            <div className="aq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct}><div style={{ width: `${pct}%` }} /></div>
+            <p className="aq-pct">{pct} %</p>
+            <small className="muted">{pct < 30 ? 'Préparation de ta partie…' : pct < 90 ? 'Chargement des poissons et du décor…' : 'Presque prêt, plonge !'}</small>
           </div>
         )}
 
