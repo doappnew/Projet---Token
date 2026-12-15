@@ -76,8 +76,8 @@ export function createSim({ seed, level, weapon, ammo }) {
 
 function makeFish(sim, boss) {
   const cfg = levelConfig(sim.level);
-  const hp = boss ? 18 + sim.level * 6 : Math.round(range(sim, cfg.hp[0], cfg.hp[1]));
-  const size = boss ? range(sim, 76, 100) : range(sim, 19, 39);
+  const hp = boss ? 18 + sim.level * 6 : Math.max(2, Math.round(range(sim, cfg.hp[0], cfg.hp[1]))); // jamais moins de 2 : un tir ne tue pas un poisson
+  const size = boss ? range(sim, 100, 130) : range(sim, 30, 54);
   const fromLeft = rnd(sim) > 0.5;
   const dir = fromLeft ? 1 : -1;
   const speed = range(sim, cfg.speed[0], cfg.speed[1]) * (boss ? 0.62 : 1);
@@ -118,7 +118,9 @@ function fire(sim, x, y) {
       if (d2 < lim * lim && d2 < best) { target = f; best = d2; }
     }
     if (target) {
-      target.hp -= WEAPONS[sim.weapon].power;
+      // Un seul tir ne tue jamais un poisson intact : le premier impact laisse au moins 1 point de vie.
+      const dmg = target.hp === target.maxHp ? Math.min(WEAPONS[sim.weapon].power, target.hp - 1) : WEAPONS[sim.weapon].power;
+      target.hp -= dmg;
       emit(sim, { type: 'hit', x, y });
       if (target.boss && !target.enraged && target.hp > 0 && target.hp <= target.maxHp / 2) { target.enraged = true; target.vx *= 1.5; emit(sim, { type: 'phase' }); }
       if (target.hp <= 0) {
