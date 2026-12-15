@@ -495,8 +495,6 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
   const say = (t) => { if (msgRef.current) msgRef.current.textContent = t; };
   const sfx = (kind, arg) => { if (!soundRef.current) return; try { audioRef.current?.[kind]?.(arg); } catch { /* le son est facultatif */ } };
-  const sfx = (kind, arg) => { if (!soundRef.current) return; try { audioRef.current?.[kind]?.(arg); } catch { /* le son est facultatif */ } };
-  const ensureAudio = () => { if (!audioRef.current) audioRef.current = makeAudio(); return audioRef.current; };
 
   useEffect(() => { loadSprites(); }, []);
 
