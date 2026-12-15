@@ -32,24 +32,29 @@ export const START_COINS = 120;
 export const MIN_BUDGET = 40;        // un joueur presque sans pièces peut quand même jouer (le solde ne descend jamais sous 0)
 export const GROUP = 3;              // chaque espèce sort par groupes de 3
 
-// Espèces : l'ordre est celui des illustrations du client. hp = résistance de base, speed = multiplicateur de vitesse,
+// ÉCONOMIE : un poisson abattu rapporte EXACTEMENT les pièces que ses balles ont coûté, plus un bonus de 10 %
+// (au moins 1 pièce). Les balles perdues (ratées, bloquées) et celles tirées sur un poisson qui s'échappe sont perdues.
+export const BONUS = 0.10;
+export const TOUGH_HP = 3.5;        // les poissons « têtus » ont 3,5 fois plus de résistance : on y laisse beaucoup de pièces
+
+// Espèces : l'ordre est celui des illustrations du client. hp = résistance en « balles de 1 dégât » (le pistolet débutant : 1 balle = 1 dégât), speed = multiplicateur de vitesse,
 // w = fréquence d'apparition, group = taille du groupe. Les petites espèces tombent vite, les grosses résistent beaucoup.
 export const SPECIES = [
-  { id: 'clownfish',     size: [48, 60],   hp: [2, 3],   speed: 1.2,  w: 7,   group: 3 },
-  { id: 'blue-tang',     size: [54, 68],   hp: [3, 4],   speed: 1.0,  w: 6,   group: 3 },
-  { id: 'yellow-tang',   size: [52, 66],   hp: [3, 4],   speed: 1.0,  w: 6,   group: 3 },
-  { id: 'butterflyfish', size: [50, 64],   hp: [2, 3],   speed: 1.1,  w: 6,   group: 3 },
-  { id: 'lionfish',      size: [64, 80],   hp: [6, 8],   speed: 0.8,  w: 4,   group: 3 },
-  { id: 'grouper',       size: [80, 98],   hp: [14, 18], speed: 0.7,  w: 3,   group: 3 },
-  { id: 'barracuda',     size: [72, 88],   hp: [8, 10],  speed: 1.5,  w: 3,   group: 3 },
-  { id: 'pufferfish',    size: [66, 82],   hp: [12, 16], speed: 0.65, w: 3,   group: 3 },
-  { id: 'sunfish',       size: [96, 116],  hp: [30, 38], speed: 0.5,  w: 1.5, group: 2 },
-  { id: 'manta-ray',     size: [100, 122], hp: [28, 36], speed: 0.7,  w: 1.5, group: 2 },
-  { id: 'sea-turtle',    size: [82, 100],  hp: [20, 26], speed: 0.45, w: 2,   group: 3 },
-  { id: 'hammerhead',    size: [104, 126], hp: [34, 44], speed: 0.9,  w: 1.2, group: 2 },
-  { id: 'reef-shark',    size: [94, 114],  hp: [26, 34], speed: 1.1,  w: 1.5, group: 2 },
-  { id: 'moray-eel',     size: [68, 84],   hp: [7, 9],   speed: 0.9,  w: 3,   group: 3 },
-  { id: 'anglerfish',    size: [72, 90],   hp: [10, 13], speed: 0.75, w: 2,   group: 3 },
+  { id: 'clownfish',     size: [48, 60],   hp: [10, 12],   speed: 1.2,  w: 7,   group: 3 },
+  { id: 'blue-tang',     size: [54, 68],   hp: [12, 14],   speed: 1.0,  w: 6,   group: 3 },
+  { id: 'yellow-tang',   size: [52, 66],   hp: [12, 14],   speed: 1.0,  w: 6,   group: 3 },
+  { id: 'butterflyfish', size: [50, 64],   hp: [10, 12],   speed: 1.1,  w: 6,   group: 3 },
+  { id: 'lionfish',      size: [64, 80],   hp: [20, 26],   speed: 0.8,  w: 4,   group: 3 },
+  { id: 'grouper',       size: [80, 98],   hp: [45, 55], speed: 0.7,  w: 3,   group: 3 },
+  { id: 'barracuda',     size: [72, 88],   hp: [28, 34],  speed: 1.5,  w: 3,   group: 3 },
+  { id: 'pufferfish',    size: [66, 82],   hp: [38, 46], speed: 0.65, w: 3,   group: 3 },
+  { id: 'sunfish',       size: [96, 116],  hp: [90, 110], speed: 0.5,  w: 1.5, group: 2 },
+  { id: 'manta-ray',     size: [100, 122], hp: [85, 100], speed: 0.7,  w: 1.5, group: 2 },
+  { id: 'sea-turtle',    size: [82, 100],  hp: [65, 80], speed: 0.45, w: 2,   group: 3 },
+  { id: 'hammerhead',    size: [104, 126], hp: [100, 120], speed: 0.9,  w: 1.2, group: 2 },
+  { id: 'reef-shark',    size: [94, 114],  hp: [80, 95], speed: 1.1,  w: 1.5, group: 2 },
+  { id: 'moray-eel',     size: [68, 84],   hp: [22, 28],   speed: 0.9,  w: 3,   group: 3 },
+  { id: 'anglerfish',    size: [72, 90],   hp: [32, 40], speed: 0.75, w: 2,   group: 3 },
 ];
 
 // Générateur pseudo-aléatoire à graine (mulberry32)
@@ -106,31 +111,32 @@ function pickSpecies(sim) {
 }
 
 // Un poisson d'une espèce donnée. La résistance et la valeur viennent de l'espèce et montent avec le niveau.
-function makeFish(sim, speciesIndex, x, y, dir, speed) {
+function makeFish(sim, speciesIndex, x, y, dir, speed, tough = false) {
   const sp = SPECIES[speciesIndex], lvl = 1 + (sim.level - 1) * 0.2;
   const size = range(sim, sp.size[0], sp.size[1]);
-  const hp = Math.max(1, Math.round(range(sim, sp.hp[0], sp.hp[1] + 1) * lvl));
+  const hp = Math.max(1, Math.round(range(sim, sp.hp[0], sp.hp[1] + 1) * lvl * (tough ? TOUGH_HP : 1)));
   return {
     id: sim.nextId++, species: speciesIndex, x, y, vx: dir * speed, vy: range(sim, -20, 20), size, hp, maxHp: hp,
-    value: Math.round(hp * 2.2 + size * 0.25), boss: false, hue: speciesIndex * 24, phase: rnd(sim),
-    zigzag: rnd(sim) > 0.55, escape: range(sim, 9, 16), age: 0, enraged: false,
+    value: 0, boss: false, hue: speciesIndex * 24, phase: rnd(sim),
+    zigzag: rnd(sim) > 0.55, escape: range(sim, 14, 22), age: 0, enraged: false, paid: 0, tough,
   };
 }
 function makeWhale(sim) {
-  const size = range(sim, 150, 185), hp = 70 + sim.level * 30;
+  const size = range(sim, 150, 185), hp = 250 + sim.level * 50;
   const dir = rnd(sim) > 0.5 ? 1 : -1;
   return {
-    id: sim.nextId++, species: -1, x: dir > 0 ? -size : W + size, y: range(sim, 130, H - 200), vx: dir * range(sim, 38, 55), vy: range(sim, -15, 15),
-    size, hp, maxHp: hp, value: hp * 5, boss: true, hue: 195, phase: rnd(sim), zigzag: rnd(sim) > 0.55, escape: BOSS_STAY, age: 0, enraged: false,
+    id: sim.nextId++, species: -1, x: dir > 0 ? -size : W + size, y: range(sim, 130, H - 200), vx: dir * range(sim, 52, 66), vy: range(sim, -10, 10),
+    size, hp, maxHp: hp, value: 0, boss: true, hue: 195, phase: rnd(sim), zigzag: false, escape: 9999, age: 0, enraged: false, paid: 0,
   };
 }
 // Un groupe de 3 poissons de la MÊME espèce, entrant du même côté, l'un derrière l'autre
 function spawnGroup(sim) {
   const cfg = levelConfig(sim.level), idx = pickSpecies(sim), sp = SPECIES[idx];
   const fromLeft = rnd(sim) > 0.5, dir = fromLeft ? 1 : -1;
+  const tough = rnd(sim) < Math.min(0.4, 0.18 + sim.level * 0.03); // des groupes entiers de poissons têtus
   const speed = range(sim, cfg.speed[0], cfg.speed[1]) * sp.speed, baseY = range(sim, 110, H - 150);
   for (let i = 0; i < sp.group; i++) {
-    const f = makeFish(sim, idx, 0, 0, dir, speed * range(sim, 0.94, 1.06));
+    const f = makeFish(sim, idx, 0, 0, dir, speed * range(sim, 0.94, 1.06), tough);
     f.x = fromLeft ? -f.size - i * f.size * 1.5 : W + f.size + i * f.size * 1.5;
     f.y = Math.min(H - 85, Math.max(90, baseY + (i - (sp.group - 1) / 2) * range(sim, 30, 60)));
     sim.fish.push(f);
@@ -167,11 +173,12 @@ function fire(sim, x, y, w) {
       if (d2 < lim * lim && d2 < best) { target = f; best = d2; }
     }
     if (target) {
-      target.hp -= gun.power;
+      target.hp -= gun.power; target.paid += gun.cost; // seules les balles qui touchent comptent pour sa récompense
       emit(sim, { type: 'hit', x, y, w: wi, id: target.id });
       if (target.boss && !target.enraged && target.hp > 0 && target.hp <= target.maxHp / 2) { target.enraged = true; target.vx *= 1.5; emit(sim, { type: 'phase' }); }
       if (target.hp <= 0) {
         sim.fish = sim.fish.filter((f) => f !== target);
+        target.value = target.paid + Math.max(1, Math.round(target.paid * BONUS)); // pièces payées + 10 %
         sim.captured += 1; sim.score += target.value; sim.budget += target.value; // l'argent gagné est tout de suite utilisable
         if (target.boss) { sim.bossKills += 1; sim.bossKilled = true; }
         emit(sim, { type: 'capture', value: target.value, boss: target.boss, x: target.x, y: target.y, species: target.species, size: target.size });
@@ -198,12 +205,13 @@ export function step(sim, shotsNow = []) {
     f.y += f.vy * TICK + (f.zigzag ? tri(sim.time * 0.48 + f.phase) * 22 * TICK : 0);
     if (f.y < 70 || f.y > H - 55) f.vy *= -1;
     if (f.zigzag && rnd(sim) < 0.012) f.vy = range(sim, -55, 55);
-    if (f.boss && (f.x < 60 || f.x > W - 60)) { f.vx = -f.vx; f.x = f.x < 60 ? 60 : W - 60; }
   }
   // La baleine reste BOSS_STAY secondes : si elle n'est pas vaincue, elle quitte la zone et l'expédition échoue.
-  if (sim.fish.some((f) => f.boss && f.required && f.age >= f.escape)) { sim.status = 'lost'; sim.reason = 'baleine'; return; }
+  // La baleine ne fait qu'UNE traversée et ne revient jamais : quand elle sort de l'autre côté, elle est perdue.
+  const gone = (f) => f.boss && ((f.vx > 0 && f.x > W + f.size) || (f.vx < 0 && f.x < -f.size));
+  if (sim.fish.some((f) => f.required && gone(f))) { sim.status = 'lost'; sim.reason = 'baleine'; return; }
   // une baleine facultative (niveaux 1 à 3) repart sans pénalité ; les poissons sortent de la zone
-  sim.fish = sim.fish.filter((f) => (f.boss ? f.age < f.escape : (!((f.vx < 0 && f.x < -150 - f.size * 4) || (f.vx > 0 && f.x > W + 150 + f.size * 4)) && f.age < f.escape)));
+  sim.fish = sim.fish.filter((f) => (f.boss ? !gone(f) : (!((f.vx < 0 && f.x < -150 - f.size * 4) || (f.vx > 0 && f.x > W + 150 + f.size * 4)) && f.age < f.escape)));
   checkEnd(sim);
 }
 

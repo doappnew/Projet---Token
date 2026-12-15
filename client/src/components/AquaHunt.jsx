@@ -10,40 +10,6 @@ const rand = (a, b) => a + Math.random() * (b - a); // effets visuels seulement 
 
 const AQUA_SPECIES = ['clownfish','blue-tang','yellow-tang','butterflyfish','lionfish','grouper','barracuda','pufferfish','sunfish','manta-ray','sea-turtle','hammerhead','reef-shark','moray-eel','anglerfish'];
 const aquaSprites = {};
-// Musique du jeu : composée par le code (aucune piste copiée), boucle ambiante sous-marine.
-const midi = (m) => 440 * 2 ** ((m - 69) / 12);
-const CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]; // La mineur, Fa, Do, Sol
-function tone(a, dest, f, t, dur, type, vol) {
-  const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.05, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
-}
-const music = {
-  ctx: null, master: null, timer: 0, step: 0, next: 0,
-  start(ctx) {
-    if (this.timer) return;
-    this.ctx = ctx; if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    this.master = ctx.createGain(); this.master.gain.value = 0.0001; this.master.connect(ctx.destination);
-    this.master.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 2);
-    this.next = ctx.currentTime + 0.1; this.step = 0;
-    const eighth = 60 / 96 / 2;
-    this.timer = setInterval(() => {
-      while (this.next < ctx.currentTime + 0.6) { this.play(this.step++, this.next); this.next += eighth; }
-    }, 150);
-  },
-  play(i, t) {
-    const a = this.ctx, d = this.master, bar = Math.floor(i / 8) % 4, k = i % 8, ch = CHORDS[bar];
-    if (k === 0) { tone(a, d, midi(ch[0] - 24), t, 1.5, 'sine', 0.16); ch.forEach((n) => tone(a, d, midi(n), t, 3.2, 'sine', 0.035)); }
-    if (k === 4) tone(a, d, midi(ch[0] - 24), t, 0.7, 'sine', 0.1);
-    tone(a, d, midi(ch[[0, 1, 2, 1, 2, 1, 0, 2][k]] + 12), t, 0.5, 'triangle', 0.06);
-    if (k === 5 && (i * 7) % 5 < 2) tone(a, d, midi(ch[2] + 24), t, 0.25, 'sine', 0.04);
-  },
-  stop() {
-    if (!this.timer) return;
-    clearInterval(this.timer); this.timer = 0;
-    try { const t = this.ctx.currentTime; this.master.gain.cancelScheduledValues(t); this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), t); this.master.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); const m = this.master; setTimeout(() => m.disconnect(), 900); } catch { /* facultatif */ }
-  },
-};
 const aquaArt = {}; // décors peints optionnels : /assets/aqua/art/{background,foreground,cannon}.webp (repli : dessin vectoriel)
 const aquaSheets = {}; // planches image par image (4 colonnes x 2 lignes), cosmétiques ; repli : illustration fixe
 // Les 16 illustrations ne sont chargées qu'à l'ouverture d'Aqua Hunt ; en attendant, un dessin géométrique les remplace.
@@ -248,6 +214,68 @@ function drawObstacle(ctx, o) {
   ctx.restore();
 }
 let showBossLabel = true;
+
+// ---------- Son : musique douce générée (aucun fichier) + coup de feu, crépitement du feu, pièces ----------
+function makeAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  const ctx = new AC(), master = ctx.createGain(), comp = ctx.createDynamicsCompressor();
+  master.connect(comp); comp.connect(ctx.destination);
+  const music = ctx.createGain(); music.gain.value = 0.9; music.connect(master);
+  const delay = ctx.createDelay(1.5), fb = ctx.createGain(), wet = ctx.createGain(); // écho doux, comme une grande salle
+  delay.delayTime.value = 0.42; fb.gain.value = 0.38; wet.gain.value = 0.55; delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(music);
+  const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.6, ctx.sampleRate), nd = noiseBuf.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const CH = [[110, 220, 261.63, 329.63], [87.31, 174.61, 220, 261.63], [130.81, 196, 261.63, 329.63], [98, 196, 246.94, 293.66]]; // La m, Fa, Do, Sol
+  const PENTA = [440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+  let timer = 0, nextT = 0, step = 0, on = true;
+  const pad = (f, t, dur) => {
+    const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1100;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.085, t + 1.4); g.gain.setValueAtTime(0.085, t + dur - 1.2); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.6);
+    o.connect(lp); lp.connect(g); g.connect(music); o.start(t); o.stop(t + dur + 0.7);
+  };
+  const pluck = (f, t) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+    o.connect(g); g.connect(music); g.connect(delay); o.start(t); o.stop(t + 1.7);
+  };
+  const tickMusic = () => {
+    while (nextT < ctx.currentTime + 1.2) {
+      if (step % 8 === 0) CH[(step / 8) % 4].forEach((f, i) => pad(f, nextT + i * 0.05, 4));
+      if (Math.random() < 0.62) pluck(PENTA[Math.floor(Math.random() * PENTA.length)], nextT);
+      nextT += 0.5; step += 1;
+    }
+  };
+  const noise = (t, dur, type, freq, vol, q = 1) => {
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf;
+    f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(master); src.start(t, Math.random() * 0.3); src.stop(t + dur + 0.02);
+  };
+  const tone = (t, f0, f1, dur, vol, type = 'sine') => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+  };
+  return {
+    ctx,
+    setOn(v) { on = v; master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.05); },
+    startMusic() { try { ctx.resume(); } catch { /* facultatif */ } if (timer) return; nextT = ctx.currentTime + 0.1; tickMusic(); timer = setInterval(tickMusic, 300); },
+    stopMusic() { if (timer) { clearInterval(timer); timer = 0; } },
+    suspend() { try { ctx.suspend(); } catch { /* facultatif */ } }, resume() { try { ctx.resume(); } catch { /* facultatif */ } },
+    shot(w = 0) { // COUP DE FEU : claquement sec + souffle + grave qui frappe (plus lourd avec les gros pistolets)
+      if (!on) return; const t = ctx.currentTime, k = 1 + w * 0.25;
+      noise(t, 0.05, 'highpass', 3000, 0.9); noise(t, 0.16 + w * 0.04, 'bandpass', 1500 - w * 220, 0.9 * k, 0.8);
+      tone(t, 190 - w * 25, 38, 0.2 + w * 0.05, 1.0 * Math.min(1.5, k), 'sine'); if (w >= 2) tone(t, 90, 28, 0.45, 0.9, 'triangle');
+    },
+    hit(w = 0) { // le feu qui crépite à l'impact
+      if (!on) return; const t = ctx.currentTime;
+      noise(t, 0.3 + w * 0.05, 'bandpass', 700, 0.6, 0.7); for (let i = 0; i < 5 + w * 2; i++) noise(t + 0.03 + Math.random() * 0.3, 0.03, 'highpass', 2500 + Math.random() * 3000, 0.45);
+      tone(t, 260, 80, 0.14, 0.5, 'sawtooth');
+    },
+    chime(i = 0) { if (!on) return; const t = ctx.currentTime, f = 880 * (1 + (i % 4) * 0.12); tone(t, f, f, 0.22, 0.13); tone(t + 0.05, f * 1.5, f * 1.5, 0.28, 0.1); },
+    win() { if (!on) return; const t = ctx.currentTime; [523.25, 659.25, 783.99].forEach((f, i) => tone(t + i * 0.08, f, f, 0.5, 0.18, 'triangle')); },
+    dry() { if (!on) return; tone(ctx.currentTime, 300, 200, 0.06, 0.2, 'square'); },
+  };
+}
 const GUN_NAMES = ['Débutant', 'Récif', 'Abyssal', 'Titan'];
 const GUN_FILTER = ['none', 'hue-rotate(-55deg) saturate(1.1)', 'hue-rotate(65deg) saturate(1.15)', 'hue-rotate(150deg) saturate(1.3) brightness(1.05)'];
 const GUN_GLOW = ['#35dfff', '#4de3c0', '#b58cff', '#ff6a3c'];
@@ -277,6 +305,7 @@ function drawFish(ctx, f, time) {
   }
   if(f.boss){ctx.strokeStyle=f.enraged?'#ff7777':'rgba(105,218,255,.9)';ctx.lineWidth=3;ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(0,0,s*1.3,s*.95,0,0,Math.PI*2);ctx.stroke();}
   ctx.restore();
+  if(f.tough){ctx.save();ctx.strokeStyle=`rgba(255,70,50,${.55+Math.sin(time*6+f.phase*6)*.25})`;ctx.lineWidth=3;ctx.shadowColor='#ff2a1a';ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(f.x,f.y,s*1.45,s*.95,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#ffb0a0';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('TÊTU',f.x,f.y-s*1.05-8);ctx.textAlign='left';ctx.restore();}
   if(f.boss&&showBossLabel){ctx.fillStyle='#e9faff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.shadowColor='#159cff';ctx.shadowBlur=12;ctx.fillText(f.enraged?'BALEINE EN COLÈRE':'BALEINE GÉANTE',f.x,f.y-s*1.2);ctx.shadowBlur=0;ctx.textAlign='left';}
   if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
 }
@@ -392,7 +421,7 @@ function drawHud(ctx, s, sim, hk) {
     const bg = ctx.createLinearGradient(0, 120, 0, 132); bg.addColorStop(0, boss.enraged ? '#ff9a9a' : '#ff6a6a'); bg.addColorStop(1, '#c80d1c');
     ctx.fillStyle = bg; ctx.beginPath(); rrect(ctx, -240, 120, Math.max(8, 220 * pct), 12, 6); ctx.fill();
     ctx.strokeStyle = '#ffb3b3'; ctx.lineWidth = 1.5; ctx.beginPath(); rrect(ctx, -240, 120, 220, 12, 6); ctx.stroke();
-    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.font = '10px system-ui'; ctx.fillText(`part dans ${Math.max(0, Math.ceil(boss.escape - boss.age))} s`, -240, 140);
+    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.font = '10px system-ui'; ctx.fillText(`sort dans ${Math.max(0, Math.ceil(((boss.vx > 0 ? W + boss.size - boss.x : boss.x + boss.size)) / Math.abs(boss.vx)))} s · un seul passage`, -240, 140);
   }
   ctx.restore();
   // en bas à gauche : barre d'armes (équipée en or, plus fortes en grisé)
@@ -409,7 +438,7 @@ function drawHud(ctx, s, sim, hk) {
   });
   ctx.restore();
   // en bas à droite : score (décalé pour laisser la place aux boutons pause / quitter sur petit écran)
-  ctx.save(); ctx.translate(W - 150, H); ctx.scale(hk, hk);
+  ctx.save(); ctx.translate(W - 200, H); ctx.scale(hk, hk);
   hudPanel(ctx, -186, -58, 176, 48, false);
   ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '900 19px "Arial Black", system-ui'; ctx.fillText(`Gagné : ${sim.score}`, -20, -34);
   ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 13px system-ui'; ctx.fillText(`★ ${sim.captured} capture${sim.captured > 1 ? 's' : ''}`, -20, -16);
@@ -418,7 +447,8 @@ function drawHud(ctx, s, sim, hk) {
 
 export default function AquaHunt({ token, onExit, onProgress }) {
   const canvasRef = useRef(null), msgRef = useRef(null), wrapRef = useRef(null);
-  const g = useRef(null); // tout l'état de jeu rapide vit ici, pas dans React
+  const g = useRef(null);
+  // tout l'état de jeu rapide vit ici, pas dans React
   const [screen, setScreen] = useState('loading'); // loading | menu | playing | paused | sending | result | error
   const [info, setInfo] = useState(null);          // /api/aqua/state
   const [level, setLevel] = useState(1);
@@ -450,28 +480,23 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   useEffect(() => () => { try { if (document.fullscreenElement) document.exitFullscreen(); window.screen.orientation?.unlock?.(); } catch { /* facultatif */ } }, []);
   const audioRef = useRef(null);
   soundRef.current = sound;
-  const audioCtx = () => audioRef.current || (audioRef.current = new (window.AudioContext || window.webkitAudioContext)());
+  const ensureAudio = () => { if (!audioRef.current) audioRef.current = makeAudio(); return audioRef.current; };
   const toggleSound = (on) => { setSound(on); try { localStorage.setItem('aq_sound', on ? '1' : '0'); } catch { /* facultatif */ } };
   // La musique suit l'écran : elle joue pendant le chargement et la partie, se coupe au menu, au résultat et au son coupé.
   useEffect(() => {
     const want = sound && (screen === 'boot' || screen === 'playing' || screen === 'paused' || screen === 'sending');
-    try { if (want) music.start(audioCtx()); else music.stop(); } catch { /* facultatif */ }
-  }, [sound, screen]);
+    try { if (want) { const a = ensureAudio(); a?.setOn(true); a?.startMusic(); } else { audioRef.current?.stopMusic(); if (!sound) audioRef.current?.setOn(false); } } catch { /* facultatif */ }
+  }, [sound, screen]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const vis = () => { const c = audioRef.current; if (!c) return; if (document.hidden) c.suspend().catch(() => {}); else if (music.timer) c.resume().catch(() => {}); };
+    const vis = () => { if (document.hidden) audioRef.current?.suspend(); else if (soundRef.current) audioRef.current?.resume(); };
     document.addEventListener('visibilitychange', vis);
-    return () => { document.removeEventListener('visibilitychange', vis); music.stop(); };
+    return () => { document.removeEventListener('visibilitychange', vis); try { audioRef.current?.stopMusic(); audioRef.current?.ctx.close(); } catch { /* facultatif */ } };
   }, []);
 
   const say = (t) => { if (msgRef.current) msgRef.current.textContent = t; };
-  const beep = (f, d = 0.07) => {
-    if (!soundRef.current) return;
-    try {
-      const a = audioCtx();
-      const o = a.createOscillator(), v = a.createGain();
-      o.frequency.value = f; v.gain.value = 0.05; o.connect(v); v.connect(a.destination); o.start(); o.stop(a.currentTime + d);
-    } catch { /* le son est facultatif */ }
-  };
+  const sfx = (kind, arg) => { if (!soundRef.current) return; try { audioRef.current?.[kind]?.(arg); } catch { /* le son est facultatif */ } };
+  const sfx = (kind, arg) => { if (!soundRef.current) return; try { audioRef.current?.[kind]?.(arg); } catch { /* le son est facultatif */ } };
+  const ensureAudio = () => { if (!audioRef.current) audioRef.current = makeAudio(); return audioRef.current; };
 
   useEffect(() => { loadSprites(); }, []);
 
@@ -498,8 +523,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const start = async () => {
     if (busy) return;
     enterFull();
+    if (sound) { const a = ensureAudio(); a?.setOn(true); a?.startMusic(); } // le geste du joueur débloque le son
     setBusy(true); setError('');
-    try { if (sound) audioCtx().resume().catch(() => {}); } catch { /* le son est facultatif */ }
     let timer = 0;
     try {
       setPct(0); setScreen('boot');
@@ -632,9 +657,9 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     };
     const handleEvents = (sim) => {
       for (const ev of sim.events) {
-        if (ev.type === 'shot') { s.rings.push({ x: ev.x, y: ev.y, life: 0.18, blocked: ev.blocked }); beep(ev.blocked ? 140 : 380); }
-        else if (ev.type === 'hit') { burstFire(ev.x, ev.y, 1 + (ev.w || 0) * 0.35); beep(520 - (ev.w || 0) * 60); }
-        else if (ev.type === 'capture') { burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); beep(760, 0.12); }
+        if (ev.type === 'shot') { s.rings.push({ x: ev.x, y: ev.y, life: 0.18, blocked: ev.blocked }); sfx(ev.blocked ? 'dry' : 'shot', ev.w || 0); }
+        else if (ev.type === 'hit') { burstFire(ev.x, ev.y, 1 + (ev.w || 0) * 0.35); sfx('hit', ev.w || 0); }
+        else if (ev.type === 'capture') { burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); sfx('win'); }
         else if (ev.type === 'miss') say('Raté ! Anticipe la trajectoire du poisson.');
         else if (ev.type === 'blocked') say('Obstacle ! Trouve un angle de tir dégagé.');
         else if (ev.type === 'boss') say('Une baleine approche : elle résiste, vise-la plusieurs fois !');
@@ -671,7 +696,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             if (c.age < c.delay) { c.x += c.vx * dts; c.y += c.vy * dts; c.vx *= 1 - dts * 3; c.vy = c.vy * (1 - dts * 3) + 160 * dts; c.sx = c.x; c.sy = c.y; return true; }
             const t = Math.min(1, (c.age - c.delay) / c.fly), e = t * t * (3 - 2 * t);
             c.x = c.sx + (tx - c.sx) * e; c.y = c.sy + (ty - c.sy) * e - Math.sin(t * Math.PI) * 40;
-            if (t >= 1) { s.pend = Math.max(0, s.pend - c.amt); s.pulse = 1; return false; }
+            if (t >= 1) { s.pend = Math.max(0, s.pend - c.amt); s.pulse = 1; if (!s.lastChime || ts - s.lastChime > 70) { s.lastChime = ts; sfx('chime', c.spin | 0); } return false; }
             return true;
           });
           s.floats = s.floats.filter((f) => (f.age += dts) < 1.1); s.pulse = Math.max(0, (s.pulse || 0) - dts * 4); }
@@ -774,8 +799,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     };
   }, [screen, finish]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const resume = () => { if (g.current) { g.current.paused = false; g.current.last = 0; } setScreen('playing'); };
-  const pause = () => { if (g.current) g.current.paused = true; setScreen('paused'); };
+  const resume = () => { if (g.current) { g.current.paused = false; g.current.last = 0; } audioRef.current?.resume(); setScreen('playing'); };
+  const pause = () => { if (g.current) g.current.paused = true; audioRef.current?.suspend(); setScreen('paused'); };
   const retry = () => { const p = g.current?.pending; if (p) finish(p); else loadState(); };
 
   const inPlay = screen === 'playing' || screen === 'paused' || screen === 'sending';
@@ -874,6 +899,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             </div>
             <div className="aq-fab">
               <button className="round" onClick={screen === 'paused' ? resume : pause} disabled={screen === 'sending'} aria-label={screen === 'paused' ? 'Reprendre' : 'Pause'}>{screen === 'paused' ? '▶' : '⏸'}</button>
+              <button className="round" onClick={() => toggleSound(!sound)} aria-label={sound ? 'Couper le son' : 'Activer le son'}>{sound ? '🔊' : '🔇'}</button>
               <button className="round" onClick={endNow} disabled={screen === 'sending'} aria-label="Quitter la partie">✕</button>
             </div>
             <p className="aq-rotate">↻ Tourne ton téléphone en paysage pour un plus grand océan.</p>
