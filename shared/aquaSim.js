@@ -28,7 +28,7 @@ export const WEAPONS = [
 ];
 export const START_COINS = 120;
 export const AMMO_PACK = { ammo: 20, price: 40, max: 2 };
-export const baseAmmo = (level) => 40 + 10 * level;
+export const baseAmmo = (level) => 55 + 15 * level;
 
 // Générateur pseudo-aléatoire à graine (mulberry32)
 function rnd(sim) {
@@ -76,8 +76,10 @@ export function createSim({ seed, level, weapon, ammo }) {
 
 function makeFish(sim, boss) {
   const cfg = levelConfig(sim.level);
-  const hp = boss ? 18 + sim.level * 6 : Math.max(2, Math.round(range(sim, cfg.hp[0], cfg.hp[1]))); // jamais moins de 2 : un tir ne tue pas un poisson
-  const size = boss ? range(sim, 100, 130) : range(sim, 30, 54);
+  const size = boss ? range(sim, 130, 165) : range(sim, 45, 95);
+  // Plus le poisson est gros, plus il résiste ; jamais moins de 2 : un tir ne tue pas un poisson.
+  const fat = (size - 45) / 50;
+  const hp = boss ? 18 + sim.level * 6 : Math.max(2, cfg.hp[0]) + Math.round(fat * (cfg.hp[1] - cfg.hp[0] + 1));
   const fromLeft = rnd(sim) > 0.5;
   const dir = fromLeft ? 1 : -1;
   const speed = range(sim, cfg.speed[0], cfg.speed[1]) * (boss ? 0.62 : 1);

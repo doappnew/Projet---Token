@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { Logo } from './ui.jsx';
-import { W, H, TICK, MIN_SHOT_GAP, levelConfig, createSim, step } from '../../../shared/aquaSim.js';
+import { W, H, TICK, MIN_SHOT_GAP, levelConfig, createSim, step, WEAPONS } from '../../../shared/aquaSim.js';
 
 // ORQIVANA AQUA HUNT. Le dessin et les sensations sont côté navigateur ; le résultat, les pièces et l'XP
 // viennent uniquement du serveur, qui rejoue la partie à partir des tirs envoyés à la fin.
@@ -10,6 +10,7 @@ const rand = (a, b) => a + Math.random() * (b - a); // effets visuels seulement 
 
 const AQUA_SPECIES = ['clownfish','blue-tang','yellow-tang','butterflyfish','lionfish','grouper','barracuda','pufferfish','sunfish','manta-ray','sea-turtle','hammerhead','reef-shark','moray-eel','anglerfish'];
 const aquaSprites = {};
+const aquaSheets = {}; // planches image par image (4 colonnes x 2 lignes), cosmétiques ; repli : illustration fixe
 // Les 16 illustrations ne sont chargées qu'à l'ouverture d'Aqua Hunt ; en attendant, un dessin géométrique les remplace.
 function loadSprites() {
   if (typeof Image === 'undefined') return;
@@ -17,6 +18,7 @@ function loadSprites() {
     if (aquaSprites[name]) return;
     const img = new Image(); img.decoding = 'async'; img.src = `/assets/aqua/${name}.webp`; aquaSprites[name] = img;
   });
+  if (!aquaSheets.clownfish) { const sh = new Image(); sh.decoding = 'async'; sh.src = '/assets/aqua/sheets/clownfish-swim.webp'; aquaSheets.clownfish = sh; }
 }
 // ctx.roundRect n'existe pas sur les anciens Android/WebView : repli avec des arcs
 function rrect(ctx, x, y, w, h, r) {
@@ -117,9 +119,13 @@ function drawFish(ctx, f, time) {
   const sprite=aquaSprites[species];
   ctx.save(); ctx.translate(f.x,f.y+bob); ctx.rotate(roll); ctx.scale(dir*(1+swim),1-swim*.45);
   if(sprite?.complete && sprite.naturalWidth) {
-    const w=s*(f.boss?2.7:2.6), h=w/1.45; // l'image fait 1,45 de large pour 1 de haut ; sa largeur visible reste proche de la zone de tir (rayon 1,05 s)
+    const w=s*(f.boss?2.5:2.3), h=w/1.45; // l'image fait 1,45 de large pour 1 de haut ; sa largeur visible reste proche de la zone de tir (rayon 1,05 s)
     if(f.boss){ctx.shadowColor='rgba(43,177,255,.75)';ctx.shadowBlur=14;}
-    ctx.drawImage(sprite,-w/2,-h/2,w,h);
+    const sheet = species==='clownfish' && !f.boss ? aquaSheets.clownfish : null;
+    if(sheet?.complete && sheet.naturalWidth){ // 8 images en boucle, décalées par poisson
+      const fr=Math.floor(time*10+f.phase*8)%8, fw=sheet.naturalWidth/4, fh=sheet.naturalHeight/2;
+      ctx.drawImage(sheet,(fr%4)*fw,Math.floor(fr/4)*fh,fw,fh,-w/2,-h/2,w,h);
+    } else ctx.drawImage(sprite,-w/2,-h/2,w,h);
     if(!f.boss){ // reflet mobile
       ctx.globalAlpha=.22+(Math.sin(phase*2)+1)*.08; ctx.fillStyle='#c8fbff';
       ctx.beginPath(); ctx.ellipse(-w*.12,-h*.2,w*.16,h*.055,-.18,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
@@ -133,7 +139,7 @@ function drawFish(ctx, f, time) {
   if(f.boss&&showBossLabel){ctx.fillStyle='#e9faff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.shadowColor='#159cff';ctx.shadowBlur=12;ctx.fillText(f.enraged?'BALEINE EN COLÈRE':'BALEINE GÉANTE',f.x,f.y-s*1.2);ctx.shadowBlur=0;ctx.textAlign='left';}
   if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
 }
-const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 34, BARREL = 138;
+const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 34, BARREL = 185;
 function barrelTip(pointer) {
   const dx = pointer.x - LAUNCHER_X, dy = pointer.y - LAUNCHER_Y, len = Math.hypot(dx, dy) || 1;
   return { x: LAUNCHER_X + (dx / len) * BARREL, y: LAUNCHER_Y + (dy / len) * BARREL };
@@ -141,7 +147,7 @@ function barrelTip(pointer) {
 // Le tireur : un plongeur à côté du pistolet, dont les bras tiennent la crosse. Purement décoratif.
 function drawShooter(ctx, aim, time, recoil) {
   const cx = W / 2 + 92, cy = H - 6, look = Math.max(-1, Math.min(1, (aim.x - cx) / 400));
-  ctx.save();
+  ctx.save(); ctx.translate(W / 2, H); ctx.scale(1.3, 1.3); ctx.translate(-W / 2, -H);
   ctx.fillStyle = '#e7b84c'; ctx.beginPath(); rrect(ctx, cx + 20, cy - 62, 22, 70, 9); ctx.fill();            // bouteille
   ctx.fillStyle = '#0a3a66'; ctx.beginPath(); rrect(ctx, cx - 32, cy - 40, 64, 64, 20); ctx.fill();            // torse
   ctx.strokeStyle = '#28cfff'; ctx.lineWidth = 3; ctx.stroke();
@@ -156,7 +162,7 @@ function drawShooter(ctx, aim, time, recoil) {
 }
 function drawHarpoonLauncher(ctx, pointer, time, fired=false, recoil=0) {
   const bx=W/2, by=H+34, dx=pointer.x-bx, dy=pointer.y-by, angle=Math.atan2(dy,dx)+Math.PI/2;
-  ctx.save();ctx.translate(bx,by);ctx.rotate(angle);ctx.translate(0,Math.max(0,recoil)*9); // recul vers l'arrière du canon
+  ctx.save();ctx.translate(bx,by);ctx.rotate(angle);ctx.scale(1.3,1.3);ctx.translate(0,Math.max(0,recoil)*9); // recul vers l'arrière du canon
   // blue-and-gold diver's harpoon launcher, anchored below the playfield
   const body=ctx.createLinearGradient(-22,0,22,0);body.addColorStop(0,'#06345f');body.addColorStop(.45,'#28cfff');body.addColorStop(1,'#06305b');
   ctx.shadowColor='#20cfff';ctx.shadowBlur=18;ctx.fillStyle='#08284b';ctx.beginPath();rrect(ctx,-27,-106,54,124,18);ctx.fill();ctx.shadowBlur=0;
@@ -355,6 +361,11 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       showBossLabel = hk <= 1.2;
       const cfg = levelConfig(sim.level);
       const left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
+      ctx.save(); ctx.translate(0, H); ctx.scale(hk, hk);
+      ctx.fillStyle = 'rgba(2,10,31,.75)'; ctx.fillRect(10, -50, 190, 40);
+      ctx.fillStyle = '#f6bd45'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(WEAPONS[sim.weapon].name, 20, -34); ctx.fillStyle = '#a9dff3'; ctx.font = '12px system-ui'; ctx.fillText(`Puissance ${WEAPONS[sim.weapon].power}`, 20, -17);
+      ctx.restore();
       ctx.save(); ctx.scale(hk, hk);
       ctx.fillStyle = 'rgba(2,10,31,.7)'; ctx.fillRect(10, 10, 250, 58);
       ctx.fillStyle = '#fff'; ctx.font = 'bold 17px system-ui'; ctx.textAlign = 'left';
