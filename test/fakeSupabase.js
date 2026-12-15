@@ -101,7 +101,7 @@ export function createFake(seed = {}) {
       Object.assign(s, { status: 'finished', finished_at: new Date().toISOString(), captures: a.p_captures, score: a.p_score,
         boss_defeated: a.p_boss, won: a.p_won, ticks: a.p_ticks, shots: a.p_shots, coins_earned: a.p_coins });
       w.coins += Math.max(a.p_coins, 0);
-      w.max_level = Math.max(w.max_level, a.p_won ? Math.min(a.p_level + 1, 5) : 1);
+      w.max_level = Math.max(w.max_level, a.p_won ? a.p_level + 1 : 1);
       return [{ settled: true, coins: w.coins, max_level: w.max_level }];
     },
     category_counts: () => {

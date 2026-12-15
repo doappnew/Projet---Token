@@ -2,7 +2,7 @@
 // à partir des tirs du joueur et calcule lui-même captures, score, pièces virtuelles et XP.
 import crypto from 'node:crypto';
 import {
-  LEVELS, WEAPONS, AMMO_PACK, baseAmmo, MAX_TICKS, TICK, W, H, replay,
+  WEAPONS, AMMO_PACK, baseAmmo, MAX_TICKS, TICK, W, H, MAX_LEVEL, levelConfig, replay,
 } from '../../shared/aquaSim.js';
 import { DAILY_XP_CAP, progress } from './rules.js';
 
@@ -41,7 +41,10 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     res.json({
       ...w,
       weapons: WEAPONS.map((x, i) => ({ id: i, name: x.name, power: x.power, price: x.price })),
-      levels: LEVELS.map((l, i) => ({ level: i + 1, name: l.name, target: l.target, boss: l.boss, ammo: baseAmmo(i + 1) })),
+      levels: Array.from({ length: Math.max(5, w.maxLevel) }, (_, i) => {
+        const c = levelConfig(i + 1);
+        return { level: i + 1, name: c.name, target: c.target, boss: c.boss, ammo: baseAmmo(i + 1) };
+      }),
       ammoPack: AMMO_PACK,
     });
   });
@@ -61,7 +64,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
   app.post('/api/aqua/sessions', requireAuth, async (req, res) => {
     const level = Number(req.body?.level);
     const packs = Number(req.body?.packs ?? 0);
-    if (!Number.isInteger(level) || level < 1 || level > LEVELS.length || !Number.isInteger(packs) || packs < 0 || packs > AMMO_PACK.max) {
+    if (!Number.isInteger(level) || level < 1 || level > MAX_LEVEL || !Number.isInteger(packs) || packs < 0 || packs > AMMO_PACK.max) {
       return res.status(400).json({ error: 'bad_request' });
     }
     if (tooManyStarts(req.playerId)) return res.status(429).json({ error: 'too_many_requests' });

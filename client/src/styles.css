@@ -363,3 +363,8 @@ img { max-width: 100%; }
 
 .aq-rotate { display: none; text-align: center; color: var(--gold2); font-weight: 700; font-size: 13px; }
 @media (max-width: 600px) and (orientation: portrait) { .aq-rotate { display: block; } }
+
+.aq-stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background: #130d3d; }
+.aq-stepper div { text-align: center; display: grid; gap: 2px; }
+.aq-stepper b { font-size: 20px; color: var(--gold2); }
+.aq-stepper small { color: var(--muted); font-size: 12px; }

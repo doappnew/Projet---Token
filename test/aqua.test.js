@@ -150,7 +150,7 @@ test('un résultat inventé ne rapporte rien : tirs dans le vide = zéro capture
 test('niveaux verrouillés, atelier et paquets de munitions : prix décidés par le serveur', async () => {
   const t = await setup();
   assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 2 })).body.error, 'level_locked');
-  assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 9 })).status, 400);
+  assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 100 })).status, 400);
   // 120 pièces : un paquet de munitions (40) passe, le lanceur récif (180) non
   assert.equal((await t.call(t.alice, 'POST', '/api/aqua/shop/weapon', { weapon: 1 })).body.error, 'not_enough_coins');
   const p = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, packs: 2 });
@@ -175,4 +175,27 @@ test('déterminisme : la même graine et les mêmes tirs donnent le même résul
   assert.equal(a.sim.score, b.sim.score);
   assert.equal(a.endTick, b.endTick);
   assert.deepEqual(a.shots, b.shots);
+});
+
+test('niveaux sans fin : la difficulté monte après le niveau 5 et la baleine doit être vaincue', async () => {
+  const { levelConfig, createSim: mk, step: st, BOSS_TICK, BOSS_STAY } = await import('../shared/aquaSim.js');
+  const c5 = levelConfig(5), c9 = levelConfig(9);
+  assert.equal(c9.target, c5.target + 16);
+  assert.ok(c9.speed[1] > c5.speed[1] && c9.hp[1] > c5.hp[1] && c9.boss === true);
+  assert.equal(levelConfig(60).obstacle, 14); // plafonné
+  // la baleine arrive à 22 s et repart après BOSS_STAY s si elle n'est pas vaincue
+  const sim = mk({ seed: 5, level: 4, weapon: 0, ammo: 999 });
+  sim.emit = false;
+  while (sim.status === 'playing') st(sim);
+  assert.equal(sim.status, 'lost');
+  assert.equal(sim.reason, 'baleine');
+  assert.ok(sim.tick >= BOSS_TICK + BOSS_STAY * 60 - 2 && sim.tick <= BOSS_TICK + BOSS_STAY * 60 + 2);
+  // un niveau 6 se joue sur le serveur dès qu'il est débloqué
+  const t = await setup();
+  t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 120, weapon: 0, max_level: 6 });
+  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 6 });
+  assert.equal(s.status, 201);
+  const st2 = await t.call(t.alice, 'GET', '/api/aqua/state');
+  assert.equal(st2.body.levels.length, 6);
+  t.close();
 });

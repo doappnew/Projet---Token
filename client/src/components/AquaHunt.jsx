@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { Logo } from './ui.jsx';
-import { W, H, TICK, MIN_SHOT_GAP, LEVELS, createSim, step } from '../../../shared/aquaSim.js';
+import { W, H, TICK, MIN_SHOT_GAP, levelConfig, createSim, step } from '../../../shared/aquaSim.js';
 
 // ORQIVANA AQUA HUNT. Le dessin et les sensations sont côté navigateur ; le résultat, les pièces et l'XP
 // viennent uniquement du serveur, qui rejoue la partie à partir des tirs envoyés à la fin.
@@ -196,11 +196,20 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const p = s.pointer;
       ctx.save(); ctx.strokeStyle = '#fff1a6'; ctx.shadowColor = '#52dcff'; ctx.shadowBlur = 15; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2); ctx.moveTo(p.x - 28, p.y); ctx.lineTo(p.x - 8, p.y); ctx.moveTo(p.x + 8, p.y); ctx.lineTo(p.x + 28, p.y); ctx.moveTo(p.x, p.y - 28); ctx.lineTo(p.x, p.y - 8); ctx.moveTo(p.x, p.y + 8); ctx.lineTo(p.x, p.y + 28); ctx.stroke(); ctx.restore();
-      const cfg = LEVELS[sim.level - 1];
+      const cfg = levelConfig(sim.level);
       ctx.fillStyle = 'rgba(2,10,31,.68)'; ctx.fillRect(14, 12, 280, 44);
       ctx.fillStyle = '#fff'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`OBJECTIF : ${sim.captured}/${cfg.target}${cfg.boss ? ' + BALEINE' : ''}`, 26, 41);
       ctx.fillStyle = sim.ammo <= 5 ? '#ff9a9a' : '#8fffd1'; ctx.textAlign = 'right'; ctx.fillText(`MUNITIONS : ${sim.ammo}`, W - 20, 41); ctx.textAlign = 'left';
+      const boss = sim.fish.find((f) => f.boss);
+      if (boss) {
+        ctx.fillStyle = 'rgba(2,10,31,.78)'; ctx.fillRect(350, 12, 300, 44);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(`BOSS · BALEINE · part dans ${Math.max(0, Math.ceil(boss.escape - boss.age))} s`, 500, 29);
+        ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(375, 36, 250, 8);
+        ctx.fillStyle = boss.enraged ? '#ff7a7a' : '#ffb84a'; ctx.fillRect(375, 36, 250 * Math.max(0, boss.hp / boss.maxHp), 8);
+        ctx.textAlign = 'left';
+      }
       const left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
       ctx.fillStyle = 'rgba(2,10,31,.5)'; ctx.fillRect(0, H - 30, W, 30);
       ctx.fillStyle = '#a9dff3'; ctx.font = '14px system-ui'; ctx.fillText(`Temps restant : ${left} s  •  Vise avec ton doigt ou ta souris, touche pour tirer`, 18, H - 10);
@@ -220,7 +229,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const pause = () => { if (g.current) g.current.paused = true; setScreen('paused'); };
   const retry = () => { const p = g.current?.pending; if (p) finish(p); else loadState(); };
 
-  const cur = info && LEVELS[level - 1];
+  const cur = info && levelConfig(level);
   const levelInfo = info?.levels?.[level - 1];
   const weapon = info?.weapons?.[info.weapon];
   const cost = packs * (info?.ammoPack?.price || 0);
@@ -257,20 +266,19 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <div>
                 <p className="eyebrow">AQUA HUNT · EXPÉDITION SOUS-MARINE</p>
                 <h1>Niveau {level} : {cur.name}</h1>
-                <p>Capture <b>{cur.target}</b> poissons{cur.boss ? ' et la baleine du fond' : ''}. Les coraux et les rochers bloquent tes tirs, les gros poissons demandent plusieurs impacts.</p>
+                <p>Capture <b>{cur.target}</b> poissons{cur.boss ? ' et vaincs la baleine avant qu’elle ne quitte la zone' : ''}. Les coraux et les rochers bloquent tes tirs, les gros poissons demandent plusieurs impacts.</p>
               </div>
             </div>
 
             <div className="aq-grid">
               <section className="panel">
                 <h3>Choisis ton niveau</h3>
-                <div className="aq-levels">
-                  {info.levels.map((l) => (
-                    <button key={l.level} disabled={l.level > info.maxLevel} className={l.level === level ? 'on' : ''} onClick={() => setLevel(l.level)}>
-                      {l.level > info.maxLevel ? '🔒' : l.level}<small>{l.name}</small>
-                    </button>
-                  ))}
+                <div className="aq-stepper">
+                  <button className="round" onClick={() => setLevel((l) => Math.max(1, l - 1))} disabled={level <= 1} aria-label="Niveau précédent">‹</button>
+                  <div><b>Niveau {level}</b><small>{cur.name}</small></div>
+                  <button className="round" onClick={() => setLevel((l) => Math.min(info.maxLevel, l + 1))} disabled={level >= info.maxLevel} aria-label="Niveau suivant">›</button>
                 </div>
+                <p className="muted">{info.maxLevel} niveau{info.maxLevel > 1 ? 'x' : ''} débloqué{info.maxLevel > 1 ? 's' : ''} · gagne pour ouvrir le suivant, il n’y a pas de dernier océan.</p>
                 <p className="muted">Munitions : {levelInfo.ammo}{packs ? ` + ${packs * info.ammoPack.ammo}` : ''}</p>
                 <label className="aq-packs">Paquets de munitions (+{info.ammoPack.ammo} pour {info.ammoPack.price} 🪙)
                   <select value={packs} onChange={(e) => setPacks(Number(e.target.value))}>
@@ -318,7 +326,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           <div className="panel aq-box aq-result" role="status">
             <div className="aq-big" aria-hidden="true">{result.won ? '🏆' : '🌊'}</div>
             <p className="eyebrow">RÉSULTAT DE L’EXPÉDITION</p>
-            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'munitions' ? 'Plus de munitions' : result.reason === 'temps' ? 'Temps écoulé' : 'Expédition terminée'}</h2>
+            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'munitions' ? 'Plus de munitions' : result.reason === 'baleine' ? 'La baleine s’est échappée' : result.reason === 'temps' ? 'Temps écoulé' : 'Expédition terminée'}</h2>
             <div className="aq-stats">
               <div><b>{result.captures}</b><small>Captures</small></div>
               <div><b>{result.score}</b><small>Score</small></div>

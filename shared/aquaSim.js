@@ -42,7 +42,22 @@ const range = (sim, a, b) => a + rnd(sim) * (b - a);
 // Onde triangulaire de période 1, valeurs de -1 à 1 (remplace sin)
 const tri = (u) => { const f = u - Math.floor(u); return f < 0.5 ? 4 * f - 1 : 3 - 4 * f; };
 
-export const levelConfig = (level) => LEVELS[Math.min(Math.max(level, 1), LEVELS.length) - 1];
+export const MAX_LEVEL = 99;
+export const BOSS_STAY = 35; // secondes avant que la baleine ne quitte la zone
+// Au-delà du niveau 5, la difficulté continue de monter progressivement (formule de la V2 du prototype)
+export function levelConfig(level) {
+  const n = Math.max(1, level);
+  const base = LEVELS[Math.min(n, LEVELS.length) - 1];
+  const extra = Math.max(0, n - LEVELS.length);
+  return {
+    name: extra ? `${base.name} · profondeur ${extra}` : base.name,
+    target: base.target + extra * 4,
+    hp: [base.hp[0] + extra, base.hp[1] + extra * 2],
+    speed: [base.speed[0] + extra * 8, base.speed[1] + extra * 10],
+    obstacle: Math.min(14, base.obstacle + Math.floor(extra / 2)),
+    boss: base.boss,
+  };
+}
 
 export function createSim({ seed, level, weapon, ammo }) {
   const sim = {
@@ -72,7 +87,7 @@ function makeFish(sim, boss) {
     vx: dir * speed, vy: range(sim, -20, 20), size, hp, maxHp: hp,
     value: boss ? 180 + sim.level * 35 : Math.round(size * 1.5 + sim.level * 3),
     boss, hue: boss ? 195 : Math.floor(range(sim, 0, 360)), phase: rnd(sim),
-    zigzag: rnd(sim) > 0.55, escape: boss ? Infinity : range(sim, 8, 15), age: 0, enraged: false,
+    zigzag: rnd(sim) > 0.55, escape: boss ? BOSS_STAY : range(sim, 8, 15), age: 0, enraged: false,
   };
 }
 
@@ -134,6 +149,8 @@ export function step(sim, shotsNow = []) {
     if (f.zigzag && rnd(sim) < 0.012) f.vy = range(sim, -55, 55);
     if (f.boss && (f.x < 60 || f.x > W - 60)) { f.vx = -f.vx; f.x = f.x < 60 ? 60 : W - 60; }
   }
+  // La baleine reste BOSS_STAY secondes : si elle n'est pas vaincue, elle quitte la zone et l'expédition échoue.
+  if (sim.fish.some((f) => f.boss && f.age >= f.escape)) { sim.status = 'lost'; sim.reason = 'baleine'; return; }
   sim.fish = sim.fish.filter((f) => f.boss || (f.x > -150 && f.x < W + 150 && f.age < f.escape));
   checkEnd(sim);
 }
