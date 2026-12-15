@@ -64,11 +64,11 @@ test('état initial : 120 pièces, arme de départ, seul le niveau 1 est ouvert'
 
 test('partie complète : le serveur rejoue les tirs et calcule pièces, XP et niveau suivant', async () => {
   const t = await setup();
-  t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 3000, weapon: 0, max_level: 1 }); // un robot assez riche pour ne pas tomber à sec
+  t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 3000, weapon: 3, max_level: 1 }); // un robot assez riche pour ne pas tomber à sec
   const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   assert.equal(s.status, 201);
   assert.equal(s.body.budget, 3000); // le joueur joue avec toutes ses pièces
-  const bot = playBot({ seed: s.body.seed, level: 1, weapon: 0, budget: s.body.budget });
+  const bot = playBot({ seed: s.body.seed, level: 1, weapon: 3, budget: s.body.budget });
   assert.equal(bot.sim.status, 'won');
   backdate(t, s.body.sessionId, bot.endTick / 60 + 2);
   // Le client envoie aussi des champs truqués : ils doivent être ignorés
@@ -90,9 +90,9 @@ test('partie complète : le serveur rejoue les tirs et calcule pièces, XP et ni
 
 test('renvoi réseau : terminer deux fois ne crédite qu’une fois', async () => {
   const t = await setup();
-  t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 3000, weapon: 0, max_level: 1 }); // un robot assez riche pour ne pas tomber à sec
+  t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 3000, weapon: 3, max_level: 1 }); // un robot assez riche pour ne pas tomber à sec
   const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
-  const bot = playBot({ seed: s.body.seed, level: 1, weapon: 0, budget: s.body.budget });
+  const bot = playBot({ seed: s.body.seed, level: 1, weapon: 3, budget: s.body.budget });
   backdate(t, s.body.sessionId, bot.endTick / 60 + 2);
   const body = { shots: bot.shots, endTick: bot.endTick };
   const a = await t.call(t.alice, 'POST', `/api/aqua/sessions/${s.body.sessionId}/finish`, body);
@@ -100,7 +100,7 @@ test('renvoi réseau : terminer deux fois ne crédite qu’une fois', async () =
   const b = await t.call(t.alice, 'POST', `/api/aqua/sessions/${s.body.sessionId}/finish`, body);
   assert.equal(b.status, 200);
   assert.equal(b.body.repeated, true);
-  assert.equal(b.body.coinsEarned, Math.max(a.body.coinsEarned, 0)); // le détail négatif n'est pas stocké
+  assert.equal(b.body.coinsEarned, a.body.coinsEarned);
   assert.equal(t.fake.db.aqua_wallets[0].coins, coins);
   assert.equal(t.alice.xp, xp);
   t.close();
