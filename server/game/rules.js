@@ -56,6 +56,17 @@ export function scoreForAnswer(correct, elapsedMs, seconds = 15) {
   return 100 + Math.round((left / (seconds * 1000)) * 50);
 }
 
+// Signaux anti-triche. Le client ne peut qu'aggraver son cas : le temps passé hors de l'onglet
+// qu'il annonce ne sert qu'à retirer des récompenses, jamais à en donner.
+export const MIN_HUMAN_MS = 800;   // lire une question et répondre en moins de 0,8 s est impossible
+export const MAX_AWAY_MS = 1500;   // onglet quitté plus de 1,5 s pendant la question
+export function cheatFlag(correct, elapsedMs, awayMs = 0) {
+  if (!correct) return null;
+  if (elapsedMs < MIN_HUMAN_MS) return 'trop_rapide';
+  if (awayMs > MAX_AWAY_MS) return 'onglet_quitte';
+  return null;
+}
+
 export const xpForAnswer = (correct, level) => (correct ? XP_PER_CORRECT[level] || 0 : 0);
 
 // Mélange (Fisher-Yates) : renvoie l'ordre d'affichage des 4 options

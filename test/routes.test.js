@@ -29,6 +29,12 @@ function setup() {
     const server = app.listen(0, () => {
       const base = `http://127.0.0.1:${server.address().port}`;
       const call = async (player, method, path, body) => {
+        // Un humain met plus de 0,8 s à répondre : on vieillit la question de 3 s, sauf si le test veut tester la triche (fast: true).
+        const m = path.match(/^\/api\/game\/([0-9a-f-]{36})\/answer$/i);
+        if (m && body && !body.fast) {
+          const row = fake.db.game_answers.find((a) => a.game_id === m[1] && a.position === body.position && !a.answered_at);
+          if (row && new Date(row.served_at).getTime() > Date.now() - 3000) row.served_at = new Date(Date.now() - 3000).toISOString();
+        }
         const r = await fetch(base + path, { method, headers: { 'content-type': 'application/json', 'x-player': player.id }, body: body ? JSON.stringify(body) : undefined });
         return { status: r.status, body: await r.json() };
       };
@@ -178,5 +184,35 @@ test('classements, récompenses, missions et stats reflètent l’historique ré
   assert.equal(lb.body.players[0].username, 'alice');
   assert.equal(lb.body.players[0].me, false);
   assert.ok(!JSON.stringify(lb.body).includes(t.alice.id)); // aucun identifiant interne exposé
+  t.close();
+});
+
+test('anti-triche : réponse trop rapide ou onglet quitté = bonne réponse sans XP ni score', async () => {
+  const t = await setup();
+  const s = await t.call(t.alice, 'POST', '/api/game/start', { category: 'afrique', mode: 'solo' });
+  const gameId = s.body.gameId;
+  // 1) réponse juste en quelques millisecondes : impossible pour un humain
+  const r1 = await t.call(t.alice, 'POST', `/api/game/${gameId}/answer`, { position: 1, choice: displayedCorrect(t.fake, gameId, 1), fast: true });
+  assert.equal(r1.body.correct, true);
+  assert.equal(r1.body.flag, 'trop_rapide');
+  assert.equal(r1.body.gainedXp, 0);
+  assert.equal(r1.body.gainedScore, 0);
+  // 2) réponse juste après avoir quitté l'onglet 5 s
+  const r2 = await t.call(t.alice, 'POST', `/api/game/${gameId}/answer`, { position: 2, choice: displayedCorrect(t.fake, gameId, 2), awayMs: 5000 });
+  assert.equal(r2.body.flag, 'onglet_quitte');
+  assert.equal(r2.body.gainedXp, 0);
+  // 3) réponse normale : récompensée
+  const r3 = await t.call(t.alice, 'POST', `/api/game/${gameId}/answer`, { position: 3, choice: displayedCorrect(t.fake, gameId, 3), awayMs: 0 });
+  assert.equal(r3.body.flag, null);
+  assert.ok(r3.body.gainedXp > 0 && r3.body.gainedScore >= 100);
+  // fin de partie : seules les réponses non suspectes comptent pour le score et l'XP
+  let last = r3;
+  for (let pos = 4; pos <= 10; pos++) last = await t.call(t.alice, 'POST', `/api/game/${gameId}/answer`, { position: pos, choice: displayedCorrect(t.fake, gameId, pos) });
+  assert.equal(last.body.result.correct, 10);
+  const rows = t.fake.db.game_answers.filter((a) => a.game_id === gameId && !a.flag);
+  const expectedXp = rows.reduce((n, a) => n + { debutant: 10, intermediaire: 15, avance: 20, expert: 30 }[t.fake.db.questions.find((q) => q.id === a.question_id).level], 0);
+  assert.equal(last.body.result.xpEarned, expectedXp);
+  assert.equal(rows.length, 8);
+  // un client qui annonce awayMs négatif ou absurde ne peut rien gagner
   t.close();
 });

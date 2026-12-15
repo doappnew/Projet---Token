@@ -61,6 +61,16 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
   const [busy, setBusy] = useState(false);
   const [left, setLeft] = useState(0);
   const nextRef = useRef(null);
+  // Temps passé hors de l'onglet pendant la question en cours (signal anti-triche, remis à zéro à chaque question)
+  const away = useRef({ ms: 0, since: null });
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden) away.current.since = Date.now();
+      else if (away.current.since) { away.current.ms += Date.now() - away.current.since; away.current.since = null; }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
   const [run, setRun] = useState(0);
 
   useEffect(() => {
@@ -79,8 +89,11 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
   async function answer(choice) {
     if (!game || !q || fb || busy) return;
     setBusy(true); setPicked(choice);
+    const a = away.current;
+    const awayMs = a.ms + (a.since ? Date.now() - a.since : 0);
     try {
-      const d = await api(`/api/game/${game.gameId}/answer`, { method: 'POST', token, body: { position: q.position, choice } });
+      const d = await api(`/api/game/${game.gameId}/answer`, { method: 'POST', token, body: { position: q.position, choice, awayMs } });
+      a.ms = 0; if (a.since) a.since = Date.now();
       setFb(d); setLives(d.lives);
       nextRef.current = d.finished ? null : d.next;
       if (d.finished) setResult(d.result);
@@ -153,7 +166,7 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
           </div>
           {fb && (
             <div className={`explanation ${fb.correct ? 'good' : 'bad'}`} role="status">
-              <b>{fb.correct ? `✓ Bonne réponse ! +${fb.gainedXp} XP` : fb.timedOut ? 'Temps écoulé' : 'Pas tout à fait !'}</b>
+              <b>{fb.correct ? (fb.flag ? '✓ Bonne réponse, mais aucune récompense : réponse trop rapide ou onglet quitté pendant la question.' : `✓ Bonne réponse ! +${fb.gainedXp} XP`) : fb.timedOut ? 'Temps écoulé' : 'Pas tout à fait !'}</b>
               <p>{fb.explanation}</p>
               {fb.source && <a href={fb.source} target="_blank" rel="noopener noreferrer">Source</a>}
               <button className="gold-btn" onClick={next}>{fb.finished ? 'Voir mon résultat' : 'Question suivante'} ➜</button>

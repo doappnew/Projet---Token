@@ -1,6 +1,6 @@
 import {
   CATEGORIES, MODES, PLAY_MODES, DAILY_XP_CAP,
-  judgeAnswer, scoreForAnswer, xpForAnswer, shuffledOrder, progress,
+  judgeAnswer, cheatFlag, scoreForAnswer, xpForAnswer, shuffledOrder, progress,
 } from './rules.js';
 
 const isUuid = (s) => typeof s === 'string' && /^[0-9a-f-]{36}$/i.test(s);
@@ -117,6 +117,7 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     const gameId = req.params.id;
     const position = Number(req.body?.position);
     const choice = Number(req.body?.choice); // index affiché (0-3), -1 si temps écoulé
+    const awayMs = Math.max(0, Math.min(Number(req.body?.awayMs) || 0, 600000)); // signal annoncé par le client, utilisé seulement contre lui
     if (!isUuid(gameId) || !Number.isInteger(position) || !Number.isInteger(choice) || choice < -1 || choice > 3) {
       return res.status(400).json({ error: 'bad_request' });
     }
@@ -142,16 +143,17 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     const seconds = allowedSeconds(game, cfg, servedMs);
     const chosenOriginal = choice >= 0 ? row.option_order[choice] : -1;
     const { correct, timedOut } = judgeAnswer({ chosenIndex: chosenOriginal, correctIndex: q.correct_index, elapsedMs, seconds });
+    const flag = cheatFlag(correct, elapsedMs, awayMs);
 
     // Verrou : la ligne n'est mise à jour que si elle n'a pas déjà été répondue.
     const { data: locked, error: lockErr } = await supabase
       .from('game_answers')
-      .update({ chosen_index: choice >= 0 ? choice : null, is_correct: correct, time_ms: elapsedMs, answered_at: now.toISOString() })
+      .update({ chosen_index: choice >= 0 ? choice : null, is_correct: correct, time_ms: elapsedMs, away_ms: Math.round(awayMs), flag, answered_at: now.toISOString() })
       .eq('id', row.id).is('answered_at', null).select('id');
     if (lockErr || !locked?.length) return res.status(409).json({ error: 'already_answered' });
 
     const { data: answers } = await supabase
-      .from('game_answers').select('is_correct, time_ms, question_id').eq('game_id', gameId).not('answered_at', 'is', null);
+      .from('game_answers').select('is_correct, time_ms, question_id, flag').eq('game_id', gameId).not('answered_at', 'is', null);
     const wrong = (answers || []).filter((a) => !a.is_correct).length;
     const livesLeft = cfg.lives ? Math.max(0, cfg.lives - wrong) : null;
     const clockOver = cfg.totalSeconds
@@ -166,8 +168,9 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       correctIndex: row.option_order.indexOf(q.correct_index), // index affiché de la bonne réponse
       explanation: q.explanation,
       source: q.source_url,
-      gainedScore: scoreForAnswer(correct, elapsedMs, cfg.seconds),
-      gainedXp: xpForAnswer(correct, q.level) * (cfg.xpMultiplier || 1),
+      gainedScore: flag ? 0 : scoreForAnswer(correct, elapsedMs, cfg.seconds),
+      gainedXp: flag ? 0 : xpForAnswer(correct, q.level) * (cfg.xpMultiplier || 1),
+      flag,
       lives: livesLeft,
     };
 
@@ -184,6 +187,7 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     for (const a of answers || []) {
       if (a.is_correct) {
         right += 1;
+        if (a.flag) continue; // réponse suspecte : comptée juste, mais sans score ni XP
         score += scoreForAnswer(true, a.time_ms, cfg.seconds);
         xp += xpForAnswer(true, levelOf[a.question_id]) * (cfg.xpMultiplier || 1);
       }
