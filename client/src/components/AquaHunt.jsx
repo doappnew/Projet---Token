@@ -10,6 +10,7 @@ const rand = (a, b) => a + Math.random() * (b - a); // effets visuels seulement 
 
 const AQUA_SPECIES = ['clownfish','blue-tang','yellow-tang','butterflyfish','lionfish','grouper','barracuda','pufferfish','sunfish','manta-ray','sea-turtle','hammerhead','reef-shark','moray-eel','anglerfish'];
 const aquaSprites = {};
+const aquaArt = {}; // décors peints optionnels : /assets/aqua/art/{background,foreground,cannon}.webp (repli : dessin vectoriel)
 const aquaSheets = {}; // planches image par image (4 colonnes x 2 lignes), cosmétiques ; repli : illustration fixe
 // Les 16 illustrations ne sont chargées qu'à l'ouverture d'Aqua Hunt ; en attendant, un dessin géométrique les remplace.
 function loadSprites() {
@@ -18,6 +19,7 @@ function loadSprites() {
     if (aquaSprites[name]) return;
     const img = new Image(); img.decoding = 'async'; img.src = `/assets/aqua/${name}.webp`; aquaSprites[name] = img;
   });
+  ['background', 'foreground', 'cannon'].forEach((n) => { if (aquaArt[n]) return; const im = new Image(); im.decoding = 'async'; im.onerror = () => { aquaArt[n] = null; }; im.src = `/assets/aqua/art/${n}.webp`; aquaArt[n] = im; });
   if (!aquaSheets.clownfish) { const sh = new Image(); sh.decoding = 'async'; sh.src = '/assets/aqua/sheets/clownfish-swim.webp'; aquaSheets.clownfish = sh; }
 }
 // ctx.roundRect n'existe pas sur les anciens Android/WebView : repli avec des arcs
@@ -136,16 +138,19 @@ function drawSeaweed(ctx, time, deep) {
   }
 }
 const BUBBLE_FILL = [0, 1, 2, 3].map((k) => `rgba(197,246,255,${0.18 + k * 0.08})`);
+const artReady = (n) => !!(aquaArt[n] && aquaArt[n].complete && aquaArt[n].naturalWidth);
 function drawBackground(ctx, time, level = 1) {
   const deep = level >= 4;
-  ctx.drawImage(staticBackground(level), 0, 0);
+  if (artReady('background')) ctx.drawImage(aquaArt.background, 0, 0, W, H); else ctx.drawImage(staticBackground(level), 0, 0);
+  if (artReady('background') && deep) { ctx.fillStyle = 'rgba(2,12,40,.42)'; ctx.fillRect(0, 0, W, H); } // niveaux profonds : même décor, plus sombre
   // faisceaux de lumière
   for (let i = 0; i < 11; i++) {
     const x = 40 + i * 95 + Math.sin(time * 0.18 + i) * 20;
     ctx.fillStyle = `rgba(116,225,255,${deep ? 0.025 : 0.055})`;
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 18, 0); ctx.lineTo(x + 155, H); ctx.lineTo(x + 88, H); ctx.closePath(); ctx.fill();
   }
-  drawSeaweed(ctx, time, deep);
+  if (!artReady('background')) drawSeaweed(ctx, time, deep);
+  if (artReady('foreground')) ctx.drawImage(aquaArt.foreground, 0, 0, W, H);
   for (let i = 0; i < 45; i++) {
     const x = (i * 83 + Math.sin(time * 0.32 + i) * 19) % W, y = H - ((time * 20 + i * 59) % (H + 20));
     ctx.fillStyle = BUBBLE_FILL[i % 4]; ctx.beginPath(); ctx.arc(x, y, 1.3 + (i % 4) * 0.65, 0, Math.PI * 2); ctx.fill();
@@ -201,10 +206,11 @@ function drawFish(ctx, f, time) {
   if(f.boss&&showBossLabel){ctx.fillStyle='#e9faff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.shadowColor='#159cff';ctx.shadowBlur=12;ctx.fillText(f.enraged?'BALEINE EN COLÈRE':'BALEINE GÉANTE',f.x,f.y-s*1.2);ctx.shadowBlur=0;ctx.textAlign='left';}
   if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
 }
-const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 34, BARREL = 185;
+const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 34;
+const barrelLen = () => (artReady('cannon') ? 250 * (aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth) - 20 : 185);
 function barrelTip(pointer) {
   const dx = pointer.x - LAUNCHER_X, dy = pointer.y - LAUNCHER_Y, len = Math.hypot(dx, dy) || 1;
-  return { x: LAUNCHER_X + (dx / len) * BARREL, y: LAUNCHER_Y + (dy / len) * BARREL };
+  return { x: LAUNCHER_X + (dx / len) * barrelLen(), y: LAUNCHER_Y + (dy / len) * barrelLen() };
 }
 // Le tireur : un plongeur à côté du pistolet, dont les bras tiennent la crosse. Purement décoratif.
 function drawShooter(ctx, aim, time, recoil) {
@@ -225,6 +231,7 @@ function drawShooter(ctx, aim, time, recoil) {
 function drawHarpoonLauncher(ctx, pointer, time, fired=false, recoil=0) {
   const bx=W/2, by=H+34, dx=pointer.x-bx, dy=pointer.y-by, angle=Math.atan2(dy,dx)+Math.PI/2;
   ctx.save();ctx.translate(bx,by);ctx.rotate(angle);ctx.scale(1.3,1.3);ctx.translate(0,Math.max(0,recoil)*9); // recul vers l'arrière du canon
+  if (artReady('cannon')) { ctx.scale(1 / 1.3, 1 / 1.3); const cw = 250, ch = cw * aquaArt.cannon.naturalHeight / aquaArt.cannon.naturalWidth; ctx.drawImage(aquaArt.cannon, -cw / 2, -ch + 20, cw, ch); ctx.restore(); return; }
   // blue-and-gold diver's harpoon launcher, anchored below the playfield
   const body=ctx.createLinearGradient(-22,0,22,0);body.addColorStop(0,'#06345f');body.addColorStop(.45,'#28cfff');body.addColorStop(1,'#06305b');
   ctx.shadowColor='#20cfff';ctx.shadowBlur=18;ctx.fillStyle='#08284b';ctx.beginPath();rrect(ctx,-27,-106,54,124,18);ctx.fill();ctx.shadowBlur=0;

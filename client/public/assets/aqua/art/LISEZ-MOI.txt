@@ -1,0 +1,8 @@
+Dépose ici 3 images WebP (ou convertis-les) : le jeu les utilise automatiquement.
+Sans elles, il garde le décor dessiné par le code.
+
+1) background.webp  - 2000x1240 (ratio 1000:620), SANS aucun poisson, SANS texte, SANS interface.
+   Récif corallien lumineux : eau bleue claire, rayons de lumière, épave de bateau au centre en arrière-plan,
+   coraux colorés sur les bords et en bas, ruines englouties à droite. Le centre doit rester dégagé.
+2) foreground.webp  - 2000x1240, fond TRANSPARENT : seulement des coraux colorés en bas (les 25 % du bas) et sur les bords.
+3) cannon.webp      - 500x700 environ, fond TRANSPARENT : canon harpon bleu et or vu de dos, qui pointe vers le HAUT.
