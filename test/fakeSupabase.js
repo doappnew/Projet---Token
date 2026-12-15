@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 
 export function createFake(seed = {}) {
   const db = {
-    players: [], questions: [], games: [], game_answers: [], points_ledger: [], daily_challenges: [],
+    players: [], questions: [], games: [], game_answers: [], points_ledger: [], daily_challenges: [], aqua_wallets: [], aqua_sessions: [],
     ...seed,
   };
   let autoId = 1;
@@ -31,6 +31,9 @@ export function createFake(seed = {}) {
               return { data: null, error: { code: '23505', message: 'duplicate' } };
             }
             row.id = autoId++; row.answered_at = null; row.chosen_index = null; row.is_correct = null; row.time_ms = null;
+          }
+          if (table === 'aqua_sessions') {
+            row.id = crypto.randomUUID(); row.status = 'active'; row.started_at = row.started_at || new Date().toISOString();
           }
           if (table === 'daily_challenges' && rows.some((d) => d.challenge_date === row.challenge_date)) {
             return { data: null, error: { code: '23505', message: 'duplicate' } };
@@ -75,7 +78,32 @@ export function createFake(seed = {}) {
     return b;
   }
 
+  const wallet = (id) => {
+    let w = db.aqua_wallets.find((x) => x.player_id === id);
+    if (!w) { w = { player_id: id, coins: 120, weapon: 0, max_level: 1 }; db.aqua_wallets.push(w); }
+    return w;
+  };
   const rpcs = {
+    aqua_wallet: ({ p_player }) => { const w = wallet(p_player); return [{ coins: w.coins, weapon: w.weapon, max_level: w.max_level }]; },
+    aqua_spend: ({ p_player, p_amount }) => { const w = wallet(p_player); if (p_amount < 0 || w.coins < p_amount) return -1; w.coins -= p_amount; return w.coins; },
+    aqua_earn: ({ p_player, p_amount }) => { const w = wallet(p_player); w.coins += Math.max(p_amount, 0); return w.coins; },
+    aqua_buy_weapon: ({ p_player, p_weapon, p_price }) => {
+      const w = wallet(p_player);
+      if (w.weapon >= p_weapon) return [{ result: 'already', coins: w.coins, weapon: w.weapon }];
+      if (w.coins < p_price) return [{ result: 'poor', coins: w.coins, weapon: w.weapon }];
+      w.coins -= p_price; w.weapon = p_weapon;
+      return [{ result: 'ok', coins: w.coins, weapon: w.weapon }];
+    },
+    aqua_settle: (a) => {
+      const w = wallet(a.p_player);
+      const s = db.aqua_sessions.find((x) => x.id === a.p_session && x.player_id === a.p_player && x.status === 'active');
+      if (!s) return [{ settled: false, coins: w.coins, max_level: w.max_level }];
+      Object.assign(s, { status: 'finished', finished_at: new Date().toISOString(), captures: a.p_captures, score: a.p_score,
+        boss_defeated: a.p_boss, won: a.p_won, ticks: a.p_ticks, shots: a.p_shots, coins_earned: a.p_coins });
+      w.coins += Math.max(a.p_coins, 0);
+      w.max_level = Math.max(w.max_level, a.p_won ? Math.min(a.p_level + 1, 5) : 1);
+      return [{ settled: true, coins: w.coins, max_level: w.max_level }];
+    },
     category_counts: () => {
       const m = {};
       db.questions.filter((q) => q.status === 'publiee').forEach((q) => { m[q.category] = (m[q.category] || 0) + 1; });

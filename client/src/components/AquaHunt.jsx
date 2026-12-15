@@ -1,0 +1,358 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { api } from '../api.js';
+import { Logo } from './ui.jsx';
+import { W, H, TICK, MIN_SHOT_GAP, LEVELS, createSim, step } from '../../../shared/aquaSim.js';
+
+// ORQIVANA AQUA HUNT. Le dessin et les sensations sont côté navigateur ; le résultat, les pièces et l'XP
+// viennent uniquement du serveur, qui rejoue la partie à partir des tirs envoyés à la fin.
+
+const rand = (a, b) => a + Math.random() * (b - a); // effets visuels seulement (jamais la simulation)
+
+function drawBackground(ctx, time) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#071b43'); g.addColorStop(0.55, '#06365b'); g.addColorStop(1, '#03152f');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9; i++) {
+    const x = (i * 137 + Math.sin(time * 0.25 + i) * 30) % W;
+    ctx.fillStyle = 'rgba(69,205,255,.055)';
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 30, 0); ctx.lineTo(x + 130, H); ctx.lineTo(x + 80, H); ctx.fill();
+  }
+  for (let i = 0; i < 36; i++) {
+    const x = (i * 79 + Math.sin(time * 0.4 + i) * 20) % W, y = H - ((time * 18 + i * 47) % H);
+    ctx.fillStyle = 'rgba(180,240,255,.28)'; ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(18,115,128,.3)';
+  for (let i = 0; i < 13; i++) { const x = i * 85 - 10; ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + 8, H - 50 - (i % 4) * 13); ctx.lineTo(x + 20, H); ctx.fill(); }
+}
+function drawObstacle(ctx, o) {
+  ctx.save(); ctx.translate(o.x, o.y);
+  if (o.kind === 'rock') {
+    ctx.fillStyle = '#355c72'; ctx.strokeStyle = '#79d9db'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-o.r, -o.r * 0.2); ctx.lineTo(-o.r * 0.6, -o.r * 0.85); ctx.lineTo(o.r * 0.25, -o.r); ctx.lineTo(o.r, 0); ctx.lineTo(o.r * 0.55, o.r * 0.75); ctx.lineTo(-o.r * 0.55, o.r * 0.65); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.strokeStyle = '#ff8fbd'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0, o.r * 0.65); ctx.quadraticCurveTo(i * o.r * 0.4, 0, i * o.r * 0.25, -o.r * (0.65 + Math.abs(i) * 0.08)); ctx.stroke(); }
+    ctx.fillStyle = '#ffb4d3'; ctx.beginPath(); ctx.arc(0, o.r * 0.55, 8, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawFish(ctx, f, time) {
+  const dir = f.vx >= 0 ? 1 : -1, s = f.size, hue = f.hue;
+  const bob = Math.sin(time * 2 + f.phase * 6.28) * (f.boss ? 5 : 3);
+  ctx.save(); ctx.translate(f.x, f.y + bob); ctx.scale(dir, 1);
+  ctx.shadowBlur = f.boss ? 28 : 14; ctx.shadowColor = `hsl(${hue},100%,60%)`;
+  const grad = ctx.createLinearGradient(-s, -s / 2, s, s / 2);
+  grad.addColorStop(0, `hsl(${hue},95%,75%)`); grad.addColorStop(1, `hsl(${(hue + 55) % 360},85%,38%)`);
+  ctx.fillStyle = grad;
+  ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.58, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-s * 0.72, 0); ctx.lineTo(-s * 1.35, -s * 0.55); ctx.lineTo(-s * 1.3, s * 0.55); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.beginPath(); ctx.ellipse(s * 0.2, -s * 0.2, s * 0.35, s * 0.12, -0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#06162d'; ctx.beginPath(); ctx.arc(s * 0.55, -s * 0.08, Math.max(2, s * 0.075), 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s * 0.57, -s * 0.11, Math.max(1, s * 0.025), 0, Math.PI * 2); ctx.fill();
+  if (f.boss) {
+    ctx.strokeStyle = f.enraged ? '#ff7a7a' : '#ffe08a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, s * 1.1, s * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
+  if (f.boss) { ctx.fillStyle = '#ffda72'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(f.enraged ? 'BALEINE EN COLÈRE' : 'BALEINE', f.x, f.y - s * 0.95); ctx.textAlign = 'left'; }
+  if (f.hp < f.maxHp || f.boss) {
+    const bw = f.size * 1.8, bh = 5, x = f.x - bw / 2, y = f.y - f.size * 0.8;
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = f.boss ? '#ffb84a' : '#68f4ba'; ctx.fillRect(x, y, bw * Math.max(0, f.hp / f.maxHp), bh);
+  }
+}
+
+export default function AquaHunt({ token, onExit, onProgress }) {
+  const canvasRef = useRef(null), msgRef = useRef(null), wrapRef = useRef(null);
+  const g = useRef(null); // tout l'état de jeu rapide vit ici, pas dans React
+  const [screen, setScreen] = useState('loading'); // loading | menu | playing | paused | sending | result | error
+  const [info, setInfo] = useState(null);          // /api/aqua/state
+  const [level, setLevel] = useState(1);
+  const [packs, setPacks] = useState(0);
+  const [shop, setShop] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [sound, setSound] = useState(false);
+  const soundRef = useRef(false);
+  const audioRef = useRef(null);
+  soundRef.current = sound;
+
+  const say = (t) => { if (msgRef.current) msgRef.current.textContent = t; };
+  const beep = (f, d = 0.07) => {
+    if (!soundRef.current) return;
+    try {
+      const a = audioRef.current || (audioRef.current = new (window.AudioContext || window.webkitAudioContext)());
+      const o = a.createOscillator(), v = a.createGain();
+      o.frequency.value = f; v.gain.value = 0.05; o.connect(v); v.connect(a.destination); o.start(); o.stop(a.currentTime + d);
+    } catch { /* le son est facultatif */ }
+  };
+
+  const loadState = useCallback(async () => {
+    setScreen('loading'); setError('');
+    try {
+      const d = await api('/api/aqua/state', { token });
+      setInfo(d); setLevel((l) => Math.min(l, d.maxLevel)); setScreen('menu');
+    } catch (e) { setError(e.message); setScreen('error'); }
+  }, [token]);
+  useEffect(() => { loadState(); }, [loadState]);
+
+  // Envoi du résultat : on garde la charge utile pour pouvoir réessayer sans perdre la partie
+  const finish = useCallback(async (payload) => {
+    setScreen('sending'); setError('');
+    try {
+      const d = await api(`/api/aqua/sessions/${payload.sessionId}/finish`, { method: 'POST', token, body: { shots: payload.shots, endTick: payload.endTick } });
+      g.current = null; setResult(d); setScreen('result');
+      setInfo((i) => (i ? { ...i, coins: d.wallet.coins, weapon: d.wallet.weapon, maxLevel: d.wallet.maxLevel } : i));
+      onProgress?.();
+    } catch (e) { g.current = { ...(g.current || {}), pending: payload }; setError(e.message); setScreen('error'); }
+  }, [token, onProgress]);
+
+  const start = async () => {
+    if (busy) return;
+    setBusy(true); setError('');
+    try {
+      const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, packs } });
+      const sim = createSim({ seed: s.seed, level: s.level, weapon: s.weapon, ammo: s.ammo });
+      g.current = { sessionId: s.sessionId, sim, shots: [], pending: null, particles: [], rings: [], acc: 0, last: 0, pointer: { x: W / 2, y: H / 2 }, paused: false, done: false };
+      setInfo((i) => (i ? { ...i, coins: s.coins } : i));
+      setScreen('playing');
+    } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+
+  const buy = async (id) => {
+    setBusy(true); setError('');
+    try {
+      const d = await api('/api/aqua/shop/weapon', { method: 'POST', token, body: { weapon: id } });
+      setInfo((i) => ({ ...i, coins: d.coins, weapon: d.weapon })); setShop(false);
+    } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+
+  const endNow = () => { // quitter la partie en cours : le serveur rejoue ce qui a été joué
+    const s = g.current; if (!s || s.done) return;
+    s.done = true; finish({ sessionId: s.sessionId, shots: s.shots, endTick: s.sim.tick });
+  };
+
+  // Boucle de jeu : pas fixe de 1/60 s, dessin à chaque image
+  useEffect(() => {
+    if (screen !== 'playing') return undefined;
+    const canvas = canvasRef.current, ctx = canvas.getContext('2d');
+    const s = g.current; let raf = 0;
+    s.paused = false; s.last = 0;
+    say('Vise les poissons et protège tes munitions.');
+
+    const toGame = (e) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: Math.round(Math.min(W, Math.max(0, ((e.clientX - r.left) / r.width) * W))), y: Math.round(Math.min(H, Math.max(0, ((e.clientY - r.top) / r.height) * H))) };
+    };
+    const onDown = (e) => {
+      e.preventDefault();
+      const p = toGame(e); s.pointer = p;
+      const sim = s.sim;
+      if (s.paused || sim.status !== 'playing') return;
+      if (sim.tick - sim.lastShotTick < MIN_SHOT_GAP) return; // même règle que le serveur
+      const shot = { t: sim.tick, x: p.x, y: p.y };
+      s.shots.push(shot); s.queue = (s.queue || []).concat(shot);
+    };
+    const onMove = (e) => { s.pointer = toGame(e); };
+    const onHide = () => { if (document.hidden) { s.paused = true; setScreen('paused'); } };
+    canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove);
+    const noMenu = (e) => e.preventDefault(); canvas.addEventListener('contextmenu', noMenu);
+    document.addEventListener('visibilitychange', onHide);
+
+    const handleEvents = (sim) => {
+      for (const ev of sim.events) {
+        if (ev.type === 'shot') { s.rings.push({ x: ev.x, y: ev.y, life: 0.18, blocked: ev.blocked }); beep(ev.blocked ? 140 : 380); }
+        else if (ev.type === 'hit') { for (let i = 0; i < 7; i++) s.particles.push({ x: ev.x, y: ev.y, vx: rand(-65, 65), vy: rand(-65, 65), life: 0.45 }); beep(520); }
+        else if (ev.type === 'capture') { say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); beep(760, 0.12); }
+        else if (ev.type === 'miss') say('Raté ! Anticipe la trajectoire du poisson.');
+        else if (ev.type === 'blocked') say('Obstacle ! Trouve un angle de tir dégagé.');
+        else if (ev.type === 'boss') say('Une baleine approche : elle résiste, vise-la plusieurs fois !');
+        else if (ev.type === 'phase') say('La baleine accélère !');
+      }
+      sim.events.length = 0;
+    };
+
+    const frame = (ts) => {
+      const sim = s.sim;
+      if (!s.paused && sim.status === 'playing') {
+        const dt = Math.min(0.1, (ts - (s.last || ts)) / 1000); s.last = ts; s.acc += dt;
+        let n = 0;
+        while (s.acc >= TICK && n < 6 && sim.status === 'playing') {
+          const q = s.queue || []; s.queue = [];
+          step(sim, q); s.acc -= TICK; n += 1;
+        }
+        if (n === 6) s.acc = 0;
+        handleEvents(sim);
+        const dts = Math.min(0.05, dt);
+        s.particles = s.particles.filter((p) => (p.life -= dts) > 0); s.particles.forEach((p) => { p.x += p.vx * dts; p.y += p.vy * dts; });
+        s.rings = s.rings.filter((r) => (r.life -= dts) > 0);
+      } else s.last = ts;
+
+      drawBackground(ctx, sim.time);
+      sim.obstacles.forEach((o) => drawObstacle(ctx, o));
+      sim.fish.forEach((f) => drawFish(ctx, f, sim.time));
+      s.rings.forEach((r) => { ctx.strokeStyle = r.blocked ? '#ff8a8a' : '#ffe58a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(r.x, r.y, 18 * (1 - r.life / 0.18), 0, Math.PI * 2); ctx.stroke(); });
+      s.particles.forEach((p) => { ctx.fillStyle = `rgba(255,220,120,${p.life * 2})`; ctx.fillRect(p.x, p.y, 4, 4); });
+      const p = s.pointer;
+      ctx.save(); ctx.strokeStyle = '#fff1a6'; ctx.shadowColor = '#52dcff'; ctx.shadowBlur = 15; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2); ctx.moveTo(p.x - 28, p.y); ctx.lineTo(p.x - 8, p.y); ctx.moveTo(p.x + 8, p.y); ctx.lineTo(p.x + 28, p.y); ctx.moveTo(p.x, p.y - 28); ctx.lineTo(p.x, p.y - 8); ctx.moveTo(p.x, p.y + 8); ctx.lineTo(p.x, p.y + 28); ctx.stroke(); ctx.restore();
+      const cfg = LEVELS[sim.level - 1];
+      ctx.fillStyle = 'rgba(2,10,31,.68)'; ctx.fillRect(14, 12, 280, 44);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'left';
+      ctx.fillText(`OBJECTIF : ${sim.captured}/${cfg.target}${cfg.boss ? ' + BALEINE' : ''}`, 26, 41);
+      ctx.fillStyle = sim.ammo <= 5 ? '#ff9a9a' : '#8fffd1'; ctx.textAlign = 'right'; ctx.fillText(`MUNITIONS : ${sim.ammo}`, W - 20, 41); ctx.textAlign = 'left';
+      const left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
+      ctx.fillStyle = 'rgba(2,10,31,.5)'; ctx.fillRect(0, H - 30, W, 30);
+      ctx.fillStyle = '#a9dff3'; ctx.font = '14px system-ui'; ctx.fillText(`Temps restant : ${left} s  •  Vise avec ton doigt ou ta souris, touche pour tirer`, 18, H - 10);
+
+      if (sim.status !== 'playing' && !s.done) { s.done = true; finish({ sessionId: s.sessionId, shots: s.shots, endTick: sim.tick }); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('contextmenu', noMenu);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, [screen, finish]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const resume = () => { if (g.current) { g.current.paused = false; g.current.last = 0; } setScreen('playing'); };
+  const pause = () => { if (g.current) g.current.paused = true; setScreen('paused'); };
+  const retry = () => { const p = g.current?.pending; if (p) finish(p); else loadState(); };
+
+  const cur = info && LEVELS[level - 1];
+  const levelInfo = info?.levels?.[level - 1];
+  const weapon = info?.weapons?.[info.weapon];
+  const cost = packs * (info?.ammoPack?.price || 0);
+
+  return (
+    <div className="aq-page">
+      <header className="gs-top">
+        <Logo onClick={onExit} />
+        <div className="gs-user">
+          {info && <span className="aq-coins" aria-label="Pièces virtuelles">🪙 {info.coins}</span>}
+          <button className="ghost-btn" onClick={() => (screen === 'playing' || screen === 'paused' ? endNow() : onExit())}>
+            {screen === 'playing' || screen === 'paused' ? 'Quitter la partie' : '▦ Changer de jeu'}
+          </button>
+        </div>
+      </header>
+
+      <main className="aq-main">
+        {screen === 'loading' && <p className="state" role="status">Chargement de l’océan…</p>}
+
+        {screen === 'error' && (
+          <div className="panel aq-box" role="alert">
+            <h2>Un souci est survenu</h2>
+            <p>{error || 'Connexion impossible.'}</p>
+            {g.current?.pending && <p className="muted">Ta partie est gardée : réessaie d’envoyer le résultat.</p>}
+            <button className="gold-btn" onClick={retry}>Réessayer</button>
+            <button className="ghost-btn" onClick={onExit}>Retour aux jeux</button>
+          </div>
+        )}
+
+        {screen === 'menu' && info && (
+          <div className="aq-menu">
+            <div className="aq-hero">
+              <span className="aq-whale" aria-hidden="true">🐋</span>
+              <div>
+                <p className="eyebrow">AQUA HUNT · EXPÉDITION SOUS-MARINE</p>
+                <h1>Niveau {level} : {cur.name}</h1>
+                <p>Capture <b>{cur.target}</b> poissons{cur.boss ? ' et la baleine du fond' : ''}. Les coraux et les rochers bloquent tes tirs, les gros poissons demandent plusieurs impacts.</p>
+              </div>
+            </div>
+
+            <div className="aq-grid">
+              <section className="panel">
+                <h3>Choisis ton niveau</h3>
+                <div className="aq-levels">
+                  {info.levels.map((l) => (
+                    <button key={l.level} disabled={l.level > info.maxLevel} className={l.level === level ? 'on' : ''} onClick={() => setLevel(l.level)}>
+                      {l.level > info.maxLevel ? '🔒' : l.level}<small>{l.name}</small>
+                    </button>
+                  ))}
+                </div>
+                <p className="muted">Munitions : {levelInfo.ammo}{packs ? ` + ${packs * info.ammoPack.ammo}` : ''}</p>
+                <label className="aq-packs">Paquets de munitions (+{info.ammoPack.ammo} pour {info.ammoPack.price} 🪙)
+                  <select value={packs} onChange={(e) => setPacks(Number(e.target.value))}>
+                    {Array.from({ length: info.ammoPack.max + 1 }, (_, i) => <option key={i} value={i}>{i} {i ? `(−${i * info.ammoPack.price} 🪙)` : ''}</option>)}
+                  </select>
+                </label>
+                {error && <p className="aq-err" role="alert">{error}</p>}
+                <button className="gold-btn wide" disabled={busy || cost > info.coins} onClick={start}>{busy ? 'Préparation…' : 'PLONGER DANS L’OCÉAN →'}</button>
+              </section>
+
+              <section className="panel">
+                <h3>Équipement</h3>
+                <p>🔫 {weapon?.name} · puissance {weapon?.power}</p>
+                <button className="ghost-btn wide" onClick={() => setShop(true)}>Atelier d’équipement</button>
+                <h3 className="aq-h3">Comment jouer</h3>
+                <ol className="aq-how">
+                  <li>Déplace le viseur au doigt ou à la souris.</li>
+                  <li>Touche l’écran pour tirer : chaque tir coûte une munition.</li>
+                  <li>Vise un peu devant les poissons rapides.</li>
+                  <li>Les pièces sont virtuelles, sans valeur réelle. Elles servent à t’équiper.</li>
+                </ol>
+                <label className="aq-sound"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Son</label>
+              </section>
+            </div>
+          </div>
+        )}
+
+        {(screen === 'playing' || screen === 'paused' || screen === 'sending') && (
+          <div className="aq-play" ref={wrapRef}>
+            <div className="aq-bar">
+              <span>🌊 {cur ? cur.name : ''}</span>
+              <button className="ghost-btn" onClick={screen === 'paused' ? resume : pause} disabled={screen === 'sending'}>{screen === 'paused' ? '▶ Reprendre' : '⏸ Pause'}</button>
+            </div>
+            <div className="aq-canvas-wrap">
+              <canvas ref={canvasRef} width={W} height={H} className="aq-canvas" aria-label="Jeu Aqua Hunt : déplace le viseur et touche pour tirer" />
+              {screen === 'paused' && <div className="aq-overlay"><h2>Pause</h2><button className="gold-btn" onClick={resume}>Reprendre</button></div>}
+              {screen === 'sending' && <div className="aq-overlay"><h2>Calcul du résultat…</h2><p>Le serveur vérifie ta partie.</p></div>}
+            </div>
+            <p className="aq-rotate">↻ Tourne ton téléphone en paysage pour un plus grand océan.</p>
+            <p className="aq-msg" ref={msgRef} role="status" />
+          </div>
+        )}
+
+        {screen === 'result' && result && (
+          <div className="panel aq-box aq-result" role="status">
+            <div className="aq-big" aria-hidden="true">{result.won ? '🏆' : '🌊'}</div>
+            <p className="eyebrow">RÉSULTAT DE L’EXPÉDITION</p>
+            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'munitions' ? 'Plus de munitions' : result.reason === 'temps' ? 'Temps écoulé' : 'Expédition terminée'}</h2>
+            <div className="aq-stats">
+              <div><b>{result.captures}</b><small>Captures</small></div>
+              <div><b>{result.score}</b><small>Score</small></div>
+              <div><b>+{result.coinsEarned}</b><small>Pièces virtuelles</small></div>
+              <div><b>+{result.xpEarned}</b><small>XP{result.xpCapped ? ' (plafond du jour)' : ''}</small></div>
+            </div>
+            {result.won && result.wallet.maxLevel > level && <p>Nouveau niveau débloqué : {result.wallet.maxLevel} !</p>}
+            <div className="aq-actions">
+              <button className="gold-btn" onClick={() => { if (result.won && level < info.maxLevel) setLevel(level + 1); setPacks(0); setResult(null); setScreen('menu'); }}>{result.won && level < info.maxLevel ? 'Niveau suivant →' : 'Rejouer →'}</button>
+              <button className="ghost-btn" onClick={onExit}>Changer de jeu</button>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {shop && info && (
+        <div className="aq-backdrop" onClick={() => setShop(false)} role="presentation">
+          <div className="panel aq-modal" role="dialog" aria-modal="true" aria-label="Atelier d’équipement" onClick={(e) => e.stopPropagation()}>
+            <button className="round aq-close" onClick={() => setShop(false)} aria-label="Fermer">✕</button>
+            <h2>Atelier sous-marin</h2>
+            <p className="muted">Les pièces virtuelles se gagnent en jouant. Un meilleur lanceur t’aide, il ne s’achète pas avec de l’argent réel.</p>
+            {info.weapons.map((w) => (
+              <div key={w.id} className="aq-weapon">
+                <div><b>{w.name}</b><small>Puissance {w.power}</small></div>
+                <button className="ghost-btn" disabled={busy || w.id <= info.weapon || (w.id > info.weapon && w.price > info.coins)} onClick={() => buy(w.id)}>
+                  {w.id <= info.weapon ? 'Débloqué' : `${w.price} 🪙`}
+                </button>
+              </div>
+            ))}
+            {error && <p className="aq-err" role="alert">{error}</p>}
+          </div>
+        </div>
+      )}
+      <footer className="aq-foot">Pièces virtuelles sans valeur monétaire · aucun achat réel · aucune conversion</footer>
+    </div>
+  );
+}

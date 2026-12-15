@@ -7,6 +7,7 @@ import { createClient } from '@supabase/supabase-js';
 import jwt from 'jsonwebtoken';
 import { startKeepAlive } from './keepalive.js';
 import { registerGameRoutes } from './game/routes.js';
+import { registerAquaRoutes } from './game/aquaRoutes.js';
 import {
   hashPassword, verifyPassword, burnTime,
   normalizeEmail, validEmail, validPassword, validUsername,
@@ -215,7 +216,7 @@ app.post('/api/link/pi', requireAuth, async (req, res) => {
 });
 
 // --- Jeu (parties solo validées par le serveur) ---
-if (supabase) registerGameRoutes(app, { supabase, requireAuth });
+if (supabase) { registerGameRoutes(app, { supabase, requireAuth }); registerAquaRoutes(app, { supabase, requireAuth }); }
 
 // --- Site (React construit par Vite) ---
 const dist = path.join(__dirname, '..', 'client', 'dist');

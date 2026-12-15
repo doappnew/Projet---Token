@@ -318,3 +318,48 @@ img { max-width: 100%; }
 .gs-body p { color: var(--muted); font-size: 14px; line-height: 1.4; }
 .gs-play { color: #1b0d35; background: linear-gradient(var(--gold2), var(--gold)); border-radius: 99px; padding: 8px 18px; justify-self: start; }
 @media (max-height: 460px) and (orientation: landscape) { .gs-body p { display: none; } .gs-art { width: 90px; font-size: 48px; } .gs-main h1 { margin-bottom: 10px; } .gs-card { min-height: 120px; padding: 12px; } }
+
+/* ---------- Aqua Hunt ---------- */
+.aq-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.aq-main { flex: 1; width: min(1100px, 100%); margin: 0 auto; padding: 4px clamp(10px, 3vw, 32px) 18px; }
+.aq-coins { font-weight: 800; color: var(--gold2); background: rgba(255, 202, 53, .12); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; }
+.aq-hero { display: flex; align-items: center; gap: 18px; padding: 16px; margin-bottom: 14px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(115deg, #0b3970, #101451 58%, #3a1675); }
+.aq-hero h1 { font-size: clamp(22px, 4vw, 32px); margin: 4px 0 6px; }
+.aq-hero p { color: var(--muted); line-height: 1.5; }
+.aq-whale { font-size: clamp(56px, 12vw, 110px); }
+.aq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.aq-grid .panel { padding: 16px; display: grid; gap: 10px; align-content: start; }
+.aq-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.aq-levels button { display: grid; gap: 2px; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: #130d3d; font-weight: 900; font-size: 18px; }
+.aq-levels button small { font-size: 9px; font-weight: 600; color: var(--muted); }
+.aq-levels button.on { border-color: var(--gold); background: #2a1a66; }
+.aq-levels button:disabled { opacity: .45; }
+.aq-packs { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.aq-packs select { font: inherit; padding: 10px; border-radius: 10px; background: #130d3d; color: #fff; border: 1px solid var(--line); }
+.aq-h3 { margin-top: 8px; }
+.aq-how { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.aq-sound { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.aq-err { color: var(--bad); font-weight: 700; }
+.aq-play { display: grid; gap: 8px; }
+.aq-bar { display: flex; align-items: center; justify-content: space-between; font-weight: 800; }
+.aq-canvas-wrap { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #061631; }
+.aq-canvas { display: block; width: 100%; height: auto; max-height: calc(100dvh - 150px); object-fit: contain; touch-action: none; cursor: crosshair; margin: 0 auto; }
+.aq-overlay { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; background: rgba(4, 9, 29, .78); }
+.aq-msg { min-height: 20px; color: #cfe2ff; font-size: 13px; }
+.aq-box { max-width: 560px; margin: 24px auto; padding: 22px; display: grid; gap: 12px; text-align: center; }
+.aq-big { font-size: 64px; }
+.aq-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.aq-stats div { padding: 12px; border-radius: 12px; background: #111d51; border: 1px solid #414ea4; }
+.aq-stats b { display: block; font-size: 24px; color: #ffda76; }
+.aq-stats small { font-size: 11px; color: #aebde6; }
+.aq-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.aq-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 21, .8); display: grid; place-items: center; padding: 14px; z-index: 20; }
+.aq-modal { position: relative; width: min(520px, 100%); padding: 22px; display: grid; gap: 8px; max-height: 92dvh; overflow: auto; }
+.aq-close { position: absolute; right: 12px; top: 12px; }
+.aq-weapon { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #2b397b; }
+.aq-weapon small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.aq-foot { text-align: center; color: #8091c4; font-size: 11px; padding: 10px 14px 16px; }
+@media (max-height: 460px) and (orientation: landscape) { .aq-canvas { max-height: calc(100dvh - 90px); } .aq-foot { display: none; } .aq-hero { padding: 10px; } }
+
+.aq-rotate { display: none; text-align: center; color: var(--gold2); font-weight: 700; font-size: 13px; }
+@media (max-width: 600px) and (orientation: portrait) { .aq-rotate { display: block; } }
