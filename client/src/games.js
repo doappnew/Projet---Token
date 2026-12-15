@@ -1,0 +1,14 @@
+// Catalogue des jeux de la plateforme. Pour ajouter un jeu : une ligne ici + son écran dans App.jsx.
+// Un jeu "available: false" s'affiche "Bientôt disponible" et ne peut pas être lancé.
+export const GAMES = [
+  {
+    id: 'quiz', available: true, icon: '♛', image: 'culture-generale',
+    title: 'ORQIVANA Quiz', tagline: 'Culture, Afrique, sciences, sport, histoire et Web3',
+    text: 'Réponds vite et juste : 6 catégories, 4 niveaux, des modes Solo, Chrono, Survie et un défi chaque jour.',
+  },
+  {
+    id: 'baleine', available: false, icon: '🐋', image: null,
+    title: 'Jeu de la baleine', tagline: 'Nouveau jeu',
+    text: 'Un deuxième jeu arrive. Reste connecté !',
+  },
+];

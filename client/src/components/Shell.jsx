@@ -2,7 +2,7 @@ import React from 'react';
 import { Img, Logo, XpBar } from './ui.jsx';
 
 const NAV = [
-  ['home', '⌂', 'Accueil'], ['rankings', '▤', 'Classements'], ['rewards', '♜', 'Récompenses'],
+  ['games', '▦', 'Changer de jeu'], ['home', '⌂', 'Accueil'], ['rankings', '▤', 'Classements'], ['rewards', '♜', 'Récompenses'],
   ['missions', '⚑', 'Missions'], ['friends', '♧', 'Amis'], ['help', '?', 'Aide'],
 ];
 const BOTTOM = [

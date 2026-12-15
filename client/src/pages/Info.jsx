@@ -33,7 +33,7 @@ export function Help() {
   );
 }
 
-export function Settings({ token, player, setPlayer, onLogout }) {
+export function Settings({ token, player, setPlayer, onLogout, onSwitchGame }) {
   const [msg, setMsg] = useState({ text: '', ok: false });
   const [busy, setBusy] = useState(false);
   async function linkPi() {
@@ -55,6 +55,7 @@ export function Settings({ token, player, setPlayer, onLogout }) {
       </div>
       {!player.hasPi && <button className="ghost-btn wide" disabled={busy} onClick={linkPi}>Lier mon compte Pi (dans le Pi Browser)</button>}
       {msg.text && <p className={msg.ok ? 'okmsg' : 'err'} role="status">{msg.text}</p>}
+      {onSwitchGame && <button className="ghost-btn wide" onClick={onSwitchGame}>▦ Changer de jeu</button>}
       <button className="ghost-btn wide" onClick={onLogout}>Se déconnecter</button>
     </section>
   );

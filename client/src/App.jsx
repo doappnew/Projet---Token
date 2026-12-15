@@ -3,6 +3,7 @@ import { api, readToken, saveToken } from './api.js';
 import Auth from './components/Auth.jsx';
 import Game from './components/Game.jsx';
 import Shell from './components/Shell.jsx';
+import GameSelect from './pages/GameSelect.jsx';
 import Home from './pages/Home.jsx';
 import Rankings from './pages/Rankings.jsx';
 import Rewards from './pages/Rewards.jsx';
@@ -15,6 +16,7 @@ export default function App() {
   const [token, setToken] = useState(readToken());
   const [player, setPlayer] = useState(null);
   const [progress, setProgress] = useState(null);
+  const [game, setGame] = useState(null);       // jeu choisi : null = page de choix, 'quiz' = ORQIVANA Quiz
   const [page, setPage] = useState('home');
   const [playing, setPlaying] = useState(null);   // { category, mode } ou { daily: true }
   const [focusCats, setFocusCats] = useState(0);
@@ -43,8 +45,9 @@ export default function App() {
   }, [token, refreshProgress]);
 
   const open = (data) => { saveToken(data.token); setToken(data.token); setPlayer(data.player); setPage('home'); };
-  const logout = () => { saveToken(''); setToken(''); setPlayer(null); setProgress(null); setPlaying(null); setPage('home'); };
+  const logout = () => { saveToken(''); setToken(''); setPlayer(null); setProgress(null); setPlaying(null); setGame(null); setPage('home'); };
   const go = (id) => {
+    if (id === 'games') { setGame(null); setPage('home'); window.scrollTo?.(0, 0); return; }
     if (id === 'play') { setPage('home'); setFocusCats((n) => n + 1); return; }
     setPage(id);
     window.scrollTo?.(0, 0);
@@ -57,6 +60,8 @@ export default function App() {
         {bootError && <button className="ghost-btn" onClick={logout}>Retour à la connexion</button>}</div>
     );
   }
+
+  if (!game) return <GameSelect player={player} onChoose={(id) => { setGame(id); setPage('home'); }} onLogout={logout} />;
 
   if (playing) {
     return (
@@ -81,7 +86,7 @@ export default function App() {
     profile: <Profile token={token} player={player} progress={progress} />,
     friends: <Friends />,
     help: <Help />,
-    settings: <Settings token={token} player={player} setPlayer={setPlayer} onLogout={logout} />,
+    settings: <Settings token={token} player={player} setPlayer={setPlayer} onLogout={logout} onSwitchGame={() => go('games')} />,
   };
   return <Shell page={page} go={go} player={player} progress={progress}>{pages[page] || pages.home}</Shell>;
 }
