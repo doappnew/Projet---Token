@@ -1,0 +1,254 @@
+[
+  {
+    "category": "afrique", "level": "debutant", "country": "Bénin", "region": "Afrique de l'Ouest",
+    "question": "Quelle est la capitale officielle du Bénin ?",
+    "options": ["Cotonou", "Porto-Novo", "Parakou", "Abomey"],
+    "correct_index": 1,
+    "explanation": "Porto-Novo est la capitale officielle du Bénin. Le siège du gouvernement est à Cotonou, qui est aussi la ville la plus peuplée et la capitale économique du pays.",
+    "source_url": "https://en.wikipedia.org/wiki/Benin",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "debutant", "country": null, "region": "Afrique du Nord et de l'Est",
+    "question": "Quel fleuve est généralement considéré comme le plus long d'Afrique ?",
+    "options": ["Le Congo", "Le Niger", "Le Nil", "Le Zambèze"],
+    "correct_index": 2,
+    "explanation": "Le Nil mesure environ 7 000 km selon les mesures les plus citées (7 088 km), ce qui en fait généralement le plus long fleuve d'Afrique, et même du monde. Sa longueur exacte reste toutefois débattue selon la méthode de mesure.",
+    "source_url": "https://en.wikipedia.org/wiki/Nile",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "debutant", "country": null, "region": "Afrique du Nord",
+    "question": "Quel est le plus grand désert chaud du monde ?",
+    "options": ["Le Kalahari", "Le Sahara", "Le Namib", "Le Gobi"],
+    "correct_index": 1,
+    "explanation": "Le Sahara couvre environ 9,2 millions de km². Il s'étend sur une grande partie de l'Afrique du Nord.",
+    "source_url": "https://en.wikipedia.org/wiki/Sahara",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "debutant", "country": "Tanzanie", "region": "Afrique de l'Est",
+    "question": "Dans quel pays se trouve le Kilimandjaro, la plus haute montagne d'Afrique ?",
+    "options": ["Le Kenya", "L'Ouganda", "La Tanzanie", "L'Éthiopie"],
+    "correct_index": 2,
+    "explanation": "Le Kilimandjaro se trouve en Tanzanie. Son sommet culmine à 5 895 mètres au-dessus du niveau de la mer.",
+    "source_url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "debutant", "country": "Nigeria", "region": "Afrique de l'Ouest",
+    "question": "Quel est le pays le plus peuplé d'Afrique ?",
+    "options": ["L'Égypte", "L'Éthiopie", "Le Nigeria", "L'Afrique du Sud"],
+    "correct_index": 2,
+    "explanation": "Le Nigeria est le pays le plus peuplé d'Afrique, avec environ 242 millions d'habitants selon l'estimation de 2026.",
+    "source_url": "https://en.wikipedia.org/wiki/Nigeria",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "intermediaire", "country": "Algérie", "region": "Afrique du Nord",
+    "question": "Quel est le plus grand pays d'Afrique par sa superficie ?",
+    "options": ["La République démocratique du Congo", "Le Soudan", "La Libye", "L'Algérie"],
+    "correct_index": 3,
+    "explanation": "L'Algérie est le plus grand pays d'Afrique, avec une superficie de 2 381 741 km².",
+    "source_url": "https://en.wikipedia.org/wiki/Algeria",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "intermediaire", "country": "Éthiopie", "region": "Afrique de l'Est",
+    "question": "Dans quelle ville se trouve le siège de la Commission de l'Union africaine ?",
+    "options": ["Nairobi", "Accra", "Johannesburg", "Addis-Abeba"],
+    "correct_index": 3,
+    "explanation": "La Commission de l'Union africaine siège à Addis-Abeba, en Éthiopie. L'Union africaine a été lancée le 9 juillet 2002 à Durban, en Afrique du Sud, pour remplacer l'Organisation de l'unité africaine, créée en 1963.",
+    "source_url": "https://en.wikipedia.org/wiki/African_Union",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "intermediaire", "country": "Bénin", "region": "Afrique de l'Ouest",
+    "question": "Les palais royaux d'Abomey, inscrits au patrimoine mondial de l'UNESCO en 1985, ont appartenu à quel royaume ?",
+    "options": ["Le royaume ashanti", "Le royaume du Dahomey", "L'empire du Mali", "Le royaume d'Oyo"],
+    "correct_index": 1,
+    "explanation": "Les palais royaux d'Abomey, au Bénin, étaient ceux des rois du Dahomey. Ils ont été inscrits au patrimoine mondial de l'UNESCO en 1985.",
+    "source_url": "https://en.wikipedia.org/wiki/Royal_Palaces_of_Abomey",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "intermediaire", "country": "Ghana", "region": "Afrique de l'Ouest",
+    "question": "En quelle année le Ghana est-il devenu indépendant, premier pays d'Afrique subsaharienne à y parvenir ?",
+    "options": ["1947", "1960", "1957", "1963"],
+    "correct_index": 2,
+    "explanation": "Le Ghana a obtenu son indépendance le 6 mars 1957. Il a été la première colonie d'Afrique subsaharienne à devenir souveraine, et il est devenu une république le 1er juillet 1960.",
+    "source_url": "https://en.wikipedia.org/wiki/Ghana",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "intermediaire", "country": "Mali", "region": "Afrique de l'Ouest",
+    "question": "Quel empire dirigeait Mansa Moussa, célèbre pour son pèlerinage à La Mecque en 1324 ?",
+    "options": ["L'empire du Mali", "L'empire songhaï", "L'empire ashanti", "L'empire du Ghana"],
+    "correct_index": 0,
+    "explanation": "Mansa Moussa régnait sur l'empire du Mali. Son pèlerinage à La Mecque, en 1324, est resté célèbre dans l'histoire.",
+    "source_url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "avance", "country": "Mali", "region": "Afrique de l'Ouest",
+    "question": "Dans quel pays se trouve Tombouctou, ancien centre du savoir islamique avec la madrasa de Sankoré ?",
+    "options": ["Le Niger", "La Mauritanie", "Le Tchad", "Le Mali"],
+    "correct_index": 3,
+    "explanation": "Tombouctou se trouve au Mali. Cette ville a été un grand centre du commerce transsaharien (sel, or, ivoire) et du savoir islamique. Elle est inscrite au patrimoine mondial de l'UNESCO depuis 1988.",
+    "source_url": "https://en.wikipedia.org/wiki/Timbuktu",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "avance", "country": "Madagascar", "region": "Afrique de l'Est",
+    "question": "Quel rang occupe Madagascar parmi les plus grandes îles du monde ?",
+    "options": ["2e", "4e", "6e", "8e"],
+    "correct_index": 1,
+    "explanation": "Madagascar est la quatrième plus grande île du monde. C'est aussi le deuxième plus grand pays insulaire.",
+    "source_url": "https://en.wikipedia.org/wiki/Madagascar",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "avance", "country": "Zimbabwe", "region": "Afrique australe",
+    "question": "Quel pays, devenu indépendant en 1980, porte le nom d'un site de ruines en pierre ?",
+    "options": ["La Zambie", "Le Botswana", "Le Mozambique", "Le Zimbabwe"],
+    "correct_index": 3,
+    "explanation": "Le Zimbabwe a pris le nom du site de Grand Zimbabwe lors de son indépendance, en 1980. « Zimbabwe » vient du shona et signifierait « maisons de pierre » ou « maisons vénérées ».",
+    "source_url": "https://en.wikipedia.org/wiki/Great_Zimbabwe",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "afrique", "level": "expert", "country": "Éthiopie", "region": "Afrique de l'Est",
+    "question": "Quelle puissance européenne l'Éthiopie de Ménélik II a-t-elle vaincue à la bataille d'Adwa, le 1er mars 1896 ?",
+    "options": ["La France", "L'Italie", "Le Royaume-Uni", "Le Portugal"],
+    "correct_index": 1,
+    "explanation": "À Adwa, l'empire éthiopien dirigé par Ménélik II a remporté une victoire décisive sur une force coloniale italienne commandée par le général Oreste Baratieri.",
+    "source_url": "https://en.wikipedia.org/wiki/Battle_of_Adwa",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "debutant", "country": null, "region": null,
+    "question": "Sous quel pseudonyme le créateur de Bitcoin est-il connu ?",
+    "options": ["Vitalik Buterin", "Satoshi Nakamoto", "Hal Finney", "Nick Szabo"],
+    "correct_index": 1,
+    "explanation": "Bitcoin a été créé par une personne ou un groupe utilisant le pseudonyme Satoshi Nakamoto, dont l'identité reste inconnue. Le livre blanc de Bitcoin a été publié le 31 octobre 2008.",
+    "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "debutant", "country": null, "region": null,
+    "question": "Combien de bitcoins pourront exister au maximum ?",
+    "options": ["100 millions", "21 millions", "1 milliard", "Un nombre illimité"],
+    "correct_index": 1,
+    "explanation": "L'offre maximale de Bitcoin est fixée à 21 millions d'unités. Cette limite est inscrite dans les règles du protocole.",
+    "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "debutant", "country": null, "region": null,
+    "question": "Dans une blockchain, qu'est-ce qui relie chaque bloc au bloc précédent ?",
+    "options": ["Un mot de passe commun", "Le hachage cryptographique du bloc précédent", "Une adresse e-mail", "Un contrat papier"],
+    "correct_index": 1,
+    "explanation": "Chaque bloc contient le hachage cryptographique du bloc précédent. C'est ce qui forme la chaîne : modifier un bloc obligerait à modifier tous les blocs suivants, ce qui rend la falsification très difficile.",
+    "source_url": "https://en.wikipedia.org/wiki/Blockchain",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "debutant", "country": null, "region": null,
+    "question": "Que faut-il faire de la phrase de récupération de son portefeuille crypto ?",
+    "options": ["La partager avec le support en cas de problème", "L'enregistrer sur son ordinateur", "La noter et la garder en lieu sûr, pour soi seul", "La publier sur les réseaux sociaux"],
+    "correct_index": 2,
+    "explanation": "La phrase de récupération est le seul moyen de retrouver un portefeuille. Il faut la noter et la garder en lieu sûr, sans la stocker sur un ordinateur. Personne d'autre n'a besoin de la connaître : en crypto, vous êtes seul responsable de vos clés, et il n'y a pas de service client pour vous les rendre.",
+    "source_url": "https://ethereum.org/en/wallets/",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "debutant", "country": null, "region": null,
+    "question": "Quelqu'un vous promet de multiplier vos cryptos si vous lui en envoyez. Que faites-vous ?",
+    "options": ["Vous envoyez une petite somme pour tester", "Vous acceptez s'il se présente comme une célébrité", "Vous refusez : c'est très probablement une arnaque", "Vous envoyez tout, pour doubler vos gains"],
+    "correct_index": 2,
+    "explanation": "Personne ne peut garantir des gains en crypto : promettre de multiplier vos fonds est le signe classique d'une arnaque. Les paiements en crypto sont presque toujours impossibles à annuler, donc l'argent envoyé est en général perdu.",
+    "source_url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "debutant", "country": null, "region": null,
+    "question": "Que signifie le sigle NFT ?",
+    "options": ["Nouvelle transaction financière", "Jeton non fongible", "Réseau de fichiers temporaires", "Numéro fixe de transfert"],
+    "correct_index": 1,
+    "explanation": "NFT signifie « non-fungible token », ou jeton non fongible. « Non fongible » veut dire que chaque jeton est unique, contrairement à l'ETH par exemple, dont chaque unité est identique et interchangeable.",
+    "source_url": "https://ethereum.org/en/nft/",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "intermediaire", "country": null, "region": null,
+    "question": "Tous les combien de blocs la récompense de minage de Bitcoin est-elle divisée par deux ?",
+    "options": ["21 000", "210 000", "2 100 000", "1 000 000"],
+    "correct_index": 1,
+    "explanation": "La récompense de bloc de Bitcoin est divisée par deux tous les 210 000 blocs : c'est le « halving ». Ce mécanisme explique que le nombre total de bitcoins soit plafonné à 21 millions.",
+    "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "intermediaire", "country": null, "region": null,
+    "question": "En quelle année le réseau Ethereum a-t-il été lancé ?",
+    "options": ["2009", "2013", "2015", "2017"],
+    "correct_index": 2,
+    "explanation": "Le réseau Ethereum a démarré le 30 juillet 2015. Il avait été décrit par Vitalik Buterin dans un livre blanc fin 2013, avec l'idée de pouvoir exécuter des programmes appelés contrats intelligents.",
+    "source_url": "https://en.wikipedia.org/wiki/Ethereum",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "intermediaire", "country": null, "region": null,
+    "question": "Dans la finance décentralisée (DeFi), qu'est-ce qui remplace les banques et autres intermédiaires ?",
+    "options": ["Des cartes bancaires", "Des courtiers en ligne", "Des contrats intelligents", "Des assureurs"],
+    "correct_index": 2,
+    "explanation": "Dans la DeFi, des contrats intelligents remplacent les intermédiaires. Ce sont des programmes sur la blockchain qui détiennent des fonds et les envoient ou les rendent quand des conditions fixées à l'avance sont remplies. Une fois en ligne, ils s'exécutent comme programmé et chacun peut les inspecter.",
+    "source_url": "https://ethereum.org/en/defi/",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "intermediaire", "country": null, "region": null,
+    "question": "Qu'est-ce qui distingue une bourse décentralisée (DEX) d'une bourse centralisée ?",
+    "options": ["Elle est réservée aux banques", "Les échanges se font via des contrats intelligents ou des pools de liquidité, sans qu'une entreprise apparie les ordres", "Elle garantit les gains", "Elle ne fonctionne qu'avec des euros"],
+    "correct_index": 1,
+    "explanation": "Sur une DEX, les échanges se font directement entre utilisateurs, via des contrats intelligents ou des pools de liquidité (AMM), alors qu'une bourse centralisée s'appuie sur une entreprise qui apparie les ordres et détient les fonds. On n'y a souvent pas besoin de déposer ses actifs chez la plateforme.",
+    "source_url": "https://en.wikipedia.org/wiki/Decentralized_exchange",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "intermediaire", "country": null, "region": null,
+    "question": "En quelle année Pi Network a-t-il été lancé, le jour de Pi (14 mars) ?",
+    "options": ["2017", "2021", "2019", "2025"],
+    "correct_index": 2,
+    "explanation": "Pi Network a été lancé le 14 mars 2019, jour de Pi, par des anciens de l'université de Stanford, dont Nicolas Kokkalis et Chengdiao Fan.",
+    "source_url": "https://www.stanforddaily.com/2019/09/16/stanford-grads-develop-cryptocurrency-for-smartphone-users-to-increase-its-accessibility",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "avance", "country": null, "region": null,
+    "question": "Quel changement majeur Ethereum a-t-il opéré le 15 septembre 2022 ?",
+    "options": ["Le passage de la preuve de travail à la preuve d'enjeu", "Le doublement de son offre de jetons", "L'abandon des contrats intelligents", "La fusion avec Bitcoin"],
+    "correct_index": 0,
+    "explanation": "Le 15 septembre 2022, Ethereum est passé de la preuve de travail (minage) à la preuve d'enjeu (validateurs). Cette opération, appelée « The Merge », a réduit de plus de 99 % la consommation d'énergie du réseau.",
+    "source_url": "https://en.wikipedia.org/wiki/Ethereum",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "avance", "country": null, "region": null,
+    "question": "À quoi sert le « gas » sur Ethereum ?",
+    "options": ["À mesurer et payer l'effort de calcul d'une transaction", "À stocker les mots de passe", "À créer des NFT gratuitement", "À remplacer la blockchain"],
+    "correct_index": 0,
+    "explanation": "Le gas mesure l'effort de calcul nécessaire pour exécuter une opération sur Ethereum. Chaque transaction doit le payer, ce qui empêche le réseau d'être spammé. Les frais se paient en ETH, souvent exprimés en gwei, même si la transaction échoue.",
+    "source_url": "https://ethereum.org/en/developers/docs/gas/",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "category": "crypto", "level": "expert", "country": null, "region": null,
+    "question": "Combien de satoshis y a-t-il dans un bitcoin ?",
+    "options": ["1 million", "10 millions", "100 millions", "1 milliard"],
+    "correct_index": 2,
+    "explanation": "Un bitcoin vaut 100 millions de satoshis. Le satoshi est la plus petite unité de Bitcoin : un cent-millionième de bitcoin, soit 0,00000001 BTC.",
+    "source_url": "https://en.bitcoin.it/wiki/Satoshi_(unit)",
+    "verified_at": "2026-12-15"
+  }
+]

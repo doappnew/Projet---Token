@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "test": "node --test test/rules.test.js",
     "build": "npm install --prefix client --include=dev && npm run build --prefix client",
     "start": "node server/index.js"
   },
