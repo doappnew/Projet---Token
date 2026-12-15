@@ -10,8 +10,11 @@ export const MODES = {
   solo:   { count: 10, seconds: 15, lives: null, totalSeconds: null },
   chrono: { count: 30, seconds: 10, lives: null, totalSeconds: 60 },
   survie: { count: 30, seconds: 10, lives: 3, totalSeconds: null },
+  // Défi du jour : mêmes 10 questions pour tous, une tentative par jour, XP doublée (plafond quotidien inchangé)
+  defi_jour: { count: 10, seconds: 15, lives: null, totalSeconds: null, xpMultiplier: 2 },
 };
 export const MODE_IDS = Object.keys(MODES);
+export const PLAY_MODES = ['solo', 'chrono', 'survie']; // modes lancés depuis une catégorie
 
 // XP pour passer du niveau n au niveau n+1 : 200 + 50n
 export const xpForNext = (n) => 200 + 50 * n;

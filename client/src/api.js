@@ -16,6 +16,9 @@ export const ERRORS = {
   not_enough_questions: 'Pas encore assez de questions dans cette catégorie. Elles arrivent bientôt !',
   already_answered: 'Cette question a déjà reçu une réponse.',
   game_finished: 'Cette partie est terminée.',
+  daily_already_played: 'Tu as déjà joué le défi du jour. Reviens demain !',
+  bad_request: 'Requête invalide.',
+  database_error: 'Le serveur rencontre un problème. Réessaie dans un instant.',
 };
 
 export const STORAGE_KEY = 'orqivana_session';

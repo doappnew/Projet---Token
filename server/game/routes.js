@@ -1,5 +1,5 @@
 import {
-  CATEGORIES, MODES, MODE_IDS, GRACE_MS, DAILY_XP_CAP,
+  CATEGORIES, MODES, PLAY_MODES, DAILY_XP_CAP,
   judgeAnswer, scoreForAnswer, xpForAnswer, shuffledOrder, progress,
 } from './rules.js';
 
@@ -68,14 +68,19 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     res.json({ ...progress(data.xp), xpToday, dailyCap: DAILY_XP_CAP });
   });
 
-  // Meilleurs joueurs (pseudo, niveau, XP uniquement : aucune donnée privée)
+  // Classement : XP gagnée sur la période (all = depuis le début, week = 7 jours). Pseudo, niveau, XP seulement.
   app.get('/api/game/leaderboard', requireAuth, async (req, res) => {
-    const { data, error } = await supabase
-      .from('players').select('id, username, xp').gt('xp', 0).order('xp', { ascending: false }).limit(10);
+    const period = req.query.period === 'week' ? 'week' : 'all';
+    const { data, error } = await supabase.rpc('xp_leaderboard', { p_days: period === 'week' ? 7 : 0, p_limit: 10 });
     if (error) return res.status(500).json({ error: 'database_error' });
+    // Le niveau se calcule sur l'XP totale du joueur, pas sur l'XP de la période
+    const ids = (data || []).map((r) => r.player_id);
+    const { data: totals } = ids.length ? await supabase.from('players').select('id, xp').in('id', ids) : { data: [] };
+    const totalOf = Object.fromEntries((totals || []).map((t) => [t.id, t.xp]));
     res.json({
+      period,
       players: (data || []).map((p, i) => ({
-        rank: i + 1, username: p.username, xp: p.xp, level: progress(p.xp).level, me: p.id === req.playerId,
+        rank: i + 1, username: p.username, xp: Number(p.xp), level: progress(totalOf[p.player_id] || 0).level, me: p.player_id === req.playerId,
       })),
     });
   });
@@ -84,7 +89,7 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     const category = req.body?.category;
     const mode = req.body?.mode || 'solo';
     if (!CATEGORIES.includes(category)) return res.status(400).json({ error: 'bad_category' });
-    if (!MODE_IDS.includes(mode)) return res.status(400).json({ error: 'bad_mode' });
+    if (!PLAY_MODES.includes(mode)) return res.status(400).json({ error: 'bad_mode' });
     if (tooManyStarts(req.playerId)) return res.status(429).json({ error: 'too_many_requests' });
     const cfg = MODES[mode];
 
@@ -162,7 +167,7 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       explanation: q.explanation,
       source: q.source_url,
       gainedScore: scoreForAnswer(correct, elapsedMs, cfg.seconds),
-      gainedXp: xpForAnswer(correct, q.level),
+      gainedXp: xpForAnswer(correct, q.level) * (cfg.xpMultiplier || 1),
       lives: livesLeft,
     };
 
@@ -180,11 +185,11 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       if (a.is_correct) {
         right += 1;
         score += scoreForAnswer(true, a.time_ms, cfg.seconds);
-        xp += xpForAnswer(true, levelOf[a.question_id]);
+        xp += xpForAnswer(true, levelOf[a.question_id]) * (cfg.xpMultiplier || 1);
       }
     }
     const { data: award, error: awardErr } = await supabase
-      .rpc('award_xp', { p_player: req.playerId, p_amount: xp, p_cap: DAILY_XP_CAP, p_game: gameId });
+      .rpc('award_xp', { p_player: req.playerId, p_amount: xp, p_cap: DAILY_XP_CAP, p_game: gameId, p_reason: `partie_${game.mode}` });
     if (awardErr) {
       console.log(`game: xp ${awardErr.message}`);
       return res.status(500).json({ error: 'database_error' });
@@ -203,6 +208,144 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
         mode: game.mode, reason, score, correct: right, answered: (answers || []).length,
         xpEarned: granted, xpCapped: granted < xp, progress: progress(totalXp),
       },
+    });
+  });
+
+  // ---------- Défi du jour ----------
+  const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
+  const secondsToMidnight = () => {
+    const n = new Date();
+    return Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime()) / 1000);
+  };
+  async function todaysDailyAttempt(playerId) {
+    const { data } = await supabase
+      .from('games').select('id, status, score')
+      .eq('player_id', playerId).eq('mode', 'defi_jour').gte('started_at', `${utcDay()}T00:00:00Z`).maybeSingle();
+    return data || null;
+  }
+  async function dailyQuestionIds() {
+    const date = utcDay();
+    const read = () => supabase.from('daily_challenges').select('question_ids').eq('challenge_date', date).maybeSingle();
+    let { data } = await read();
+    if (data) return data.question_ids;
+    const { data: pool } = await supabase.from('questions').select('id').eq('status', 'publiee');
+    const ids = (pool || []).map((x) => x.id);
+    if (ids.length < 5) return null;
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    await supabase.from('daily_challenges').insert({ challenge_date: date, question_ids: ids.slice(0, MODES.defi_jour.count) });
+    ({ data } = await read()); // si deux joueurs créent le défi en même temps, une seule version est gardée
+    return data?.question_ids || null;
+  }
+
+  app.get('/api/game/daily', requireAuth, async (req, res) => {
+    const attempt = await todaysDailyAttempt(req.playerId);
+    res.json({
+      questions: MODES.defi_jour.count,
+      xpMultiplier: MODES.defi_jour.xpMultiplier,
+      played: Boolean(attempt),
+      finished: attempt?.status === 'terminee',
+      score: attempt?.status === 'terminee' ? attempt.score : null,
+      resetsInSeconds: secondsToMidnight(),
+    });
+  });
+
+  app.post('/api/game/daily/start', requireAuth, async (req, res) => {
+    if (tooManyStarts(req.playerId)) return res.status(429).json({ error: 'too_many_requests' });
+    if (await todaysDailyAttempt(req.playerId)) return res.status(409).json({ error: 'daily_already_played' });
+    const ids = await dailyQuestionIds();
+    if (!ids) return res.status(409).json({ error: 'not_enough_questions' });
+    const cfg = MODES.defi_jour;
+    const { data: game, error } = await supabase
+      .from('games')
+      .insert({ player_id: req.playerId, category: 'mixte', level: 'mixte', mode: 'defi_jour', question_ids: ids })
+      .select('id, started_at, question_ids')
+      .single();
+    if (error) {
+      // l'index unique bloque une deuxième tentative lancée au même instant
+      if (error.code === '23505') return res.status(409).json({ error: 'daily_already_played' });
+      console.log(`game: défi ${error.code || ''} ${error.message}`);
+      return res.status(500).json({ error: 'database_error' });
+    }
+    const first = await serve(game, cfg, 1, ids[0]);
+    if (!first) return res.status(500).json({ error: 'database_error' });
+    res.status(201).json({ gameId: game.id, mode: 'defi_jour', lives: null, question: first });
+  });
+
+  // ---------- Récompenses : déduites de l'historique réel, sans table à part ----------
+  const BADGES = [
+    { id: 'premiere_partie', title: 'Première partie', description: 'Terminer une première partie.', image: 'trophee-or' },
+    { id: 'explorateur', title: 'Explorateur', description: 'Terminer des parties dans 2 catégories différentes.', image: 'badge-expert' },
+    { id: 'sans_faute', title: 'Sans faute', description: 'Réussir une partie Solo ou un défi du jour sans aucune erreur (5 questions minimum).', image: 'trophee-or' },
+    { id: 'defi_du_jour', title: 'Défi relevé', description: 'Terminer un défi du jour.', image: 'trophee-or' },
+    { id: 'survivant', title: 'Survivant', description: 'Donner 10 bonnes réponses dans une partie Survie.', image: 'badge-expert' },
+    { id: 'niveau_5', title: 'Niveau 5', description: 'Atteindre le niveau 5.', image: 'badge-expert' },
+  ];
+  app.get('/api/game/rewards', requireAuth, async (req, res) => {
+    const [{ data: games }, { data: me }] = await Promise.all([
+      supabase.from('games').select('mode, category, correct_count, question_ids').eq('player_id', req.playerId).eq('status', 'terminee'),
+      supabase.from('players').select('xp').eq('id', req.playerId).single(),
+    ]);
+    const done = games || [];
+    const cats = new Set(done.filter((g) => CATEGORIES.includes(g.category)).map((g) => g.category));
+    const earned = {
+      premiere_partie: done.length >= 1,
+      explorateur: cats.size >= 2,
+      sans_faute: done.some((g) => ['solo', 'defi_jour'].includes(g.mode) && g.question_ids.length >= 5 && g.correct_count === g.question_ids.length),
+      defi_du_jour: done.some((g) => g.mode === 'defi_jour'),
+      survivant: done.some((g) => g.mode === 'survie' && g.correct_count >= 10),
+      niveau_5: progress(me?.xp || 0).level >= 5,
+    };
+    res.json({ badges: BADGES.map((b) => ({ ...b, earned: Boolean(earned[b.id]) })) });
+  });
+
+  // ---------- Missions du jour : progression réelle, aucune récompense automatique ----------
+  app.get('/api/game/missions', requireAuth, async (req, res) => {
+    const since = `${utcDay()}T00:00:00Z`;
+    const { data: games } = await supabase
+      .from('games').select('id, category, status').eq('player_id', req.playerId).gte('started_at', since);
+    const today = games || [];
+    const ids = today.map((g) => g.id);
+    let answered = 0;
+    if (ids.length) {
+      const { data: rows } = await supabase.from('game_answers').select('id').in('game_id', ids).not('answered_at', 'is', null);
+      answered = rows?.length || 0;
+    }
+    const cats = new Set(today.filter((g) => CATEGORIES.includes(g.category)).map((g) => g.category));
+    const finished = today.filter((g) => g.status === 'terminee').length;
+    const mk = (id, title, value, target) => ({ id, title, value: Math.min(value, target), target, done: value >= target });
+    res.json({
+      resetsInSeconds: secondsToMidnight(),
+      missions: [
+        mk('repondre_10', 'Répondre à 10 questions', answered, 10),
+        mk('deux_categories', 'Jouer dans 2 catégories', cats.size, 2),
+        mk('finir_partie', 'Terminer une partie', finished, 1),
+      ],
+    });
+  });
+
+  // ---------- Statistiques du joueur ----------
+  app.get('/api/game/stats', requireAuth, async (req, res) => {
+    const [{ data: cat }, { data: recent }, { data: finished }] = await Promise.all([
+      supabase.rpc('player_category_stats', { p_player: req.playerId }),
+      supabase.from('games').select('id, mode, category, score, correct_count, xp_earned, finished_at, question_ids')
+        .eq('player_id', req.playerId).eq('status', 'terminee').order('finished_at', { ascending: false }).limit(8),
+      supabase.from('games').select('score').eq('player_id', req.playerId).eq('status', 'terminee'),
+    ]);
+    const categories = (cat || []).map((c) => ({ category: c.category, answered: Number(c.answered), correct: Number(c.correct) }));
+    const answered = categories.reduce((n, c) => n + c.answered, 0);
+    const correct = categories.reduce((n, c) => n + c.correct, 0);
+    res.json({
+      games: (finished || []).length,
+      answered, correct,
+      accuracy: answered ? Math.round((correct / answered) * 100) : null,
+      bestScore: (finished || []).reduce((m, g) => Math.max(m, g.score), 0),
+      categories,
+      recent: (recent || []).map((g) => ({
+        id: g.id, mode: g.mode, category: g.category, score: g.score, correct: g.correct_count, xp: g.xp_earned, finishedAt: g.finished_at,
+      })),
     });
   });
 }

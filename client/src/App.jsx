@@ -1,20 +1,24 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { api, readToken, saveToken } from './api.js';
 import Auth from './components/Auth.jsx';
-import Hub from './components/Hub.jsx';
 import Game from './components/Game.jsx';
-import Orientation from './components/Orientation.jsx';
+import Shell from './components/Shell.jsx';
+import Home from './pages/Home.jsx';
+import Rankings from './pages/Rankings.jsx';
+import Rewards from './pages/Rewards.jsx';
+import Missions from './pages/Missions.jsx';
+import Profile from './pages/Profile.jsx';
+import { Friends, Help, Settings } from './pages/Info.jsx';
 
 export default function App() {
-  return <Orientation><Main /></Orientation>;
-}
-
-function Main() {
   const [server, setServer] = useState('vérification…');
   const [token, setToken] = useState(readToken());
   const [player, setPlayer] = useState(null);
   const [progress, setProgress] = useState(null);
-  const [playing, setPlaying] = useState(null);
+  const [page, setPage] = useState('home');
+  const [playing, setPlaying] = useState(null);   // { category, mode } ou { daily: true }
+  const [focusCats, setFocusCats] = useState(0);
+  const [bootError, setBootError] = useState('');
 
   useEffect(() => {
     if (window.Pi) { try { window.Pi.init({ version: '2.0' }); } catch (e) { console.log('Pi.init', e); } }
@@ -28,25 +32,56 @@ function Main() {
 
   useEffect(() => {
     if (!token) return;
-    api('/api/me', { token }).then((d) => setPlayer(d.player)).catch(() => { saveToken(''); setToken(''); });
+    setBootError('');
+    api('/api/me', { token })
+      .then((d) => setPlayer(d.player))
+      .catch((e) => {
+        if (e.status === 401 || e.status === 404) { saveToken(''); setToken(''); setBootError('Session expirée. Reconnecte-toi.'); }
+        else setBootError(e.message);
+      });
     refreshProgress();
   }, [token, refreshProgress]);
 
-  const open = (data) => { saveToken(data.token); setToken(data.token); setPlayer(data.player); };
-  const logout = () => { saveToken(''); setToken(''); setPlayer(null); setProgress(null); setPlaying(null); };
+  const open = (data) => { saveToken(data.token); setToken(data.token); setPlayer(data.player); setPage('home'); };
+  const logout = () => { saveToken(''); setToken(''); setPlayer(null); setProgress(null); setPlaying(null); setPage('home'); };
+  const go = (id) => {
+    if (id === 'play') { setPage('home'); setFocusCats((n) => n + 1); return; }
+    setPage(id);
+    window.scrollTo?.(0, 0);
+  };
 
-  if (!token || !player) return <Auth onOpen={open} server={server} />;
+  if (!token) return <Auth onOpen={open} server={server} />;
+  if (!player) {
+    return (
+      <div className="game-shell"><p className="state" role="status">{bootError || 'Connexion…'}</p>
+        {bootError && <button className="ghost-btn" onClick={logout}>Retour à la connexion</button>}</div>
+    );
+  }
+
   if (playing) {
     return (
       <Game
+        key={playing.daily ? 'daily' : `${playing.category}-${playing.mode}`}
         token={token}
         category={playing.category}
         mode={playing.mode}
-        key={`${playing.category}-${playing.mode}`}
+        daily={playing.daily}
         onFinished={refreshProgress}
         onExit={() => { setPlaying(null); refreshProgress(); }}
       />
     );
   }
-  return <Hub token={token} player={player} setPlayer={setPlayer} progress={progress} onPlay={(category, mode) => setPlaying({ category, mode })} onLogout={logout} />;
+
+  const pages = {
+    home: <Home token={token} progress={progress} go={go} scrollToCategories={focusCats}
+      onPlay={(category, mode) => setPlaying({ category, mode })} onDaily={() => setPlaying({ daily: true })} />,
+    rankings: <Rankings token={token} />,
+    rewards: <Rewards token={token} />,
+    missions: <Missions token={token} />,
+    profile: <Profile token={token} player={player} progress={progress} />,
+    friends: <Friends />,
+    help: <Help />,
+    settings: <Settings token={token} player={player} setPlayer={setPlayer} onLogout={logout} />,
+  };
+  return <Shell page={page} go={go} player={player} progress={progress}>{pages[page] || pages.home}</Shell>;
 }
