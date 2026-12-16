@@ -220,7 +220,7 @@ function makeAudio() {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
   const ctx = new AC(), master = ctx.createGain(), comp = ctx.createDynamicsCompressor();
   // Chaîne de sortie anti-craquements : marge de volume + limiteur (le compresseur sert de limiteur) pour que musique + coups ne saturent jamais
-  comp.threshold.value = -12; comp.knee.value = 8; comp.ratio.value = 14; comp.attack.value = 0.002; comp.release.value = 0.18;
+  try { comp.threshold.value = -12; comp.knee.value = 8; comp.ratio.value = 14; comp.attack.value = 0.002; comp.release.value = 0.18; } catch (e) { console.warn('limiteur', e); }
   const OUT = 0.8; master.gain.value = OUT; master.connect(comp); comp.connect(ctx.destination);
   const music = ctx.createGain(); music.gain.value = 0.75; music.connect(master);
   const delay = ctx.createDelay(1.5), fb = ctx.createGain(), wet = ctx.createGain(); // écho doux, comme une grande salle
@@ -310,21 +310,22 @@ function makeAudio() {
       if (!on) return; const t = ctx.currentTime, k = Math.min(1.5, 1 + w * 0.2);
       if (!shotChain) { // créée une fois : saturation douce + petit écho
         const bus = ctx.createGain(); bus.gain.value = 0.9; const sat = ctx.createWaveShaper(), cv = new Float32Array(512);
-        for (let i = 0; i < 512; i++) { const x = (i / 255.5) - 1; cv[i] = Math.tanh(1.4 * x) / Math.tanh(1.4); } sat.curve = cv;
+        for (let i = 0; i < 512; i++) { const x = (i / 255.5) - 1; cv[i] = Math.tanh(1.9 * x) / Math.tanh(1.9); } sat.curve = cv;
         const out = ctx.createGain(); out.gain.value = 0.85; const echo = ctx.createGain(); echo.gain.value = 0.1;
         bus.connect(sat); sat.connect(out); out.connect(master); sat.connect(echo); echo.connect(delay); shotChain = bus;
       }
       const bus = shotChain;
       // la musique baisse une fraction de seconde : le coup « claque » plus fort sans que l'ensemble sature
-      trackBus.gain.cancelScheduledValues(t); trackBus.gain.setTargetAtTime(MUSIC_VOL * 0.55, t, 0.006); trackBus.gain.setTargetAtTime(MUSIC_VOL, t + 0.14, 0.12);
+      trackBus.gain.cancelScheduledValues(t); trackBus.gain.setTargetAtTime(MUSIC_VOL * 0.4, t, 0.006); trackBus.gain.setTargetAtTime(MUSIC_VOL, t + 0.22, 0.14);
       const n = (dur, type, freq, vol, q = 1) => { const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(f); f.connect(g); g.connect(bus); src.start(t, Math.random() * 0.2); src.stop(t + dur + 0.02); };
       const o = (f0, f1, dur, vol, type = 'sine') => { const os = ctx.createOscillator(), g = ctx.createGain(); os.type = type; os.frequency.setValueAtTime(f0, t); os.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); os.connect(g); g.connect(bus); os.start(t); os.stop(t + dur + 0.02); }; // attaque de 4 ms : pas de « clic » au démarrage
-      n(0.04, 'highpass', 2500, 0.6 * k);                  // claquement sec
-      n(0.2 + w * 0.05, 'lowpass', 900 - w * 120, 0.8 * k); // souffle de la poudre
-      o(200 - w * 20, 60, 0.16, 0.5 * k, 'triangle');      // corps du coup
-      o(140, 38, 0.3 + w * 0.07, 0.9 * k);                 // BOUM grave
-      if (w >= 2) o(90, 30, 0.5, 0.6, 'sine');             // sous-grave des gros pistolets
-      if (w >= 3) n(0.3, 'lowpass', 420, 0.6);             // Titan : souffle de canon
+      n(0.025, 'highpass', 2200, 0.3 * k);                  // petit claquement (discret : on veut de la BASSE)
+      n(0.28 + w * 0.06, 'lowpass', 520 - w * 60, 1.0 * k); // souffle grave et rond
+      o(260 - w * 25, 70, 0.14, 0.7 * k, 'triangle');        // corps du coup : on le sent dans le haut-parleur du téléphone
+      o(150, 42, 0.22 + w * 0.05, 1.1 * k);                  // GROSSE BASSE
+      o(95, 30, 0.45 + w * 0.08, 1.0, 'sine');               // sous-grave qui fait vibrer
+      if (w >= 2) o(70, 26, 0.65, 0.8, 'sine');              // gros pistolets : encore plus profond
+      if (w >= 3) n(0.4, 'lowpass', 300, 0.9);               // Titan : souffle de canon
     },
     hit(w = 0) { // le feu qui crépite à l'impact
       if (!on) return; const t = ctx.currentTime; if (t - lastHit < 0.07) return; lastHit = t; // pas plus d'un crépitement toutes les 70 ms
@@ -386,9 +387,9 @@ function drawFish(ctx, f, time) {
   if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
 }
 const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 12;
-const GUN_LEN = [60, 66, 74, 82];        // longueur du canon par pistolet (courts : ils ne cachent plus l'écran)
-const GUN_BODY = [30, 35, 41, 47];        // épaisseur
-const BULLET_R = [5, 7.5, 11, 16];        // la balle grossit avec le pistolet
+const GUN_LEN = [64, 70, 78, 86];        // longueur du canon par pistolet (courts : ils ne cachent plus l'écran)
+const GUN_BODY = [38, 44, 51, 58];        // épaisseur
+const BULLET_R = [8, 11.5, 16, 22];        // la balle grossit avec le pistolet
 const barrelLen = (g = 0) => GUN_LEN[g];
 const ANG_MIN = -Math.PI * 0.94, ANG_MAX = -Math.PI * 0.06; // le canon ne pointe jamais vers le bas
 const angleTo = (p) => Math.min(ANG_MAX, Math.max(ANG_MIN, Math.atan2(p.y - LAUNCHER_Y, p.x - LAUNCHER_X)));
@@ -414,7 +415,7 @@ function drawShooter(ctx, aim, time, recoil) {
 // Pistolets : bois café, laiton, ornements qui s'enrichissent avec la puissance. Chaque pistolet est dessiné UNE fois
 // dans un canvas (plus rapide qu'à chaque image), pointé vers le haut, pivot en bas au centre.
 const gunCache = [];
-const GUN_SCALE = 2, GUN_PW = 120, GUN_PH = 190, GUN_PIVOT = 150; // taille du canvas et position du pivot (px de jeu)
+const GUN_SCALE = 2, GUN_PW = 160, GUN_PH = 190, GUN_PIVOT = 150; // taille du canvas et position du pivot (px de jeu)
 function buildGun(g) {
   const c = document.createElement('canvas'); c.width = GUN_PW * GUN_SCALE; c.height = GUN_PH * GUN_SCALE;
   const x = c.getContext('2d'); x.scale(GUN_SCALE, GUN_SCALE); x.translate(GUN_PW / 2, GUN_PIVOT);
@@ -549,7 +550,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [sound, setSound] = useState(() => { try { return localStorage.getItem('aq_sound') !== '0'; } catch { return true; } });
+  const [sound, setSound] = useState(() => { try { return localStorage.getItem('aq_sound2') !== '0'; } catch { return true; } });
   const [pct, setPct] = useState(0);
   const [bootOut, setBootOut] = useState(false);
   const [tip, setTip] = useState(0);
@@ -583,12 +584,12 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     ev.forEach((e) => document.addEventListener(e, wake, { passive: true }));
     return () => ev.forEach((e) => document.removeEventListener(e, wake));
   }, []);
-  const toggleSound = (on) => { setSound(on); try { localStorage.setItem('aq_sound', on ? '1' : '0'); } catch { /* facultatif */ } };
+  const toggleSound = (on) => { setSound(on); try { localStorage.setItem('aq_sound2', on ? '1' : '0'); } catch { /* facultatif */ } };
   // La musique suit l'écran : elle joue pendant le chargement et la partie, se coupe au menu, au résultat et au son coupé.
   useEffect(() => {
     const want = sound && (screen === 'boot' || screen === 'menu' || screen === 'playing' || screen === 'paused' || screen === 'sending');
     const track = screen === 'boot' || screen === 'menu' ? 'immersive' : (g.current?.whaleOn ? 'epic' : 'electro');
-    try { if (want) { const a = ensureAudio(); a?.setOn(true); a?.startMusic(track); } else { audioRef.current?.stopMusic(); if (!sound) audioRef.current?.setOn(false); } } catch { /* facultatif */ }
+    try { if (want) { const a = ensureAudio(); a?.setOn(true); a?.startMusic(track); } else { audioRef.current?.stopMusic(); if (!sound) audioRef.current?.setOn(false); } } catch (e) { console.warn('audio', e); }
   }, [sound, screen]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const vis = () => { if (document.hidden) audioRef.current?.suspend(); else if (soundRef.current) audioRef.current?.resume(); };
@@ -1021,7 +1022,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
                   const owned = w.id <= info.weapon;
                   return (
                     <div key={w.id} className={`aq-gun${owned ? '' : ' locked'}${w.id === info.weapon ? ' best' : ''}`}>
-                      <img src={gunImg(w.id)} alt="" width="54" height="86" />
+                      <img src={gunImg(w.id)} alt="" width="68" height="86" />
                       <b>{w.name.replace('Lanceur ', '')}</b>
                       <small>{w.cost} 🪙 / balle</small>
                       <small>Puissance {w.power}</small>
