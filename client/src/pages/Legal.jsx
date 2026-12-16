@@ -19,9 +19,9 @@ function Wrap({ title, children }) {
   );
 }
 
-export function Privacy() {
+export function PrivacyBody() {
   return (
-    <Wrap title="Politique de confidentialité">
+    <>
       <h3>Ce que nous collectons</h3>
       <p>Quand tu te connectes avec Pi, nous recevons de Pi Network ton identifiant Pi et ton nom d’utilisateur Pi. Nous ne recevons jamais ton mot de passe, ta phrase secrète ni tes clés. Nous enregistrons aussi ta progression de jeu : réponses, scores, XP, pièces virtuelles, parties et classements.</p>
       <p>Si tu achètes des pièces, nous gardons la commande, le montant, l’identifiant du paiement Pi et la référence de transaction, pour éviter les doubles crédits et pouvoir vérifier un achat.</p>
@@ -35,13 +35,14 @@ export function Privacy() {
       <p>Tu peux demander l’accès à tes données, leur correction ou leur suppression en nous contactant. Certaines données de paiement peuvent être conservées si la loi l’exige.</p>
       <h3>Enfants</h3>
       <p>L’application s’adresse aux personnes en âge d’utiliser Pi Network conformément à ses propres règles.</p>
-    </Wrap>
+    </>
   );
 }
+export function Privacy() { return <Wrap title="Politique de confidentialité"><PrivacyBody /></Wrap>; }
 
-export function Terms() {
+export function TermsBody() {
   return (
-    <Wrap title="Conditions d’utilisation">
+    <>
       <h3>Le service</h3>
       <p>{APP_NAME} est une plateforme de jeux de culture et d’adresse. La connexion se fait uniquement avec ton compte Pi.</p>
       <h3>Pièces et points virtuels</h3>
@@ -56,6 +57,7 @@ export function Terms() {
       <p>Le service est proposé en l’état, en phase de test. Il peut être interrompu ou modifié, et la progression peut être remise à zéro pendant les tests.</p>
       <h3>Crypto et contenus éducatifs</h3>
       <p>Les questions sur la crypto sont éducatives : aucune prédiction de prix ni conseil d’investissement.</p>
-    </Wrap>
+    </>
   );
 }
+export function Terms() { return <Wrap title="Conditions d’utilisation"><TermsBody /></Wrap>; }

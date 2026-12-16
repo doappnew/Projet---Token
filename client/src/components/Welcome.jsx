@@ -1,0 +1,73 @@
+import React, { useEffect, useState } from 'react';
+import { APP_NAME, APP_TAGLINE } from '../brand.js';
+import { Img } from './ui.jsx';
+import { PrivacyBody, TermsBody } from '../pages/Legal.jsx';
+
+export const TERMS_KEY = 'orq_terms_v1';
+export const termsAccepted = () => { try { return localStorage.getItem(TERMS_KEY) === '1'; } catch { return false; } };
+
+const FISH = ['clownfish', 'blue-tang', 'yellow-tang', 'butterflyfish', 'pufferfish', 'lionfish'];
+
+// Page de bienvenue : quelques secondes, puis elle disparaît toute seule (ou d'un toucher).
+export function Splash({ onDone }) {
+  const [out, setOut] = useState(false);
+  useEffect(() => {
+    const t1 = setTimeout(() => setOut(true), 3800);
+    const t2 = setTimeout(onDone, 4400);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [onDone]);
+  const skip = () => { setOut(true); setTimeout(onDone, 450); };
+  return (
+    <div className={`splash${out ? ' out' : ''}`} onClick={skip} role="presentation">
+      <div className="sp-rays" aria-hidden="true" />
+      <div className="sp-bubbles" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * 0.7}s`, width: 8 + (i % 4) * 6, height: 8 + (i % 4) * 6 }} />)}</div>
+      {FISH.map((f, i) => (
+        <img key={f} className={`sp-fish f${i}`} src={`/assets/aqua/${f}.webp`} alt="" aria-hidden="true" draggable="false" />
+      ))}
+      <div className="sp-card">
+        <div className="sp-stars" aria-hidden="true">✦ ✧ ✦</div>
+        <div className="sp-hero">
+          <Img name="mascotte-orqivana" alt="Mascotte ORQIVANA tenant une coupe" width={416} height={415} />
+          <span className="sp-spark a" aria-hidden="true">✦</span><span className="sp-spark b" aria-hidden="true">✦</span>
+        </div>
+        <h1 className="wordmark">{APP_NAME}</h1>
+        <p className="tagline">{APP_TAGLINE}</p>
+        <div className="sp-cats" aria-hidden="true">
+          {['culture-generale', 'afrique', 'sciences-technologies', 'sport', 'histoire-civilisations', 'crypto-web3'].map((c) => <img key={c} src={`/assets/${c}.webp`} alt="" draggable="false" />)}
+        </div>
+        <div className="sp-bar" aria-hidden="true"><span /></div>
+        <small>Touche pour continuer</small>
+      </div>
+    </div>
+  );
+}
+
+// Politique + conditions : lecture jusqu'en bas, case à cocher, puis « Suivant ».
+export function TermsGate({ onAccept }) {
+  const [end, setEnd] = useState(false);
+  const [ok, setOk] = useState(false);
+  const onScroll = (e) => { const el = e.currentTarget; if (el.scrollTop + el.clientHeight >= el.scrollHeight - 12) setEnd(true); };
+  const next = () => { try { localStorage.setItem(TERMS_KEY, '1'); } catch { /* ignoré */ } onAccept(); };
+  return (
+    <div className="gate">
+      <div className="gate-card panel">
+        <h1 className="wordmark small">{APP_NAME}</h1>
+        <h2>Avant de commencer</h2>
+        <p className="muted-text center">Lis la politique de confidentialité et les conditions d’utilisation jusqu’en bas.</p>
+        <div className="gate-scroll legal-body" onScroll={onScroll} tabIndex={0} aria-label="Politique de confidentialité et conditions d’utilisation">
+          <h2>Politique de confidentialité</h2>
+          <PrivacyBody />
+          <h2>Conditions d’utilisation</h2>
+          <TermsBody />
+          <p className="muted-text center">— Fin du document —</p>
+        </div>
+        {!end && <p className="gate-hint">↓ Fais défiler jusqu’en bas pour continuer</p>}
+        <label className={`gate-check${end ? '' : ' off'}`}>
+          <input type="checkbox" checked={ok} disabled={!end} onChange={(e) => setOk(e.target.checked)} />
+          <span>J’ai lu et j’accepte la politique de confidentialité et les conditions d’utilisation.</span>
+        </label>
+        <button className="gold-btn wide" disabled={!(end && ok)} onClick={next}>Suivant →</button>
+      </div>
+    </div>
+  );
+}

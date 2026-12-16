@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { api, readToken, saveToken } from './api.js';
 import Auth from './components/Auth.jsx';
+import { Splash, TermsGate, termsAccepted } from './components/Welcome.jsx';
 import Game from './components/Game.jsx';
 import Shell from './components/Shell.jsx';
 import AquaHunt from './components/AquaHunt.jsx';
@@ -22,6 +23,7 @@ export default function App() {
   const [playing, setPlaying] = useState(null);   // { category, mode } ou { daily: true }
   const [focusCats, setFocusCats] = useState(0);
   const [bootError, setBootError] = useState('');
+  const [stage, setStage] = useState('splash'); // splash → terms (une seule fois) → app
 
   useEffect(() => {
     if (window.Pi) { try { window.Pi.init({ version: '2.0' }); } catch (e) { console.log('Pi.init', e); } }
@@ -54,6 +56,8 @@ export default function App() {
     window.scrollTo?.(0, 0);
   };
 
+  if (stage === 'splash') return <Splash onDone={() => setStage(termsAccepted() ? 'app' : 'terms')} />;
+  if (stage === 'terms') return <TermsGate onAccept={() => setStage('app')} />;
   if (!token) return <Auth onOpen={open} server={server} />;
   if (!player) {
     return (
