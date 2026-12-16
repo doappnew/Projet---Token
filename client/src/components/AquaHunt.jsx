@@ -219,7 +219,9 @@ let showBossLabel = true;
 function makeAudio() {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
   const ctx = new AC(), master = ctx.createGain(), comp = ctx.createDynamicsCompressor();
-  master.connect(comp); comp.connect(ctx.destination);
+  // Chaîne de sortie anti-craquements : marge de volume + limiteur (le compresseur sert de limiteur) pour que musique + coups ne saturent jamais
+  comp.threshold.value = -12; comp.knee.value = 8; comp.ratio.value = 14; comp.attack.value = 0.002; comp.release.value = 0.18;
+  const OUT = 0.8; master.gain.value = OUT; master.connect(comp); comp.connect(ctx.destination);
   const music = ctx.createGain(); music.gain.value = 0.75; music.connect(master);
   const delay = ctx.createDelay(1.5), fb = ctx.createGain(), wet = ctx.createGain(); // écho doux, comme une grande salle
   delay.delayTime.value = 0.42; fb.gain.value = 0.38; wet.gain.value = 0.55; delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(music);
@@ -230,9 +232,10 @@ function makeAudio() {
   const CH = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]]; // Do, La m, Fa, Sol (demi-tons autour de do)
   const ROOT = [130.81, 110, 87.31, 98];                         // basses : do, la, fa, sol
   const semi = (n) => 261.63 * 2 ** (n / 12);
-  let timer = 0, nextT = 0, step = 0, on = true, cur = null;
+  let timer = 0, nextT = 0, step = 0, on = true, cur = null, shotChain = null, lastHit = 0;
   const FILES = { immersive: '/assets/aqua/audio/immersive.mp3', electro: '/assets/aqua/audio/electro.mp3', epic: '/assets/aqua/audio/epic.mp3' };
-  const els = {}, gains = {}, trackBus = ctx.createGain(); trackBus.gain.value = 0.7; trackBus.connect(master);
+  const MUSIC_VOL = 0.6;
+  const els = {}, gains = {}, trackBus = ctx.createGain(); trackBus.gain.value = MUSIC_VOL; trackBus.connect(master);
   const startSynth = () => { if (timer) return; nextT = ctx.currentTime + 0.1; tickMusic(); timer = setInterval(tickMusic, 300); }; // secours si un fichier ne charge pas
   const stopSynth = () => { if (timer) { clearInterval(timer); timer = 0; } };
   const getTrack = (n) => {
@@ -272,16 +275,16 @@ function makeAudio() {
   };
   const noise = (t, dur, type, freq, vol, q = 1) => {
     const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf;
-    f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(f); f.connect(g); g.connect(master); src.start(t, Math.random() * 0.3); src.stop(t + dur + 0.02);
   };
   const tone = (t, f0, f1, dur, vol, type = 'sine') => {
     const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02); // attaque de 4 ms : pas de clic
   };
   return {
     ctx,
-    setOn(v) { on = v; master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.05); },
+    setOn(v) { on = v; master.gain.setTargetAtTime(v ? OUT : 0, ctx.currentTime, 0.05); },
     // Les trois musiques du jeu (créées par le développeur) : « immersive » = chargement et menu, « electro » = partie,
     // « epic » = arrivée et passage de la baleine. On passe de l'une à l'autre en fondu.
     startMusic(name = 'electro') { try { ctx.resume(); } catch { /* facultatif */ } this.setTrack(name); this.unlock(); },
@@ -303,27 +306,31 @@ function makeAudio() {
     },
     stopMusic() { cur = null; stopSynth(); const t = ctx.currentTime; for (const n of Object.keys(els)) { gains[n].gain.cancelScheduledValues(t); gains[n].gain.setValueAtTime(gains[n].gain.value, t); gains[n].gain.linearRampToValueAtTime(0, t + 0.6); setTimeout(() => { if (cur !== n) els[n].pause(); }, 700); } },
     suspend() { try { ctx.suspend(); if (cur && els[cur]) els[cur].pause(); } catch { /* facultatif */ } }, resume() { try { ctx.resume(); if (cur && els[cur]) els[cur].play().catch(() => {}); } catch { /* facultatif */ } },
-    shot(w = 0) { // COUP DE FEU PUISSANT : claquement, souffle grave, gros « boum » qui frappe dans la poitrine, écho de salle
-      if (!on) return; const t = ctx.currentTime, k = 1 + w * 0.4;
-      const bus = ctx.createGain(); bus.gain.value = 1.6 * Math.min(1.8, k); // le coup passe par un saturateur : plus gras, plus fort
-      const sat = ctx.createWaveShaper(), cv = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = (i / 512) - 1; cv[i] = Math.tanh(2.6 * x); } sat.curve = cv; sat.oversample = '2x';
-      bus.connect(sat); sat.connect(master); const echo = ctx.createGain(); echo.gain.value = 0.28; sat.connect(echo); echo.connect(delay);
+    shot(w = 0) { // COUP DE FEU PUISSANT : claquement, souffle grave, gros « boum » ; chaîne audio unique (aucun nœud lourd recréé à chaque tir)
+      if (!on) return; const t = ctx.currentTime, k = Math.min(1.5, 1 + w * 0.2);
+      if (!shotChain) { // créée une fois : saturation douce + petit écho
+        const bus = ctx.createGain(); bus.gain.value = 0.9; const sat = ctx.createWaveShaper(), cv = new Float32Array(512);
+        for (let i = 0; i < 512; i++) { const x = (i / 255.5) - 1; cv[i] = Math.tanh(1.4 * x) / Math.tanh(1.4); } sat.curve = cv;
+        const out = ctx.createGain(); out.gain.value = 0.85; const echo = ctx.createGain(); echo.gain.value = 0.1;
+        bus.connect(sat); sat.connect(out); out.connect(master); sat.connect(echo); echo.connect(delay); shotChain = bus;
+      }
+      const bus = shotChain;
+      // la musique baisse une fraction de seconde : le coup « claque » plus fort sans que l'ensemble sature
+      trackBus.gain.cancelScheduledValues(t); trackBus.gain.setTargetAtTime(MUSIC_VOL * 0.55, t, 0.006); trackBus.gain.setTargetAtTime(MUSIC_VOL, t + 0.14, 0.12);
       const n = (dur, type, freq, vol, q = 1) => { const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(f); f.connect(g); g.connect(bus); src.start(t, Math.random() * 0.2); src.stop(t + dur + 0.02); };
-      const o = (f0, f1, dur, vol, type = 'sine') => { const os = ctx.createOscillator(), g = ctx.createGain(); os.type = type; os.frequency.setValueAtTime(f0, t); os.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); os.connect(g); g.connect(bus); os.start(t); os.stop(t + dur + 0.02); };
-      n(0.045, 'highpass', 2500, 1.0);                       // claquement sec (le « clac »)
-      n(0.22 + w * 0.06, 'lowpass', 900 - w * 120, 1.2);     // souffle de la poudre
-      n(0.7 + w * 0.15, 'bandpass', 260, 0.35, 0.6);         // grondement qui s'étire
-      o(220 - w * 20, 55, 0.18, 0.9, 'sawtooth');            // corps du coup : médium qui plonge
-      o(150, 34, 0.35 + w * 0.08, 1.3);                      // BOUM : grave profond qui frappe
-      if (w >= 1) o(95, 28, 0.55, 1.0, 'triangle');          // les gros pistolets ajoutent un sous-grave qui roule
-      if (w >= 3) { o(70, 24, 0.9, 1.2); n(0.35, 'lowpass', 400, 0.9); } // Titan : canon de navire
+      const o = (f0, f1, dur, vol, type = 'sine') => { const os = ctx.createOscillator(), g = ctx.createGain(); os.type = type; os.frequency.setValueAtTime(f0, t); os.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); os.connect(g); g.connect(bus); os.start(t); os.stop(t + dur + 0.02); }; // attaque de 4 ms : pas de « clic » au démarrage
+      n(0.04, 'highpass', 2500, 0.6 * k);                  // claquement sec
+      n(0.2 + w * 0.05, 'lowpass', 900 - w * 120, 0.8 * k); // souffle de la poudre
+      o(200 - w * 20, 60, 0.16, 0.5 * k, 'triangle');      // corps du coup
+      o(140, 38, 0.3 + w * 0.07, 0.9 * k);                 // BOUM grave
+      if (w >= 2) o(90, 30, 0.5, 0.6, 'sine');             // sous-grave des gros pistolets
+      if (w >= 3) n(0.3, 'lowpass', 420, 0.6);             // Titan : souffle de canon
     },
     hit(w = 0) { // le feu qui crépite à l'impact
-      if (!on) return; const t = ctx.currentTime;
-      noise(t, 0.3 + w * 0.05, 'bandpass', 700, 0.6, 0.7); for (let i = 0; i < 5 + w * 2; i++) noise(t + 0.03 + Math.random() * 0.3, 0.03, 'highpass', 2500 + Math.random() * 3000, 0.45);
-      tone(t, 260, 80, 0.14, 0.5, 'sawtooth');
+      if (!on) return; const t = ctx.currentTime; if (t - lastHit < 0.07) return; lastHit = t; // pas plus d'un crépitement toutes les 70 ms
+      noise(t, 0.22, 'bandpass', 700, 0.35, 0.7); for (let i = 0; i < 2 + (w >= 2 ? 1 : 0); i++) noise(t + 0.03 + Math.random() * 0.2, 0.025, 'highpass', 2500 + Math.random() * 3000, 0.25);
     },
-    chime(i = 0) { if (!on) return; const t = ctx.currentTime, f = 880 * (1 + (i % 4) * 0.12); tone(t, f, f, 0.22, 0.13); tone(t + 0.05, f * 1.5, f * 1.5, 0.28, 0.1); },
+    chime(i = 0) { if (!on) return; const t = ctx.currentTime, f = 880 * (1 + (i % 4) * 0.12); tone(t, f, f, 0.22, 0.09); tone(t + 0.05, f * 1.5, f * 1.5, 0.28, 0.07); },
     win() { if (!on) return; const t = ctx.currentTime; [523.25, 659.25, 783.99].forEach((f, i) => tone(t + i * 0.08, f, f, 0.5, 0.18, 'triangle')); },
     dry() { if (!on) return; tone(ctx.currentTime, 300, 200, 0.06, 0.2, 'square'); },
   };
