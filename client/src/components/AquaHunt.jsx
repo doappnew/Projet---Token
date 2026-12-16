@@ -284,9 +284,13 @@ function makeAudio() {
     setOn(v) { on = v; master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.05); },
     // Les trois musiques du jeu (créées par le développeur) : « immersive » = chargement et menu, « electro » = partie,
     // « epic » = arrivée et passage de la baleine. On passe de l'une à l'autre en fondu.
-    startMusic(name = 'electro') { try { ctx.resume(); } catch { /* facultatif */ } this.setTrack(name); },
+    startMusic(name = 'electro') { try { ctx.resume(); } catch { /* facultatif */ } this.setTrack(name); this.unlock(); },
+    // Le navigateur peut refuser la lecture tant que le joueur n'a pas touché l'écran : on réessaie à chaque geste.
+    unlock() {
+      try { if (ctx.state !== 'running') ctx.resume(); const el = cur && els[cur]; if (el && el.paused && on) el.play().catch(() => {}); } catch { /* facultatif */ }
+    },
     setTrack(name, fade = 1.6) {
-      if (cur === name || !FILES[name]) return; cur = name; stopSynth(); const t = ctx.currentTime;
+      if (!FILES[name]) return; if (cur === name) return; cur = name; stopSynth(); const t = ctx.currentTime;
       for (const n of Object.keys(FILES)) {
         if (n === name) {
           const el = getTrack(n); if (n === 'epic') { try { el.currentTime = 0; } catch { /* facultatif */ } }
@@ -540,6 +544,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [busy, setBusy] = useState(false);
   const [sound, setSound] = useState(() => { try { return localStorage.getItem('aq_sound') !== '0'; } catch { return true; } });
   const [pct, setPct] = useState(0);
+  const [bootOut, setBootOut] = useState(false);
+  const [tip, setTip] = useState(0);
   const soundRef = useRef(true);
   const [portrait, setPortrait] = useState(false);
   const [fill, setFill] = useState(true);
@@ -563,6 +569,13 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const audioRef = useRef(null);
   soundRef.current = sound;
   const ensureAudio = () => { if (!audioRef.current) audioRef.current = makeAudio(); return audioRef.current; };
+  useEffect(() => { if (screen !== 'boot') return undefined; setTip(0); const id = setInterval(() => setTip((t) => t + 1), 2300); return () => clearInterval(id); }, [screen]);
+  useEffect(() => { // chaque toucher/clic réveille le son s'il a été bloqué
+    const wake = () => { try { audioRef.current?.unlock(); } catch { /* facultatif */ } };
+    const ev = ['pointerdown', 'touchend', 'click', 'keydown'];
+    ev.forEach((e) => document.addEventListener(e, wake, { passive: true }));
+    return () => ev.forEach((e) => document.removeEventListener(e, wake));
+  }, []);
   const toggleSound = (on) => { setSound(on); try { localStorage.setItem('aq_sound', on ? '1' : '0'); } catch { /* facultatif */ } };
   // La musique suit l'écran : elle joue pendant le chargement et la partie, se coupe au menu, au résultat et au son coupé.
   useEffect(() => {
@@ -608,16 +621,24 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     setBusy(true); setError('');
     let timer = 0;
     try {
-      setPct(0); setScreen('boot');
-      let target = 0, shown = 0;
-      timer = setInterval(() => { shown = Math.min(target, shown + 2); setPct(Math.round(shown)); }, 35); // 0 -> 100 % en au moins ~1,8 s
+      setPct(0); setBootOut(false); setScreen('boot');
+      // Chargement volontairement LENT et fluide : au moins ~7 s, la barre suit une courbe douce et ne dépasse jamais le vrai chargement
+      const T0 = performance.now(), DUR = 7000;
+      let cap = 0, shown = 0;
+      const ease = (x) => 0.5 - Math.cos(Math.PI * Math.min(1, x)) / 2;
+      timer = setInterval(() => {
+        const wanted = Math.min(cap, ease((performance.now() - T0) / DUR) * 100);
+        shown += (wanted - shown) * 0.14; if (cap >= 100 && wanted >= 99.9) shown = 100;
+        setPct(Math.min(100, shown));
+      }, 40);
       const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level } });
-      target = 15;
-      await waitAssets((f) => { target = Math.max(target, 15 + f * 80); });
+      cap = 18;
+      await waitAssets((f) => { cap = Math.max(cap, 18 + f * 78); });
       const sim = createSim({ seed: s.seed, level: s.level, weapon: s.weapon, budget: s.budget });
       g.current = { lock: null, aim: { x: W / 2, y: H / 2 }, sessionId: s.sessionId, gun: s.weapon, pend: 0, pulse: 0, coins: [], fx: [], floats: [], hk: 1, hk2: 0, sim, shots: [], pending: null, particles: [], rings: [], projectiles: [], recoil: 0, muzzle: 0, muzzlePos: null, acc: 0, last: 0, pointer: { x: W / 2, y: H / 2 }, paused: false, done: false };
-      target = 100;
-      await new Promise((r) => { const w = setInterval(() => { if (shown >= 100) { clearInterval(w); r(); } }, 40); });
+      cap = 100;
+      await new Promise((r) => { const w = setInterval(() => { if (shown >= 99.9) { clearInterval(w); r(); } }, 60); });
+      setBootOut(true); await new Promise((r) => setTimeout(r, 700)); // fondu de sortie doux
       setInfo((i) => (i ? { ...i, coins: s.coins } : i));
       setScreen('playing');
     } catch (e) { setError(e.message); if (e.code === 'not_enough_coins') loadState(); else setScreen('menu'); }
@@ -1040,13 +1061,18 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         )}
 
         {screen === 'boot' && (
-          <div className="panel aq-box aq-boot" role="status" aria-live="polite">
-            <img className="aq-whale-img" src="/assets/aqua/blue-whale.webp" alt="" width="160" height="110" />
-            <p className="eyebrow">AQUA HUNT</p>
-            <h2>Chargement du jeu…</h2>
-            <div className="aq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct}><div style={{ width: `${pct}%` }} /></div>
-            <p className="aq-pct">{pct} %</p>
-            <small className="muted">{pct < 30 ? 'Préparation de ta partie…' : pct < 90 ? 'Chargement des poissons et du décor…' : 'Presque prêt, plonge !'}</small>
+          <div className={`aq-bootx${bootOut ? ' out' : ''}`} role="status" aria-live="polite">
+            <div className="bx-rays" aria-hidden="true" />
+            <div className="bx-bubbles" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.9) % 7}s`, animationDuration: `${7 + (i % 5) * 1.6}s`, width: `${6 + (i % 4) * 5}px`, height: `${6 + (i % 4) * 5}px` }} />)}</div>
+            <p className="bx-brand">ORQIVANA</p>
+            <img className="bx-whale" src="/assets/aqua/blue-whale.webp" alt="" width="260" height="180" />
+            <h2 className="bx-title">AQUA <span>HUNT</span></h2>
+            <p className="bx-sub">Expédition sous-marine</p>
+            <div className="bx-barwrap">
+              <div className="bx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(pct)}><div style={{ width: `${pct}%` }} /></div>
+              <p className="bx-pct">{Math.round(pct)}<small> %</small></p>
+            </div>
+            <p className="bx-tip" key={tip}>{['Les poissons dorés te rendent ta mise ×3.', 'Un poisson blindé résiste au petit pistolet : change d’arme.', 'La baleine ne passe qu’une seule fois : prépare le Titan.', 'Chaque balle coûte des pièces : vise bien avant de tirer.', 'Les gros poissons paient mieux avec les gros pistolets.'][tip % 5]}</p>
           </div>
         )}
 
