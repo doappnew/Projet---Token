@@ -664,3 +664,14 @@ img { max-width: 100%; }
 .esp-hero-art video { width: min(92vw, 620px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; box-shadow: 0 18px 40px rgba(0, 20, 50, .6), 0 0 0 2px rgba(255, 227, 106, .55); background: #0a3d63; }
 .esp-game-art video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .esp-game.soon .esp-game-art video { filter: saturate(.85) brightness(.9); }
+
+/* carrousel vidéo du visuel principal */
+.esp-car { width: min(92vw, 620px); }
+.esp-car-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #0a3d63; box-shadow: 0 18px 40px rgba(0, 20, 50, .6), 0 0 0 2px rgba(255, 227, 106, .55); }
+.esp-car-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.esp-car-stage video.on { opacity: 1; }
+.esp-car-stage[role='button'] { cursor: pointer; }
+.esp-car-label { position: absolute; left: 12px; bottom: 12px; padding: 5px 12px; border-radius: 99px; background: rgba(4, 24, 40, .72); color: var(--gold2); font-weight: 800; font-size: 13px; letter-spacing: .5px; backdrop-filter: none; }
+.esp-car-dots { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+.esp-car-dots button { width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .35); }
+.esp-car-dots button.on { background: var(--gold); width: 28px; border-radius: 8px; }

@@ -29,6 +29,56 @@ function Promo({ name, fallback, icon, className = '', alt = '', eager = false }
     onError={() => { if (fallback && src !== fallback) setSrc(fallback); else setMode('icon'); }} />;
 }
 
+const SLIDES = [
+  { name: 'hero', label: 'ORQIVANA', game: null },
+  { name: 'aqua', label: 'Aqua Hunt', game: 'aqua' },
+  { name: 'quiz', label: 'Quiz', game: 'quiz' },
+  { name: 'moto', label: 'Moto Rush · bientôt', game: null },
+];
+
+// Visuel principal : les quatre vidéos défilent toutes seules, une à la fois (la suivante démarre à la fin de la précédente).
+function HeroCarousel({ onChoose }) {
+  const [cur, setCur] = React.useState(0);
+  const [seen, setSeen] = React.useState(true);
+  const box = useRef(null);
+  const vids = useRef([]);
+  const bad = useRef(new Set());
+  const next = React.useCallback((from) => {
+    for (let k = 1; k <= SLIDES.length; k += 1) { const n = (from + k) % SLIDES.length; if (!bad.current.has(n)) { setCur(n); return; } }
+  }, []);
+  useEffect(() => {
+    if (typeof IntersectionObserver !== 'function' || !box.current) return undefined;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.25 });
+    io.observe(box.current); return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    vids.current.forEach((v, i) => { if (!v) return; if (i !== cur || !seen) v.pause(); });
+    const v = vids.current[cur];
+    if (v && seen) { if (v.ended) v.currentTime = 0; v.play?.().catch(() => {}); }
+  }, [cur, seen]);
+  const slide = SLIDES[cur];
+  const open = () => { if (slide.game) onChoose(slide.game); };
+  return (
+    <div className="esp-car" ref={box}>
+      <div className="esp-car-stage" onClick={open} role={slide.game ? 'button' : undefined} aria-label={slide.game ? `Jouer à ${slide.label}` : undefined}>
+        {SLIDES.map((sl, i) => (
+          <video key={sl.name} ref={(el) => { vids.current[i] = el; }} className={i === cur ? 'on' : ''}
+            poster={`/assets/promo/${sl.name}.webp`} muted playsInline preload={i === cur || i === (cur + 1) % SLIDES.length ? 'auto' : 'none'}
+            disablePictureInPicture aria-hidden="true"
+            onEnded={() => { if (i === cur) next(i); }}
+            onError={() => { bad.current.add(i); if (i === cur) next(i); }}>
+            <source src={`/assets/promo/${sl.name}.mp4`} type="video/mp4" />
+          </video>
+        ))}
+        <span className="esp-car-label">{slide.label}</span>
+      </div>
+      <div className="esp-car-dots" role="tablist" aria-label="Choisir une vidéo">
+        {SLIDES.map((sl, i) => <button key={sl.name} role="tab" aria-selected={i === cur} aria-label={sl.label} className={i === cur ? 'on' : ''} onClick={() => setCur(i)} />)}
+      </div>
+    </div>
+  );
+}
+
 const CATS = [['culture-generale', 'Culture générale'], ['afrique', 'Afrique'], ['sciences-technologies', 'Sciences'], ['sport', 'Sport'], ['histoire-civilisations', 'Histoire'], ['crypto-web3', 'Crypto & Web3']];
 const STEPS = [
   ['🎮', 'Joue', 'Quiz ou chasse sous-marine : choisis ton jeu et lance-toi en quelques secondes.'],
@@ -58,7 +108,7 @@ export default function GameSelect({ player, onChoose, onLogout }) {
             <button className="ghost-btn" onClick={toGames}>Voir les jeux ↓</button>
           </div>
         </div>
-        <div className="esp-hero-art"><Promo name="hero" eager fallback="/assets/mascotte-orqivana.webp" alt="Joueuse ORQIVANA avec une coupe" /></div>
+        <div className="esp-hero-art"><HeroCarousel onChoose={onChoose} /></div>
       </section>
 
       <div className="esp-ticker" aria-hidden="true"><div>
