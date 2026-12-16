@@ -612,3 +612,47 @@ img { max-width: 100%; }
 .sp-fish { width: 84px; } .sp-fish.f1 { width: 76px; }
 .auth-card a, .gate a { color: #ffe36a; }
 .sp-card small { position: relative; z-index: 3; }
+
+/* ===== Esplanade d'accueil ===== */
+.esp { min-height: 100dvh; padding-bottom: 24px; overflow-x: hidden; }
+.esp h2 { text-align: center; font-size: clamp(22px, 6vw, 32px); margin: 28px 12px 14px; color: var(--gold2); }
+.esp-hero { display: grid; gap: 8px; align-items: center; padding: 8px clamp(14px, 5vw, 48px) 0; max-width: 1100px; margin: 0 auto; position: relative; }
+.esp-hero::before { content: ''; position: absolute; inset: 0 -20% 0 -20%; background: radial-gradient(circle at 70% 40%, rgba(80, 200, 255, .35), transparent 60%); pointer-events: none; }
+.esp-hero-text { position: relative; z-index: 1; }
+.esp-hero h1 { font-size: clamp(38px, 11vw, 68px); line-height: 1; margin: 6px 0 10px; }
+.esp-hero h1 span { color: var(--gold2); }
+.esp-hero p { color: var(--muted); font-size: clamp(15px, 4vw, 18px); margin: 0 0 14px; }
+.esp-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.esp-hero-art { position: relative; z-index: 1; display: grid; place-items: center; }
+.esp-hero-art img { width: min(78vw, 380px); height: auto; filter: drop-shadow(0 16px 24px rgba(0, 20, 50, .6)); animation: sp-float 3.2s ease-in-out infinite alternate; }
+@media (min-width: 800px) { .esp-hero { grid-template-columns: 1.1fr 1fr; } }
+.esp-ticker { margin-top: 18px; overflow: hidden; background: linear-gradient(90deg, #ffae00, #ffe36a, #ffae00); color: #0b2a40; font-weight: 900; letter-spacing: 2px; font-size: 13px; padding: 8px 0; transform: rotate(-1deg); }
+.esp-ticker > div { display: inline-flex; white-space: nowrap; animation: esp-scroll 22s linear infinite; }
+.esp-ticker span { padding-right: 24px; }
+@keyframes esp-scroll { to { transform: translateX(-50%); } }
+.esp-games { display: grid; gap: 16px; max-width: 1000px; margin: 0 auto; padding: 0 clamp(12px, 4vw, 32px); }
+.esp-games h2 { grid-column: 1 / -1; }
+.esp-game { display: grid; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 30px rgba(0, 15, 40, .45); }
+.esp-game-art { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 30%, #1d8fcf, #0a3d63); display: grid; place-items: center; overflow: hidden; }
+.esp-game-art img { width: 100%; height: 100%; object-fit: cover; }
+.esp-game.soon .esp-game-art img { filter: grayscale(.45) brightness(.8); object-fit: contain; }
+.esp-game-art .soon-tag { position: absolute; top: 10px; right: 10px; }
+.esp-game-body { padding: 14px 16px 18px; display: grid; gap: 6px; justify-items: start; }
+.esp-game-body small { color: var(--gold2); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 11px; }
+.esp-game-body h3 { margin: 0; font-size: 24px; }
+.esp-game-body p { margin: 0 0 6px; color: var(--muted); }
+@media (min-width: 760px) { .esp-game { grid-template-columns: 1.2fr 1fr; } .esp-game.alt .esp-game-art { order: 2; } .esp-game-art { aspect-ratio: auto; min-height: 220px; } .esp-game-body { align-content: center; padding: 20px; } }
+.esp-steps-grid { display: grid; gap: 12px; max-width: 1000px; margin: 0 auto; padding: 0 clamp(12px, 4vw, 32px); }
+@media (min-width: 700px) { .esp-steps-grid { grid-template-columns: repeat(3, 1fr); } }
+.esp-step { text-align: center; }
+.esp-step > span { font-size: 38px; }
+.esp-step h3 { margin: 6px 0; color: var(--gold2); }
+.esp-step p { margin: 0; color: var(--muted); font-size: 14px; }
+.esp-cats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 700px; margin: 0 auto; padding: 0 14px; }
+.esp-cats-row div { display: grid; justify-items: center; gap: 4px; font-size: 13px; font-weight: 700; text-align: center; }
+.esp-cats-row img { width: min(26vw, 96px); height: auto; filter: drop-shadow(0 6px 8px rgba(0, 20, 50, .5)); }
+.esp-foot { display: grid; justify-items: center; gap: 4px; margin-top: 34px; padding: 18px 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+.esp-foot b { color: var(--gold); letter-spacing: 3px; font-size: 18px; }
+.esp-foot a { color: var(--gold2); }
+
+.esp-icon { font-size: 84px; filter: drop-shadow(0 8px 10px rgba(0,20,50,.6)); opacity: .85; }
