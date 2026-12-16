@@ -6,6 +6,7 @@ import { Img, Logo } from '../components/ui.jsx';
 export default function GameSelect({ player, onChoose, onLogout }) {
   return (
     <div className="gs-page">
+      <span className="gs-orb a" aria-hidden="true" /><span className="gs-orb b" aria-hidden="true" />
       <header className="gs-top">
         <Logo />
         <div className="gs-user"><span>{player.username}</span><button className="ghost-btn" onClick={onLogout}>Déconnexion</button></div>
@@ -13,11 +14,12 @@ export default function GameSelect({ player, onChoose, onLogout }) {
       <main className="gs-main">
         <p className="eyebrow">BIENVENUE, {String(player.username).toUpperCase()}</p>
         <h1>Choisis ton jeu</h1>
+        <p className="gs-lead">Joue, gagne des pièces et progresse dans chaque univers.</p>
         <div className="gs-grid">
           {GAMES.map((g) => (
             <button
               key={g.id}
-              className={`gs-card ${g.available ? '' : 'locked'}`}
+              className={`gs-card gs-${g.id} ${g.available ? '' : 'locked'}`}
               disabled={!g.available}
               onClick={() => g.available && onChoose(g.id)}
               aria-label={g.available ? `Jouer à ${g.title}` : `${g.title}, bientôt disponible`}

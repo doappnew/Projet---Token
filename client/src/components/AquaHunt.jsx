@@ -969,7 +969,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         <div className="gs-user">
           {info && <span className="aq-coins" aria-label="Pièces virtuelles">🪙 {info.coins}</span>}
           <button className="ghost-btn" onClick={() => (screen === 'playing' || screen === 'paused' ? endNow() : onExit())}>
-            {screen === 'playing' || screen === 'paused' ? 'Quitter la partie' : '▦ Changer de jeu'}
+            {screen === 'playing' || screen === 'paused' ? 'Quitter la partie' : '▦ Jeux'}
           </button>
         </div>
       </header>
@@ -990,7 +990,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         {screen === 'menu' && info && (
           <div className="aq-menu">
             <div className="aq-hero2">
-              <img className="aq-whale-img" src="/assets/aqua/blue-whale.webp" alt="" width="160" height="110" />
+              <span className="aq-rays" aria-hidden="true" /><span className="aq-bub" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+              <img className="aq-whale-img" src="/assets/aqua/blue-whale.webp" alt="" width="200" height="140" />
               <div className="aq-hero2-txt">
                 <p className="eyebrow">AQUA HUNT · EXPÉDITION SOUS-MARINE</p>
                 <h1>Niveau {level} <span>· {cur.name}</span></h1>
@@ -999,9 +1000,9 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             </div>
 
             <div className="aq-tiles">
-              <div className="aq-tile"><small>Mon solde</small><b>{info.coins} <i>🪙</i></b></div>
-              <div className="aq-tile"><small>Pistolet</small><b>{weapon?.name?.replace('Lanceur ', '')}</b><em>{weapon?.cost} 🪙 / balle</em></div>
-              <div className="aq-tile"><small>Niveaux ouverts</small><b>{info.maxLevel}</b></div>
+              <div className="aq-tile"><span className="ic">💰</span><small>Mon solde</small><b>{info.coins} <i>🪙</i></b></div>
+              <div className="aq-tile"><span className="ic">🔫</span><small>Pistolet</small><b>{weapon?.name?.replace('Lanceur ', '')}</b><em>{weapon?.cost} 🪙 / balle</em></div>
+              <div className="aq-tile"><span className="ic">🗺️</span><small>Niveaux ouverts</small><b>{info.maxLevel}</b></div>
             </div>
 
             <section className="aq-card">
@@ -1054,7 +1055,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               </div>
             )}
             <div className="aq-cta">
-              <label className="aq-sound"><input type="checkbox" checked={sound} onChange={(e) => toggleSound(e.target.checked)} /> 🎵 Son</label>
+              <button type="button" className={`aq-snd${sound ? ' on' : ''}`} aria-pressed={sound} aria-label="Son" onClick={() => toggleSound(!sound)}>{sound ? '🔊' : '🔇'}</button>
               <button className="gold-btn aq-plonge" disabled={busy || (info.coins < (info.minBudget || 0) && !info.dev)} onClick={start}>{busy ? 'Préparation…' : 'PLONGER →'}</button>
             </div>
           </div>

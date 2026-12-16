@@ -473,3 +473,77 @@ img { max-width: 100%; }
 .bx-pct small { font-size: 16px; color: #bfe4ff; }
 .bx-tip { position: relative; min-height: 40px; max-width: 84vw; margin: 10px 0 0; color: #e8f4ff; font-size: 15px; line-height: 1.4; animation: bx-tip 2.3s ease both; }
 @keyframes bx-tip { 0% { opacity: 0; transform: translateY(8px); } 14% { opacity: 1; transform: none; } 84% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- Embellissement : choix du jeu + tableau de bord Aqua Hunt ---- */
+.gs-page { position: relative; overflow: hidden; }
+.gs-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; pointer-events: none; animation: gs-drift 14s ease-in-out infinite alternate; }
+.gs-orb.a { width: 280px; height: 280px; top: -60px; right: -80px; background: #6b2cff; }
+.gs-orb.b { width: 240px; height: 240px; bottom: 10%; left: -90px; background: #0fa9d8; opacity: .32; animation-delay: -6s; }
+@keyframes gs-drift { to { transform: translate(-30px, 40px) scale(1.15); } }
+.gs-top, .gs-main { position: relative; z-index: 1; }
+.gs-top { backdrop-filter: blur(10px); background: linear-gradient(to bottom, rgba(20, 12, 60, .75), rgba(20, 12, 60, 0)); }
+.gs-main h1 { font-size: clamp(30px, 8vw, 46px); margin: 2px 0 4px; background: linear-gradient(90deg, #fff1a8, #ffc933 55%, #ff9d2e); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -.01em; }
+.gs-lead { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+.gs-grid { gap: 18px; }
+.gs-card { position: relative; overflow: hidden; padding: 20px; border-radius: 26px; min-height: 190px; box-shadow: 0 14px 34px rgba(0, 0, 0, .35); border: 1px solid rgba(160, 130, 255, .4); }
+.gs-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 120% at 0% 0%, rgba(255, 255, 255, .10), transparent 55%); pointer-events: none; }
+.gs-card.gs-quiz { background: radial-gradient(120% 120% at 100% 0%, rgba(255, 190, 60, .20), transparent 55%), linear-gradient(150deg, #2a1665, #120a3c); }
+.gs-card.gs-aqua { background: radial-gradient(120% 130% at 100% 0%, rgba(60, 210, 255, .32), transparent 55%), linear-gradient(150deg, #0b4f8f, #0b2a66 55%, #1b1160); border-color: rgba(110, 200, 255, .55); }
+.gs-card:not(.locked):active { transform: scale(.985); }
+.gs-art { width: clamp(104px, 28vw, 160px); position: relative; }
+.gs-art::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 68%); filter: blur(4px); }
+.gs-art img { position: relative; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .45)); animation: gs-bob 5s ease-in-out infinite; }
+.gs-aqua .gs-art img { animation-duration: 6.5s; }
+@keyframes gs-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+.gs-body { position: relative; gap: 8px; }
+.gs-body small { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #cdb9ff; }
+.gs-aqua .gs-body small { color: #9fdcff; }
+.gs-body p { color: #d6cdf2; }
+.gs-aqua .gs-body p { color: #cfe6ff; }
+.gs-play { font-weight: 900; padding: 11px 26px; font-size: 16px; box-shadow: 0 6px 16px rgba(255, 190, 40, .4); position: relative; overflow: hidden; }
+.gs-play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .6) 50%, transparent 65%); transform: translateX(-120%); animation: gs-shine 3.4s ease-in-out infinite; }
+@keyframes gs-shine { 55%, 100% { transform: translateX(120%); } }
+
+/* Aqua Hunt : en-tête et héros */
+.aq-coins { background: linear-gradient(160deg, rgba(255, 202, 53, .22), rgba(255, 202, 53, .08)); border-color: rgba(255, 210, 74, .5); box-shadow: 0 0 14px rgba(255, 200, 50, .18); }
+.aq-menu { gap: 14px; padding-bottom: 120px; }
+.aq-hero2 { padding: 22px 18px; border-radius: 26px; min-height: 190px; box-shadow: 0 16px 36px rgba(0, 20, 70, .5), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.aq-hero2 h1 { font-size: clamp(28px, 8vw, 40px); text-shadow: 0 3px 0 rgba(0, 20, 70, .6); }
+.aq-hero2 p { font-size: 14.5px; }
+.aq-whale-img { position: relative; z-index: 1; width: clamp(130px, 38vw, 220px); height: auto; flex: 0 0 auto; filter: drop-shadow(0 14px 16px rgba(0, 10, 40, .55)); animation: gs-bob 6s ease-in-out infinite; }
+.aq-rays { position: absolute; inset: -30% -10% auto; height: 120%; background: repeating-linear-gradient(105deg, rgba(190, 240, 255, 0) 0 34px, rgba(190, 240, 255, .12) 52px, rgba(190, 240, 255, 0) 84px); mask-image: linear-gradient(to bottom, #000, transparent 80%); animation: bx-sway 9s ease-in-out infinite alternate; pointer-events: none; }
+.aq-bub i { position: absolute; bottom: -14px; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(220, 245, 255, .6); animation: bx-rise 7s linear infinite; opacity: 0; }
+.aq-bub i:nth-child(1) { left: 12%; animation-delay: 0s; } .aq-bub i:nth-child(2) { left: 30%; width: 7px; height: 7px; animation-delay: 2s; } .aq-bub i:nth-child(3) { left: 55%; animation-delay: 4s; width: 13px; height: 13px; } .aq-bub i:nth-child(4) { left: 74%; animation-delay: 1s; } .aq-bub i:nth-child(5) { left: 90%; animation-delay: 5s; width: 8px; height: 8px; }
+.aq-bub { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+@media (max-width: 520px) {
+  .aq-hero2 { flex-direction: column; text-align: center; gap: 4px; padding-top: 18px; }
+  .aq-whale-img { width: min(62vw, 240px); }
+}
+
+/* Tuiles */
+.aq-tiles { gap: 10px; }
+.aq-tile { position: relative; padding: 14px 8px 12px; border-radius: 18px; border: 1px solid rgba(255, 210, 74, .35); background: linear-gradient(165deg, #231a6e, #130d44); box-shadow: 0 8px 18px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.aq-tile .ic { font-size: 22px; line-height: 1; margin-bottom: 2px; }
+.aq-tile b { font-size: clamp(18px, 5vw, 26px); }
+
+/* Cartes, niveaux, pistolets */
+.aq-card { border-radius: 22px; padding: 16px; background: linear-gradient(170deg, #1c1458, #0f0a36); box-shadow: 0 10px 24px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.aq-card h3 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.aq-card h3::before { content: ''; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(var(--gold2), #ff9d2e); }
+.aq-chip { min-width: 92px; padding: 12px 8px; border-radius: 16px; background: linear-gradient(165deg, #1a1262, #110b3c); transition: transform .12s; }
+.aq-chip:not(:disabled):active { transform: scale(.96); }
+.aq-chip.on { background: linear-gradient(160deg, #5a36d0, #2a1a86); box-shadow: 0 0 0 2px rgba(255, 210, 74, .5), 0 6px 16px rgba(120, 70, 255, .45); }
+.aq-chip.on b { color: var(--gold2); }
+.aq-gun { padding: 12px 4px 10px; border-radius: 16px; background: linear-gradient(170deg, #1a1262, #0f0a38); }
+.aq-gun img { height: 76px; }
+.aq-gun.best { background: linear-gradient(170deg, #3b2796, #1a1262); box-shadow: 0 0 0 2px rgba(255, 210, 74, .5), 0 8px 18px rgba(255, 190, 40, .2); }
+.aq-bestiary li { padding: 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, .04); align-items: center; }
+
+/* Barre du bas : son + PLONGER */
+.aq-cta { gap: 10px; padding-top: 22px; backdrop-filter: blur(6px); background: linear-gradient(to top, rgba(6, 4, 28, .98) 55%, rgba(6, 4, 28, 0)); }
+.aq-snd { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(165deg, #231a6e, #130d44); font-size: 24px; display: grid; place-items: center; opacity: .7; }
+.aq-snd.on { opacity: 1; border-color: rgba(255, 210, 74, .6); box-shadow: 0 0 14px rgba(255, 200, 50, .25); }
+.aq-cta .aq-plonge { min-height: 56px; border-radius: 18px; font-size: 20px; font-weight: 900; letter-spacing: .06em; box-shadow: 0 10px 24px rgba(255, 180, 30, .45); position: relative; overflow: hidden; animation: aq-pulse 2.6s ease-in-out infinite; }
+.aq-cta .aq-plonge::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); animation: gs-shine 3.2s ease-in-out infinite; }
+@keyframes aq-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
+@media (prefers-reduced-motion: reduce) { .gs-orb, .gs-art img, .aq-whale-img, .aq-rays, .aq-cta .aq-plonge, .gs-play::after, .aq-plonge::after { animation: none; } }
