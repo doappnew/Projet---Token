@@ -386,8 +386,8 @@ function drawFish(ctx, f, time) {
   if(f.hp<f.maxHp||f.boss){const bw=f.size*1.8,bh=f.boss?7:5,x=f.x-bw/2,y=f.y-f.size*(f.boss?1.08:.98);ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle=f.boss?'#ffb84a':'#68f4ba';ctx.fillRect(x,y,bw*Math.max(0,f.hp/f.maxHp),bh);}
 }
 const LAUNCHER_X = W / 2, LAUNCHER_Y = H + 12;
-const GUN_LEN = [84, 92, 102, 114];       // longueur du canon par pistolet (courts : ils ne cachent plus l'écran)
-const GUN_BODY = [20, 24, 28, 34];        // épaisseur
+const GUN_LEN = [60, 66, 74, 82];        // longueur du canon par pistolet (courts : ils ne cachent plus l'écran)
+const GUN_BODY = [30, 35, 41, 47];        // épaisseur
 const BULLET_R = [5, 7.5, 11, 16];        // la balle grossit avec le pistolet
 const barrelLen = (g = 0) => GUN_LEN[g];
 const ANG_MIN = -Math.PI * 0.94, ANG_MAX = -Math.PI * 0.06; // le canon ne pointe jamais vers le bas
@@ -705,6 +705,9 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     };
     const FIRE = { x: W / 2 + 175, y: H - 52, r: 46 }; // bouton TIR, à droite du canon
     const SWITCH = { x: W / 2 + 272, y: H - 46, r: 36 }; // bouton CHANGER DE PISTOLET, juste à côté du bouton TIR
+    const QUICK = (k) => ({ x: W - 50, y: H - 62 - k * 78, r: 33 }); // barre de choix rapide : un seul toucher pour changer de pistolet (pouce droit)
+    const quickAt = (p) => { for (let k = 0; k < WEAPONS.length; k++) { const q = QUICK(k); if (Math.hypot(p.x - q.x, p.y - q.y) <= q.r + 10) return k; } return -1; };
+    s.QUICK = QUICK;
     const inSwitch = (p) => Math.hypot(p.x - SWITCH.x, p.y - SWITCH.y) <= SWITCH.r + 12;
     const inFire = (p) => Math.hypot(p.x - FIRE.x, p.y - FIRE.y) <= FIRE.r + 14;
     const tryFire = () => {
@@ -742,6 +745,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const p = toGame(e);
       if (inFire(p)) { s.fireId = e.pointerId; s.fireHeld = true; try { canvas.setPointerCapture(e.pointerId); } catch { /* facultatif */ } tryFire(); return; }
       if (inSwitch(p)) { cycleGun(); return; }
+      const qk = quickAt(p); if (qk >= 0) { pickGun(qk); return; }
       const gk = gunAt(p); if (gk >= 0) { pickGun(gk); return; }
       s.pointer = p;
       const hit = fishAt(p); if (hit) s.lock = hit.id; // toucher un poisson le verrouille : le canon le suit
@@ -831,7 +835,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         s.ang += d;
         if (s.fireHeld) tryFire();
       }
-      { const wh = sim.fish.some((f) => f.boss); if (wh !== !!s.whaleOn) { s.whaleOn = wh; sfx('setTrack', wh ? 'epic' : 'electro'); } } // musique épique tant qu'une baleine est à l'écran
+      { const wh = sim.fish.some((f) => f.boss); if (wh !== !!s.whaleOn) { s.whaleOn = wh; sfx('setTrack', wh ? 'epic' : 'electro'); if (wh) say(sim.weapon >= 2 ? '🐋 Baleine ! Touche un gros pistolet à droite (3 ou 4)' : '🐋 Baleine ! Change de pistolet à droite'); } } // musique épique tant qu'une baleine est à l'écran
       ctx.save(); if (s.shake > 0) { const a = s.shakeAmp * Math.min(1, s.shake * 8); ctx.translate((Math.random() - .5) * 2 * a, (Math.random() - .5) * 2 * a); s.shake -= Math.min(0.05, (ts - (s.lastFrameS || ts)) / 1000); } s.lastFrameS = ts;
       drawBackground(ctx, sim.time, sim.level);
       drawWater(ctx, sim.time);
@@ -907,6 +911,16 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         const gs = gunCache[s.gun] || (gunCache[s.gun] = buildGun(s.gun)); ctx.save(); ctx.rotate(Math.PI / 4); ctx.scale(0.36, 0.36); ctx.drawImage(gs, -GUN_PW / 2, -GUN_PIVOT + 20, GUN_PW, GUN_PH); ctx.restore();
         ctx.textAlign = 'center'; ctx.fillStyle = '#ffe9a8'; ctx.font = '900 10px system-ui'; ctx.fillText(owned > 1 ? `↻ ${GUN_NAMES[s.gun].toUpperCase()}` : GUN_NAMES[s.gun].toUpperCase(), 0, -B.r - 10);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui'; ctx.fillText(`${WEAPONS[s.gun].cost} 🪙/balle`, 0, B.r - 8);
+        ctx.restore();
+      }
+      for (let k = 0; k < WEAPONS.length; k++) { // barre de choix rapide des pistolets (à droite)
+        const q = s.QUICK(k), has = k <= sim.weapon, on = k === s.gun, poor = has && sim.budget < WEAPONS[k].cost;
+        ctx.save(); ctx.translate(q.x, q.y); ctx.globalAlpha = has ? (poor ? 0.6 : 1) : 0.5;
+        ctx.fillStyle = on ? '#ffd45a' : '#2c160a'; ctx.beginPath(); ctx.arc(0, 0, q.r + 3, 0, Math.PI * 2); ctx.fill();
+        const rg = ctx.createRadialGradient(-8, -10, 3, 0, 0, q.r); rg.addColorStop(0, on ? '#a8703f' : '#6b3f22'); rg.addColorStop(1, '#2a1408'); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, q.r - 1, 0, Math.PI * 2); ctx.fill();
+        const gs = gunCache[k] || (gunCache[k] = buildGun(k)); ctx.save(); ctx.scale(0.3, 0.3); ctx.drawImage(gs, -GUN_PW / 2, -GUN_PIVOT + 30, GUN_PW, GUN_PH); ctx.restore();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = '900 12px system-ui'; ctx.fillText(has ? `${WEAPONS[k].cost}🪙` : '🔒', 0, q.r - 6);
+        ctx.fillStyle = '#ffe9a8'; ctx.font = '900 11px system-ui'; ctx.fillText(k + 1, -q.r + 4, -q.r + 12);
         ctx.restore();
       }
       const p = aim;
