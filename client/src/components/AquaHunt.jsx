@@ -737,7 +737,6 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       s.projectiles.push({ x: tip.x, y: tip.y, tx: p.x, ty: p.y, age: 0, life: 0.1 + s.gun * 0.005, w: s.gun });
       s.recoil = 1; s.muzzle = 0.12; s.muzzlePos = tip; s.muzzleG = s.gun;
       // pas de secousse d'écran : le recul du canon et le flash suffisent (la secousse faisait vibrer le jeu)
-      try { navigator.vibrate?.(12 + s.gun * 14); } catch { /* facultatif */ }
       sfx('shot', s.gun); // le son part tout de suite, pas au pas de simulation suivant
       burstFire(tip.x, tip.y, 0.5 + s.gun * 0.25); // flammes à la bouche du pistolet
     };
