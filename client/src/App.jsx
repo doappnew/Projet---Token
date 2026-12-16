@@ -5,6 +5,7 @@ import { Splash, TermsGate, termsAccepted } from './components/Welcome.jsx';
 import Game from './components/Game.jsx';
 import Shell from './components/Shell.jsx';
 import AquaHunt from './components/AquaHunt.jsx';
+import MotoRush from './components/MotoRush.jsx';
 import GameSelect from './pages/GameSelect.jsx';
 import Home from './pages/Home.jsx';
 import Rankings from './pages/Rankings.jsx';
@@ -67,6 +68,8 @@ export default function App() {
   }
 
   if (!game) return <GameSelect player={player} progress={progress} onChoose={(id) => { setGame(id); setPage('home'); }} onLogout={logout} />;
+
+  if (game === 'moto') return <MotoRush onExit={() => setGame(null)} />;
 
   if (game === 'aqua') return <AquaHunt token={token} onExit={() => setGame(null)} onProgress={refreshProgress} />;
 

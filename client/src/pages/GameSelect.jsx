@@ -33,7 +33,7 @@ const SLIDES = [
   { name: 'hero', label: 'ORQIVANA', game: null },
   { name: 'aqua', label: 'Aqua Hunt', game: 'aqua' },
   { name: 'quiz', label: 'Quiz', game: 'quiz' },
-  { name: 'moto', label: 'Moto Rush · bientôt', game: null },
+  { name: 'moto', label: 'Moto Rush · bêta', game: 'moto' },
 ];
 
 // Visuel principal : les quatre vidéos défilent toutes seules, une à la fois (la suivante démarre à la fin de la précédente).

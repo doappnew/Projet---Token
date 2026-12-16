@@ -12,8 +12,8 @@ export const GAMES = [
     text: 'Vise, tire et capture les poissons de ton océan privé. Évite les coraux, affronte les baleines et améliore ton lanceur.',
   },
   {
-    id: 'moto', available: false, icon: '🏍', promo: 'moto',
+    id: 'moto', available: true, icon: '🏍', promo: 'moto',
     title: 'ORQIVANA Moto Rush', tagline: 'Course d’obstacles',
-    text: 'Ton avatar démarre sa moto et file sur une route pleine d’obstacles. Esquive, saute et atteins l’arrivée pour gagner.',
+    text: 'Ton pilote file sur une route pleine d’obstacles. Esquive, saute, ramasse les pièces et atteins l’arrivée. Version bêta.',
   },
 ];
