@@ -656,3 +656,6 @@ img { max-width: 100%; }
 .esp-foot a { color: var(--gold2); }
 
 .esp-icon { font-size: 84px; filter: drop-shadow(0 8px 10px rgba(0,20,50,.6)); opacity: .85; }
+
+.esp-hero-art img[src*='/promo/'] { width: min(80vw, 420px); border-radius: 22px; box-shadow: 0 18px 40px rgba(0, 20, 50, .6), 0 0 0 2px rgba(255, 227, 106, .55); filter: none; }
+.esp-game.soon .esp-game-art img { object-fit: cover; filter: saturate(.85) brightness(.9); }
