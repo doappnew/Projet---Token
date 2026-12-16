@@ -230,7 +230,18 @@ function makeAudio() {
   const CH = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]]; // Do, La m, Fa, Sol (demi-tons autour de do)
   const ROOT = [130.81, 110, 87.31, 98];                         // basses : do, la, fa, sol
   const semi = (n) => 261.63 * 2 ** (n / 12);
-  let timer = 0, nextT = 0, step = 0, on = true;
+  let timer = 0, nextT = 0, step = 0, on = true, cur = null;
+  const FILES = { immersive: '/assets/aqua/audio/immersive.mp3', electro: '/assets/aqua/audio/electro.mp3', epic: '/assets/aqua/audio/epic.mp3' };
+  const els = {}, gains = {}, trackBus = ctx.createGain(); trackBus.gain.value = 0.7; trackBus.connect(master);
+  const startSynth = () => { if (timer) return; nextT = ctx.currentTime + 0.1; tickMusic(); timer = setInterval(tickMusic, 300); }; // secours si un fichier ne charge pas
+  const stopSynth = () => { if (timer) { clearInterval(timer); timer = 0; } };
+  const getTrack = (n) => {
+    if (els[n]) return els[n];
+    const el = new Audio(FILES[n]); el.loop = true; el.preload = 'auto'; el.crossOrigin = 'anonymous';
+    const g = ctx.createGain(); g.gain.value = 0; ctx.createMediaElementSource(el).connect(g); g.connect(trackBus);
+    el.addEventListener('error', () => { if (cur === n && on) startSynth(); });
+    els[n] = el; gains[n] = g; return el;
+  };
   const pad = (f, t, dur) => {
     const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
     o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 1400;
@@ -271,9 +282,23 @@ function makeAudio() {
   return {
     ctx,
     setOn(v) { on = v; master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.05); },
-    startMusic() { try { ctx.resume(); } catch { /* facultatif */ } if (timer) return; nextT = ctx.currentTime + 0.1; tickMusic(); timer = setInterval(tickMusic, 300); },
-    stopMusic() { if (timer) { clearInterval(timer); timer = 0; } },
-    suspend() { try { ctx.suspend(); } catch { /* facultatif */ } }, resume() { try { ctx.resume(); } catch { /* facultatif */ } },
+    // Les trois musiques du jeu (créées par le développeur) : « immersive » = chargement et menu, « electro » = partie,
+    // « epic » = arrivée et passage de la baleine. On passe de l'une à l'autre en fondu.
+    startMusic(name = 'electro') { try { ctx.resume(); } catch { /* facultatif */ } this.setTrack(name); },
+    setTrack(name, fade = 1.6) {
+      if (cur === name || !FILES[name]) return; cur = name; stopSynth(); const t = ctx.currentTime;
+      for (const n of Object.keys(FILES)) {
+        if (n === name) {
+          const el = getTrack(n); if (n === 'epic') { try { el.currentTime = 0; } catch { /* facultatif */ } }
+          el.play().catch(() => {}); gains[n].gain.cancelScheduledValues(t); gains[n].gain.setValueAtTime(gains[n].gain.value, t); gains[n].gain.linearRampToValueAtTime(1, t + fade);
+        } else if (els[n]) {
+          gains[n].gain.cancelScheduledValues(t); gains[n].gain.setValueAtTime(gains[n].gain.value, t); gains[n].gain.linearRampToValueAtTime(0, t + fade);
+          setTimeout(() => { if (cur !== n) els[n].pause(); }, fade * 1000 + 100);
+        }
+      }
+    },
+    stopMusic() { cur = null; stopSynth(); const t = ctx.currentTime; for (const n of Object.keys(els)) { gains[n].gain.cancelScheduledValues(t); gains[n].gain.setValueAtTime(gains[n].gain.value, t); gains[n].gain.linearRampToValueAtTime(0, t + 0.6); setTimeout(() => { if (cur !== n) els[n].pause(); }, 700); } },
+    suspend() { try { ctx.suspend(); if (cur && els[cur]) els[cur].pause(); } catch { /* facultatif */ } }, resume() { try { ctx.resume(); if (cur && els[cur]) els[cur].play().catch(() => {}); } catch { /* facultatif */ } },
     shot(w = 0) { // COUP DE FEU PUISSANT : claquement, souffle grave, gros « boum » qui frappe dans la poitrine, écho de salle
       if (!on) return; const t = ctx.currentTime, k = 1 + w * 0.4;
       const bus = ctx.createGain(); bus.gain.value = 1.6 * Math.min(1.8, k); // le coup passe par un saturateur : plus gras, plus fort
@@ -541,8 +566,9 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const toggleSound = (on) => { setSound(on); try { localStorage.setItem('aq_sound', on ? '1' : '0'); } catch { /* facultatif */ } };
   // La musique suit l'écran : elle joue pendant le chargement et la partie, se coupe au menu, au résultat et au son coupé.
   useEffect(() => {
-    const want = sound && (screen === 'boot' || screen === 'playing' || screen === 'paused' || screen === 'sending');
-    try { if (want) { const a = ensureAudio(); a?.setOn(true); a?.startMusic(); } else { audioRef.current?.stopMusic(); if (!sound) audioRef.current?.setOn(false); } } catch { /* facultatif */ }
+    const want = sound && (screen === 'boot' || screen === 'menu' || screen === 'playing' || screen === 'paused' || screen === 'sending');
+    const track = screen === 'boot' || screen === 'menu' ? 'immersive' : (g.current?.whaleOn ? 'epic' : 'electro');
+    try { if (want) { const a = ensureAudio(); a?.setOn(true); a?.startMusic(track); } else { audioRef.current?.stopMusic(); if (!sound) audioRef.current?.setOn(false); } } catch { /* facultatif */ }
   }, [sound, screen]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const vis = () => { if (document.hidden) audioRef.current?.suspend(); else if (soundRef.current) audioRef.current?.resume(); };
@@ -578,7 +604,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const start = async () => {
     if (busy) return;
     enterFull();
-    if (sound) { const a = ensureAudio(); a?.setOn(true); a?.startMusic(); } // le geste du joueur débloque le son
+    if (sound) { const a = ensureAudio(); a?.setOn(true); a?.startMusic('electro'); } // le geste du joueur débloque le son
     setBusy(true); setError('');
     let timer = 0;
     try {
@@ -727,7 +753,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       else if (ev.type === 'capture') { if (ev.gold) say('Poisson doré : ta mise revient ×3 !'); burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); sfx('win'); }
         else if (ev.type === 'miss') say('Raté ! Anticipe la trajectoire du poisson.');
         else if (ev.type === 'blocked') say('Obstacle ! Trouve un angle de tir dégagé.');
-        else if (ev.type === 'boss') say('Une baleine approche : elle résiste, vise-la plusieurs fois !');
+        else if (ev.type === 'boss') { say('Une baleine approche : un seul passage, prends le gros pistolet !'); s.banner = 3.2; try { navigator.vibrate?.([60, 40, 60]); } catch { /* facultatif */ } }
         else if (ev.type === 'phase') say('La baleine accélère !');
       }
       sim.events.length = 0;
@@ -777,6 +803,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         s.ang += d;
         if (s.fireHeld) tryFire();
       }
+      { const wh = sim.fish.some((f) => f.boss); if (wh !== !!s.whaleOn) { s.whaleOn = wh; sfx('setTrack', wh ? 'epic' : 'electro'); } } // musique épique tant qu'une baleine est à l'écran
       ctx.save(); if (s.shake > 0) { const a = s.shakeAmp * Math.min(1, s.shake * 8); ctx.translate((Math.random() - .5) * 2 * a, (Math.random() - .5) * 2 * a); s.shake -= Math.min(0.05, (ts - (s.lastFrameS || ts)) / 1000); } s.lastFrameS = ts;
       drawBackground(ctx, sim.time, sim.level);
       drawWater(ctx, sim.time);
@@ -821,6 +848,13 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         }
       }
       ctx.restore();
+      if (s.banner > 0) { // alerte : « UNE BALEINE ARRIVE ! »
+        s.banner -= Math.min(0.05, (ts - (s.lastBan || ts)) / 1000); const al = Math.min(1, s.banner * 2), pulse = 1 + Math.sin(ts / 90) * 0.04;
+        ctx.save(); ctx.globalAlpha = al; ctx.translate(W / 2, 112); ctx.scale(pulse, pulse); ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(8,20,60,.72)'; ctx.beginPath(); rrect(ctx, -190, -26, 380, 52, 26); ctx.fill(); ctx.strokeStyle = '#6fc8ff'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 24px "Arial Black", system-ui'; ctx.fillText('🐋 UNE BALEINE ARRIVE !', 0, 9); ctx.restore();
+      }
+      s.lastBan = ts;
       { // bouton TIR (à droite du canon) : on vise avec le doigt, on tire avec lui
         const F = s.FIRE, held = !!s.fireHeld, k = held ? 0.93 : 1;
         ctx.save(); ctx.translate(F.x, F.y); ctx.scale(k, k);
