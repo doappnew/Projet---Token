@@ -31,6 +31,7 @@ const smallJson = express.json({ limit: '100kb' });
 app.use((req, res, next) => (/^\/api\/aqua\/sessions\/[^/]+\/finish$/.test(req.path) ? next() : smallJson(req, res, next)));
 app.use((req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
+  res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()'); // pas de CSP stricte ni X-Frame-Options : Pi Browser et sa sandbox chargent l'app dans un cadre
   res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });

@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test test/rules.test.js test/routes.test.js test/aqua.test.js",
     "build": "npm install --prefix client --include=dev && npm run build --prefix client",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "check": "npm test && npm --prefix client run build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",
