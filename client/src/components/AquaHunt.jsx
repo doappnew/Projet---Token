@@ -736,7 +736,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const tip = barrelTip(s.ang, s.gun);
       s.projectiles.push({ x: tip.x, y: tip.y, tx: p.x, ty: p.y, age: 0, life: 0.1 + s.gun * 0.005, w: s.gun });
       s.recoil = 1; s.muzzle = 0.12; s.muzzlePos = tip; s.muzzleG = s.gun;
-      s.shake = 0.1 + s.gun * 0.05; s.shakeAmp = 2 + s.gun * 2.2; // secousse de l'écran : on SENT le tir
+      // pas de secousse d'écran : le recul du canon et le flash suffisent (la secousse faisait vibrer le jeu)
       try { navigator.vibrate?.(12 + s.gun * 14); } catch { /* facultatif */ }
       sfx('shot', s.gun); // le son part tout de suite, pas au pas de simulation suivant
       burstFire(tip.x, tip.y, 0.5 + s.gun * 0.25); // flammes à la bouche du pistolet
@@ -855,7 +855,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         if (s.fireHeld) tryFire();
       }
       { const wh = sim.fish.some((f) => f.boss); if (wh !== !!s.whaleOn) { s.whaleOn = wh; sfx('setTrack', wh ? 'epic' : 'electro'); if (wh) say(sim.weapon >= 2 ? '🐋 Baleine ! Touche un gros pistolet à droite (3 ou 4)' : '🐋 Baleine ! Change de pistolet à droite'); } } // musique épique tant qu'une baleine est à l'écran
-      ctx.save(); if (s.shake > 0) { const a = s.shakeAmp * Math.min(1, s.shake * 8); ctx.translate((Math.random() - .5) * 2 * a, (Math.random() - .5) * 2 * a); s.shake -= Math.min(0.05, (ts - (s.lastFrameS || ts)) / 1000); } s.lastFrameS = ts;
+      ctx.save();
       drawBackground(ctx, sim.time, sim.level);
       drawWater(ctx, sim.time);
       sim.obstacles.forEach((o) => drawObstacle(ctx, o));
