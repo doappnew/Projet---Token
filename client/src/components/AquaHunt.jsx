@@ -57,8 +57,16 @@ function getCaustics() {
   }
   x.putImageData(im, 0, 0); return (causticTile = c);
 }
+const PERF = { q: (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) ? 1 : 0 };
+const artCache = {};
+// Les grandes images du décor (2480×1240) sont réduites une seule fois, pas à chaque image.
+function scaledArt(name) {
+  const im = aquaArt[name];
+  if (!artCache[name]) { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(im, 0, 0, W, H); artCache[name] = c; }
+  return artCache[name];
+}
 function drawWater(ctx, time) {
-  const tile = getCaustics();
+  const tile = PERF.q >= 1 ? null : getCaustics();
   if (tile) {
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const ts = 520, layers = [[0.07, 12, 5, 1], [0.045, -9, 7, 0.75]];
@@ -70,7 +78,7 @@ function drawWater(ctx, time) {
     ctx.restore();
   }
   ctx.save(); ctx.fillStyle = '#e8fbff';
-  for (let i = 0; i < 60; i++) { // neige marine : petites particules qui dérivent lentement
+  for (let i = 0, nSnow = PERF.q >= 1 ? 24 : 60; i < nSnow; i++) { // neige marine : petites particules qui dérivent lentement
     const x = (i * 97 + Math.sin(time * 0.25 + i) * 22) % W, y = (i * 53 + time * (5 + (i % 5) * 2)) % H;
     ctx.globalAlpha = 0.12 + (i % 4) * 0.05; ctx.beginPath(); ctx.arc(x, y, 0.8 + (i % 3) * 0.5, 0, Math.PI * 2); ctx.fill();
   }
@@ -175,18 +183,19 @@ function waitAssets(onProgress) {
 const artReady = (n) => !!(aquaArt[n] && aquaArt[n].complete && aquaArt[n].naturalWidth);
 function drawBackground(ctx, time, level = 1) {
   const deep = level >= 4;
-  if (artReady('background')) ctx.drawImage(aquaArt.background, 0, 0, W, H); else ctx.drawImage(staticBackground(level), 0, 0);
+  if (artReady('background')) ctx.drawImage(scaledArt('background'), 0, 0); else ctx.drawImage(staticBackground(level), 0, 0);
   if (artReady('background') && deep) { ctx.fillStyle = 'rgba(2,12,40,.22)'; ctx.fillRect(0, 0, W, H); } // niveaux profonds : même décor, plus sombre
   // faisceaux de lumière
-  for (let i = 0; i < 11; i++) {
-    const x = 40 + i * 95 + Math.sin(time * 0.18 + i) * 20;
+  const nBeam = PERF.q >= 1 ? 5 : 11, nBub = PERF.q >= 1 ? 22 : 45;
+  for (let i = 0; i < nBeam; i++) {
+    const x = 40 + i * (PERF.q >= 1 ? 209 : 95) + Math.sin(time * 0.18 + i) * 20;
     ctx.fillStyle = `rgba(116,225,255,${deep ? 0.025 : 0.055})`;
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 18, 0); ctx.lineTo(x + 155, H); ctx.lineTo(x + 88, H); ctx.closePath(); ctx.fill();
   }
   if (!artReady('background')) drawSeaweed(ctx, time, deep);
-  if (artReady('foreground')) ctx.drawImage(aquaArt.foreground, 0, 0, W, H);
-  for (let i = 0; i < 45; i++) {
-    const x = (i * 83 + Math.sin(time * 0.32 + i) * 19) % W, y = H - ((time * 20 + i * 59) % (H + 20));
+  if (artReady('foreground')) ctx.drawImage(scaledArt('foreground'), 0, 0);
+  for (let i = 0; i < nBub; i++) {
+    const x = (i * 83 * (45 / nBub) + Math.sin(time * 0.32 + i) * 19) % W, y = H - ((time * 20 + i * 59) % (H + 20));
     ctx.fillStyle = BUBBLE_FILL[i % 4]; ctx.beginPath(); ctx.arc(x, y, 1.3 + (i % 4) * 0.65, 0, Math.PI * 2); ctx.fill();
   }
   if (deep) { // lueurs des profondeurs (sans flou coûteux : deux cercles superposés)
@@ -798,10 +807,16 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const sim = s.sim;
       // résolution du canvas adaptée à la taille réelle à l'écran (net sur téléphone)
       if (!s.frameN || s.frameN % 30 === 0) {
-        const res = Math.min(1.6, Math.max(1, (canvas.clientWidth || W) * (window.devicePixelRatio || 1) / W));
+        const res = Math.min([1.4, 1, 0.8][PERF.q], Math.max(0.5, (canvas.clientWidth || W) * (window.devicePixelRatio || 1) / W));
         const pw = Math.round(W * res);
         if (canvas.width !== pw) { canvas.width = pw; canvas.height = Math.round(H * res); }
         s.res = res;
+      }
+      { // fluidité : si la moyenne dépasse ~26 ms par image, on passe en mode plus léger (jamais l'inverse)
+        const dtm = s.tPrev ? ts - s.tPrev : 0; s.tPrev = ts;
+        if (dtm > 0 && dtm < 400 && !s.paused) { s.tSum = (s.tSum || 0) + dtm; s.tN = (s.tN || 0) + 1; }
+        if (s.tN >= 50) { if (s.tSum / s.tN > 26 && PERF.q < 2) { PERF.q += 1; s.frameN = 0; } s.tSum = 0; s.tN = 0; }
+        if (PERF.q >= 1 && !s.noShadow) { s.noShadow = true; try { Object.defineProperty(ctx, 'shadowBlur', { configurable: true, get: () => 0, set: () => {} }); } catch { /* facultatif */ } }
       }
       ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
       if (s.ang === undefined) s.ang = angleTo(s.pointer);
@@ -815,6 +830,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         if (n === 6) s.acc = 0;
         handleEvents(sim);
         const dts = Math.min(0.05, dt);
+        if (s.fx.length > (PERF.q ? 45 : 120)) s.fx.splice(0, s.fx.length - (PERF.q ? 45 : 120));
         s.fx = s.fx.filter((p) => (p.life += dts) < p.max); s.fx.forEach((p) => { p.x += p.vx * dts; p.y += p.vy * dts; if (p.kind === 'fire') p.vy -= 60 * dts; p.vx *= 1 - dts * 2.5; if (p.kind !== 'fire') p.vy += p.kind === 'spark' ? 300 * dts : 0; });
         { const hk = s.hk || 1, tx = W - 156 * hk, ty = 27 * hk;
           s.coins = s.coins.filter((c) => {
