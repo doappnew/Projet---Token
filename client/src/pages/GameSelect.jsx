@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { GAMES } from '../games.js';
-import { Logo } from '../components/ui.jsx';
+import { Logo, XpBar } from '../components/ui.jsx';
 import { APP_NAME } from '../brand.js';
 
 // Média marketing : vidéo courte en boucle (muette) si /assets/promo/<nom>.mp4 existe, sinon image, sinon illustration de secours.
@@ -87,28 +87,49 @@ const STEPS = [
 ];
 
 // Esplanade d'accueil : une vitrine à faire défiler qui met les jeux en avant.
-export default function GameSelect({ player, onChoose, onLogout }) {
+export default function GameSelect({ player, progress, onChoose, onLogout }) {
   const games = useRef(null);
   const toGames = () => games.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const first = GAMES.find((g) => g.available);
   return (
     <div className="esp">
-      <header className="gs-top">
+      <header className="esp-top">
         <Logo />
-        <div className="gs-user"><span>{player.username}</span><button className="ghost-btn" onClick={onLogout}>Déconnexion</button></div>
+        <div className="esp-me">
+          <span className="esp-avatar" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>
+          <b>{player.username}</b>
+          <button className="esp-out" onClick={onLogout} aria-label="Déconnexion" title="Déconnexion">⏻</button>
+        </div>
       </header>
 
       <section className="esp-hero">
+        <HeroCarousel onChoose={onChoose} />
+        <div className="esp-hero-shade" aria-hidden="true" />
         <div className="esp-hero-text">
-          <p className="eyebrow">BIENVENUE, {String(player.username).toUpperCase()}</p>
+          <span className="esp-badge">🏆 PLAY • LEARN • WIN</span>
           <h1>Joue. <span>Apprends.</span> Gagne.</h1>
           <p>Des jeux rapides, des défis chaque jour et des classements pour montrer qui tu es.</p>
           <div className="esp-cta">
-            <button className="gold-btn" onClick={() => first && onChoose(first.id)}>Jouer maintenant ▶</button>
+            <button className="gold-btn esp-big" onClick={() => first && onChoose(first.id)}>▶ Jouer maintenant</button>
             <button className="ghost-btn" onClick={toGames}>Voir les jeux ↓</button>
           </div>
         </div>
-        <div className="esp-hero-art"><HeroCarousel onChoose={onChoose} /></div>
+      </section>
+
+      <section className="esp-card panel">
+        <div className="esp-card-id">
+          <span className="esp-avatar big" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>
+          <div><small>BIENVENUE</small><b>{player.username}</b>{progress && <em>Niveau {progress.level} · {progress.rank}</em>}</div>
+        </div>
+        {progress && <XpBar p={progress} />}
+        <div className="esp-quick" role="group" aria-label="Accès rapide">
+          {GAMES.map((g) => (
+            <button key={g.id} className={`esp-chip${g.available ? '' : ' off'}`} disabled={!g.available} onClick={() => onChoose(g.id)}
+              aria-label={g.available ? `Jouer à ${g.title}` : `${g.title}, bientôt disponible`}>
+              <span aria-hidden="true">{g.icon}</span><b>{g.title.replace('ORQIVANA ', '')}</b><small>{g.available ? 'Jouer' : 'Bientôt'}</small>
+            </button>
+          ))}
+        </div>
       </section>
 
       <div className="esp-ticker" aria-hidden="true"><div>

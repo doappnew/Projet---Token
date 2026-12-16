@@ -66,7 +66,7 @@ export default function App() {
     );
   }
 
-  if (!game) return <GameSelect player={player} onChoose={(id) => { setGame(id); setPage('home'); }} onLogout={logout} />;
+  if (!game) return <GameSelect player={player} progress={progress} onChoose={(id) => { setGame(id); setPage('home'); }} onLogout={logout} />;
 
   if (game === 'aqua') return <AquaHunt token={token} onExit={() => setGame(null)} onProgress={refreshProgress} />;
 
