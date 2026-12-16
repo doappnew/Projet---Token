@@ -553,3 +553,9 @@ img { max-width: 100%; }
 .aq-packs-list { display: grid; gap: 8px; }
 .aq-pack { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid rgba(255, 210, 74, .4); border-radius: 12px; background: rgba(255,255,255,.05); }
 .aq-pack small { display: block; opacity: .85; }
+
+/* pages légales */
+.legal-page { max-width: 720px; margin: 0 auto; padding: 16px; }
+.legal-body h3 { margin: 14px 0 4px; }
+.legal-body a { color: #ffd24a; }
+.gs-moto .gs-art span { font-size: 64px; }

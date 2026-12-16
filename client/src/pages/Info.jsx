@@ -41,6 +41,7 @@ export function Settings({ token, player, setPlayer, onLogout, onSwitchGame }) {
         <div><b>Langue</b><span>Français</span></div>
         <div><b>Notifications</b><span>Bientôt disponible</span></div>
       </div>
+      <p className="muted-text center"><a href="/privacy">Confidentialité</a> · <a href="/terms">Conditions d’utilisation</a></p>
       {onSwitchGame && <button className="ghost-btn wide" onClick={onSwitchGame}>▦ Changer de jeu</button>}
       <button className="ghost-btn wide" onClick={onLogout}>Se déconnecter</button>
     </section>

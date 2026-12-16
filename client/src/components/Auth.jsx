@@ -42,6 +42,7 @@ export default function Auth({ onOpen, server }) {
         <button className="gold-btn wide" onClick={piLogin} disabled={busy}>{busy ? 'Connexion…' : 'Se connecter avec Pi'}</button>
         {!inPi && <p className="muted-text center">Ouvre ORQIVANA dans le Pi Browser pour te connecter.</p>}
         {error && <p className="err" role="alert">{error}</p>}
+        <p className="muted-text center"><a href="/privacy">Confidentialité</a> · <a href="/terms">Conditions</a></p>
         <p className="muted-text center">Serveur : {server}</p>
       </div>
     </div>
