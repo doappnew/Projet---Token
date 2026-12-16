@@ -9,7 +9,7 @@
 
 export const W = 1240, H = 620;
 export const TICK = 1 / 60;
-export const MAX_TICKS = 9000;       // 150 s de jeu
+export const MAX_TICKS = 360000;     // plafond technique (100 min) : plus de limite de temps de jeu, on joue tant qu'il reste des pièces
 export const MIN_SHOT_GAP = 12;      // 5 tirs par seconde au maximum
 export const BOSS_TICK = 1320;       // la première baleine arrive à 22 s
 export const BOSS_GAP = 1800;        // puis une autre toutes les 30 s
@@ -98,7 +98,7 @@ export function createSim({ seed, level, weapon, budget, ammo }) {
   const start = budget ?? ammo; // `ammo` : ancien nom, gardé pour compatibilité
   const sim = {
     rng: seed | 0, level, weapon, budget: start, startBudget: start, spent: 0,
-    tick: 0, time: 0, spawn: 0, nextId: 1,
+    tick: 0, time: 0, spawn: 0, nextId: 1, objective: false,
     fish: [], obstacles: [], captured: 0, score: 0, shots: 0,
     whalesSpawned: 0, bossKills: 0, bossKilled: false, lastShotTick: -1000,
     status: 'playing', reason: null, violation: null, emit: true, events: [],
@@ -160,7 +160,9 @@ function emit(sim, e) { if (sim.emit) sim.events.push(e); }
 
 function checkEnd(sim) {
   const cfg = levelConfig(sim.level);
-  if (sim.captured >= cfg.target && (!cfg.boss || sim.bossKills >= cfg.whales)) { sim.status = 'won'; return; }
+  // L'objectif atteint n'arrête PLUS la partie : le niveau est réussi (débloque le suivant) et le joueur continue tant
+  // qu'il a des pièces, ou quitte quand il veut. Seule la fin des pièces arrête la partie.
+  if (!sim.objective && sim.captured >= cfg.target && (!cfg.boss || sim.bossKills >= cfg.whales)) { sim.objective = true; emit(sim, { type: 'objective' }); }
   if (sim.budget < WEAPONS[0].cost) { sim.status = 'lost'; sim.reason = 'pieces'; return; }
   if (sim.tick >= MAX_TICKS) { sim.status = 'lost'; sim.reason = 'temps'; }
 }
@@ -213,8 +215,8 @@ export function step(sim, shotsNow = []) {
   const cfg = levelConfig(sim.level);
   sim.tick += 1; sim.time = sim.tick * TICK; sim.spawn += TICK;
   if (sim.spawn > Math.max(1.5, 3.4 - sim.level * 0.12) && sim.fish.length < 14) { spawnGroup(sim); sim.spawn = 0; }
-  if (sim.whalesSpawned < cfg.whales && sim.tick >= BOSS_TICK + sim.whalesSpawned * BOSS_GAP) {
-    const wh = makeWhale(sim); wh.required = cfg.boss; sim.fish.push(wh); sim.whalesSpawned += 1; emit(sim, { type: 'boss' });
+  if (sim.tick >= BOSS_TICK + sim.whalesSpawned * BOSS_GAP && !sim.fish.some((f) => f.boss)) { // une baleine toutes les 30 s environ, tant que la partie dure
+    const wh = makeWhale(sim); sim.fish.push(wh); sim.whalesSpawned += 1; emit(sim, { type: 'boss' });
   }
   for (const f of sim.fish) {
     f.age += TICK; f.x += f.vx * TICK;
@@ -225,8 +227,7 @@ export function step(sim, shotsNow = []) {
   // La baleine reste BOSS_STAY secondes : si elle n'est pas vaincue, elle quitte la zone et l'expédition échoue.
   // La baleine ne fait qu'UNE traversée et ne revient jamais : quand elle sort de l'autre côté, elle est perdue.
   const gone = (f) => f.boss && ((f.vx > 0 && f.x > W + f.size) || (f.vx < 0 && f.x < -f.size));
-  if (sim.fish.some((f) => f.required && gone(f))) { sim.status = 'lost'; sim.reason = 'baleine'; return; }
-  // une baleine facultative (niveaux 1 à 3) repart sans pénalité ; les poissons sortent de la zone
+  // une baleine qui sort sans être abattue est perdue (une autre arrivera plus tard) ; les poissons sortent de la zone
   sim.fish = sim.fish.filter((f) => (f.boss ? !gone(f) : (!((f.vx < 0 && f.x < -150 - f.size * 4) || (f.vx > 0 && f.x > W + 150 + f.size * 4)) && f.age < f.escape)));
   checkEnd(sim);
 }

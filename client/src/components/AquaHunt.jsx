@@ -274,10 +274,20 @@ function makeAudio() {
     startMusic() { try { ctx.resume(); } catch { /* facultatif */ } if (timer) return; nextT = ctx.currentTime + 0.1; tickMusic(); timer = setInterval(tickMusic, 300); },
     stopMusic() { if (timer) { clearInterval(timer); timer = 0; } },
     suspend() { try { ctx.suspend(); } catch { /* facultatif */ } }, resume() { try { ctx.resume(); } catch { /* facultatif */ } },
-    shot(w = 0) { // COUP DE FEU : claquement sec + souffle + grave qui frappe (plus lourd avec les gros pistolets)
-      if (!on) return; const t = ctx.currentTime, k = 1 + w * 0.25;
-      noise(t, 0.05, 'highpass', 3000, 0.9); noise(t, 0.16 + w * 0.04, 'bandpass', 1500 - w * 220, 0.9 * k, 0.8);
-      tone(t, 190 - w * 25, 38, 0.2 + w * 0.05, 1.0 * Math.min(1.5, k), 'sine'); if (w >= 2) tone(t, 90, 28, 0.45, 0.9, 'triangle');
+    shot(w = 0) { // COUP DE FEU PUISSANT : claquement, souffle grave, gros « boum » qui frappe dans la poitrine, écho de salle
+      if (!on) return; const t = ctx.currentTime, k = 1 + w * 0.4;
+      const bus = ctx.createGain(); bus.gain.value = 1.6 * Math.min(1.8, k); // le coup passe par un saturateur : plus gras, plus fort
+      const sat = ctx.createWaveShaper(), cv = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = (i / 512) - 1; cv[i] = Math.tanh(2.6 * x); } sat.curve = cv; sat.oversample = '2x';
+      bus.connect(sat); sat.connect(master); const echo = ctx.createGain(); echo.gain.value = 0.28; sat.connect(echo); echo.connect(delay);
+      const n = (dur, type, freq, vol, q = 1) => { const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(f); f.connect(g); g.connect(bus); src.start(t, Math.random() * 0.2); src.stop(t + dur + 0.02); };
+      const o = (f0, f1, dur, vol, type = 'sine') => { const os = ctx.createOscillator(), g = ctx.createGain(); os.type = type; os.frequency.setValueAtTime(f0, t); os.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); os.connect(g); g.connect(bus); os.start(t); os.stop(t + dur + 0.02); };
+      n(0.045, 'highpass', 2500, 1.0);                       // claquement sec (le « clac »)
+      n(0.22 + w * 0.06, 'lowpass', 900 - w * 120, 1.2);     // souffle de la poudre
+      n(0.7 + w * 0.15, 'bandpass', 260, 0.35, 0.6);         // grondement qui s'étire
+      o(220 - w * 20, 55, 0.18, 0.9, 'sawtooth');            // corps du coup : médium qui plonge
+      o(150, 34, 0.35 + w * 0.08, 1.3);                      // BOUM : grave profond qui frappe
+      if (w >= 1) o(95, 28, 0.55, 1.0, 'triangle');          // les gros pistolets ajoutent un sous-grave qui roule
+      if (w >= 3) { o(70, 24, 0.9, 1.2); n(0.35, 'lowpass', 400, 0.9); } // Titan : canon de navire
     },
     hit(w = 0) { // le feu qui crépite à l'impact
       if (!on) return; const t = ctx.currentTime;
@@ -289,6 +299,8 @@ function makeAudio() {
     dry() { if (!on) return; tone(ctx.currentTime, 300, 200, 0.06, 0.2, 'square'); },
   };
 }
+const gunImgCache = [];
+function gunImg(k) { return gunImgCache[k] || (gunImgCache[k] = (gunCache[k] || (gunCache[k] = buildGun(k))).toDataURL('image/png')); }
 const GUN_NAMES = ['Débutant', 'Récif', 'Abyssal', 'Titan'];
 const GUN_FILTER = ['none', 'hue-rotate(-55deg) saturate(1.1)', 'hue-rotate(65deg) saturate(1.15)', 'hue-rotate(150deg) saturate(1.3) brightness(1.05)'];
 const GUN_GLOW = ['#35dfff', '#4de3c0', '#b58cff', '#ff6a3c'];
@@ -435,7 +447,7 @@ function hudWeapon(ctx, cx, cy, k, on) {
 }
 function drawHud(ctx, s, sim, hk) {
   const gun = WEAPONS[s.gun], shownCoins = Math.max(0, sim.budget - (s.pend || 0)), broke = sim.budget < gun.cost;
-  const cfg = levelConfig(sim.level), left = Math.max(0, Math.ceil((9000 - sim.tick) / 60));
+  const cfg = levelConfig(sim.level), el = Math.floor(sim.tick / 60), clock = `${Math.floor(el / 60)}:${String(el % 60).padStart(2, '0')}`;
   ctx.textBaseline = 'alphabetic';
   // en haut à gauche : marque + niveau / objectif / progression / temps
   ctx.save(); ctx.scale(hk, hk);
@@ -443,8 +455,8 @@ function drawHud(ctx, s, sim, hk) {
   ctx.textAlign = 'left'; ctx.font = '900 18px "Arial Black", system-ui'; ctx.fillStyle = '#ffe9a8'; ctx.fillText('ORQIVANA', 48, 33);
   hudPanel(ctx, 10, 52, 200, 80, false);
   ctx.fillStyle = '#ffd86b'; ctx.font = '900 16px system-ui'; ctx.fillText(`Niveau : ${sim.level}`, 22, 73);
-  ctx.fillStyle = '#a9dff3'; ctx.textAlign = 'right'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`${left} s`, 198, 73);
-  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '12px system-ui'; ctx.fillText(`Objectif : 🐠 ${Math.min(sim.captured, cfg.target)}/${cfg.target}${cfg.boss ? ' + 🐋' : ' poissons'}`, 22, 90);
+  ctx.fillStyle = '#a9dff3'; ctx.textAlign = 'right'; ctx.font = 'bold 12px system-ui'; ctx.fillText(clock, 198, 73);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '12px system-ui'; ctx.fillStyle = sim.objective ? '#7dffb8' : '#fff'; ctx.fillText(sim.objective ? '✅ Objectif atteint · continue ou quitte' : `Objectif : 🐠 ${Math.min(sim.captured, cfg.target)}/${cfg.target}${cfg.boss ? ' + 🐋' : ' poissons'}`, 22, 90);
   ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(22, 98, 176, 8);
   ctx.fillStyle = '#4ff0a8'; ctx.fillRect(22, 98, 176 * Math.min(1, sim.captured / cfg.target), 8);
   ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`Gagné : ${sim.score} · Dépensé : ${sim.spent}`, 22, 122);
@@ -644,12 +656,13 @@ export default function AquaHunt({ token, onExit, onProgress }) {
     const tryFire = () => {
       const sim = s.sim;
       if (s.paused || sim.status !== 'playing') return;
-      if (sim.tick - sim.lastShotTick < MIN_SHOT_GAP) return; // même règle que le serveur
+      const lastT = Math.max(sim.lastShotTick, s.lastQueuedTick ?? -1e9); // inclut les tirs déjà en file d'attente (pas encore joués)
+      if (sim.tick - lastT < MIN_SHOT_GAP) return; // même règle que le serveur
       const gun = WEAPONS[s.gun];
       if (sim.budget < gun.cost) { say('Pas assez de pièces pour ce pistolet : choisis-en un moins cher.'); s.fireHeld = false; return; } // jamais envoyé : le serveur le refuserait
       const p = aimPoint();
       const shot = { t: sim.tick, x: p.x, y: p.y, w: s.gun };
-      s.shots.push(shot); s.queue = (s.queue || []).concat(shot);
+      s.shots.push(shot); s.queue = (s.queue || []).concat(shot); s.lastQueuedTick = sim.tick;
       // effets décoratifs : ils n'influencent ni la simulation ni les tirs envoyés au serveur
       const tip = barrelTip(s.ang, s.gun);
       s.projectiles.push({ x: tip.x, y: tip.y, tx: p.x, ty: p.y, age: 0, life: 0.1 + s.gun * 0.005, w: s.gun });
@@ -710,7 +723,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       for (const ev of sim.events) {
         if (ev.type === 'shot') { s.rings.push({ x: ev.x, y: ev.y, life: 0.18, blocked: ev.blocked }); if (ev.blocked) sfx('dry'); }
         else if (ev.type === 'hit') { burstFire(ev.x, ev.y, 1 + (ev.w || 0) * 0.35); sfx('hit', ev.w || 0); }
-        else if (ev.type === 'capture') { if (ev.gold) say('Poisson doré : ta mise revient ×3 !'); burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); sfx('win'); }
+        else if (ev.type === 'objective') { say('Objectif atteint ! Niveau suivant débloqué. Continue ou quitte quand tu veux.'); sfx('win'); }
+      else if (ev.type === 'capture') { if (ev.gold) say('Poisson doré : ta mise revient ×3 !'); burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); sfx('win'); }
         else if (ev.type === 'miss') say('Raté ! Anticipe la trajectoire du poisson.');
         else if (ev.type === 'blocked') say('Obstacle ! Trouve un angle de tir dégagé.');
         else if (ev.type === 'boss') say('Une baleine approche : elle résiste, vise-la plusieurs fois !');
@@ -898,52 +912,73 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
         {screen === 'menu' && info && (
           <div className="aq-menu">
-            <div className="aq-hero">
+            <div className="aq-hero2">
               <img className="aq-whale-img" src="/assets/aqua/blue-whale.webp" alt="" width="160" height="110" />
-              <div>
+              <div className="aq-hero2-txt">
                 <p className="eyebrow">AQUA HUNT · EXPÉDITION SOUS-MARINE</p>
-                <h1>Niveau {level} : {cur.name}</h1>
-                <p>Capture <b>{cur.target}</b> poissons{cur.boss ? ' et vaincs la baleine avant qu’elle ne quitte la zone' : ''}. Les coraux et les rochers bloquent tes tirs, les gros poissons demandent plusieurs impacts.</p>
+                <h1>Niveau {level} <span>· {cur.name}</span></h1>
+                <p>Objectif : <b>{cur.target}</b> poissons{cur.boss ? <> et <b>{cur.whales} baleine{cur.whales > 1 ? 's' : ''}</b></> : ''}. Ensuite tu continues tant que tu as des pièces, et tu quittes quand tu veux.</p>
               </div>
             </div>
 
-            <div className="aq-grid">
-              <section className="panel">
-                <h3>Choisis ton niveau</h3>
-                <div className="aq-stepper">
-                  <button className="round" onClick={() => setLevel((l) => Math.max(1, l - 1))} disabled={level <= 1} aria-label="Niveau précédent">‹</button>
-                  <div><b>Niveau {level}</b><small>{cur.name}</small></div>
-                  <button className="round" onClick={() => setLevel((l) => Math.min(info.maxLevel, l + 1))} disabled={level >= info.maxLevel} aria-label="Niveau suivant">›</button>
-                </div>
-                <p className="muted">{info.maxLevel} niveau{info.maxLevel > 1 ? 'x' : ''} débloqué{info.maxLevel > 1 ? 's' : ''} · gagne pour ouvrir le suivant, il n’y a pas de dernier océan.</p>
-                <p className="muted">Tu pars avec <b>{info.coins} 🪙</b> (mises de côté pendant la partie, le reste t’est rendu). Chaque balle en coûte {info.weapons.map((w) => w.cost).join(', ')} selon le pistolet ; chaque poisson capturé t’en rapporte.</p>
-                {error && <p className="aq-err" role="alert">{error}</p>}
-                {info.dev && <button className="ghost-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `🛠 Mode développeur : +${info.devRefill ?? 5000} 🪙`}</button>}
-                {info.coins < (info.minBudget || 0) && !info.dev ? (
-                  <div className="aq-refill">
-                    <p><b>Plus assez de pièces pour jouer.</b> Il te faut au moins {info.minBudget} 🪙 : recharge pour revenir dans le jeu.</p>
-                    <button className="gold-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `Recharger +${info.refill?.amount ?? 150} 🪙`}</button>
-                    <small className="muted">Recharge gratuite temporaire, une fois par heure. La recharge officielle arrivera plus tard.</small>
-                  </div>
-                ) : (
-                  <button className="gold-btn wide" disabled={busy} onClick={start}>{busy ? 'Préparation…' : 'PLONGER DANS L’OCÉAN →'}</button>
-                )}
-              </section>
+            <div className="aq-tiles">
+              <div className="aq-tile"><small>Mon solde</small><b>{info.coins} <i>🪙</i></b></div>
+              <div className="aq-tile"><small>Pistolet</small><b>{weapon?.name?.replace('Lanceur ', '')}</b><em>{weapon?.cost} 🪙 / balle</em></div>
+              <div className="aq-tile"><small>Niveaux ouverts</small><b>{info.maxLevel}</b></div>
+            </div>
 
-              <section className="panel">
-                <h3>Équipement</h3>
-                <p>🔫 {weapon?.name} · puissance {weapon?.power} · {weapon?.cost} 🪙 par balle</p>
-                <button className="ghost-btn wide" onClick={() => setShop(true)}>Atelier d’équipement</button>
-                <h3 className="aq-h3">Comment jouer</h3>
-                <ol className="aq-how">
-                  <li>Touche l’écran pour déplacer le viseur et verrouiller un poisson.</li>
-                  <li>Touche un poisson pour le viser, puis appuie sur le bouton TIR : chaque balle coûte des pièces (1, 2, 5 ou 10 selon le pistolet).</li>
-                  <li>Pistolets 1 à 4 : touche leur icône (ou les touches 1-4). Les gros poissons et les baleines demandent le pistolet puissant.</li>
-                  <li>Vise un peu devant les poissons rapides.</li>
-                  <li>Les pièces sont virtuelles, sans valeur réelle. Elles servent à t’équiper.</li>
-                </ol>
-                <label className="aq-sound"><input type="checkbox" checked={sound} onChange={(e) => toggleSound(e.target.checked)} /> Musique et sons</label>
-              </section>
+            <section className="aq-card">
+              <h3>Niveau</h3>
+              <div className="aq-chips" role="listbox" aria-label="Choix du niveau">
+                {Array.from({ length: Math.max(5, info.maxLevel + 1) }, (_, i) => i + 1).map((n) => (
+                  <button key={n} role="option" aria-selected={n === level} className={`aq-chip${n === level ? ' on' : ''}`} disabled={n > info.maxLevel} onClick={() => setLevel(n)}>
+                    <b>{n}</b><small>{n > info.maxLevel ? '🔒' : (info.levels?.[n - 1]?.name ?? '')}</small>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className="aq-card">
+              <div className="aq-card-head"><h3>Mes pistolets</h3><button className="ghost-btn" onClick={() => setShop(true)}>Atelier</button></div>
+              <div className="aq-guns">
+                {info.weapons.map((w) => {
+                  const owned = w.id <= info.weapon;
+                  return (
+                    <div key={w.id} className={`aq-gun${owned ? '' : ' locked'}${w.id === info.weapon ? ' best' : ''}`}>
+                      <img src={gunImg(w.id)} alt="" width="54" height="86" />
+                      <b>{w.name.replace('Lanceur ', '')}</b>
+                      <small>{w.cost} 🪙 / balle</small>
+                      <small>Puissance {w.power}</small>
+                      <em>{owned ? '✓ à toi' : `🔒 ${w.price} 🪙`}</em>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="aq-card">
+              <h3>Connais tes poissons</h3>
+              <ul className="aq-bestiary">
+                <li><span className="b gold">DORÉ</span><p>Petit et rapide : ta mise revient <b>×3</b>. Fonce dessus avec le pistolet de base !</p></li>
+                <li><span className="b steel">BLINDÉ</span><p>Piège : le petit pistolet ne lui fait rien. Prends un <b>gros pistolet</b> pour +35 %.</p></li>
+                <li><span className="b red">TÊTU</span><p>3,5 fois plus résistant : il avale tes pièces si tu n’as pas la puissance.</p></li>
+                <li><span className="b blue">BALEINE</span><p>Un seul passage, ne revient pas. Le <b>Titan</b> rapporte +30 % sur les gros poissons.</p></li>
+              </ul>
+              <p className="muted">Gain d’un poisson = les pièces de tes balles qui l’ont touché, plus un bonus. Les balles ratées sont perdues : vise bien.</p>
+            </section>
+
+            {error && <p className="aq-err" role="alert">{error}</p>}
+            {info.dev && <button className="ghost-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `🛠 Mode développeur : +${info.devRefill ?? 5000} 🪙`}</button>}
+            {info.coins < (info.minBudget || 0) && !info.dev && (
+              <div className="aq-refill">
+                <p><b>Plus assez de pièces pour jouer.</b> Il te faut au moins {info.minBudget} 🪙 : recharge pour revenir dans le jeu.</p>
+                <button className="gold-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `Recharger +${info.refill?.amount ?? 150} 🪙`}</button>
+                <small className="muted">Recharge gratuite temporaire, une fois par heure. La recharge officielle arrivera plus tard.</small>
+              </div>
+            )}
+            <div className="aq-cta">
+              <label className="aq-sound"><input type="checkbox" checked={sound} onChange={(e) => toggleSound(e.target.checked)} /> 🎵 Son</label>
+              <button className="gold-btn aq-plonge" disabled={busy || (info.coins < (info.minBudget || 0) && !info.dev)} onClick={start}>{busy ? 'Préparation…' : 'PLONGER →'}</button>
             </div>
           </div>
         )}
@@ -985,7 +1020,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           <div className="panel aq-box aq-result" role="status">
             <div className="aq-big" aria-hidden="true">{result.won ? '🏆' : '🌊'}</div>
             <p className="eyebrow">RÉSULTAT DE L’EXPÉDITION</p>
-            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'pieces' ? 'Plus de pièces' : result.reason === 'baleine' ? 'La baleine s’est échappée' : result.reason === 'temps' ? 'Temps écoulé' : 'Expédition terminée'}</h2>
+            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'pieces' ? 'Plus de pièces' : 'Expédition terminée'}</h2>
             <div className="aq-stats">
               <div><b>{result.captures}</b><small>Captures</small></div>
               <div><b>+{result.earned ?? result.score}</b><small>Gagnées</small></div>

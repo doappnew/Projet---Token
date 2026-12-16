@@ -1,13 +1,14 @@
 // ORQIVANA AQUA HUNT — routes serveur. Le serveur est l'autorité : il choisit la graine, rejoue la partie
 // à partir des tirs du joueur et calcule lui-même captures, score, pièces virtuelles et XP.
 import crypto from 'node:crypto';
+import express from 'express';
 import {
   WEAPONS, MIN_BUDGET, MAX_TICKS, TICK, W, H, MAX_LEVEL, levelConfig, replay,
 } from '../../shared/aquaSim.js';
 import { DAILY_XP_CAP, progress } from './rules.js';
 
 const isUuid = (s) => typeof s === 'string' && /^[0-9a-f-]{36}$/i.test(s);
-const MAX_SHOTS = 800;
+const MAX_SHOTS = 40000;   // 5 tirs/s pendant 100 min au maximum
 const MAX_SESSION_AGE_MS = 2 * 60 * 60 * 1000;   // une partie non terminée après 2 h est périmée
 // Recharge TEMPORAIRE et gratuite (attente entre deux recharges). Elle sera remplacée par une recharge payée en Pi,
 // avec montant décidé par le serveur et paiement vérifié, quand l'application sera validée par Pi.
@@ -120,7 +121,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     res.status(201).json({ sessionId: s.id, seed, level, weapon: w.weapon, budget, ammo: budget, maxTicks: MAX_TICKS, coins: left });
   });
 
-  app.post('/api/aqua/sessions/:id/finish', requireAuth, async (req, res) => {
+  app.post('/api/aqua/sessions/:id/finish', requireAuth, express.json({ limit: '3mb' }), async (req, res) => {
     const id = req.params.id;
     const { shots, endTick } = req.body || {};
     if (!isUuid(id) || !Array.isArray(shots) || shots.length > MAX_SHOTS || !Number.isInteger(endTick) || endTick < 0 || endTick > MAX_TICKS) {
@@ -159,7 +160,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     const sim = replay({ seed: session.seed, level: session.level, weapon: session.weapon, budget: session.ammo }, shots, endTick);
     if (sim.violation || sim.unusedShots > 0) return reject(sim.violation ? `tir_${sim.violation}` : 'tirs_invalides');
 
-    const won = sim.status === 'won';
+    const won = !!sim.objective; // objectif atteint à un moment de la partie (même si le joueur a continué après)
     const boss = sim.bossKilled;
     // Pièces virtuelles : le solde mis de côté au départ, moins les balles tirées, plus les captures = sim.budget (rendu).
     const earned = sim.score, spent = sim.spent, net = sim.budget - session.ammo;

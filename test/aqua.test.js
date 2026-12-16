@@ -34,7 +34,7 @@ function playBot(sess, { maxShots = Infinity } = {}) {
   const s = createSim(sess);
   s.emit = false;
   const shots = []; let lockId = -1;
-  while (s.status === 'playing') {
+  while (s.status === 'playing' && !s.objective) { // le robot quitte dès que l'objectif est atteint
     let now = [];
     if (shots.length < maxShots && s.tick - s.lastShotTick >= MIN_SHOT_GAP) {
       let f = s.fish.find((x) => x.id === lockId && x.x > 20 && x.x < 1220);  // comme un joueur : on garde sa cible jusqu'à la fin
@@ -69,7 +69,7 @@ test('partie complète : le serveur rejoue les tirs et calcule pièces, XP et ni
   assert.equal(s.status, 201);
   assert.equal(s.body.budget, 3000); // le joueur joue avec toutes ses pièces
   const bot = playBot({ seed: s.body.seed, level: 1, weapon: 3, budget: s.body.budget });
-  assert.equal(bot.sim.status, 'won');
+  assert.equal(bot.sim.objective, true);
   backdate(t, s.body.sessionId, bot.endTick / 60 + 2);
   // Le client envoie aussi des champs truqués : ils doivent être ignorés
   const f = await t.call(t.alice, 'POST', `/api/aqua/sessions/${s.body.sessionId}/finish`,
@@ -247,15 +247,14 @@ test('niveaux sans fin : la difficulté monte après le niveau 5 et la baleine d
   assert.equal(c9.target, c5.target + 16);
   assert.ok(c9.speed[1] > c5.speed[1] && c9.hp[1] > c5.hp[1] && c9.boss === true);
   assert.equal(levelConfig(60).obstacle, 14); // plafonné
-  // la baleine arrive à 22 s, traverse l'écran UNE seule fois (sans jamais revenir) puis la partie est perdue
+  // la baleine traverse l'écran UNE seule fois sans jamais revenir ; si elle s'échappe, la partie CONTINUE (une autre arrive)
   const sim = mk({ seed: 5, level: 4, weapon: 0, budget: 999 });
   sim.emit = false;
-  let dirs = new Set(), whale;
-  while (sim.status === 'playing') { st(sim); whale = sim.fish.find((f) => f.boss) || whale; const w = sim.fish.find((f) => f.boss); if (w) dirs.add(Math.sign(w.vx)); }
-  assert.equal(sim.status, 'lost');
-  assert.equal(sim.reason, 'baleine');
-  assert.equal(dirs.size, 1, 'la baleine ne fait jamais demi-tour');
-  assert.ok(sim.tick > BOSS_TICK + 20 * 60 && sim.tick < BOSS_TICK + 40 * 60);
+  const dirs = new Map();
+  while (sim.status === 'playing' && sim.tick < 6000) { st(sim); for (const f of sim.fish) if (f.boss) { dirs.set(f.id, new Set([...(dirs.get(f.id) || []), Math.sign(f.vx)])); } }
+  assert.equal(sim.status, 'playing', 'plus de limite de temps ni de défaite par évasion');
+  assert.ok(dirs.size >= 2, 'une nouvelle baleine arrive régulièrement');
+  for (const d of dirs.values()) assert.equal(d.size, 1, 'une baleine ne fait jamais demi-tour');
   // un niveau 6 se joue sur le serveur dès qu'il est débloqué
   const t = await setup();
   t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 120, weapon: 0, max_level: 6 });

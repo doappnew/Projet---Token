@@ -401,3 +401,48 @@ img { max-width: 100%; }
 .aq-bar > div { height: 100%; background: linear-gradient(90deg, #3ee0d0, #ffd24a); transition: width .08s linear; }
 .aq-pct { font-size: 2rem; font-weight: 800; margin: 0; }
 .aq-refill { display: grid; gap: 8px; padding: 12px; border: 1px solid rgba(255, 210, 74, .5); border-radius: 12px; background: rgba(255, 210, 74, .08); }
+
+/* ---- Aqua Hunt : tableau de bord (menu) ---- */
+.aq-menu { display: grid; gap: 12px; padding-bottom: 92px; }
+.aq-hero2 { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(120, 200, 255, .35);
+  background: radial-gradient(120% 140% at 85% 0%, rgba(58, 214, 255, .30), transparent 55%), linear-gradient(135deg, #0a4a86, #0e2a6a 55%, #2b1470); box-shadow: 0 10px 30px rgba(0, 20, 70, .45); }
+.aq-hero2::after { content: ''; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgba(4, 12, 40, .5), transparent); pointer-events: none; }
+.aq-hero2 h1 { font-size: clamp(22px, 5.2vw, 32px); margin: 2px 0 6px; line-height: 1.1; }
+.aq-hero2 h1 span { color: var(--gold2); font-weight: 700; font-size: .72em; display: block; }
+.aq-hero2 p { color: #cfe2ff; line-height: 1.45; font-size: 14px; margin: 0; }
+.aq-hero2-txt { position: relative; z-index: 1; min-width: 0; }
+.aq-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.aq-tile { display: grid; gap: 2px; padding: 12px 10px; border-radius: 16px; background: linear-gradient(160deg, #1a1458, #120d3d); border: 1px solid rgba(255, 210, 74, .28); text-align: center; }
+.aq-tile small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.aq-tile b { font-size: clamp(17px, 4.6vw, 24px); color: var(--gold2); }
+.aq-tile b i { font-style: normal; }
+.aq-tile em { font-style: normal; font-size: 11px; color: #cfe2ff; }
+.aq-card { padding: 14px; border-radius: 18px; background: linear-gradient(170deg, #17114d, #0e0a33); border: 1px solid var(--line); display: grid; gap: 10px; }
+.aq-card h3 { margin: 0; font-size: 16px; }
+.aq-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.aq-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.aq-chip { flex: 0 0 auto; min-width: 84px; scroll-snap-align: start; display: grid; gap: 2px; padding: 10px 8px; border-radius: 14px; border: 1px solid var(--line); background: #130d3d; color: #fff; text-align: center; }
+.aq-chip b { font-size: 22px; }
+.aq-chip small { font-size: 10px; color: var(--muted); max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aq-chip.on { border-color: var(--gold); background: linear-gradient(160deg, #3a2390, #1f1466); box-shadow: 0 0 0 2px rgba(255, 210, 74, .35); }
+.aq-chip:disabled { opacity: .5; }
+.aq-guns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.aq-gun { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: #130d3d; border: 1px solid var(--line); text-align: center; }
+.aq-gun img { height: 70px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5)); }
+.aq-gun b { font-size: 13px; }
+.aq-gun small { font-size: 10px; color: var(--muted); }
+.aq-gun em { font-style: normal; font-size: 11px; font-weight: 800; color: #7dffb8; }
+.aq-gun.locked { opacity: .55; filter: grayscale(.5); }
+.aq-gun.locked em { color: var(--gold2); }
+.aq-gun.best { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 210, 74, .3); }
+.aq-bestiary { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.aq-bestiary li { display: flex; gap: 10px; align-items: flex-start; }
+.aq-bestiary p { margin: 0; font-size: 13px; line-height: 1.4; color: #cfe2ff; }
+.aq-bestiary .b { flex: 0 0 auto; min-width: 70px; text-align: center; padding: 4px 8px; border-radius: 99px; font-size: 11px; font-weight: 900; letter-spacing: .04em; }
+.b.gold { background: linear-gradient(#ffe27a, #e0a21c); color: #4a3000; }
+.b.steel { background: linear-gradient(#e8eef8, #98a7bd); color: #1e2a3c; }
+.b.red { background: linear-gradient(#ff8a78, #d6382a); color: #fff; }
+.b.blue { background: linear-gradient(#6fc8ff, #2a76d8); color: #fff; }
+.aq-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; align-items: center; gap: 12px; padding: 10px clamp(12px, 3vw, 32px) calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(6, 4, 28, .96) 60%, rgba(6, 4, 28, 0)); }
+.aq-cta .aq-plonge { flex: 1; font-size: 18px; padding: 15px; }
+@media (max-width: 380px) { .aq-guns { grid-template-columns: repeat(2, 1fr); } }

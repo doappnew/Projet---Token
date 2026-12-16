@@ -26,7 +26,9 @@ const supabase =
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Render place un proxy devant le serveur : nécessaire pour lire la vraie IP
-app.use(express.json({ limit: '100kb' }));
+const smallJson = express.json({ limit: '100kb' });
+// la fin de partie Aqua Hunt (liste de tirs d'une longue partie) a sa propre limite, plus large, dans aquaRoutes.js
+app.use((req, res, next) => (/^\/api\/aqua\/sessions\/[^/]+\/finish$/.test(req.path) ? next() : smallJson(req, res, next)));
 app.use((req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
   res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
