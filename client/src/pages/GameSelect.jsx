@@ -1,15 +1,32 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { GAMES } from '../games.js';
 import { Logo } from '../components/ui.jsx';
 import { APP_NAME } from '../brand.js';
 
-// Image marketing : si /assets/promo/<nom>.webp existe on l'affiche, sinon l'illustration de secours.
-function Promo({ name, fallback, icon, className = '', alt = '' }) {
+// Média marketing : vidéo courte en boucle (muette) si /assets/promo/<nom>.mp4 existe, sinon image, sinon illustration de secours.
+// La vidéo ne joue que lorsqu'elle est visible à l'écran : économie de batterie et de fluidité.
+function Promo({ name, fallback, icon, className = '', alt = '', eager = false }) {
+  const ref = useRef(null);
+  const [mode, setMode] = React.useState('video'); // video -> image -> icon
   const [src, setSrc] = React.useState(`/assets/promo/${name}.webp`);
-  const [dead, setDead] = React.useState(false);
-  if (dead) return <span className="esp-icon" aria-hidden="true">{icon}</span>;
+  useEffect(() => {
+    const v = ref.current; if (!v || mode !== 'video') return undefined;
+    if (typeof IntersectionObserver !== 'function') { v.play?.().catch(() => {}); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play?.().catch(() => {}); else v.pause?.(); }, { threshold: 0.25 });
+    io.observe(v); return () => io.disconnect();
+  }, [mode]);
+  if (mode === 'icon') return <span className="esp-icon" aria-hidden="true">{icon}</span>;
+  if (mode === 'video') {
+    return (
+      <video ref={ref} className={className} poster={`/assets/promo/${name}.webp`} muted loop playsInline preload={eager ? 'auto' : 'metadata'}
+        autoPlay={eager} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} disablePictureInPicture
+        onError={() => setMode('image')}>
+        <source src={`/assets/promo/${name}.mp4`} type="video/mp4" onError={() => setMode('image')} />
+      </video>
+    );
+  }
   return <img className={className} src={src} alt={alt} loading="lazy" decoding="async" draggable="false"
-    onError={() => { if (fallback && src !== fallback) setSrc(fallback); else setDead(true); }} />;
+    onError={() => { if (fallback && src !== fallback) setSrc(fallback); else setMode('icon'); }} />;
 }
 
 const CATS = [['culture-generale', 'Culture générale'], ['afrique', 'Afrique'], ['sciences-technologies', 'Sciences'], ['sport', 'Sport'], ['histoire-civilisations', 'Histoire'], ['crypto-web3', 'Crypto & Web3']];
@@ -41,7 +58,7 @@ export default function GameSelect({ player, onChoose, onLogout }) {
             <button className="ghost-btn" onClick={toGames}>Voir les jeux ↓</button>
           </div>
         </div>
-        <div className="esp-hero-art"><Promo name="hero" fallback="/assets/mascotte-orqivana.webp" alt="Joueuse ORQIVANA avec une coupe" /></div>
+        <div className="esp-hero-art"><Promo name="hero" eager fallback="/assets/mascotte-orqivana.webp" alt="Joueuse ORQIVANA avec une coupe" /></div>
       </section>
 
       <div className="esp-ticker" aria-hidden="true"><div>

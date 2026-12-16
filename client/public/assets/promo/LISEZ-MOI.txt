@@ -1,8 +1,5 @@
-Images marketing de l'esplanade (format .webp, déposées dans ce dossier avec ces noms exacts).
-Tant qu'une image est absente, une illustration de secours est affichée.
-
-hero.webp   1080 x 1350 (portrait)  Visuel principal : joueur(se) joyeux(se) brandissant une coupe d'or, fond océan lumineux, confettis, pièces et poissons autour.
-aqua.webp   1200 x 675  (16:9)      Aqua Hunt : scène sous-marine, canon qui tire, poissons colorés, pièces d'or qui jaillissent, baleine au fond.
-quiz.webp   1200 x 675  (16:9)      Quiz : points d'interrogation lumineux, trophée, icônes des 6 thèmes, ambiance plateau de jeu télévisé.
-moto.webp   1200 x 675  (16:9)      Moto Rush (à venir) : avatar sur une moto, route d'obstacles, coucher de soleil, sensation de vitesse.
+Médias marketing de l'esplanade. Pour chaque nom (hero, aqua, quiz, moto) :
+  <nom>.mp4   vidéo courte en boucle, SANS son, 854 px de large maximum, moins de 1,5 Mo (H.264)
+  <nom>.webp  image de couverture (affichée pendant le chargement, ou si la vidéo ne marche pas)
+Si l'image ET la vidéo sont absentes, une illustration de secours est affichée.
 Pas de logo de marque réelle, ni logo Pi, ni personnage protégé.
