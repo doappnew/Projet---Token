@@ -547,3 +547,9 @@ img { max-width: 100%; }
 .aq-cta .aq-plonge::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); animation: gs-shine 3.2s ease-in-out infinite; }
 @keyframes aq-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
 @media (prefers-reduced-motion: reduce) { .gs-orb, .gs-art img, .aq-whale-img, .aq-rays, .aq-cta .aq-plonge, .gs-play::after, .aq-plonge::after { animation: none; } }
+
+/* boutique de pièces */
+.aq-shop { width: min(440px, 92vw); display: grid; gap: 10px; max-height: 90vh; overflow: auto; }
+.aq-packs-list { display: grid; gap: 8px; }
+.aq-pack { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid rgba(255, 210, 74, .4); border-radius: 12px; background: rgba(255,255,255,.05); }
+.aq-pack small { display: block; opacity: .85; }

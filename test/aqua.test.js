@@ -11,7 +11,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 function setup() {
   const mk = (n) => ({ id: uid(), username: n, xp: 0, xp_today: 0, xp_today_date: today() });
-  const alice = mk('alice'), bob = mk('bob');
+  const alice = { ...mk('alice'), pi_username: 'AliceDev' }, bob = { ...mk('bob'), pi_username: 'bob' };
   const fake = createFake({ players: [alice, bob] });
   const app = express(); app.use(express.json());
   const requireAuth = (req, res, next) => { req.playerId = req.get('x-player'); req.playerId ? next() : res.status(401).json({ error: 'unauthorized' }); };
@@ -267,10 +267,12 @@ test('niveaux sans fin : la difficulté monte après le niveau 5 et la baleine d
 
 test('mode développeur : jamais bloqué, recharge sans attente ; un joueur normal reste soumis aux règles', async () => {
   const t = await setup();
-  process.env.DEV_USERNAMES = `x, ${t.alice.username}`;
+  process.env.DEV_USERNAMES = 'x, alicedev'; // comparé au pseudo Pi vérifié, sans tenir compte de la casse
   try {
     t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 3, weapon: 0, max_level: 1 }); // sous le minimum
-    assert.equal((await t.call(t.alice, 'GET', '/api/aqua/state')).body.dev, true);
+    const dst = await t.call(t.alice, 'GET', '/api/aqua/state');
+    assert.equal(dst.body.dev, true); assert.equal(dst.body.weapon, 3); // tous les pistolets débloqués
+    t.fake.db.players.find((p) => p.id === t.alice.id).username = 'alicedev'; t.fake.db.players.find((p) => p.id === t.bob.id).username = 'alicedev'; // le pseudo libre ne donne aucun droit
     const r1 = await t.call(t.alice, 'POST', '/api/aqua/refill', {});
     const r2 = await t.call(t.alice, 'POST', '/api/aqua/refill', {}); // aucune attente
     assert.equal(r1.status, 200); assert.equal(r2.status, 200);

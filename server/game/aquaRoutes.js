@@ -36,15 +36,20 @@ setInterval(() => {
 export const aquaXp = ({ captures, won, boss }) => Math.min(120, captures * 3 + (won ? 20 : 0) + (boss ? 30 : 0));
 
 export function registerAquaRoutes(app, { supabase, requireAuth }) {
+  // Développeur = pseudo Pi VÉRIFIÉ par Pi (colonne pi_username, jamais un pseudo choisi librement).
   const isDev = async (playerId) => {
     const names = devNames(); if (!names.length) return false;
-    const { data } = await supabase.from('players').select('username').eq('id', playerId).single();
-    return !!data?.username && names.includes(String(data.username).toLowerCase());
+    const { data } = await supabase.from('players').select('pi_username').eq('id', playerId).single();
+    return !!data?.pi_username && names.includes(String(data.pi_username).toLowerCase());
   };
   const wallet = async (playerId) => {
     const { data, error } = await supabase.rpc('aqua_wallet', { p_player: playerId });
     const w = data?.[0];
     if (error || !w) return null;
+    if (w.weapon < WEAPONS.length - 1 && await isDev(playerId)) { // développeur : tous les pistolets débloqués
+      await supabase.from('aqua_wallets').update({ weapon: WEAPONS.length - 1 }).eq('player_id', playerId);
+      w.weapon = WEAPONS.length - 1;
+    }
     return { coins: w.coins, weapon: w.weapon, maxLevel: w.max_level };
   };
 

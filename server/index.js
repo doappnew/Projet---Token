@@ -8,11 +8,8 @@ import jwt from 'jsonwebtoken';
 import { startKeepAlive } from './keepalive.js';
 import { registerGameRoutes } from './game/routes.js';
 import { registerAquaRoutes } from './game/aquaRoutes.js';
-import {
-  hashPassword, verifyPassword, burnTime,
-  normalizeEmail, validEmail, validPassword, validUsername,
-  isBlocked, recordFailure, clearFailures,
-} from './auth.js';
+import { registerShopRoutes } from './game/shopRoutes.js';
+import { isBlocked, recordFailure } from './auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -64,65 +61,6 @@ app.get('/validation-key.txt', (req, res) => {
   res.type('text/plain').send(PI_VALIDATION_KEY);
 });
 
-// --- Inscription par email (hors Pi) ---
-app.post('/api/auth/register', async (req, res) => {
-  const email = normalizeEmail(req.body?.email);
-  const username = typeof req.body?.username === 'string' ? req.body.username.trim() : '';
-  const password = req.body?.password;
-
-  if (!validEmail(email)) return res.status(400).json({ error: 'invalid_email' });
-  if (!validUsername(username)) return res.status(400).json({ error: 'invalid_username' });
-  if (!validPassword(password)) return res.status(400).json({ error: 'invalid_password' });
-  if (!configured()) return res.status(503).json({ error: 'server_not_configured' });
-
-  // Limite large : sur mobile, beaucoup de joueurs partagent la même adresse IP.
-  const key = `register:${req.ip}`;
-  if (isBlocked(key, 30)) return res.status(429).json({ error: 'too_many_attempts' });
-  recordFailure(key);
-
-  const { data: player, error } = await supabase
-    .from('players')
-    .insert({ email, username, password_hash: await hashPassword(password) })
-    .select(PLAYER_FIELDS)
-    .single();
-
-  if (isUnique(error, 'players_email_key')) return res.status(409).json({ error: 'email_taken' });
-  if (isUnique(error, 'players_username_key')) return res.status(409).json({ error: 'username_taken' });
-  if (error) {
-    console.log(`register: base de données ${error.code || ''} ${error.message}`);
-    return res.status(500).json({ error: 'database_error' });
-  }
-  res.status(201).json({ token: sign(player), player: publicPlayer(player) });
-});
-
-// --- Connexion par email (hors Pi) ---
-app.post('/api/auth/login', async (req, res) => {
-  const email = normalizeEmail(req.body?.email);
-  const password = req.body?.password;
-  if (!validEmail(email) || typeof password !== 'string' || password.length > 128) {
-    return res.status(400).json({ error: 'invalid_credentials' });
-  }
-  if (!configured()) return res.status(503).json({ error: 'server_not_configured' });
-
-  const key = `login:${req.ip}:${email}`;
-  if (isBlocked(key)) return res.status(429).json({ error: 'too_many_attempts' });
-
-  const { data: row } = await supabase
-    .from('players')
-    .select(`${PLAYER_FIELDS}, password_hash`)
-    .eq('email', email)
-    .maybeSingle();
-
-  const ok = row?.password_hash ? await verifyPassword(password, row.password_hash) : (await burnTime(password), false);
-  if (!ok) {
-    recordFailure(key);
-    return res.status(401).json({ error: 'invalid_credentials' });
-  }
-  clearFailures(key);
-  await supabase.from('players').update({ last_seen_at: new Date().toISOString() }).eq('id', row.id);
-  res.json({ token: sign(row), player: publicPlayer(row) });
-});
-
 // --- Pi : vérification du jeton auprès de Pi (jamais de confiance envers le navigateur) ---
 async function verifyPi(accessToken) {
   if (typeof accessToken !== 'string' || accessToken.length < 10) return { status: 400, error: 'missing_access_token' };
@@ -147,6 +85,10 @@ async function verifyPi(accessToken) {
 // --- Connexion avec Pi : retrouve le compte lié, ou en crée un ---
 app.post('/api/auth/pi', async (req, res) => {
   if (!configured()) return res.status(503).json({ error: 'server_not_configured' });
+  // Seule porte d'entrée : le compte Pi. Limite large (beaucoup de joueurs mobiles partagent la même adresse IP).
+  const rk = `pi:${req.ip}`;
+  if (isBlocked(rk, 200)) return res.status(429).json({ error: 'too_many_attempts' });
+  recordFailure(rk);
   const check = await verifyPi(req.body?.accessToken);
   if (check.error) return res.status(check.status).json({ error: check.error });
   const { me } = check;
@@ -192,34 +134,8 @@ app.get('/api/me', requireAuth, async (req, res) => {
   res.json({ player: publicPlayer(data) });
 });
 
-// --- Lier un compte Pi à un compte web existant ---
-app.post('/api/link/pi', requireAuth, async (req, res) => {
-  const check = await verifyPi(req.body?.accessToken);
-  if (check.error) return res.status(check.status).json({ error: check.error });
-  const { me } = check;
-
-  const { data: current } = await supabase.from('players').select(PLAYER_FIELDS).eq('id', req.playerId).single();
-  if (!current) return res.status(404).json({ error: 'player_not_found' });
-  if (current.pi_uid) return res.status(409).json({ error: 'already_linked' });
-
-  const { data: owner } = await supabase.from('players').select('id').eq('pi_uid', me.uid).maybeSingle();
-  if (owner) return res.status(409).json({ error: 'pi_already_used' });
-
-  const { data: player, error } = await supabase
-    .from('players')
-    .update({ pi_uid: me.uid, pi_username: me.username })
-    .eq('id', req.playerId)
-    .select(PLAYER_FIELDS)
-    .single();
-  if (error) {
-    console.log(`link: base de données ${error.code || ''} ${error.message}`);
-    return res.status(error.code === '23505' ? 409 : 500).json({ error: error.code === '23505' ? 'pi_already_used' : 'database_error' });
-  }
-  res.json({ player: publicPlayer(player) });
-});
-
 // --- Jeu (parties solo validées par le serveur) ---
-if (supabase) { registerGameRoutes(app, { supabase, requireAuth }); registerAquaRoutes(app, { supabase, requireAuth }); }
+if (supabase) { registerGameRoutes(app, { supabase, requireAuth }); registerAquaRoutes(app, { supabase, requireAuth }); registerShopRoutes(app, { supabase, requireAuth }); }
 
 // --- Site (React construit par Vite) ---
 const dist = path.join(__dirname, '..', 'client', 'dist');

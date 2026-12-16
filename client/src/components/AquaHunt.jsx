@@ -1,3 +1,4 @@
+import CoinShop from './CoinShop.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { Logo } from './ui.jsx';
@@ -552,6 +553,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [busy, setBusy] = useState(false);
   const [sound, setSound] = useState(() => { try { return localStorage.getItem('aq_sound2') !== '0'; } catch { return true; } });
   const [pct, setPct] = useState(0);
+  const [coinShop, setCoinShop] = useState(false);
   const [bootOut, setBootOut] = useState(false);
   const [tip, setTip] = useState(0);
   const soundRef = useRef(true);
@@ -1046,6 +1048,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             </section>
 
             {error && <p className="aq-err" role="alert">{error}</p>}
+            <button className="gold-btn wide aq-buy" disabled={busy} onClick={() => setCoinShop(true)}>🪙 Acheter des pièces avec Pi</button>
             {info.dev && <button className="ghost-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `🛠 Mode développeur : +${info.devRefill ?? 5000} 🪙`}</button>}
             {info.coins < (info.minBudget || 0) && !info.dev && (
               <div className="aq-refill">
@@ -1119,6 +1122,8 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           </div>
         )}
       </main>
+
+      {coinShop && <CoinShop token={token} onClose={() => setCoinShop(false)} onCoins={(c) => setInfo((i) => (i ? { ...i, coins: c } : i))} />}
 
       {shop && info && (
         <div className="aq-backdrop" onClick={() => setShop(false)} role="presentation">

@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 
 export function createFake(seed = {}) {
   const db = {
-    players: [], questions: [], games: [], game_answers: [], points_ledger: [], daily_challenges: [], aqua_wallets: [], aqua_sessions: [],
+    players: [], questions: [], games: [], game_answers: [], points_ledger: [], daily_challenges: [], aqua_wallets: [], aqua_sessions: [], pi_orders: [],
     ...seed,
   };
   let autoId = 1;
@@ -35,6 +35,7 @@ export function createFake(seed = {}) {
           if (table === 'aqua_sessions') {
             row.id = crypto.randomUUID(); row.status = 'active'; row.started_at = row.started_at || new Date().toISOString();
           }
+          if (table === 'pi_orders') { row.id = crypto.randomUUID(); row.status = 'created'; row.payment_id = null; }
           if (table === 'daily_challenges' && rows.some((d) => d.challenge_date === row.challenge_date)) {
             return { data: null, error: { code: '23505', message: 'duplicate' } };
           }
@@ -110,6 +111,13 @@ export function createFake(seed = {}) {
       if (w.last_refill && w.last_refill + p_cooldown_minutes * 60000 > Date.now()) return [{ result: 'wait', coins: w.coins, next_at: new Date(w.last_refill + p_cooldown_minutes * 60000).toISOString() }];
       w.coins += p_amount; w.last_refill = Date.now();
       return [{ result: 'ok', coins: w.coins, next_at: null }];
+    },
+    shop_credit_order: ({ p_order, p_payment, p_txid }) => {
+      const o = db.pi_orders.find((x) => x.id === p_order); if (!o) return [{ credited: false, coins: 0 }];
+      const w = wallet(o.player_id);
+      if (o.status === 'completed') return [{ credited: false, coins: w.coins }];
+      Object.assign(o, { status: 'completed', payment_id: o.payment_id || p_payment, txid: p_txid }); w.coins += o.coins;
+      return [{ credited: true, coins: w.coins }];
     },
     category_counts: () => {
       const m = {};

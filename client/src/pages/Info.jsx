@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import { api } from '../api.js';
+import React from 'react';
 import { SoonCard } from '../components/ui.jsx';
-import { piAccessToken } from '../components/Auth.jsx';
 
 export function Friends() {
   return (
@@ -34,27 +32,15 @@ export function Help() {
 }
 
 export function Settings({ token, player, setPlayer, onLogout, onSwitchGame }) {
-  const [msg, setMsg] = useState({ text: '', ok: false });
-  const [busy, setBusy] = useState(false);
-  async function linkPi() {
-    setBusy(true); setMsg({ text: '', ok: false });
-    try {
-      const d = await api('/api/link/pi', { method: 'POST', token, body: { accessToken: await piAccessToken() } });
-      setPlayer(d.player); setMsg({ text: 'Compte Pi lié avec succès.', ok: true });
-    } catch (e) { setMsg({ text: e.message, ok: false }); } finally { setBusy(false); }
-  }
   return (
     <section className="content-page">
       <div className="page-heading"><span className="eyebrow">PERSONNALISATION</span><h1>Paramètres</h1></div>
       <div className="panel settings-list">
         <div><b>Pseudo</b><span>{player.username}</span></div>
-        <div><b>Email</b><span>{player.email || 'Compte Pi uniquement'}</span></div>
-        <div><b>Compte Pi</b><span>{player.hasPi ? 'Lié' : 'Non lié'}</span></div>
+        <div><b>Compte Pi</b><span>Connecté</span></div>
         <div><b>Langue</b><span>Français</span></div>
         <div><b>Notifications</b><span>Bientôt disponible</span></div>
       </div>
-      {!player.hasPi && <button className="ghost-btn wide" disabled={busy} onClick={linkPi}>Lier mon compte Pi (dans le Pi Browser)</button>}
-      {msg.text && <p className={msg.ok ? 'okmsg' : 'err'} role="status">{msg.text}</p>}
       {onSwitchGame && <button className="ghost-btn wide" onClick={onSwitchGame}>▦ Changer de jeu</button>}
       <button className="ghost-btn wide" onClick={onLogout}>Se déconnecter</button>
     </section>
