@@ -39,6 +39,20 @@ Réponse à la question « il paie 1 000 pièces, combien gagne-t-il ? » : **le
 - Calendrier de déblocage au moins aussi strict pour l'équipe que pour les joueurs (c'est aussi la règle de Pi).
 - Le projet ne dépend pas de la vente du token : ses revenus viennent des achats de pièces en Pi dans l'app.
 
+## 4 bis. Classement, défis du jour et récompenses
+Principe : le **classement** décide des récompenses, pas le nombre de pièces possédées. Accumuler des pièces ne garantit aucun retour.
+- Classement sur des **points d'adresse** (score par partie), jamais sur les pièces.
+- **Parties classées par jour : le même nombre pour tous** (ex. 10). Acheter des pièces ne donne pas de partie classée en plus (sinon la récompense serait liée à la somme payée).
+- On compte les meilleurs scores de chaque joueur (ex. ses 5 meilleurs de la semaine).
+- **Défi du jour** : parcours ou quiz identique pour tous (graine commune, simulateur déterministe), prix annoncé le matin (1er, 2e, 3e...), course revérifiée par le serveur (rejeu des actions), anti-robot avant toute récompense de valeur.
+- **Entrée identique pour tous** (gratuite ou même nombre de tentatives). Une entrée payée avec des pièces achetées en Pi contre un prix en token ressemblerait à une loterie payante : à éviter.
+- **Saison** (ex. 30 jours) : récompenses par paliers (ex. top 10, puis rangs 11 à 100) prises dans la réserve fixe de la saison, jamais dans le Pi des joueurs.
+- Avant l'existence réelle du token : prix en pièces de jeu et badges. Prix en QIVA seulement si Pi et l'avis juridique l'autorisent.
+- Le modèle « je paie, je gagne plus que ma mise, je vends » est **écarté** (gain lié à la mise, financé par les autres joueurs, risque de jeu d'argent) sauf décision prise après un avis juridique.
+
+## 4 ter. Part de l'équipe
+Si un token existe un jour : part écrite à l'avance, publique, bloquée longtemps avec déblocage progressif, jamais vendue pendant une saison de récompenses, et à ne jamais compter comme revenu. Les revenus viennent des achats de pièces en Pi.
+
 ## 5. Questions ouvertes à vérifier auprès de Pi
 - Un token peut-il servir de moyen de paiement dans l'app ? Les règles Mainnet actuelles imposent des transactions en Pi seulement.
 - Frais éventuels de Pi sur les paiements (à confirmer).
