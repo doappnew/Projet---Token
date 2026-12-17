@@ -6,14 +6,14 @@ import { registerDevTokenRoutes } from '../server/game/devTokenRoutes.js';
 
 // Faux SDK Stellar : enregistre les opérations, aucune requête réseau.
 function fakeSdk(state) {
-  class Keypair { constructor(s) { this.s = s; } static fromSecret(s) { return new Keypair(s); } publicKey() { return 'G' + this.s.slice(1); } }
+  class Keypair { constructor(s) { this.s = s; } static fromSecret(s) { return new Keypair(s); } static fromRawEd25519Seed(b) { return new Keypair('SISS' + b.toString('hex').slice(0, 6)); } publicKey() { return this.s === 'SD' ? 'GD' : 'G' + this.s.slice(1); } }
   class Asset { constructor(c, i) { this.code = c; this.issuer = i; } }
-  const Operation = { changeTrust: (o) => ({ t: 'trust', ...o }), payment: (o) => ({ t: 'pay', ...o }), setOptions: (o) => ({ t: 'opt', ...o }) };
+  const Operation = { createAccount: (o) => ({ t: 'acct', ...o }), changeTrust: (o) => ({ t: 'trust', ...o }), payment: (o) => ({ t: 'pay', ...o }), setOptions: (o) => ({ t: 'opt', ...o }) };
   class TransactionBuilder { constructor(acc) { this.acc = acc; } addOperation(op) { this.op = op; return this; } setTimeout() { return this; } build() { const self = this; return { sign() {}, op: self.op, acc: self.acc }; } }
   const Horizon = { Server: class {
-    async loadAccount(pk) { const a = state.accounts[pk]; if (!a) { const e = new Error('nf'); e.response = { status: 404 }; throw e; } return { ...a, balances: a.balances || [] }; }
+    async loadAccount(pk) { const a = state.accounts[pk] || (pk === state.issuerPk ? state.accounts.ISS : undefined); if (!a) { const e = new Error('nf'); e.response = { status: 404 }; throw e; } return { ...a, balances: a.balances || [] }; }
     async fetchBaseFee() { return 100000; }
-    async submitTransaction(tx) { state.ops.push(tx.op.t); if (tx.op.t === 'trust') state.accounts[tx.acc.pk || 'GD'].balances = [{ asset_code: tx.op.asset.code, asset_issuer: tx.op.asset.issuer, balance: '0' }]; if (tx.op.t === 'pay') state.accounts.GD.balances[0].balance = tx.op.amount; if (tx.op.t === 'opt') state.accounts.GI.home_domain = tx.op.homeDomain; return { hash: 'h' + state.ops.length }; }
+    async submitTransaction(tx) { state.ops.push(tx.op.t); if (tx.op.t === 'acct') { state.issuerPk = tx.op.destination; state.accounts[tx.op.destination] = {}; return { hash: 'h' + state.ops.length }; } if (tx.op.t === 'trust') state.accounts[tx.acc.pk || 'GD'].balances = [{ asset_code: tx.op.asset.code, asset_issuer: tx.op.asset.issuer, balance: '0' }]; if (tx.op.t === 'pay') state.accounts.GD.balances[0].balance = tx.op.amount; if (tx.op.t === 'opt') (state.accounts.GI || state.accounts[state.issuerPk]).home_domain = tx.op.homeDomain; return { hash: 'h' + state.ops.length }; }
   } };
   return { Keypair, Asset, Operation, TransactionBuilder, Horizon };
 }
@@ -55,5 +55,16 @@ test('portefeuille non activé : erreur claire, pas de plantage', async () => {
   const s = await setup(); delete s.state.accounts.GD;
   const r = await s.call('p1', 'POST', '/api/dev/token/create');
   assert.equal(r.status, 502); assert.equal(r.body.error, 'not_activated');
+  s.close();
+});
+
+test('une seule clé : l\'Issuer est dérivé et créé par le Distributor', async () => {
+  const s = await setup(); delete process.env.PI_TESTNET_ISSUER_SECRET; delete s.state.accounts.GI;
+  const st = await s.call('p1', 'GET', '/api/dev/token/status');
+  assert.equal(st.body.configured, true); assert.match(st.body.issuer, /^GISS/); assert.ok(!JSON.stringify(st.body).includes('"SD"'));
+  const r = await s.call('p1', 'POST', '/api/dev/token/create');
+  assert.equal(r.body.ok, true); assert.deepEqual(s.state.ops, ['acct', 'trust', 'pay', 'opt']);
+  const r2 = await s.call('p1', 'POST', '/api/dev/token/create');
+  assert.equal(r2.body.ok, true); assert.equal(s.state.ops.length, 4);
   s.close();
 });

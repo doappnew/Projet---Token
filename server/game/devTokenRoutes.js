@@ -1,6 +1,8 @@
 // Création d'un token d'ESSAI sur Pi TESTNET (aucune valeur), réservée aux développeurs (DEV_USERNAMES).
-// Les clés secrètes testnet vivent uniquement dans les variables d'environnement Render :
-//   PI_TESTNET_ISSUER_SECRET, PI_TESTNET_DISTRIBUTOR_SECRET. Elles ne sont jamais renvoyées ni journalisées.
+// Clé secrète testnet : uniquement dans Render, variable PI_TESTNET_DISTRIBUTOR_SECRET (jamais renvoyée ni journalisée).
+// Le compte « Issuer » est dérivé de façon déterministe de cette clé (aucune seconde clé à gérer) et créé par le Distributor.
+// Option : PI_TESTNET_ISSUER_SECRET pour imposer un Issuer existant.
+import crypto from 'node:crypto';
 const HORIZON = 'https://api.testnet.minepi.com';
 const PASSPHRASE = 'Pi Testnet';
 const devNames = () => (process.env.DEV_USERNAMES || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
@@ -14,10 +16,13 @@ export function registerDevTokenRoutes(app, { supabase, requireAuth, loadSdk = (
     const { data } = await supabase.from('players').select('pi_username').eq('id', playerId).single();
     return !!data?.pi_username && names.includes(String(data.pi_username).toLowerCase());
   };
-  const haveKeys = () => !!process.env.PI_TESTNET_ISSUER_SECRET && !!process.env.PI_TESTNET_DISTRIBUTOR_SECRET;
+  const haveKeys = () => !!process.env.PI_TESTNET_DISTRIBUTOR_SECRET;
   const keys = async () => {
     const sdk = await loadSdk();
-    return { sdk, issuer: sdk.Keypair.fromSecret(process.env.PI_TESTNET_ISSUER_SECRET), dist: sdk.Keypair.fromSecret(process.env.PI_TESTNET_DISTRIBUTOR_SECRET) };
+    const dist = sdk.Keypair.fromSecret(process.env.PI_TESTNET_DISTRIBUTOR_SECRET);
+    const issuer = process.env.PI_TESTNET_ISSUER_SECRET ? sdk.Keypair.fromSecret(process.env.PI_TESTNET_ISSUER_SECRET)
+      : sdk.Keypair.fromRawEd25519Seed(crypto.createHash('sha256').update('orqivana-testnet-issuer:' + process.env.PI_TESTNET_DISTRIBUTOR_SECRET).digest());
+    return { sdk, issuer, dist };
   };
 
   // pi.toml : le Pi Wallet le lit pour afficher le token (nom, image, émetteur).
@@ -41,7 +46,7 @@ image = "${base}/assets/mascotte-orqivana.png"
   app.get('/api/dev/token/status', requireAuth, async (req, res) => {
     if (!(await isDev(req.playerId))) return res.status(403).json({ error: 'forbidden' });
     const out = { code: tokenCode(), amount: tokenAmount(), domain: homeDomain(), configured: haveKeys() };
-    if (!out.configured) return res.json({ ...out, missing: ['PI_TESTNET_ISSUER_SECRET', 'PI_TESTNET_DISTRIBUTOR_SECRET'].filter((k) => !process.env[k]) });
+    if (!out.configured) return res.json({ ...out, missing: ['PI_TESTNET_DISTRIBUTOR_SECRET'] });
     try { const { issuer, dist } = await keys(); out.issuer = issuer.publicKey(); out.distributor = dist.publicKey(); }
     catch { return res.status(500).json({ ...out, error: 'invalid_keys' }); }
     res.json(out);
@@ -67,8 +72,10 @@ image = "${base}/assets/mascotte-orqivana.png"
         try { return await server.loadAccount(kp.publicKey()); }
         catch (e) { if (e?.response?.status === 404) { const err = new Error(`${label} non activé sur le testnet`); err.code = 'not_activated'; throw err; } throw e; }
       };
-      await load(issuer, 'Issuer');
       const distAcc = await load(dist, 'Distributor');
+      let issExists = true;
+      try { await server.loadAccount(issuer.publicKey()); } catch (e) { if (e?.response?.status === 404) issExists = false; else throw e; }
+      if (!issExists) steps.push({ step: 'issuer', hash: await send(dist, Operation.createAccount({ destination: issuer.publicKey(), startingBalance: process.env.TESTNET_ISSUER_FUNDING || '3' })) }); else steps.push({ step: 'issuer', skipped: true });
       const bal = distAcc.balances.find((b) => b.asset_code === asset.code && b.asset_issuer === issuer.publicKey());
       if (!bal) { steps.push({ step: 'trustline', hash: await send(dist, Operation.changeTrust({ asset })) }); } else steps.push({ step: 'trustline', skipped: true });
       if (!bal || Number(bal.balance) <= 0) { steps.push({ step: 'mint', hash: await send(issuer, Operation.payment({ destination: dist.publicKey(), asset, amount: tokenAmount() })) }); } else steps.push({ step: 'mint', skipped: true, balance: bal.balance });
