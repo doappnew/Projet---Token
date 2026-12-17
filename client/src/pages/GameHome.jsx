@@ -17,8 +17,8 @@ export default function GameHome({ game, token, onPlay, onDaily, view = 'home' }
           <button className="gold-btn" onClick={onPlay}>Jouer maintenant →</button>
         </section>
       )}
-      {view === 'home' && <ChestShop token={token} />}
       <DailyChallenges only={game} onChoose={(id, ch) => onDaily(ch)} />
+      {view === 'home' && <ChestShop token={token} />}
       {game === 'moto' && token && <section className="panel gh-board"><DailyBoard token={token} /></section>}
     </div>
   );
