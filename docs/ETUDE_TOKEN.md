@@ -40,6 +40,15 @@ Statut : brouillon soumis à commentaires, deux variantes (Design 1 et Design 2)
 - Les règles Mainnet disent que les paiements dans l'app sont en Pi : notre boutique en Pi est cohérente, mais un futur token comme moyen de paiement dans l'app est **à vérifier** auprès de Pi.
 - Prochaine étape utile : s'entraîner sur testnet (créer un token d'essai) et surveiller les annonces Pi (blog minepi.com, Core Team) pour les critères du Launchpad.
 
+## 1 quater. Essai réel sur le testnet (17 déc. 2026)
+Fait : un token d'essai **QIVA** (100 000 unités, sans valeur) créé avec un seul portefeuille testnet : le serveur dérive un compte « Issuer », le crée (3 Test-Pi), établit la ligne de confiance du Distributor, émet les unités et définit le domaine du compte. Réception visible dans le Pi Wallet (historique : « Added Token », « Paiement reçu »). Une première version « ORQTEST » existe aussi sur la blockchain (non effaçable) mais n'est plus listée.
+
+Choix : ticker **QIVA** (court, reconnaissable), logo original bleu et or. Un ticker réel exigera une vérification d'unicité et de droits avant tout usage.
+
+Constat : le token n'apparaît pas tout de suite dans la recherche du Wallet. La doc dit que le serveur de Pi analyse les tokens régulièrement, sans donner de délai. L'image et `pi.toml` sont accessibles en HTTPS.
+
+Outils : page développeur `/dev-token.html` (réservée à DEV_USERNAMES), route `/.well-known/pi.toml`, clé testnet uniquement dans Render (`PI_TESTNET_DISTRIBUTOR_SECRET`). À retirer avant le lancement public.
+
 ## 2. Ce que serait un token pour ORQIVANA
 Un jeton d'utilité utilisable **dans nos jeux** (accès, récompenses de défis). Il faut distinguer :
 | Élément | Aujourd'hui |
