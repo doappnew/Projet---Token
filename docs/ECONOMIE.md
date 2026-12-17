@@ -53,6 +53,20 @@ Principe : le **classement** décide des récompenses, pas le nombre de pièces 
 ## 4 ter. Part de l'équipe
 Si un token existe un jour : part écrite à l'avance, publique, bloquée longtemps avec déblocage progressif, jamais vendue pendant une saison de récompenses, et à ne jamais compter comme revenu. Les revenus viennent des achats de pièces en Pi.
 
+## 4 quater. Défis à seuil, lot du jour et nombre de gagnants
+- Chaque jeu peut avoir plusieurs défis par jour : **à seuil** (tous ceux qui atteignent l'objectif) et **de classement** (les meilleurs).
+- **Lot du jour fixe** (ex. 10 000 unités) et **nombre de gagnants retenus fixe** (ex. 100). Part de chacun = lot / gagnants. Ex. 10 000 / 100 = 100 chacun. Le coût est toujours connu et plafonné.
+- Moins de gagnants que prévu : **plafond par gagnant** (ex. lot / 50) pour qu'un seul joueur ne ramasse pas tout ; le reste retourne à la réserve ou est reporté.
+- Plus de qualifiés que de places : on retient les **meilleurs scores** (égalité : le plus ancien). Pas de tirage au sort.
+- Récompenses en pièces, points et badges : peuvent être données à tous les qualifiés (pas de partage).
+- Accueil : un espace **Défis du jour** (cartes animées, prix, objectifs, temps restant) pour chaque jeu.
+
+## 4 quinquies. Offre totale de tokens
+- Le QIVA de test (100 000) n'a aucune valeur : sur le testnet on peut en créer autant qu'on veut.
+- Pour un vrai token : **fixer l'offre totale dès le départ, la publier, puis verrouiller le compte émetteur** (plus de création possible). Augmenter l'offre plus tard dilue tous les détenteurs et détruit la confiance. Pi demande aussi un plan d'offre et de distribution raisonnable.
+- Calcul du bon ordre de grandeur : `offre = lot du jour x jours du programme / part réservée aux récompenses`. Exemple : lot de 10 000 par jour, 5 ans (1 825 jours), 40 % de l'offre réservée aux récompenses : 10 000 x 1 825 / 0,4 = 45,6 millions. Une offre d'environ 50 millions couvrirait ce rythme.
+- Alternative : lot du jour qui diminue avec le temps (ex. -20 % par an) pour durer sans augmenter l'offre.
+
 ## 5. Questions ouvertes à vérifier auprès de Pi
 - Un token peut-il servir de moyen de paiement dans l'app ? Les règles Mainnet actuelles imposent des transactions en Pi seulement.
 - Frais éventuels de Pi sur les paiements (à confirmer).
