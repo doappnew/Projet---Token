@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 const HORIZON = 'https://api.testnet.minepi.com';
 const PASSPHRASE = 'Pi Testnet';
 const devNames = () => (process.env.DEV_USERNAMES || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
-const tokenCode = () => (/^[A-Za-z0-9]{1,12}$/.test(process.env.TESTNET_TOKEN_CODE || '') ? process.env.TESTNET_TOKEN_CODE : 'ORQTEST');
+const tokenCode = () => (/^[A-Za-z0-9]{1,12}$/.test(process.env.TESTNET_TOKEN_CODE || '') ? process.env.TESTNET_TOKEN_CODE : 'QIVA');
 const tokenAmount = () => String(process.env.TESTNET_TOKEN_AMOUNT || '100000').replace(/[^0-9.]/g, '') || '100000';
 const homeDomain = () => (process.env.TESTNET_HOME_DOMAIN || 'quiz-pi.onrender.com').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
 
@@ -36,9 +36,9 @@ export function registerDevTokenRoutes(app, { supabase, requireAuth, loadSdk = (
 `[[CURRENCIES]]
 code = "${tokenCode()}"
 issuer = "${issuer.publicKey()}"
-name = "ORQIVANA Test"
+name = "ORQIVANA"
 desc = "Token d'essai ORQIVANA sur Pi Testnet. Sans valeur, jamais sur le Mainnet."
-image = "${base}/assets/orqtest.png"
+image = "${base}/assets/${tokenCode().toLowerCase()}.png"
 `);
     } catch { res.status(500).type('text/plain').send('Configuration invalide'); }
   });
