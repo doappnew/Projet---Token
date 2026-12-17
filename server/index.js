@@ -11,6 +11,7 @@ import { registerAquaRoutes } from './game/aquaRoutes.js';
 import { registerShopRoutes } from './game/shopRoutes.js';
 import { registerDevTokenRoutes } from './game/devTokenRoutes.js';
 import { registerQivaRoutes } from './game/qivaRoutes.js';
+import { registerAdminRoutes } from './game/adminRoutes.js';
 import { isBlocked, recordFailure } from './auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -137,7 +138,7 @@ app.get('/api/me', requireAuth, async (req, res) => {
 });
 
 // --- Jeu (parties solo validées par le serveur) ---
-if (supabase) { registerGameRoutes(app, { supabase, requireAuth }); registerAquaRoutes(app, { supabase, requireAuth }); registerShopRoutes(app, { supabase, requireAuth }); registerDevTokenRoutes(app, { supabase, requireAuth }); registerQivaRoutes(app, { supabase, requireAuth }); }
+if (supabase) { registerGameRoutes(app, { supabase, requireAuth }); registerAquaRoutes(app, { supabase, requireAuth }); registerShopRoutes(app, { supabase, requireAuth }); registerDevTokenRoutes(app, { supabase, requireAuth }); registerQivaRoutes(app, { supabase, requireAuth }); registerAdminRoutes(app, { supabase, requireAuth }); }
 
 // --- Site (React construit par Vite) ---
 const dist = path.join(__dirname, '..', 'client', 'dist');

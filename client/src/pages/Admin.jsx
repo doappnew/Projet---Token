@@ -1,0 +1,82 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { api } from '../api.js';
+
+const iso = (d) => d.toISOString().slice(0, 10);
+const ago = (n) => iso(new Date(Date.now() - n * 86400000));
+const fdate = (s) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits']];
+
+function Bars({ data, unit = '' }) {
+  const keys = Object.keys(data).sort(); if (!keys.length) return <small>Aucune donnée sur la période.</small>;
+  const max = Math.max(...keys.map((k) => data[k]), 1);
+  return <div className="ad-bars">{keys.slice(-31).map((k) => <div key={k} title={`${k} : ${data[k]}${unit}`}><i style={{ height: `${Math.max(4, (data[k] / max) * 100)}%` }} /><small>{k.slice(8)}</small></div>)}</div>;
+}
+const Stat = ({ label, value }) => <div className="ad-stat"><b>{value}</b><small>{label}</small></div>;
+
+// Espace administrateur : lecture seule.
+export default function Admin({ token, onExit }) {
+  const [tab, setTab] = useState('stats');
+  const [from, setFrom] = useState(ago(29));
+  const [to, setTo] = useState(iso(new Date()));
+  const [day, setDay] = useState(iso(new Date()));
+  const [q, setQ] = useState('');
+  const [d, setD] = useState(null);
+  const [err, setErr] = useState('');
+  const load = useCallback(() => {
+    setErr(''); setD(null);
+    const qs = `from=${from}&to=${to}`;
+    const url = { stats: `/api/admin/summary?${qs}`, players: `/api/admin/players?q=${encodeURIComponent(q)}`, buys: `/api/admin/purchases?${qs}`, winners: `/api/admin/winners?day=${day}`, wd: '/api/admin/withdrawals' }[tab];
+    api(url, { token }).then(setD).catch((e) => setErr(e.status === 403 ? 'Accès réservé à l’administrateur.' : e.message));
+  }, [tab, from, to, day, q, token]);
+  useEffect(load, [load]);
+
+  return (
+    <div className="wl ad">
+      <button className="ghost-btn" onClick={onExit}>← Retour aux jeux</button>
+      <h1>🛡 Espace administrateur</h1>
+      <div className="ad-tabs">{TABS.map(([id, l]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{l}</button>)}</div>
+      {(tab === 'stats' || tab === 'buys') && (
+        <div className="wl-card">
+          <div className="ad-range"><label>Du<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label><label>Au<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label></div>
+          <div className="ad-presets">{[[0, 'Aujourd’hui'], [6, '7 jours'], [29, '30 jours'], [89, '90 jours']].map(([n, l]) => <button key={l} className="ghost-btn" onClick={() => { setFrom(ago(n)); setTo(iso(new Date())); }}>{l}</button>)}</div>
+        </div>
+      )}
+      {tab === 'winners' && <div className="wl-card"><label>Jour (UTC)<input type="date" value={day} onChange={(e) => setDay(e.target.value)} /></label></div>}
+      {tab === 'players' && <div className="wl-card"><input placeholder="Chercher un pseudo" value={q} onChange={(e) => setQ(e.target.value)} /></div>}
+      {err && <div className="wl-msg" role="alert">{err}</div>}
+      {!d && !err && <p className="state" role="status">Chargement…</p>}
+
+      {d && tab === 'stats' && (<>
+        <div className="ad-grid">
+          <Stat label="Comptes (total)" value={d.players.total} /><Stat label="Comptes Pi" value={d.players.withPi} />
+          <Stat label="Nouveaux (période)" value={d.players.newInPeriod} /><Stat label="Actifs (période)" value={d.players.activeInPeriod} />
+          <Stat label="Achats payés" value={d.purchases.completed} /><Stat label="Pi encaissés" value={`${d.purchases.totalPi} π`} />
+          <Stat label="Pièces vendues" value={d.purchases.totalCoins} /><Stat label="Achats annulés" value={d.purchases.cancelled} />
+          <Stat label="Parties Quiz" value={d.games.quizGames} /><Stat label="Parties Aqua Hunt" value={d.games.aquaSessions} />
+          <Stat label="Courses du jour Moto" value={d.games.motoDailyRuns} /><Stat label="Arrivés Moto aujourd’hui" value={d.games.motoFinishersToday} />
+          <Stat label="QIVA distribués" value={d.qiva.issued} /><Stat label="QIVA retirés" value={d.qiva.withdrawn} />
+          <Stat label="QIVA dus aux joueurs" value={d.qiva.outstanding} />
+        </div>
+        <div className="wl-card"><b>Nouveaux comptes par jour</b><Bars data={d.players.signupsByDay} /></div>
+        <div className="wl-card"><b>Ventes par jour (π)</b><Bars data={d.purchases.byDay} unit=" π" /></div>
+        <div className="wl-card"><b>Ventes par pack</b><div className="wl-list">{Object.entries(d.purchases.byPack).map(([k, v]) => <div key={k}><span>{k}</span><span>{v}</span></div>)}</div>
+          <b>Meilleurs acheteurs</b><div className="wl-list">{d.purchases.topBuyers.map((b, i) => <div key={i}><span>{b.username}</span><span>{b.pi} π</span></div>)}</div></div>
+      </>)}
+
+      {d && tab === 'players' && <div className="wl-card"><b>{d.players.length} joueur(s) (50 derniers ou résultats)</b><div className="wl-list">{d.players.map((p, i) => <div key={i}><span>{p.username}{p.piUsername ? ` · π ${p.piUsername}` : ''}</span><span>{p.xp} XP · inscrit {fdate(p.createdAt)} · vu {fdate(p.lastSeenAt)}</span></div>)}</div></div>}
+
+      {d && tab === 'buys' && <div className="wl-card"><b>{d.orders.length} commande(s)</b><div className="wl-list">{d.orders.map((o, i) => <div key={i}><span>{o.username} · {o.pack} · {o.coins} pièces</span><span>{o.pi} π · {o.status} · {fdate(o.at)}</span></div>)}</div></div>}
+
+      {d && tab === 'winners' && (<>
+        <div className="wl-card"><small>Lot partagé après minuit UTC. Statut du jour : {Object.keys(d.settled).length ? Object.entries(d.settled).map(([k, v]) => `${k} : ${v.winners} gagnant(s), lot ${v.pool}`).join(' · ') : 'pas encore réglé'}</small></div>
+        {Object.entries(d.challenges).map(([ch, rows]) => (
+          <div className="wl-card" key={ch}><b>{ch === 'moto-seuil' ? 'Défi objectif (course terminée)' : 'Classement (meilleur temps)'}</b>
+            <div className="wl-list">{rows.length ? rows.map((r) => <div key={r.rank}><span>{r.rank}. {r.username}</span><span>{r.seconds} s{r.qiva !== null ? ` · +${r.qiva} QIVA` : ''}</span></div>) : <small>Personne pour ce jour.</small>}</div></div>
+        ))}
+      </>)}
+
+      {d && tab === 'wd' && <div className="wl-card"><b>Retraits QIVA (100 derniers)</b><div className="wl-list">{d.withdrawals.length ? d.withdrawals.map((w, i) => <div key={i}><span>{w.username} · {w.amount} → {w.address}</span><span>{w.status}{w.tx ? ` · ${w.tx}` : ''} · {fdate(w.at)}</span></div>) : <small>Aucun retrait.</small>}</div></div>}
+      <small>Lecture seule. Aucune clé ni donnée secrète n’est affichée.</small>
+    </div>
+  );
+}

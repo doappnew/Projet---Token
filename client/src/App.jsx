@@ -10,6 +10,7 @@ import GameSelect from './pages/GameSelect.jsx';
 import Home from './pages/Home.jsx';
 import Wallet from './pages/Wallet.jsx';
 import GameHome from './pages/GameHome.jsx';
+import Admin from './pages/Admin.jsx';
 import Rankings from './pages/Rankings.jsx';
 import Rewards from './pages/Rewards.jsx';
 import Missions from './pages/Missions.jsx';
@@ -24,6 +25,7 @@ export default function App() {
   const [game, setGame] = useState(null);       // jeu choisi : null = page de choix, 'quiz' = ORQIVANA Quiz
   const [view, setView] = useState(null);         // 'wallet'
   const [openDaily, setOpenDaily] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [inGame, setInGame] = useState(false);   // Moto/Aqua : true = partie en cours, false = espace du jeu
   const [page, setPage] = useState('home');
   const [playing, setPlaying] = useState(null);   // { category, mode } ou { daily: true }
@@ -51,6 +53,7 @@ export default function App() {
         else setBootError(e.message);
       });
     refreshProgress();
+    api('/api/admin/me', { token }).then((d) => setIsAdmin(!!d.admin)).catch(() => setIsAdmin(false));
   }, [token, refreshProgress]);
 
   const open = (data) => { saveToken(data.token); setToken(data.token); setPlayer(data.player); setPage('home'); };
@@ -75,8 +78,9 @@ export default function App() {
     );
   }
 
+  if (!game && view === 'admin' && isAdmin) return <Admin token={token} onExit={() => setView(null)} />;
   if (!game && view === 'wallet') return <Wallet token={token} onExit={() => setView(null)} />;
-  if (!game) return <GameSelect player={player} progress={progress} onChoose={(id, ch) => { setOpenDaily(id === 'moto' && !!ch); setGame(id); setPage('home'); }} onWallet={() => setView('wallet')} onLogout={logout} />;
+  if (!game) return <GameSelect player={player} progress={progress} onChoose={(id, ch) => { setOpenDaily(id === 'moto' && !!ch); setGame(id); setPage('home'); }} onWallet={() => setView('wallet')} onAdmin={isAdmin ? () => setView('admin') : undefined} onLogout={logout} />;
 
   if (game === 'moto' || game === 'aqua') {
     if (inGame) {

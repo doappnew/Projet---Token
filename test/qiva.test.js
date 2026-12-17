@@ -74,3 +74,16 @@ test('routes : adresse invalide, retrait sans adresse, course inconnue', async (
   assert.equal((await call(app, 'POST', '/api/challenges/moto/abc/finish', { inputs: [] })).status, 404);
   delete process.env.PI_TESTNET_DISTRIBUTOR_SECRET;
 });
+
+import { registerAdminRoutes } from '../server/game/adminRoutes.js';
+test('espace admin : refusé sans pseudo autorisé', async () => {
+  const app = express();
+  const db = { from: () => ({ select: () => ({ eq: () => ({ single: async () => ({ data: { pi_username: 'bob' } }) }) }) }) };
+  registerAdminRoutes(app, { supabase: db, requireAuth: (req, res, next) => { req.playerId = 'p1'; next(); } });
+  process.env.ADMIN_USERNAMES = 'alice';
+  assert.equal((await call(app, 'GET', '/api/admin/summary')).status, 403);
+  assert.equal((await call(app, 'GET', '/api/admin/me')).body.admin, false);
+  process.env.ADMIN_USERNAMES = 'BOB';
+  assert.equal((await call(app, 'GET', '/api/admin/me')).body.admin, true);
+  delete process.env.ADMIN_USERNAMES;
+});
