@@ -18,15 +18,16 @@ export const SPAWN_AHEAD = 320;      // les véhicules apparaissent loin devant
 export const LANE_LIMIT = 1.3;       // la moto reste sur la chaussée
 export const MIN_KMH = 20;
 export const BOOST_EXTRA = 40, BOOST_DRAIN = 0.3, BOOST_REGEN = 0.07;
+export const GAS_ACC = 44;          // accélération (km/h par seconde) quand on appuie sur ACCÉLÉRER
 
 // vmax : vitesse maximale (km/h) ; cruise : vitesse sans toucher aux pédales ; density : part des voies non sûres occupées par un obstacle fixe ;
 // traffic : vitesses des véhicules (km/h) ; gap : distance moyenne (m) entre deux véhicules.
 export const LEVELS = [
-  { name: 'Corniche du matin',   goal: 1500, vmax: 150, cruise: 70, density: 0.35, traffic: [45, 70], gap: 120 },
-  { name: 'Route des palmiers',  goal: 2000, vmax: 160, cruise: 75, density: 0.45, traffic: [50, 75], gap: 100 },
-  { name: 'Crépuscule sur la côte', goal: 3000, vmax: 170, cruise: 80, density: 0.52, traffic: [55, 80], gap: 85 },
-  { name: 'Autoroute du soir',   goal: 3200, vmax: 180, cruise: 85, density: 0.60, traffic: [60, 90], gap: 70 },
-  { name: 'Défi de la nuit',     goal: 4000, vmax: 190, cruise: 90, density: 0.68, traffic: [65, 95], gap: 60 },
+  { name: 'Corniche du matin',   goal: 1500, vmax: 160, cruise: 85,  density: 0.35, traffic: [45, 70], gap: 120 },
+  { name: 'Route des palmiers',  goal: 2000, vmax: 170, cruise: 90,  density: 0.45, traffic: [50, 75], gap: 100 },
+  { name: 'Crépuscule sur la côte', goal: 3000, vmax: 180, cruise: 96, density: 0.52, traffic: [55, 80], gap: 85 },
+  { name: 'Autoroute du soir',   goal: 3200, vmax: 190, cruise: 102, density: 0.60, traffic: [60, 90], gap: 70 },
+  { name: 'Défi de la nuit',     goal: 4000, vmax: 200, cruise: 108, density: 0.68, traffic: [65, 95], gap: 60 },
 ];
 export const levelConfig = (n) => LEVELS[Math.max(0, Math.min(LEVELS.length - 1, (n | 0) - 1))];
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -80,12 +81,12 @@ export function step(sim, act) {
   // vitesse
   const cfg = sim.cfg;
   if (sim.brake) sim.kmh -= 95 * TICK;
-  else if (sim.gas) sim.kmh += 34 * TICK;
+  else if (sim.gas) sim.kmh += GAS_ACC * TICK;
   else sim.kmh += (sim.kmh > cfg.cruise ? -10 : 10) * TICK * (Math.abs(sim.kmh - cfg.cruise) < 0.3 ? 0 : 1);
   // boost : réserve d'énergie qui se vide en roulant gaz + boost, et se recharge sinon
   sim.boosting = sim.boost && sim.gas && !sim.brake && sim.energy > 0.02;
   if (sim.boosting) { sim.kmh += 60 * TICK; sim.energy = Math.max(0, sim.energy - BOOST_DRAIN * TICK); }
-  else { sim.energy = Math.min(1, sim.energy + BOOST_REGEN * TICK); if (sim.kmh > cfg.vmax) sim.kmh = sim.gas ? Math.max(cfg.vmax, sim.kmh - 34 * TICK - 30 * TICK) : Math.max(cfg.vmax, sim.kmh - 30 * TICK); }
+  else { sim.energy = Math.min(1, sim.energy + BOOST_REGEN * TICK); if (sim.kmh > cfg.vmax) sim.kmh = sim.gas ? Math.max(cfg.vmax, sim.kmh - GAS_ACC * TICK - 30 * TICK) : Math.max(cfg.vmax, sim.kmh - 30 * TICK); }
   sim.kmh = clamp(sim.kmh, MIN_KMH, cfg.vmax + BOOST_EXTRA);
   const slipped = sim.slow > 0; if (slipped) sim.slow -= 1;
   const v = (sim.kmh / 3.6) * (slipped ? 0.65 : 1);

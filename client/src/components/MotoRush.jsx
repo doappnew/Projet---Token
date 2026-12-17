@@ -1,3 +1,4 @@
+import ChestScene from './ChestScene.jsx';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TICK, LEVELS, START_LIVES, createSim, step, summary } from '../../../shared/motoSim.js';
 import { createMotoAudio } from './moto3d/audio.js';
@@ -18,7 +19,7 @@ export default function MotoRush({ onExit }) {
   const canvasRef = useRef(null), world = useRef(null), audio = useRef(null);
   const g = useRef({ sim: null, demo: null, inputs: [], pending: null, cmd: { s: 0, g: false, b: false, k: false }, btn: { L: false, R: false, G: false, B: false, K: false }, keys: {}, gamma: 0, base: 0, tilt: false, acc: 0, last: 0, hit: 0, done: false, endT: 0, coast: 0, screen: 'menu', level: 1, sens: 1, shown: false });
   const hud = useRef({});
-  const [screen, setScreenState] = useState('menu'); // menu | count | playing | paused | result
+  const [screen, setScreenState] = useState('menu'); // menu | count | playing | paused | chest | result
   const [level, setLevel] = useState(1);
   const [count, setCount] = useState(3);
   const [result, setResult] = useState(null);
@@ -108,7 +109,7 @@ export default function MotoRush({ onExit }) {
             if (!s.endT) { s.endT = ts; if (sim.status === 'won') A?.win(); else A?.lose(); }
             const el = (ts - s.endT) / 1000; extra = sim.status === 'won' ? Math.min(el, 1.6) * (sim.kmh / 3.6) * (1 - Math.min(el, 1.6) / 3.2) : 0;
             if (!s.done && el > (sim.status === 'won' ? 1.5 : 0.9)) {
-              s.done = true; const r = summary(sim); setResult(r); setScreen('result');
+              s.done = true; const r = summary(sim); setResult(r); setScreen(r.won ? 'chest' : 'result');
               setSave((old) => { const best = { ...old.best }; const lv = s.level, bb = best[lv] || { dist: 0, stars: 0 }; best[lv] = { dist: Math.max(bb.dist, r.distance), stars: Math.max(bb.stars, r.stars) }; const unlocked = r.won ? Math.max(old.unlocked, Math.min(LEVELS.length, lv + 1)) : old.unlocked; const ns = { unlocked, best }; writeSave(ns); return ns; });
             }
           }
@@ -216,6 +217,7 @@ export default function MotoRush({ onExit }) {
             <button className="ghost-btn wide" onClick={() => setScreen('menu')}>Niveaux</button>
           </div>
         )}
+        {screen === 'chest' && result && <ChestScene stars={result.stars} onDone={() => setScreen('result')} />}
         {screen === 'result' && result && (
           <div className="mr-overlay small">
             {result.won ? (
