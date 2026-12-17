@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { TICK, LEVELS, ROW, FIRST_ROW, START_LIVES, createSim, step, summary, jumpHeight, isLow } from '../../../shared/motoSim.js';
+import { TICK, LEVELS, ROW, FIRST_ROW, START_LIVES, createSim, step, summary } from '../../../shared/motoSim.js';
 
 // ORQIVANA MOTO RUSH (bêta) — course d'obstacles en vue arrière, 3 voies.
-// Glisser (ou toucher) à gauche / à droite pour changer de voie, vers le haut (ou toucher au centre) pour sauter.
-const VW = 540, VH = 960, HORIZON = 300, BIKE_Y = 800, LANE_W = 150, NEAR = 5, K = 22, FAR = 170;
+// Boutons ◀ ▶ ou inclinaison du téléphone pour diriger, ACCÉLÉRER et FREIN. Aucune pièce sur la route : le jeton n'apparaît qu'à l'arrivée.
+const VW = 540, VH = 960, HORIZON = 300, BIKE_Y = 800, LANE_W = 150, NEAR = 5, K = 22, FAR = 230;
 const S0 = 1 / (1 + NEAR / K);
 const scaleAt = (d) => (1 / (1 + (d + NEAR) / K)) / S0;
 const yAt = (d) => HORIZON + (BIKE_Y - HORIZON) * scaleAt(d);
@@ -18,7 +18,7 @@ function art(n) {
   let a = ART[n]; if (!a) { a = new Image(); a.decoding = 'async'; a.src = `/assets/moto/${n}.webp`; ART[n] = a; }
   return a.complete && a.naturalWidth ? a : null;
 }
-const ART_NAMES = ['bike-c', 'bike-a', 'bike-b', 'truck', 'barrier', 'cone', 'oil', 'coin', 'bg-day', 'bg-sunset', 'bg-night', 'logo'];
+const ART_NAMES = ['bike-c', 'bike-a', 'bike-b', 'truck', 'barrier', 'cone', 'oil', 'bg-day', 'bg-sunset', 'bg-night', 'logo'];
 const BG_FOR = ['bg-day', 'bg-day', 'bg-sunset', 'bg-sunset', 'bg-night'];
 function sprite(ctx, img, x, base, w) { const h = w * img.naturalHeight / img.naturalWidth; ctx.drawImage(img, x - w / 2, base - h, w, h); return h; }
 
@@ -103,13 +103,7 @@ function drawThing(ctx, type, x, y, r, t) {
   const w = LANE_W * r;
   const im = art(type);
   if (im) {
-    if (type === 'coin') { const sx = Math.max(0.35, Math.abs(Math.cos(t * 5 + x * 0.02))), cw = w * 0.42; ctx.drawImage(im, x - (cw * sx) / 2, y - w * 0.28 - cw / 2, cw * sx, cw); return; }
     const W = { truck: 0.92, barrier: 0.92, cone: 0.4, oil: 1.0 }[type]; sprite(ctx, im, x, y, w * W); return;
-  }
-  if (type === 'coin') {
-    const rr = w * 0.2, sx = Math.max(0.3, Math.abs(Math.cos(t * 6 + x)));
-    ctx.fillStyle = '#ffc425'; ctx.beginPath(); ctx.ellipse(x, y - w * 0.3, rr * sx, rr, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff3a0'; ctx.beginPath(); ctx.ellipse(x, y - w * 0.3, rr * sx * 0.55, rr * 0.55, 0, 0, Math.PI * 2); ctx.fill(); return;
   }
   if (type === 'oil') { ctx.fillStyle = 'rgba(10,10,20,.85)'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.42, w * 0.12, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = 'rgba(120,160,255,.35)'; ctx.beginPath(); ctx.ellipse(x - w * 0.1, y - w * 0.02, w * 0.14, w * 0.04, 0, 0, Math.PI * 2); ctx.fill(); return; }
   if (type === 'cone') { ctx.fillStyle = '#ff7a1a'; ctx.beginPath(); ctx.moveTo(x - w * 0.2, y); ctx.lineTo(x + w * 0.2, y); ctx.lineTo(x, y - w * 0.5); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(x - w * 0.11, y - w * 0.26, w * 0.22, w * 0.07); return; }
@@ -129,110 +123,121 @@ function drawThing(ctx, type, x, y, r, t) {
   }
 }
 
-function drawHud(ctx, sim, s, t) {
+function drawHud(ctx, sim) {
   const f = Math.min(1, sim.z / sim.cfg.goal);
-  ctx.fillStyle = 'rgba(6,22,38,.7)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(16, 14, VW - 32, 56, 16) : ctx.rect(16, 14, VW - 32, 56); ctx.fill();
+  ctx.fillStyle = 'rgba(6,22,38,.72)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(16, 14, VW - 32, 56, 16); else ctx.rect(16, 14, VW - 32, 56); ctx.fill();
   ctx.font = '900 22px system-ui'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   for (let i = 0; i < START_LIVES; i++) { ctx.globalAlpha = i < sim.lives ? 1 : 0.25; ctx.fillStyle = '#ff4d6a'; ctx.fillText('♥', 28 + i * 26, 42); }
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = '#ffd24a'; ctx.fillText(`🪙 ${sim.coins}`, 118, 42);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.fillText(`${Math.round(sim.speed * 3.6)} km/h`, VW - 28, 42);
-  ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(24, 78, VW - 48, 10);
-  ctx.fillStyle = '#ffd24a'; ctx.fillRect(24, 78, (VW - 48) * f, 10);
-  ctx.textAlign = 'center'; ctx.font = '18px system-ui'; ctx.fillText('🏍', 24 + (VW - 48) * f, 83); ctx.textAlign = 'right'; ctx.fillText('🏁', VW - 20, 83);
+  ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = '900 20px system-ui';
+  ctx.fillText(`${Math.min(sim.cfg.goal, Math.floor(sim.z))} m`, VW / 2 + 6, 42);
+  ctx.textAlign = 'right'; ctx.font = '900 22px system-ui'; ctx.fillStyle = '#7ff2d8'; ctx.fillText(`${Math.round(sim.kmh)} km/h`, VW - 28, 42);
+  ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(24, 78, VW - 48, 8);
+  ctx.fillStyle = '#ffd24a'; ctx.fillRect(24, 78, (VW - 48) * f, 8);
+  ctx.font = '18px system-ui'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.fillText('🏍', 24 + (VW - 48) * f, 83); ctx.textAlign = 'right'; ctx.fillText('🏁', VW - 20, 83);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  if (s.hitFlash > 0) { ctx.fillStyle = `rgba(255,40,40,${Math.min(0.4, s.hitFlash)})`; ctx.fillRect(0, 0, VW, VH); }
 }
+
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
 export default function MotoRush({ onExit }) {
   const canvasRef = useRef(null);
-  const g = useRef({ queue: [], inputs: [], sim: null, last: 0, acc: 0 });
+  const g = useRef({ sim: null, inputs: [], pending: null, cmd: { s: 0, g: false, b: false }, btn: { L: false, R: false, G: false, B: false }, keys: {}, gamma: 0, base: 0, tilt: false, acc: 0, last: 0, hitFlash: 0 });
   const [screen, setScreen] = useState('menu'); // menu | count | playing | paused | result
   const [level, setLevel] = useState(1);
   const [count, setCount] = useState(3);
   const [result, setResult] = useState(null);
   const [save, setSave] = useState(loadSave);
+  const [tiltOn, setTiltOn] = useState(false);
+  const [sensorMsg, setSensorMsg] = useState('Commandes tactiles disponibles si le capteur n’est pas autorisé.');
   useEffect(() => { ART_NAMES.forEach(art); }, []);
 
-  const start = useCallback((lv) => {
-    const s = g.current;
-    s.sim = createSim({ seed: newSeed(), level: lv }); s.queue = []; s.inputs = []; s.acc = 0; s.last = 0; s.hitFlash = 0; s.done = false;
-    setLevel(lv); setResult(null); setCount(3); setScreen('count');
-  }, []);
+  const releaseAll = useCallback(() => { const s = g.current; s.btn = { L: false, R: false, G: false, B: false }; s.keys = {}; }, []);
 
-  useEffect(() => { // compte à rebours 3-2-1
+  const start = useCallback((lv) => {
+    const s = g.current; releaseAll();
+    s.sim = createSim({ seed: newSeed(), level: lv }); s.inputs = []; s.pending = null; s.cmd = { s: 0, g: false, b: false }; s.acc = 0; s.last = 0; s.hitFlash = 0; s.done = false;
+    setLevel(lv); setResult(null); setCount(3); setScreen('count');
+  }, [releaseAll]);
+
+  useEffect(() => { // compte à rebours 3-2-1 ; l'inclinaison de départ sert de point neutre
     if (screen !== 'count') return undefined;
     let n = 3; setCount(3);
-    const id = setInterval(() => { n -= 1; if (n <= 0) { clearInterval(id); setScreen('playing'); } else setCount(n); }, 700);
+    const id = setInterval(() => { n -= 1; if (n <= 0) { clearInterval(id); g.current.base = g.current.gamma; setScreen('playing'); } else setCount(n); }, 700);
     return () => clearInterval(id);
   }, [screen]);
 
-  const act = useCallback((a) => { const s = g.current; if (s.sim && !s.paused) s.queue.push(a); }, []);
+  const enableTilt = useCallback(async () => {
+    try {
+      if (typeof DeviceOrientationEvent === 'undefined') throw new Error('absent');
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') throw new Error('refusé'); }
+      if (!g.current.listening) { window.addEventListener('deviceorientation', (e) => { if (e.gamma !== null && e.gamma !== undefined) g.current.gamma = e.gamma; }, { passive: true }); g.current.listening = true; }
+      g.current.tilt = true; g.current.base = g.current.gamma; setTiltOn(true);
+      setSensorMsg('Capteur activé : incline le téléphone doucement à gauche ou à droite.');
+    } catch { g.current.tilt = false; setTiltOn(false); setSensorMsg('Capteur non disponible ou autorisation refusée. Les boutons ◀ ▶ restent actifs.'); }
+  }, []);
 
   useEffect(() => {
-    const onKey = (e) => {
-      const m = { ArrowLeft: 'L', a: 'L', q: 'L', ArrowRight: 'R', d: 'R', ArrowUp: 'J', w: 'J', z: 'J', ' ': 'J' }[e.key];
-      if (m) { e.preventDefault(); act(m); }
-      if (e.key === 'Escape') setScreen((sc) => (sc === 'playing' ? 'paused' : sc === 'paused' ? 'playing' : sc));
-    };
+    const map = { ArrowLeft: 'L', a: 'L', q: 'L', ArrowRight: 'R', d: 'R', ArrowUp: 'G', w: 'G', z: 'G', ' ': 'G', ArrowDown: 'B', s: 'B' };
+    const onKey = (e) => { const m = map[e.key]; if (m) { e.preventDefault(); g.current.keys[m] = e.type === 'keydown'; } if (e.type === 'keydown' && e.key === 'Escape') setScreen((sc) => (sc === 'playing' ? 'paused' : sc === 'paused' ? 'playing' : sc)); };
     const onHide = () => setScreen((sc) => (sc === 'playing' ? 'paused' : sc));
-    window.addEventListener('keydown', onKey); document.addEventListener('visibilitychange', onHide);
-    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onHide); };
-  }, [act]);
+    window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey); document.addEventListener('visibilitychange', onHide);
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', onKey); document.removeEventListener('visibilitychange', onHide); };
+  }, []);
+
+  useEffect(() => { if (screen !== 'playing') releaseAll(); }, [screen, releaseAll]);
 
   useEffect(() => {
     const canvas = canvasRef.current; if (!canvas) return undefined;
     const ctx = canvas.getContext('2d'); const s = g.current;
-    s.paused = screen !== 'playing';
     let raf = 0, t0 = performance.now(), fr = 0;
     const lines = Array.from({ length: 14 }, (_, i) => i);
-
     const frame = (ts) => {
       const sim = s.sim;
       if (fr % 30 === 0) { const res = Math.min(1.25, Math.max(0.7, ((canvas.clientWidth || VW) * (window.devicePixelRatio || 1)) / VW)); const pw = Math.round(VW * res); if (canvas.width !== pw) { canvas.width = pw; canvas.height = Math.round(VH * res); } }
       fr += 1; ctx.setTransform(canvas.width / VW, 0, 0, canvas.height / VH, 0, 0);
       const t = (ts - t0) / 1000;
       if (sim) {
+        let dt = 0;
         if (screen === 'playing' && sim.status === 'playing') {
-          const dt = Math.min(0.1, (ts - (s.last || ts)) / 1000); s.last = ts; s.acc += dt; let n = 0;
+          // commandes du joueur : boutons, clavier, inclinaison
+          const b = s.btn, k = s.keys;
+          let raw = ((b.R || k.R) ? 1 : 0) - ((b.L || k.L) ? 1 : 0);
+          if (s.tilt) { const tv = (s.gamma - s.base) / 22; raw += Math.abs(tv) < 0.06 ? 0 : tv; }
+          const cmd = { s: Math.round(clamp(raw, -1, 1) * 20), g: !!(b.G || k.G), b: !!(b.B || k.B) };
+          const diff = {}; if (cmd.s !== s.cmd.s) diff.s = cmd.s; if (cmd.g !== s.cmd.g) diff.g = cmd.g; if (cmd.b !== s.cmd.b) diff.b = cmd.b;
+          if (Object.keys(diff).length) { s.pending = { ...(s.pending || {}), ...diff }; s.cmd = cmd; }
+          dt = Math.min(0.1, (ts - (s.last || ts)) / 1000); s.last = ts; s.acc += dt; let n = 0;
           while (s.acc >= TICK && n < 6 && sim.status === 'playing') {
-            const q = s.queue; s.queue = [];
-            for (const a of q) s.inputs.push({ t: sim.tick, a });
-            step(sim, q); s.acc -= TICK; n += 1;
-            for (const ev of sim.events) if (ev.type === 'hit') { s.hitFlash = 0.5; try { navigator.vibrate?.(30); } catch { /* facultatif */ } }
+            if (s.pending) s.inputs.push({ t: sim.tick, ...s.pending });
+            step(sim, s.pending || undefined); s.pending = null; s.acc -= TICK; n += 1;
+            for (const ev of sim.events) if (ev.type === 'hit') s.hitFlash = 0.5;
             sim.events.length = 0;
           }
           if (n === 6) s.acc = 0;
-          s.hitFlash = Math.max(0, (s.hitFlash || 0) - dt);
+          s.hitFlash = Math.max(0, s.hitFlash - dt);
         } else s.last = ts;
         drawRoad(ctx, sim.z, level);
-        // objets : du plus loin au plus proche
-        const first = Math.max(0, Math.floor((sim.z - 8) / ROW) - FIRST_ROW), cx = VW / 2;
-        let last = first; while (last < sim.rows.length && sim.rows[last].z - sim.z < FAR) last += 1;
-        for (let n = Math.min(last, sim.rows.length) - 1; n >= first; n--) {
-          const row = sim.rows[n], d = row.z - sim.z; if (d < -6) continue;
-          const r = scaleAt(d), y = yAt(d);
-          for (let k = 0; k < 3; k++) {
-            const x = cx + (k - 1) * LANE_W * r;
-            if (row.cells[k]) drawThing(ctx, row.cells[k], x, y, r, t);
-            else if (row.coins[k] && !sim.used.has(n * 3 + k)) drawThing(ctx, 'coin', x, y, r, t);
-          }
-        }
+        // objets (obstacles fixes et véhicules) : du plus loin au plus proche
+        const items = []; const cx = VW / 2;
+        const first = Math.max(0, Math.floor((sim.z - 8) / ROW) - FIRST_ROW);
+        for (let n = first; n < sim.rows.length; n++) { const row = sim.rows[n], d = row.z - sim.z; if (d > FAR) break; if (d < -6) continue; for (let k = 0; k < 3; k++) if (row.cells[k]) items.push({ d, lane: k - 1, type: row.cells[k] }); }
+        for (const e of sim.traffic) { const d = e.z - sim.z; if (d > -6 && d < FAR) items.push({ d, lane: e.lane, type: 'truck' }); }
+        items.sort((a, b2) => b2.d - a.d);
+        for (const it of items) { const r = scaleAt(it.d); drawThing(ctx, it.type, cx + it.lane * LANE_W * r, yAt(it.d), r, t); }
         // lignes de vitesse (légères)
         ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; ctx.beginPath();
-        const sp = Math.min(1, sim.speed / 40);
-        for (const i of lines) { const a = (i / lines.length) * 2 - 1, off = ((t * 1.6 + i * 0.37) % 1); const x0 = cx + a * 60, y0 = HORIZON + 12; ctx.moveTo(x0 + a * 280 * off, y0 + 520 * off * off); ctx.lineTo(x0 + a * 280 * (off + 0.12 * sp), y0 + 520 * (off + 0.12 * sp) ** 2); }
+        const sp = Math.min(1, sim.kmh / 150);
+        for (const i of lines) { const a = (i / lines.length) * 2 - 1, off = ((t * (0.8 + sp * 1.6) + i * 0.37) % 1); const x0 = cx + a * 60, y0 = HORIZON + 12; ctx.moveTo(x0 + a * 280 * off, y0 + 520 * off * off); ctx.lineTo(x0 + a * 280 * (off + 0.12 * sp), y0 + 520 * (off + 0.12 * sp) ** 2); }
         ctx.stroke();
-        const h = sim.jump >= 0 ? jumpHeight(sim.jump) : 0;
-        drawBike(ctx, cx + sim.x * LANE_W, BIKE_Y - 52 - h * 70, (sim.lane - sim.x) * 0.22, sim.invul > 0 && Math.floor(sim.invul / 5) % 2 === 0);
-        drawHud(ctx, sim, s, t);
+        drawBike(ctx, cx + sim.x * LANE_W, BIKE_Y - 52, clamp(sim.vx / 2.4, -1, 1) * 0.4, sim.invul > 0 && Math.floor(sim.invul / 5) % 2 === 0);
+        drawHud(ctx, sim);
+        if (s.hitFlash > 0) { ctx.fillStyle = `rgba(255,40,40,${Math.min(0.35, s.hitFlash)})`; ctx.fillRect(0, 0, VW, VH); }
         if (screen === 'count') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(0, 0, VW, VH); }
         if (sim.status !== 'playing' && !s.done) {
-          s.done = true; const r = summary(sim);
-          setResult(r); setScreen('result');
+          s.done = true; const r = summary(sim); setResult(r); setScreen('result');
           setSave((old) => {
-            const best = { ...old.best }; const b = best[level] || { dist: 0, stars: 0 };
-            best[level] = { dist: Math.max(b.dist, r.distance), stars: Math.max(b.stars, r.stars) };
+            const best = { ...old.best }; const bb = best[level] || { dist: 0, stars: 0 };
+            best[level] = { dist: Math.max(bb.dist, r.distance), stars: Math.max(bb.stars, r.stars) };
             const unlocked = r.won ? Math.max(old.unlocked, Math.min(LEVELS.length, level + 1)) : old.unlocked;
             const ns = { unlocked, best }; writeSave(ns); return ns;
           });
@@ -244,26 +249,43 @@ export default function MotoRush({ onExit }) {
     return () => cancelAnimationFrame(raf);
   }, [screen, level]);
 
-  // gestes : glisser gauche/droite = voie, glisser vers le haut = saut ; toucher = tiers gauche / centre / droite
-  const ptr = useRef(null);
-  const onDown = (e) => { const r = e.currentTarget.getBoundingClientRect(); ptr.current = { x: e.clientX, y: e.clientY, fired: false, w: r.width, left: r.left }; };
-  const onMove = (e) => {
-    const p = ptr.current; if (!p || p.fired) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
-    if (Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)) { act(dx < 0 ? 'L' : 'R'); p.fired = true; } else if (dy < -30) { act('J'); p.fired = true; }
-  };
-  const onUp = (e) => { const p = ptr.current; ptr.current = null; if (!p || p.fired) return; const rel = (e.clientX - p.left) / p.w; act(rel < 0.33 ? 'L' : rel > 0.66 ? 'R' : 'J'); };
+  // boutons maintenus (plusieurs doigts possibles en même temps)
+  const hold = (key) => ({
+    onPointerDown: (e) => { e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* facultatif */ } g.current.btn[key] = true; e.currentTarget.classList.add('pressed'); },
+    onPointerUp: (e) => { g.current.btn[key] = false; e.currentTarget.classList.remove('pressed'); },
+    onPointerCancel: (e) => { g.current.btn[key] = false; e.currentTarget.classList.remove('pressed'); },
+    onLostPointerCapture: (e) => { g.current.btn[key] = false; e.currentTarget.classList.remove('pressed'); },
+    onContextMenu: (e) => e.preventDefault(),
+  });
 
-  const cfg = LEVELS[level - 1];
+  const driving = screen === 'playing' || screen === 'paused' || screen === 'count';
   return (
     <div className="mr-wrap">
       <div className="mr-stage">
-        <canvas ref={canvasRef} className="mr-canvas" width={VW} height={VH} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { ptr.current = null; }} aria-label="Zone de jeu Moto Rush" />
-        {(screen === 'playing' || screen === 'paused') && <button className="mr-pause" onClick={() => setScreen(screen === 'playing' ? 'paused' : 'playing')} aria-label={screen === 'playing' ? 'Pause' : 'Reprendre'}>{screen === 'playing' ? '⏸' : '▶'}</button>}
+        <canvas ref={canvasRef} className="mr-canvas" width={VW} height={VH} aria-label="Zone de jeu Moto Rush" />
+        {driving && (
+          <div className="mr-controls" aria-label="Commandes de conduite">
+            <div className="mr-steer">
+              <button className="mr-btn steer" aria-label="Tourner à gauche" {...hold('L')}>◀</button>
+              <button className="mr-btn steer" aria-label="Tourner à droite" {...hold('R')}>▶</button>
+            </div>
+            <div className="mr-pedals">
+              <button className="mr-btn brake" aria-label="Frein" {...hold('B')}><span>▰</span><b>FREIN</b></button>
+              <button className="mr-btn gas" aria-label="Accélérer" {...hold('G')}><span>⚡</span><b>ACCÉLÉRER</b></button>
+            </div>
+          </div>
+        )}
+        {(screen === 'playing' || screen === 'paused') && <button className="mr-pause" onClick={() => setScreen(screen === 'playing' ? 'paused' : 'playing')} aria-label={screen === 'playing' ? 'Pause' : 'Reprendre'}>{screen === 'playing' ? 'Ⅱ' : '▶'}</button>}
         {screen === 'count' && <div className="mr-count" aria-live="assertive">{count}</div>}
         {screen === 'menu' && (
           <div className="mr-overlay">
             <h2><img className="mr-logo" src="/assets/moto/logo.webp" alt="Moto Rush" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> <small>bêta</small></h2>
-            <p className="muted">Esquive les obstacles, saute par-dessus les bas, ramasse les pièces et atteins l’arrivée.</p>
+            <p className="muted">Évite les obstacles, dépasse les véhicules et atteins la ligne d’arrivée.</p>
+            <ul className="mr-rules">
+              <li>Incline ton téléphone ou utilise ◀ ▶ pour diriger.</li>
+              <li>Maintiens <b>ACCÉLÉRER</b> pour prendre de la vitesse, <b>FREIN</b> pour ralentir.</li>
+              <li><b>Aucune pièce sur la route.</b> Le jeton de victoire n’apparaît qu’à l’arrivée.</li>
+            </ul>
             <div className="mr-levels">
               {LEVELS.map((l, i) => {
                 const n = i + 1, ok = n <= save.unlocked, b = save.best[n];
@@ -274,8 +296,8 @@ export default function MotoRush({ onExit }) {
                 );
               })}
             </div>
-            <p className="mr-help">↔ Glisse pour changer de voie · ↑ Glisse pour sauter</p>
-            <p className="mr-note">Mode entraînement : cette version ne rapporte pas encore de pièces.</p>
+            <button className="ghost-btn wide" onClick={enableTilt}>{tiltOn ? '✓ Capteur de mouvement activé' : 'ACTIVER LE CAPTEUR DE MOUVEMENT'}</button>
+            <p className="mr-note">{sensorMsg}</p>
             <button className="ghost-btn wide" onClick={onExit}>← Retour aux jeux</button>
           </div>
         )}
@@ -289,11 +311,22 @@ export default function MotoRush({ onExit }) {
         )}
         {screen === 'result' && result && (
           <div className="mr-overlay small">
-            <h2>{result.won ? '🏁 Arrivée !' : '💥 Chute !'}</h2>
-            <p className="mr-stars" aria-label={`${result.stars} étoiles sur 3`}>{'★'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</p>
-            <p>{result.distance} m sur {result.goal} m · 🪙 {result.coins} · ♥ {result.lives}</p>
+            {result.won ? (
+              <>
+                <div className="mr-token" aria-hidden="true">★</div>
+                <h2>Parcours terminé !</h2>
+                <p className="mr-stars" aria-label={`${result.stars} étoiles sur 3`}>{'★'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</p>
+                <p><b>Jeton de victoire</b> obtenu à l’arrivée. {result.hits === 0 ? 'Sans aucune collision !' : `${result.hits} collision${result.hits > 1 ? 's' : ''}.`}</p>
+                <p className="mr-note">Bêta : récompense visuelle uniquement. Aucune pièce ni Pi n’est transféré pour l’instant.</p>
+              </>
+            ) : (
+              <>
+                <h2>💥 Course terminée</h2>
+                <p>Tu as épuisé tes vies après {result.distance} m sur {result.goal} m. Réessaie pour atteindre l’arrivée.</p>
+              </>
+            )}
             {result.won && level < LEVELS.length && <button className="gold-btn wide" onClick={() => start(level + 1)}>Niveau suivant →</button>}
-            <button className={result.won ? 'ghost-btn wide' : 'gold-btn wide'} onClick={() => start(level)}>Rejouer</button>
+            <button className={result.won ? 'ghost-btn wide' : 'gold-btn wide'} onClick={() => start(level)}>{result.won ? 'Rejouer' : 'Recommencer'}</button>
             <button className="ghost-btn wide" onClick={() => setScreen('menu')}>Niveaux</button>
           </div>
         )}
