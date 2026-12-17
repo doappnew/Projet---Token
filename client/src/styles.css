@@ -864,3 +864,9 @@ img { max-width: 100%; }
 .wl-addr{word-break:break-all;font-size:.78rem;opacity:.9}
 .wl-list{display:grid;gap:4px;font-size:.82rem}.wl-list div{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.06)}
 .wl-msg{padding:8px 10px;border-radius:10px;background:rgba(255,202,53,.15);font-size:.85rem}
+
+/* Barre de navigation générale de l'accueil des jeux (indépendante du Quiz) */
+.esp{padding-bottom:84px}
+.hub-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#0a1535;border-top:1px solid rgba(255,202,53,.4)}
+.hub-nav button{flex:1;display:grid;justify-items:center;gap:2px;background:none;border:0;color:#eef3ff;font-size:.72rem;padding:4px 0;cursor:pointer}
+.hub-nav b{font-size:1.25rem;color:#ffca35}

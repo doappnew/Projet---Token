@@ -3,7 +3,7 @@ import { Img, Logo, XpBar } from './ui.jsx';
 
 const NAV = [
   ['games', '▦', 'Changer de jeu'], ['home', '⌂', 'Accueil'], ['rankings', '▤', 'Classements'], ['rewards', '♜', 'Récompenses'],
-  ['missions', '⚑', 'Missions'], ['friends', '♧', 'Amis'], ['help', '?', 'Aide'],
+  ['missions', '⚑', 'Missions'], ['friends', '♧', 'Amis'], ['wallet', '✦', 'Portefeuille'], ['help', '?', 'Aide'],
 ];
 const BOTTOM = [
   ['home', '⌂', 'Accueil'], ['missions', '⚑', 'Missions'], ['play', '♛', 'Jouer'],

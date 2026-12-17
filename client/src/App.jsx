@@ -55,6 +55,7 @@ export default function App() {
   const logout = () => { saveToken(''); setToken(''); setPlayer(null); setProgress(null); setPlaying(null); setGame(null); setPage('home'); };
   const go = (id) => {
     if (id === 'games') { setGame(null); setPage('home'); window.scrollTo?.(0, 0); return; }
+    if (id === 'wallet') { setGame(null); setView('wallet'); window.scrollTo?.(0, 0); return; }
     if (id === 'play') { setPage('home'); setFocusCats((n) => n + 1); return; }
     setPage(id);
     window.scrollTo?.(0, 0);
