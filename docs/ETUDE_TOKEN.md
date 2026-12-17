@@ -22,8 +22,23 @@ Statut : brouillon soumis à commentaires, deux variantes (Design 1 et Design 2)
 - Il faut un produit réel et des joueurs engagés avant de se présenter.
 - Notre propre cadre actuel (pièces non convertibles) resterait séparé du token.
 
-## 1 bis. Autres informations (sites d'actualité, moins fiables)
-- Pi a ouvert son réseau le 20 février 2025. Un lanceur de tokens existe en test (testnet) depuis le 20 mars 2026. À confirmer à la source.
+## 1 bis. Recherche complémentaire (17 déc. 2026) : sources officielles Pi
+**Lecture de X impossible** (le site bloque l'accès automatique) : les posts de @PiCoreTeam ne sont connus que par des articles qui les citent.
+
+**Création technique d'un token (doc officielle, testnet uniquement).** Deux portefeuilles testnet : « Issuer » et « Distributor ». Le Distributor établit une ligne de confiance (trustline), puis l'Issuer envoie le montant au Distributor : c'est la création (« mint »). Code Node.js avec la bibliothèque Stellar. Pour que le token apparaisse dans le Pi Wallet : domaine défini sur le compte émetteur + fichier `pi.toml` hébergé sur le domaine. Distribution : paiement direct ou pool de liquidité avec du Test-Pi. Source : pi-apps.github.io/pi-sdk-docs/platform/Tokens. Cette page ne dit **rien du Mainnet**.
+
+**Mainnet.** La création de token y est restreinte « jusqu'à nouvelles règles » : vraies applications, utilité réelle, offre et plan de distribution raisonnables (blog officiel minepi.com/blog/dex-amm-token-creation). Aucun chiffre ni critère précis publié.
+
+**Pi Launchpad (blog officiel).** Testnet depuis le 20 mars 2026 ; un 2e token d'essai « SLICE » (ne passera jamais sur Mainnet). Modèle mis à jour : le « stake / PiPower » devient un « fair-access hold » (le Pi bloqué reste au participant et lui est rendu après la durée, durée non précisée), l'engagement donne un bonus en pourcentage de tokens et non plus une remise de prix. Aucune règle d'éligibilité des projets publiée.
+
+**Calendrier.** DEX, AMM et Launchpad visés pour le Mainnet au 1er trimestre 2027, date exacte non annoncée (annonce du 17 nov. 2026 au Ecosystem Summit, d'après CoinDCX qui cite Pi). Seuls les Pioneers KYC avec Pi migré pourront les utiliser.
+
+**Règles actuelles d'inscription Mainnet des apps (doc officielle).** App fonctionnelle, KYC du développeur, connexion uniquement par Pi, **paiements uniquement en Pi (pas d'autres tokens ni de monnaie classique)**, pas de redirection externe sans accord, collecte minimale de données. Aucun seuil d'utilisateurs publié.
+
+## 1 ter. Conséquences pour ORQIVANA
+- Aujourd'hui, **pas de création de token sur Mainnet possible pour nous** : pas de règles ni de candidature publiées. On peut seulement s'exercer sur testnet.
+- Les règles Mainnet disent que les paiements dans l'app sont en Pi : notre boutique en Pi est cohérente, mais un futur token comme moyen de paiement dans l'app est **à vérifier** auprès de Pi.
+- Prochaine étape utile : s'entraîner sur testnet (créer un token d'essai) et surveiller les annonces Pi (blog minepi.com, Core Team) pour les critères du Launchpad.
 
 ## 2. Ce que serait un token pour ORQIVANA
 Un jeton d'utilité utilisable **dans nos jeux** (accès, récompenses de défis). Il faut distinguer :
