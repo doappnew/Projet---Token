@@ -2,11 +2,28 @@
 
 Document de travail, **éducatif**. Ce n'est ni un conseil juridique, ni un conseil financier, ni une promesse de gain. Aucun token n'est créé dans cette phase.
 
-## 1. Ce que l'on sait (et d'où ça vient)
-- Pi Network a ouvert son réseau (Open Mainnet) le 20 février 2025 (sources secondaires : OKX Learn, Bybit Wiki).
-- Pi a publié en février 2026 un projet de cadre pour des « tokens d'écosystème », appelé **PiRC1** (« Pi Ecosystem Token Design »). J'ai lu la page officielle sur GitHub : c'est un **brouillon soumis à commentaires**, susceptible d'être modifié. Je n'ai **pas** pu lire ses conditions détaillées (admissibilité, émission, liquidité) : ce qui suit sur ces points vient de sites d'actualité crypto, à vérifier à la source.
-- D'après ces sites : un « Token Launchpad » existe en **testnet** depuis le 20 mars 2026 ; la création de tokens sur le mainnet serait plus encadrée (application réellement utilisée, utilité claire, vérification KYC, conformité).
-- À confirmer auprès de Pi (Developer Portal, dépôt `PiNetwork/PiRC`) avant toute décision.
+## 1. Ce que dit la documentation officielle PiRC1 (lue en entier, dépôt PiNetwork/PiRC)
+Statut : brouillon soumis à commentaires, deux variantes (Design 1 et Design 2), susceptible de changer. Sections lues : vision, conception de base, participation, allocation (D1 et D2), état au lancement (D1). Non lue : l'état au lancement du Design 2. Les conditions précises pour qu'un projet soit accepté (candidature, sélection) **ne figurent pas** dans les pages lues.
+
+**Vision.** Un « Pi Launchpad » pour des projets qui ont déjà un produit qui fonctionne. Objectifs : accès équitable, transparence, moins de spéculation et de risque d'arnaque (« rug pull »), liquidité ancrée en Pi.
+
+**Mécanique.**
+- Quatre phases : fenêtre de participation, période d'allocation, lancement du marché (TGE), après-lancement.
+- Les détenteurs de Pi bloquent (stake) du Pi pour obtenir de la « PiPower », qui plafonne le nombre de tokens qu'ils peuvent acheter. Durée fixe identique pour tous (exemple : un mois).
+- L'engagement dans l'application du projet est mesuré ; le classement peut donner une remise.
+- **Le Pi payé par les participants va dans un pool de liquidité, pas au projet.** Le projet fournit ses propres tokens au pool et **renonce définitivement** à retirer sa contribution initiale.
+- Après lancement, les tokens se négocient librement contre du Pi (AMM, produit constant). Aucun plafond de prix n'est prévu ; le document donne un prix plancher théorique (environ 0,25 fois le prix de lancement dans le cas de base).
+- Les calendriers de déblocage du projet ne doivent pas être plus favorables que ceux de la communauté.
+- Design 1 : prix unique, remise d'engagement jusqu'à environ 10 %. Design 2 : 80 % des tokens au pool, 20 % vendus au prix de lancement, puis échanges classés par engagement avec des remises pouvant aller jusqu'à 60 % (tokens à remise bloqués plus longtemps).
+
+**Ce que cela implique pour ORQIVANA.**
+- Ce n'est pas une façon de financer le projet : le projet ne reçoit pas le Pi de la vente.
+- Les tokens deviennent **négociables sur un marché ouvert**, avec un prix libre, donc susceptibles de perdre de la valeur. Ce n'est plus le cadre de « pièces virtuelles sans valeur » : l'analyse juridique (jeu d'argent, actif financier) devient indispensable.
+- Il faut un produit réel et des joueurs engagés avant de se présenter.
+- Notre propre cadre actuel (pièces non convertibles) resterait séparé du token.
+
+## 1 bis. Autres informations (sites d'actualité, moins fiables)
+- Pi a ouvert son réseau le 20 février 2025. Un lanceur de tokens existe en test (testnet) depuis le 20 mars 2026. À confirmer à la source.
 
 ## 2. Ce que serait un token pour ORQIVANA
 Un jeton d'utilité utilisable **dans nos jeux** (accès, récompenses de défis). Il faut distinguer :
