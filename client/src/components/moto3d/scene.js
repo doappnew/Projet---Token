@@ -100,14 +100,14 @@ export async function createWorld(canvas, { level = 1, glbUrl = null } = {}) {
   for (let k = 0; k < NR; k++) { const z = -k * PITCH + 18; const beam = new THREE.BoxGeometry(0.1, 0.3, PITCH - 0.06); beam.translate(0, 0.62, z - PITCH / 2); railParts.push(beam); const beam2 = new THREE.BoxGeometry(0.06, 0.12, PITCH - 0.06); beam2.translate(0.03, 0.62, z - PITCH / 2); railParts.push(beam2); for (const pz of [0, 3]) { const post = new THREE.BoxGeometry(0.1, 0.78, 0.1); post.translate(0.12, 0.39, z - pz); railParts.push(post); } }
   const railGeo = mergeGeometries(railParts), railL = new THREE.Mesh(railGeo, steel), railR = new THREE.Mesh(railGeo, steel); railL.position.x = -6.0; railR.position.x = 6.0; railL.frustumCulled = railR.frustumCulled = false; scene.add(railL, railR);
   const BP = 12, NB2 = 28, ledTexA = ledTexture('blue'), ledTexB = ledTexture('red');
-  const ledGeoParts = (flip) => { const parts = []; for (let k = 0; k < NB2; k++) { const g = new THREE.PlaneGeometry(5.8, 1.0); if (flip) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); } g.translate(0, 0.95, -k * BP + 20 - 3); parts.push(g); } return mergeGeometries(parts); };
+  const ledGeoParts = (flip) => { const parts = []; for (let k = 0; k < NB2; k++) { const g = new THREE.PlaneGeometry(5.8, 1.0); g.rotateY(flip ? -Math.PI / 2 : Math.PI / 2); if (flip) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); } g.translate(0, 0.95, -k * BP + 20 - 3); parts.push(g); } return mergeGeometries(parts); };
   const ledMatA = new THREE.MeshBasicMaterial({ map: ledTexA, toneMapped: false, fog: true }), ledMatB = new THREE.MeshBasicMaterial({ map: ledTexB, toneMapped: false, fog: true });
   const ledL = new THREE.Mesh(ledGeoParts(false), ledMatA), ledR = new THREE.Mesh(ledGeoParts(true), ledMatB);
   ledL.position.x = -6.35; ledL.rotation.y = Math.PI / 2; ledR.position.x = 6.35; ledR.rotation.y = -Math.PI / 2; ledL.frustumCulled = ledR.frustumCulled = false; scene.add(ledL, ledR);
   // rotation y de ±π/2 : l'axe z local devient x ; on décale donc par le groupe pour le défilement
   const ledGL = new THREE.Group(), ledGR = new THREE.Group(); scene.remove(ledL, ledR); ledL.rotation.y = 0; ledR.rotation.y = 0;
   // on fabrique les panneaux déjà orientés (face à la piste) plutôt que de tourner le mesh
-  ledL.geometry.rotateY(Math.PI / 2); ledR.geometry.rotateY(-Math.PI / 2); ledGL.add(ledL); ledGR.add(ledR); ledGL.position.x = -6.35; ledGR.position.x = 6.35; ledL.position.x = 0; ledR.position.x = 0; scene.add(ledGL, ledGR);
+  ledGL.add(ledL); ledGR.add(ledR); ledGL.position.x = -6.35; ledGR.position.x = 6.35; ledL.position.x = 0; ledR.position.x = 0; scene.add(ledGL, ledGR);
 
   // lampadaires (de nuit et au crépuscule)
   const LPITCH = 30, NL = 12, lampParts = [], poolParts = [], glowPts = [];
