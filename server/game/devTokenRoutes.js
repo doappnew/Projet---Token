@@ -38,7 +38,7 @@ code = "${tokenCode()}"
 issuer = "${issuer.publicKey()}"
 name = "ORQIVANA Test"
 desc = "Token d'essai ORQIVANA sur Pi Testnet. Sans valeur, jamais sur le Mainnet."
-image = "${base}/assets/mascotte-orqivana.png"
+image = "${base}/assets/orqtest.png"
 `);
     } catch { res.status(500).type('text/plain').send('Configuration invalide'); }
   });
