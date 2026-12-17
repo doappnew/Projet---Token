@@ -8,6 +8,7 @@ import AquaHunt from './components/AquaHunt.jsx';
 import MotoRush from './components/MotoRush.jsx';
 import GameSelect from './pages/GameSelect.jsx';
 import Home from './pages/Home.jsx';
+import Wallet from './pages/Wallet.jsx';
 import Rankings from './pages/Rankings.jsx';
 import Rewards from './pages/Rewards.jsx';
 import Missions from './pages/Missions.jsx';
@@ -20,6 +21,8 @@ export default function App() {
   const [player, setPlayer] = useState(null);
   const [progress, setProgress] = useState(null);
   const [game, setGame] = useState(null);       // jeu choisi : null = page de choix, 'quiz' = ORQIVANA Quiz
+  const [view, setView] = useState(null);         // 'wallet'
+  const [openDaily, setOpenDaily] = useState(false);
   const [page, setPage] = useState('home');
   const [playing, setPlaying] = useState(null);   // { category, mode } ou { daily: true }
   const [focusCats, setFocusCats] = useState(0);
@@ -67,9 +70,10 @@ export default function App() {
     );
   }
 
-  if (!game) return <GameSelect player={player} progress={progress} onChoose={(id) => { setGame(id); setPage('home'); }} onLogout={logout} />;
+  if (!game && view === 'wallet') return <Wallet token={token} onExit={() => setView(null)} />;
+  if (!game) return <GameSelect player={player} progress={progress} onChoose={(id, ch) => { setOpenDaily(id === 'moto' && !!ch); setGame(id); setPage('home'); }} onWallet={() => setView('wallet')} onLogout={logout} />;
 
-  if (game === 'moto') return <MotoRush onExit={() => setGame(null)} />;
+  if (game === 'moto') return <MotoRush token={token} openDaily={openDaily} onExit={() => { setGame(null); setOpenDaily(false); }} />;
 
   if (game === 'aqua') return <AquaHunt token={token} onExit={() => setGame(null)} onProgress={refreshProgress} />;
 

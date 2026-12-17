@@ -29,7 +29,7 @@ function Chest({ open }) {
   );
 }
 
-export default function ChestScene({ stars, onDone }) {
+export default function ChestScene({ stars, onDone, daily }) {
   const [phase, setPhase] = useState('walk'); // walk -> ready -> open
   useEffect(() => { if (phase !== 'walk') return undefined; const t = setTimeout(() => setPhase('ready'), 2300); return () => clearTimeout(t); }, [phase]);
   const coins = 50 + 50 * Math.max(1, stars);
@@ -46,7 +46,7 @@ export default function ChestScene({ stars, onDone }) {
       <div className="ch-text">
         {phase === 'walk' && <h2>Le pilote descend…</h2>}
         {phase === 'ready' && <><h2>Un coffre t'attend !</h2><button className="gold-btn wide" onClick={() => setPhase('open')}>Ouvrir le coffre</button></>}
-        {phase === 'open' && <><h2>🪙 {coins} pièces</h2><p className="mr-note">Aperçu : les pièces ne sont pas encore créditées. Le coffre sera lié aux défis du jour.</p><button className="gold-btn wide" onClick={onDone}>Continuer</button></>}
+        {phase === 'open' && <><h2>🪙 {coins} pièces</h2><p className="mr-note">{daily ? 'Course du jour envoyée : le serveur valide ton temps. Le lot QIVA est partagé après minuit UTC.' : 'Aperçu : les pièces ne sont pas créditées. Seule la « Course du jour » compte pour le lot.'}</p><button className="gold-btn wide" onClick={onDone}>Continuer</button></>}
       </div>
     </div>
   );

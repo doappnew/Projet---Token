@@ -1,6 +1,8 @@
 import ChestScene from './ChestScene.jsx';
+import DailyBoard from './DailyBoard.jsx';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TICK, LEVELS, START_LIVES, createSim, step, summary } from '../../../shared/motoSim.js';
+import { api } from '../api.js';
 import { createMotoAudio } from './moto3d/audio.js';
 import { moodForLevel } from './moto3d/mood.js';
 
@@ -15,7 +17,7 @@ const newSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const MOOD_ICON = { morning: '☀️', sunset: '🌇', night: '🌙' };
 
-export default function MotoRush({ onExit }) {
+export default function MotoRush({ onExit, token, openDaily }) {
   const canvasRef = useRef(null), world = useRef(null), audio = useRef(null);
   const g = useRef({ sim: null, demo: null, inputs: [], pending: null, cmd: { s: 0, g: false, b: false, k: false }, btn: { L: false, R: false, G: false, B: false, K: false }, keys: {}, gamma: 0, base: 0, tilt: false, acc: 0, last: 0, hit: 0, done: false, endT: 0, coast: 0, screen: 'menu', level: 1, sens: 1, shown: false });
   const hud = useRef({});
@@ -26,6 +28,10 @@ export default function MotoRush({ onExit }) {
   const [save, setSave] = useState(loadSave);
   const [prefs, setPrefs] = useState(loadPrefs);
   const [tiltOn, setTiltOn] = useState(false);
+  const [dailyInfo, setDailyInfo] = useState(null); // état de la course du jour (serveur)
+  const [dailyRes, setDailyRes] = useState(null);   // résultat validé par le serveur
+  const [dailyErr, setDailyErr] = useState('');
+  const [isDaily, setIsDaily] = useState(false);
   const [gl, setGl] = useState('loading'); // loading | ok | none
   const [sensorMsg, setSensorMsg] = useState('Si le capteur n’est pas autorisé, les boutons ◀ ▶ restent actifs.');
   const setScreen = useCallback((s) => { const v = typeof s === 'function' ? s(g.current.screen) : s; g.current.screen = v; setScreenState(v); }, []);
@@ -33,13 +39,13 @@ export default function MotoRush({ onExit }) {
 
   const releaseAll = useCallback(() => { const s = g.current; s.btn = { L: false, R: false, G: false, B: false, K: false }; s.keys = {}; }, []);
 
-  const start = useCallback((lv) => {
+  const start = useCallback((lv, opts) => {
     const s = g.current; releaseAll();
     if (!audio.current) { audio.current = createMotoAudio(); audio.current.setMuted(loadPrefs().mute); }
     audio.current.start();
-    s.sim = createSim({ seed: newSeed(), level: lv }); s.inputs = []; s.pending = null; s.cmd = { s: 0, g: false, b: false, k: false }; s.acc = 0; s.last = 0; s.hit = 0; s.done = false; s.coast = 0; s.endT = 0; s.level = lv;
+    s.runId = opts?.runId || null; s.sim = createSim({ seed: opts ? opts.seed : newSeed(), level: lv }); s.inputs = []; s.pending = null; s.cmd = { s: 0, g: false, b: false, k: false }; s.acc = 0; s.last = 0; s.hit = 0; s.done = false; s.coast = 0; s.endT = 0; s.level = lv;
     world.current?.setMood(moodForLevel(lv));
-    setLevel(lv); setResult(null); setCount(3); setScreen('count');
+    setLevel(lv); setResult(null); setDailyRes(null); setIsDaily(!!opts); setCount(3); setScreen('count');
   }, [releaseAll, setScreen]);
 
   useEffect(() => { // compte à rebours ; l'inclinaison de départ sert de point neutre
@@ -48,6 +54,20 @@ export default function MotoRush({ onExit }) {
     const id = setInterval(() => { n -= 1; if (n <= 0) { clearInterval(id); g.current.base = g.current.gamma; setScreen('playing'); } else setCount(n); }, 700);
     return () => clearInterval(id);
   }, [screen, setScreen]);
+
+  useEffect(() => { g.current.token = token; }, [token]);
+  const loadDaily = useCallback(() => {
+    if (!token) return;
+    setDailyErr(''); api('/api/challenges/moto/today', { token }).then(setDailyInfo).catch((e) => setDailyErr(e.message || 'Défi indisponible'));
+  }, [token]);
+  useEffect(() => { if (screen === 'menu') loadDaily(); }, [screen, loadDaily]);
+  const startDaily = useCallback(async () => {
+    setDailyErr('');
+    try { const r = await api('/api/challenges/moto/start', { method: 'POST', token }); start(r.level, { seed: r.seed, runId: r.runId }); }
+    catch (e) { setDailyErr(e.message || 'Impossible de lancer la course du jour'); loadDaily(); }
+  }, [token, start, loadDaily]);
+  const autoRef = useRef(false);
+  useEffect(() => { if (openDaily && !autoRef.current && gl === 'ok' && token) { autoRef.current = true; startDaily(); } }, [openDaily, gl, token, startDaily]);
 
   const enableTilt = useCallback(async () => {
     try {
@@ -110,6 +130,7 @@ export default function MotoRush({ onExit }) {
             const el = (ts - s.endT) / 1000; extra = sim.status === 'won' ? Math.min(el, 1.6) * (sim.kmh / 3.6) * (1 - Math.min(el, 1.6) / 3.2) : 0;
             if (!s.done && el > (sim.status === 'won' ? 1.5 : 0.9)) {
               s.done = true; const r = summary(sim); setResult(r); setScreen(r.won ? 'chest' : 'result');
+              if (s.runId) { const id = s.runId; s.runId = null; api(`/api/challenges/moto/${id}/finish`, { method: 'POST', token: s.token, body: { inputs: s.inputs } }).then(setDailyRes).catch((e) => setDailyRes({ error: e.message || 'erreur' })); }
               setSave((old) => { const best = { ...old.best }; const lv = s.level, bb = best[lv] || { dist: 0, stars: 0 }; best[lv] = { dist: Math.max(bb.dist, r.distance), stars: Math.max(bb.stars, r.stars) }; const unlocked = r.won ? Math.max(old.unlocked, Math.min(LEVELS.length, lv + 1)) : old.unlocked; const ns = { unlocked, best }; writeSave(ns); return ns; });
             }
           }
@@ -186,6 +207,15 @@ export default function MotoRush({ onExit }) {
               <li><b>ACCÉLÉRER</b>, <b>FREIN</b>, et <b>BOOST</b> (réserve limitée, elle se recharge).</li>
               <li><b>Aucune pièce sur la route.</b> Le jeton de victoire n’apparaît qu’à l’arrivée.</li>
             </ul>
+            {token && (
+              <div className="mr-daily">
+                <b>🔥 Course du jour</b>
+                <span>{dailyInfo ? `Niveau ${dailyInfo.level} · même parcours pour tous · essais ${dailyInfo.attemptsUsed}/${dailyInfo.attemptsMax}${dailyInfo.bestTicks ? ` · meilleur ${(dailyInfo.bestTicks / 60).toFixed(1)} s` : ''}` : 'Chargement…'}</span>
+                <button className="gold-btn wide" disabled={!dailyInfo || dailyInfo.attemptsUsed >= dailyInfo.attemptsMax} onClick={startDaily}>Courir le défi du jour ▶</button>
+                {dailyErr && <small className="mr-note" role="alert">{dailyErr}</small>}
+                <DailyBoard token={token} refreshKey={dailyInfo?.attemptsUsed} />
+              </div>
+            )}
             <div className="mr-levels">
               {LEVELS.map((l, i) => {
                 const n = i + 1, ok = n <= save.unlocked, b = save.best[n];
@@ -217,7 +247,7 @@ export default function MotoRush({ onExit }) {
             <button className="ghost-btn wide" onClick={() => setScreen('menu')}>Niveaux</button>
           </div>
         )}
-        {screen === 'chest' && result && <ChestScene stars={result.stars} onDone={() => setScreen('result')} />}
+        {screen === 'chest' && result && <ChestScene stars={result.stars} daily={isDaily} onDone={() => setScreen('result')} />}
         {screen === 'result' && result && (
           <div className="mr-overlay small">
             {result.won ? (
@@ -226,12 +256,15 @@ export default function MotoRush({ onExit }) {
                 <h2>Destination atteinte !</h2>
                 <p className="mr-stars" aria-label={`${result.stars} étoiles sur 3`}>{'★'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</p>
                 <p><b>Jeton de victoire</b> obtenu à l’arrivée. {result.hits === 0 ? 'Sans aucune collision !' : `${result.hits} collision${result.hits > 1 ? 's' : ''}.`}</p>
-                <p className="mr-note">Bêta : récompense visuelle uniquement. Aucune pièce ni Pi n’est transféré pour l’instant.</p>
+                {dailyRes ? (dailyRes.error ? <p className="mr-note">Score non enregistré : {dailyRes.error}</p>
+                  : dailyRes.rejected ? <p className="mr-note">Course non validée par le serveur (temps ou jour invalide).</p>
+                  : <p className="mr-note">Temps validé : <b>{(dailyRes.ticks / 60).toFixed(1)} s</b>{dailyRes.bestTicks ? ` · meilleur du jour ${(dailyRes.bestTicks / 60).toFixed(1)} s` : ''}. Le lot QIVA du jour est partagé après minuit UTC, dans « Mon portefeuille ».</p>)
+                  : <p className="mr-note">Entraînement : récompense visuelle uniquement. Seule la « Course du jour » compte pour le lot.</p>}
               </>
             ) : (
               <>
                 <h2>💥 Course terminée</h2>
-                <p>Plus de vies après {result.distance} m sur {result.goal} m. Réessaie pour atteindre l’arrivée.</p>
+                <p>Plus de vies après {result.distance} m sur {result.goal} m. Réessaie pour atteindre l’arrivée.</p>{isDaily && <p className="mr-note">Course du jour non terminée : cet essai est compté, il t’en reste dans le menu.</p>}
               </>
             )}
             {result.won && level < LEVELS.length && <button className="gold-btn wide" onClick={() => start(level + 1)}>Niveau suivant →</button>}

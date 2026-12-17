@@ -17,10 +17,13 @@ export function challengesFor(day = utcDay()) {
   return [
     { id: 'quiz-seuil', game: 'quiz', kind: 'seuil', icon: '♛', title: 'Défi du jour Quiz', goal: 'Au moins 8 bonnes réponses sur 10', reward: '🪙 pièces + 🏅 badge', live: true },
     { id: 'aqua-seuil', game: 'aqua', kind: 'seuil', icon: '🐋', title: 'Chasse du jour', goal: `Capture ${fish} poissons en une partie`, reward: '🪙 pièces + 🏅 badge', live: false, target: fish },
-    { id: 'moto-seuil', game: 'moto', kind: 'seuil', icon: '🏍', title: 'Course du jour', goal: `Termine le niveau ${lvl} avec au moins 1 vie`, reward: '🪙 pièces + 🏅 badge', live: false, target: lvl },
-    { id: 'moto-classement', game: 'moto', kind: 'classement', icon: '🏆', title: 'Course des champions', goal: 'Le meilleur temps du jour, même parcours pour tous', reward: '🏅 badge or pour le Top 10', live: false },
+    { id: 'moto-seuil', game: 'moto', kind: 'seuil', icon: '🏍', title: 'Course du jour', goal: `Termine le niveau ${lvl} avec au moins 1 vie`, reward: '✦ Part du lot QIVA (testnet)', live: true, target: lvl },
+    { id: 'moto-classement', game: 'moto', kind: 'classement', icon: '🏆', title: 'Course des champions', goal: 'Le meilleur temps du jour, même parcours pour tous', reward: '✦ Lot QIVA pour le Top 10 (testnet)', live: true },
   ];
 }
 
 // Secondes avant le prochain changement de jour (minuit UTC).
 export const secondsToReset = (now = Date.now()) => { const d = new Date(now); return Math.max(0, Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) - now) / 1000)); };
+
+// Parcours Moto du jour : même graine et même niveau pour tous (les deux défis Moto partagent la même course).
+export const motoDaily = (day = utcDay()) => ({ seed: hashStr(`${day}:moto-seed`), level: pick(day, 'moto', [1, 2, 3]) });

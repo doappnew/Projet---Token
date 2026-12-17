@@ -90,3 +90,13 @@ image = "${base}/assets/${tokenCode().toLowerCase()}.png"
     }
   });
 }
+
+// Utilitaires partagés avec les retraits QIVA (même Distributor et même Issuer dérivé).
+export { HORIZON, PASSPHRASE, tokenCode };
+export async function loadTokenKeys(loadSdk = () => import('@stellar/stellar-sdk')) {
+  const sdk = await loadSdk();
+  const dist = sdk.Keypair.fromSecret(process.env.PI_TESTNET_DISTRIBUTOR_SECRET);
+  const issuer = process.env.PI_TESTNET_ISSUER_SECRET ? sdk.Keypair.fromSecret(process.env.PI_TESTNET_ISSUER_SECRET)
+    : sdk.Keypair.fromRawEd25519Seed(crypto.createHash('sha256').update('orqivana-testnet-issuer:' + process.env.PI_TESTNET_DISTRIBUTOR_SECRET).digest());
+  return { sdk, issuer, dist };
+}

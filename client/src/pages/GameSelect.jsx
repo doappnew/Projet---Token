@@ -88,7 +88,7 @@ const STEPS = [
 ];
 
 // Esplanade d'accueil : une vitrine à faire défiler qui met les jeux en avant.
-export default function GameSelect({ player, progress, onChoose, onLogout }) {
+export default function GameSelect({ player, progress, onChoose, onLogout, onWallet }) {
   const games = useRef(null);
   const toGames = () => games.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const first = GAMES.find((g) => g.available);
@@ -99,6 +99,7 @@ export default function GameSelect({ player, progress, onChoose, onLogout }) {
         <div className="esp-me">
           <span className="esp-avatar" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>
           <b>{player.username}</b>
+          {onWallet && <button className="esp-out" onClick={onWallet} aria-label="Mon portefeuille" title="Mon portefeuille">✦</button>}
           <button className="esp-out" onClick={onLogout} aria-label="Déconnexion" title="Déconnexion">⏻</button>
         </div>
       </header>

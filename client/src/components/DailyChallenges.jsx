@@ -29,7 +29,7 @@ export default function DailyChallenges({ onChoose }) {
             <p>{c.goal}</p>
             <div className="dc-rew">{c.reward}</div>
             {c.live
-              ? <button className="gold-btn dc-btn" onClick={() => onChoose(c.game)}>Relever le défi ▶</button>
+              ? <button className="gold-btn dc-btn" onClick={() => onChoose(c.game, c.id)}>Relever le défi ▶</button>
               : <button className="ghost-btn dc-btn" disabled>Bientôt jouable</button>}
           </article>
         ))}
