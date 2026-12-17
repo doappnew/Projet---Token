@@ -1,0 +1,22 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORQIVANA · Token d'essai (testnet)</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#eef;margin:0;padding:18px;line-height:1.45}
+.c{max-width:520px;margin:auto}h1{font-size:20px}button{width:100%;padding:14px;border:0;border-radius:12px;background:#f5c542;color:#111;font-size:17px;font-weight:700;margin:10px 0}
+pre{background:#151b34;padding:12px;border-radius:10px;white-space:pre-wrap;word-break:break-all;font-size:13px}small{color:#9aa}</style></head>
+<body><div class="c"><h1>Token d'essai Pi Testnet</h1>
+<p><small>Réservé au développeur. Aucune valeur. Jamais sur le Mainnet.</small></p>
+<pre id="st">Chargement…</pre><button id="go" disabled>Créer le token d'essai</button><pre id="out"></pre></div>
+<script>
+const tok=(()=>{try{return localStorage.getItem('orqivana_session')||''}catch{return ''}})();
+const h={'content-type':'application/json',authorization:'Bearer '+tok};
+const st=document.getElementById('st'),out=document.getElementById('out'),go=document.getElementById('go');
+fetch('/api/dev/token/status',{headers:h}).then(async r=>{const j=await r.json();
+ if(r.status===403){st.textContent="Accès refusé : connecte-toi dans l'app avec le compte développeur (Pi Browser), puis rouvre cette page.";return}
+ if(r.status===401){st.textContent="Pas connecté : ouvre d'abord l'app et connecte-toi, puis rouvre cette page.";return}
+ if(!j.configured){st.textContent="Clés manquantes dans Render :\n"+(j.missing||[]).join('\n');return}
+ st.textContent="Token : "+j.code+" ("+j.amount+")\nIssuer : "+j.issuer+"\nDistributor : "+j.distributor+"\nDomaine : "+j.domain;go.disabled=false}).catch(()=>st.textContent='Erreur réseau');
+go.onclick=async()=>{go.disabled=true;out.textContent='Création en cours…';
+ try{const r=await fetch('/api/dev/token/create',{method:'POST',headers:h});const j=await r.json();
+  out.textContent=j.ok?"Terminé !\n"+j.steps.map(s=>s.step+' : '+(s.skipped?'déjà fait':'ok')).join('\n'):"Échec : "+j.error+"\n"+JSON.stringify(j.detail||'',null,1)}
+ catch{out.textContent='Erreur réseau'}go.disabled=false};
+</script></body></html>
