@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { GAMES } from '../games.js';
 import { Logo, XpBar } from '../components/ui.jsx';
 import { APP_NAME } from '../brand.js';
+import DailyChallenges from '../components/DailyChallenges.jsx';
 
 // Média marketing : vidéo courte en boucle (muette) si /assets/promo/<nom>.mp4 existe, sinon image, sinon illustration de secours.
 // La vidéo ne joue que lorsqu'elle est visible à l'écran : économie de batterie et de fluidité.
@@ -131,6 +132,8 @@ export default function GameSelect({ player, progress, onChoose, onLogout }) {
           ))}
         </div>
       </section>
+
+      <DailyChallenges onChoose={onChoose} />
 
       <div className="esp-ticker" aria-hidden="true"><div>
         {[0, 1].map((k) => <span key={k}>★ 2 JEUX &nbsp;•&nbsp; 6 CATÉGORIES &nbsp;•&nbsp; DÉFI DU JOUR &nbsp;•&nbsp; CLASSEMENTS &nbsp;•&nbsp; PLAY • LEARN • WIN &nbsp;•&nbsp;</span>)}
