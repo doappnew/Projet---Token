@@ -743,3 +743,5 @@ img { max-width: 100%; }
 .mr-help { color: var(--gold2); font-weight: 700; margin: 4px 0 0; }
 .mr-note { color: var(--muted); font-size: 12px; margin: 0; }
 .mr-stars { font-size: 44px; color: var(--gold); margin: 0; letter-spacing: 6px; }
+
+.mr-logo { width: min(80%, 300px); height: auto; vertical-align: middle; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }

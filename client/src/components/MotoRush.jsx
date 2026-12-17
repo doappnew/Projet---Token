@@ -12,6 +12,16 @@ const loadSave = () => { try { return { unlocked: 1, best: {}, ...(JSON.parse(lo
 const writeSave = (s) => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch { /* ignoré */ } };
 const newSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return (Date.now() ^ 0x5bd1e995) >>> 0; } };
 
+// Images peintes (si elles sont chargées) ; sinon le dessin vectoriel de secours est utilisé.
+const ART = {};
+function art(n) {
+  let a = ART[n]; if (!a) { a = new Image(); a.decoding = 'async'; a.src = `/assets/moto/${n}.webp`; ART[n] = a; }
+  return a.complete && a.naturalWidth ? a : null;
+}
+const ART_NAMES = ['bike-c', 'bike-a', 'bike-b', 'truck', 'barrier', 'cone', 'oil', 'coin', 'bg-day', 'bg-sunset', 'bg-night', 'logo'];
+const BG_FOR = ['bg-day', 'bg-day', 'bg-sunset', 'bg-sunset', 'bg-night'];
+function sprite(ctx, img, x, base, w) { const h = w * img.naturalHeight / img.naturalWidth; ctx.drawImage(img, x - w / 2, base - h, w, h); return h; }
+
 let bgCache = null;
 function skyBackground() {
   if (bgCache) return bgCache;
@@ -32,16 +42,27 @@ function quad(ctx, x1, y1, x2, y2, w1, w2, col) {
   ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1 - w1, y1); ctx.lineTo(x1 + w1, y1); ctx.lineTo(x2 + w2, y2); ctx.lineTo(x2 - w2, y2); ctx.closePath(); ctx.fill();
 }
 
-function drawRoad(ctx, z) {
-  const cx = VW / 2; ctx.drawImage(skyBackground(), 0, 0);
-  ctx.fillStyle = '#25806a'; ctx.fillRect(0, HORIZON + 4, VW, VH);
+function drawSky(ctx, level) {
+  const im = art(BG_FOR[level - 1] || 'bg-day');
+  if (!im) { ctx.drawImage(skyBackground(), 0, 0); return; }
+  const sh = im.naturalHeight * 0.49, sw = sh * (VW / (HORIZON + 4)), sx = Math.max(0, Math.min(im.naturalWidth - sw, im.naturalWidth * 0.2));
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, sx, 0, sw, sh, 0, 0, VW, HORIZON + 4);
+}
+
+// couleurs selon l'heure du niveau : herbe (2 bandes), brume à l'horizon
+const GROUND = [['#2a8a62', '#237a56', '#bfe4ff'], ['#2a8a62', '#237a56', '#bfe4ff'], ['#2b6f55', '#245f4a', '#ffb070'], ['#2b6f55', '#245f4a', '#ffb070'], ['#143d45', '#10323a', '#3a4c92']];
+
+function drawRoad(ctx, z, level) {
+  const cx = VW / 2; drawSky(ctx, level);
+  const gc = GROUND[level - 1] || GROUND[0];
+  ctx.fillStyle = gc[0]; ctx.fillRect(0, HORIZON + 4, VW, VH);
   { const yf = yAt(FAR), yh = yAt(4000), rf = scaleAt(FAR), rh = scaleAt(4000); // fin de route jusqu'à l'horizon
-    ctx.fillStyle = '#1f6f5c'; ctx.fillRect(0, yh, VW, yf - yh + 1); quad(ctx, cx, yf, cx, yh, LANE_W * 1.62 * rf, LANE_W * 1.62 * rh, '#d6d6de'); quad(ctx, cx, yf, cx, yh, LANE_W * 1.5 * rf, LANE_W * 1.5 * rh, '#434653'); }
+    ctx.fillStyle = gc[1]; ctx.fillRect(0, yh, VW, yf - yh + 1); quad(ctx, cx, yf, cx, yh, LANE_W * 1.62 * rf, LANE_W * 1.62 * rh, '#d6d6de'); quad(ctx, cx, yf, cx, yh, LANE_W * 1.5 * rf, LANE_W * 1.5 * rh, '#434653'); }
   const N = 34; let dPrev = -6;
   for (let k = 1; k <= N; k++) {
     const d = -6 + (FAR + 6) * (k / N) * (k / N), y1 = yAt(dPrev), y2 = yAt(d), r1 = scaleAt(dPrev), r2 = scaleAt(d);
     const band = Math.floor((z + dPrev) / 9) & 1;
-    ctx.fillStyle = band ? '#1f6f5c' : '#25806a'; ctx.fillRect(0, y2, VW, y1 - y2 + 1);                        // bas-côtés
+    ctx.fillStyle = band ? gc[1] : gc[0]; ctx.fillRect(0, y2, VW, y1 - y2 + 1);                        // bas-côtés
     quad(ctx, cx, y1, cx, y2, LANE_W * 1.62 * r1, LANE_W * 1.62 * r2, band ? '#e8e8ee' : '#d83a3a');         // bordure
     quad(ctx, cx, y1, cx, y2, LANE_W * 1.5 * r1, LANE_W * 1.5 * r2, band ? '#4a4d5a' : '#434653');           // asphalte
     if ((Math.floor((z + dPrev) / 6) & 1) === 0) for (const lx of [-0.5, 0.5]) {
@@ -49,10 +70,19 @@ function drawRoad(ctx, z) {
     }
     dPrev = d;
   }
+  const hz = ctx.createLinearGradient(0, HORIZON - 36, 0, HORIZON + 70); hz.addColorStop(0, 'rgba(0,0,0,0)');
+  hz.addColorStop(0.4, gc[2] + 'aa'); hz.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = hz; ctx.fillRect(0, HORIZON - 36, VW, 106);
 }
 
 // moto vue de dos (dessin vectoriel simple)
 function drawBike(ctx, x, y, lean, blink) {
+  const im = art(lean > 0.1 ? 'bike-b' : lean < -0.1 ? 'bike-a' : 'bike-c');
+  if (im) {
+    ctx.save(); if (blink) ctx.globalAlpha = 0.45;
+    const base = y + 60; ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, base - 4 + (BIKE_Y - 52 - y) * 0.0, 52, 11, 0, 0, Math.PI * 2); ctx.fill();
+    sprite(ctx, im, x, base, im === art('bike-c') ? 104 : 128); ctx.restore(); return;
+  }
   ctx.save(); ctx.translate(x, y); ctx.rotate(lean); if (blink) ctx.globalAlpha = 0.45;
   ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(0, 52, 46, 11, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#16181f'; ctx.beginPath(); ctx.ellipse(0, 34, 19, 34, 0, 0, Math.PI * 2); ctx.fill();            // roue arrière
@@ -71,6 +101,11 @@ function drawBike(ctx, x, y, lean, blink) {
 
 function drawThing(ctx, type, x, y, r, t) {
   const w = LANE_W * r;
+  const im = art(type);
+  if (im) {
+    if (type === 'coin') { const sx = Math.max(0.35, Math.abs(Math.cos(t * 5 + x * 0.02))), cw = w * 0.42; ctx.drawImage(im, x - (cw * sx) / 2, y - w * 0.28 - cw / 2, cw * sx, cw); return; }
+    const W = { truck: 0.92, barrier: 0.92, cone: 0.4, oil: 1.0 }[type]; sprite(ctx, im, x, y, w * W); return;
+  }
   if (type === 'coin') {
     const rr = w * 0.2, sx = Math.max(0.3, Math.abs(Math.cos(t * 6 + x)));
     ctx.fillStyle = '#ffc425'; ctx.beginPath(); ctx.ellipse(x, y - w * 0.3, rr * sx, rr, 0, 0, Math.PI * 2); ctx.fill();
@@ -117,6 +152,7 @@ export default function MotoRush({ onExit }) {
   const [count, setCount] = useState(3);
   const [result, setResult] = useState(null);
   const [save, setSave] = useState(loadSave);
+  useEffect(() => { ART_NAMES.forEach(art); }, []);
 
   const start = useCallback((lv) => {
     const s = g.current;
@@ -169,7 +205,7 @@ export default function MotoRush({ onExit }) {
           if (n === 6) s.acc = 0;
           s.hitFlash = Math.max(0, (s.hitFlash || 0) - dt);
         } else s.last = ts;
-        drawRoad(ctx, sim.z);
+        drawRoad(ctx, sim.z, level);
         // objets : du plus loin au plus proche
         const first = Math.max(0, Math.floor((sim.z - 8) / ROW) - FIRST_ROW), cx = VW / 2;
         let last = first; while (last < sim.rows.length && sim.rows[last].z - sim.z < FAR) last += 1;
@@ -226,7 +262,7 @@ export default function MotoRush({ onExit }) {
         {screen === 'count' && <div className="mr-count" aria-live="assertive">{count}</div>}
         {screen === 'menu' && (
           <div className="mr-overlay">
-            <h2>🏍 Moto Rush <small>bêta</small></h2>
+            <h2><img className="mr-logo" src="/assets/moto/logo.webp" alt="Moto Rush" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> <small>bêta</small></h2>
             <p className="muted">Esquive les obstacles, saute par-dessus les bas, ramasse les pièces et atteins l’arrivée.</p>
             <div className="mr-levels">
               {LEVELS.map((l, i) => {
