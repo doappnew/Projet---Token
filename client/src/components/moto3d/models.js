@@ -17,74 +17,24 @@ export function blob(w, d) {
 }
 
 // ------------------------------------------------------------------ MOTO
+// La moto et le pilote sont une vraie image (découpée dans le visuel de référence fourni par l'utilisateur), posée comme un
+// panneau face à la caméra. Elle penche dans les virages ; les flammes de boost sont ajoutées par-dessus.
+export const RIDER_W = 0.77, RIDER_H = 1.9;
 export function makeBike() {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
-  const blue = M('#0b5fc4', { roughness: 0.28, metalness: 0.35 }), blueD = M('#073a80', { roughness: 0.35, metalness: 0.3 });
-  const black = M('#10151b', { roughness: 0.6 }), rubber = M('#07090c', { roughness: 0.92 }), steel = M('#b7c3cf', { roughness: 0.25, metalness: 0.85 });
-  const gold = M('#ffc84c', { roughness: 0.3, metalness: 0.7 }), suit = M('#0a7ae0', { roughness: 0.45 }), suitD = M('#0a3f7a', { roughness: 0.6 });
-  const helm = M('#e8eef6', { roughness: 0.2, metalness: 0.1 }), visor = M('#06101c', { roughness: 0.08, metalness: 0.6 });
-  const tail = M('#ff2438', { emissive: '#ff1428', emissiveIntensity: 1.6, roughness: 0.3 });
-
-  // roue arrière (axe selon x) : pneu large, jante, rayons qui tournent
-  const wheel = new THREE.Group(); wheel.position.set(0, 0.4, 0.55); body.add(wheel);
-  const tire = add(wheel, new THREE.TorusGeometry(0.31, 0.13, 14, 32), rubber); tire.rotation.y = Math.PI / 2; tire.scale.set(1.5, 1, 1);
-  const rim = add(wheel, new THREE.TorusGeometry(0.2, 0.025, 8, 28), steel); rim.rotation.y = Math.PI / 2;
-  const spokes = new THREE.Group(); wheel.add(spokes);
-  for (let i = 0; i < 6; i++) { const s = box(spokes, 0.03, 0.4, 0.035, steel, 0, 0, 0); s.rotation.x = (i / 6) * Math.PI; }
-  cyl(wheel, 0.055, 0.055, 0.22, steel, 0, 0, 0, 10).rotation.z = Math.PI / 2;
-  // bras oscillant, garde-boue, silencieux
-  box(body, 0.07, 0.1, 0.8, blueD, -0.17, 0.46, 0.15); box(body, 0.07, 0.1, 0.8, blueD, 0.17, 0.46, 0.15);
-  add(body, new THREE.BoxGeometry(0.3, 0.05, 0.5), black, 0, 0.77, 0.52).rotation.x = -0.12;
-  for (const x of [-0.27, 0.27]) {
-    const ex = cyl(body, 0.065, 0.08, 0.7, steel, x, 0.5, 0.62, 14); ex.rotation.x = Math.PI / 2 + 0.04;
-    const tip = cyl(body, 0.07, 0.07, 0.05, black, x, 0.5, 0.99, 14); tip.rotation.x = Math.PI / 2;
-    box(body, 0.04, 0.05, 0.3, steel, x * 0.8, 0.62, 0.35);
-  }
-  // carénage / réservoir / selle / queue
-  ball(body, 0.34, blue, 0, 0.9, -0.1, 0.95, 0.85, 1.7);
-  ball(body, 0.26, blue, 0, 1.0, -0.55, 1, 0.85, 1.2);
-  ball(body, 0.2, blue, 0, 0.88, 0.56, 0.95, 0.55, 2.2);
-  box(body, 0.34, 0.075, 0.9, black, 0, 0.99, 0.18);
-  box(body, 0.32, 0.075, 0.1, tail, 0, 0.94, 0.9);
-  box(body, 0.2, 0.12, 0.012, M('#e8ecef', { roughness: 0.7 }), 0, 0.78, 0.96);
-  // pilote (vu de dos, penché en avant)
-  const rider = new THREE.Group(); body.add(rider);
-  for (const x of [-0.2, 0.2]) {
-    const thigh = add(rider, new THREE.CapsuleGeometry(0.1, 0.38, 6, 12), suitD, x, 1.0, 0.0); thigh.rotation.x = 1.25;
-    const shin = add(rider, new THREE.CapsuleGeometry(0.075, 0.34, 6, 12), suitD, x * 1.2, 0.74, -0.34); shin.rotation.x = -0.15;
-    box(rider, 0.12, 0.09, 0.28, black, x * 1.25, 0.56, -0.42);
-  }
-  const torso = add(rider, new THREE.CapsuleGeometry(0.21, 0.42, 8, 16), suit, 0, 1.38, 0.0); torso.rotation.x = 0.62; torso.scale.set(1.15, 1, 0.9);
-  const hump = ball(rider, 0.16, blueD, 0, 1.63, 0.24, 1.2, 0.8, 0.9);
-  // emblème couronne (doré)
-  const sh = new THREE.Shape(); sh.moveTo(-0.13, 0); sh.lineTo(-0.13, 0.12); sh.lineTo(-0.065, 0.06); sh.lineTo(0, 0.15); sh.lineTo(0.065, 0.06); sh.lineTo(0.13, 0.12); sh.lineTo(0.13, 0); sh.closePath();
-  const crown = add(rider, new THREE.ExtrudeGeometry(sh, { depth: 0.014, bevelEnabled: false }), gold, 0, 1.4, 0.3); crown.rotation.x = 0.62 - Math.PI / 2 + 1.35; crown.position.set(0, 1.5, 0.255); crown.rotation.set(-0.88, 0, 0);
-  // bras vers le guidon
-  for (const x of [-1, 1]) {
-    const upper = add(rider, new THREE.CapsuleGeometry(0.075, 0.28, 6, 12), suit, x * 0.3, 1.55, -0.22); upper.rotation.set(1.0, 0, x * 0.5);
-    const fore = add(rider, new THREE.CapsuleGeometry(0.06, 0.26, 6, 12), suit, x * 0.38, 1.38, -0.5); fore.rotation.set(1.25, 0, x * 0.15);
-    ball(rider, 0.065, black, x * 0.4, 1.28, -0.66);
-  }
-  // casque
-  const head = new THREE.Group(); head.position.set(0, 1.86, -0.2); rider.add(head);
-  ball(head, 0.21, helm, 0, 0, 0, 1, 1.02, 1.12);
-  const stripe = add(head, new THREE.TorusGeometry(0.195, 0.022, 8, 24, Math.PI), M('#1a8fff', { roughness: 0.3 }), 0, 0.03, 0.02); stripe.rotation.set(0, Math.PI / 2, Math.PI / 2); stripe.scale.set(1, 1, 1.1);
-  ball(head, 0.2, visor, 0, -0.02, -0.07, 0.95, 0.4, 0.7);
-  // guidon, rétroviseurs, feu de recul décoratif
-  const bars = box(body, 0.78, 0.04, 0.05, steel, 0, 1.27, -0.64);
-  for (const x of [-1, 1]) { box(body, 0.04, 0.1, 0.1, black, x * 0.42, 1.38, -0.62); ball(body, 0.05, black, x * 0.46, 1.43, -0.66, 1, 0.7, 0.4); }
-  body.userData = { wheel, spokes, bars };
-
+  const tex = new THREE.TextureLoader().load('/assets/moto/rider.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04, toneMapped: false });
+  const sprite = new THREE.Mesh(new THREE.PlaneGeometry(RIDER_W, RIDER_H), mat); sprite.position.y = RIDER_H / 2 + 0.01; body.add(sprite);
   // flammes de boost vues depuis l'arrière : halo bleu + noyau blanc + traîne, en sprites additifs (aucun volume solide)
   const flames = [], gl = flameGlow();
   const spr = (color, sx, sy, z, op) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: gl, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false })); s.scale.set(sx, sy, 1); s.position.z = z; return s; };
-  for (const x of [-0.27, 0.27]) {
-    const g = new THREE.Group(); g.position.set(x, 0.5, 1.0); body.add(g);
-    g.add(spr('#2aa8ff', 1.7, 1.5, 0.5, 0.95), spr('#7fd8ff', 1.0, 0.9, 1.0, 0.8), spr('#ffffff', 0.55, 0.5, 0.15, 1), spr('#2c8cff', 0.9, 0.8, 1.8, 0.5));
+  for (const x of [-0.29, 0.29]) {
+    const g = new THREE.Group(); g.position.set(x, 0.62, 0.1); body.add(g);
+    g.add(spr('#2aa8ff', 1.5, 1.3, 0.2, 0.9), spr('#7fd8ff', 0.85, 0.75, 0.5, 0.8), spr('#ffffff', 0.45, 0.4, 0.1, 1), spr('#2c8cff', 0.8, 0.7, 1.2, 0.5));
     g.visible = false; flames.push(g);
   }
-  root.userData = { body, flames, wheel, spokes, tailMat: tail };
-  const sh2 = blob(1.4, 3.2); root.add(sh2); root.userData.shadow = sh2;
+  root.userData = { body, flames, sprite, spokes: new THREE.Object3D(), tailMat: { emissiveIntensity: 0 } };
+  const sh2 = blob(1.3, 3.0); root.add(sh2); root.userData.shadow = sh2;
   return root;
 }
 
@@ -146,7 +96,7 @@ export function makeCone() {
 }
 export function makeOil() {
   const m = new THREE.Mesh(new THREE.CircleGeometry(1.0, 28), new THREE.MeshStandardMaterial({ color: '#0a0b10', roughness: 0.06, metalness: 0.75, transparent: true, opacity: 0.93, polygonOffset: true, polygonOffsetFactor: -2 }));
-  m.rotation.x = -Math.PI / 2; m.position.y = 0.03; m.scale.set(1.15, 1.7, 1); return m;
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.03; m.scale.set(0.8, 1.2, 1); return m;
 }
 export function makeGantry() {
   const g = new THREE.Group(), steel = M('#c5ced8', { roughness: 0.3, metalness: 0.8 });

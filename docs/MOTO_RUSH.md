@@ -20,9 +20,11 @@ Course en 3D, vue de dos : on double des véhicules, on évite des obstacles et 
 - Three.js est installé via npm et chargé dans un morceau à part : l'accueil n'est pas alourdi.
 
 ## Réalisme : ce qui est vrai
-- Tout est **procédural** (formes 3D + textures dessinées par le code). Ce n'est pas photoréaliste.
-- **Moto GLB facultative** : déposer un fichier `client/public/assets/moto/bike.glb` (moto + pilote, vue de dos, axe z vers l'arrière, licence commerciale claire). S'il existe et est valide, il remplace la moto procédurale ; sinon le jeu ne change pas. **Aucun modèle GLB n'est fourni.**
-- Textures PBR et modèles de voitures/maisons : non fournis. Les remplacer demande des fichiers sous licence claire.
+- **La moto et le pilote sont une vraie image** (`client/public/assets/moto/rider.webp`), découpée dans le visuel de référence fourni par l'utilisateur, posée face à la caméra. Elle penche dans les virages ; ce n'est pas un modèle 3D : on ne peut pas la voir de côté. Le logo de marque visible sur la combinaison et la flamme incrustée ont été retirés de l'image.
+- **Le fond (ciel, collines, tribunes) est une vraie image** (`backdrop.webp`), extraite du même visuel, fondue dans le ciel et le brouillard.
+- Le reste du circuit est procédural : route texturée, bordures rouges et blanches, grillage, glissières, panneaux LED, tribunes, portiques, lampadaires, arbres. Les véhicules et obstacles sont des formes 3D simples (moins réalistes que la moto).
+- Les droits des images de référence relèvent de l'utilisateur. Pour une version publique, vérifier leur licence ou les remplacer.
+- **Moto GLB facultative** : déposer `client/public/assets/moto/bike.glb` (licence claire, vue de dos) pour remplacer l'image. Aucun GLB n'est fourni.
 
 ## Sons
 Synthétisés en direct (Web Audio) : moteur (boîte 5 rapports, régime selon vitesse/gaz/boost), vent, crissement de frein, souffle du boost, choc, huile, victoire, défaite. **Ce ne sont pas des enregistrements.** Bouton muet persistant. Aucun fichier audio, donc aucune licence à joindre.

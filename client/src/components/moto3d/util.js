@@ -96,3 +96,26 @@ export function bannerTexture() {
     g.fillStyle = '#ffd24a'; g.font = '900 44px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ARRIVÉE', w / 2, hh / 2);
   });
 }
+
+// ---- décor de circuit : bordures, grillage, panneaux LED, tribunes
+export function kerbTexture() { // bordure rouge et blanche, un carré = 1 m
+  return canvasTex(64, 128, (g, w, hh) => { for (let i = 0; i < 2; i++) { g.fillStyle = i ? '#e9e9e4' : '#d3262d'; g.fillRect(0, i * 64, w, 64); } const img = g.getImageData(0, 0, w, hh), d = img.data; for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 26; d[i] += n; d[i + 1] += n; d[i + 2] += n; } g.putImageData(img, 0, 0); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, 0, 4, hh); }, { repeat: true });
+}
+export function fenceTexture() { // grillage losange (transparent)
+  return canvasTex(64, 64, (g, w, hh) => { g.clearRect(0, 0, w, hh); g.strokeStyle = 'rgba(205,212,218,.85)'; g.lineWidth = 1.5; g.beginPath(); for (let i = -w; i <= w * 2; i += 16) { g.moveTo(i, 0); g.lineTo(i + w, hh); g.moveTo(i + w, 0); g.lineTo(i, hh); } g.stroke(); }, { repeat: true });
+}
+export function ledTexture(kind) { // panneau LED : chevrons lumineux
+  return canvasTex(512, 96, (g, w, hh) => {
+    g.fillStyle = kind === 'red' ? '#240609' : '#06141f'; g.fillRect(0, 0, w, hh); g.fillStyle = '#1b2430'; g.fillRect(0, 0, w, 6); g.fillRect(0, hh - 6, w, 6);
+    const c = kind === 'red' ? '#ff3a4a' : '#38d4ff'; g.strokeStyle = c; g.lineWidth = 14; g.lineCap = 'round'; g.shadowColor = c; g.shadowBlur = 16;
+    for (let i = 0; i < 6; i++) { const x = 40 + i * 84; g.beginPath(); g.moveTo(x, 20); g.lineTo(x + 34, hh / 2); g.lineTo(x, hh - 20); g.stroke(); }
+  });
+}
+export function crowdTexture() { // gradins avec spectateurs en petits points de couleur
+  return canvasTex(512, 128, (g, w, hh) => {
+    g.fillStyle = '#4d5560'; g.fillRect(0, 0, w, hh);
+    const cols = ['#c8382d', '#e9e9e9', '#2c5ea8', '#f2c230', '#2a2a2e', '#d98a3a', '#3e8f56', '#b9c3cf'];
+    for (let r = 0; r < 10; r++) { g.fillStyle = r % 2 ? '#3d444e' : '#586170'; g.fillRect(0, r * 12.8, w, 4);
+      for (let x = 3; x < w; x += 7 + Math.random() * 3) { if (Math.random() < 0.12) continue; g.fillStyle = cols[(Math.random() * cols.length) | 0]; g.beginPath(); g.arc(x, r * 12.8 + 8, 3.1, 0, 7); g.fill(); g.fillStyle = '#d7a780'; g.beginPath(); g.arc(x, r * 12.8 + 3.3, 1.9, 0, 7); g.fill(); } }
+  });
+}
