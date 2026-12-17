@@ -17,13 +17,14 @@ export const INVUL_TICKS = 90;       // 1,5 s sans dégât après un choc
 export const SPAWN_AHEAD = 320;      // les véhicules apparaissent loin devant
 export const LANE_LIMIT = 1.3;       // la moto reste sur la chaussée
 export const MIN_KMH = 20;
+export const BOOST_EXTRA = 40, BOOST_DRAIN = 0.3, BOOST_REGEN = 0.07;
 
 // vmax : vitesse maximale (km/h) ; cruise : vitesse sans toucher aux pédales ; density : part des voies non sûres occupées par un obstacle fixe ;
 // traffic : vitesses des véhicules (km/h) ; gap : distance moyenne (m) entre deux véhicules.
 export const LEVELS = [
   { name: 'Corniche du matin',   goal: 1500, vmax: 150, cruise: 70, density: 0.35, traffic: [45, 70], gap: 120 },
   { name: 'Route des palmiers',  goal: 2000, vmax: 160, cruise: 75, density: 0.45, traffic: [50, 75], gap: 100 },
-  { name: 'Tunnel de la côte',   goal: 2500, vmax: 170, cruise: 80, density: 0.52, traffic: [55, 80], gap: 85 },
+  { name: 'Crépuscule sur la côte', goal: 3000, vmax: 170, cruise: 80, density: 0.52, traffic: [55, 80], gap: 85 },
   { name: 'Autoroute du soir',   goal: 3200, vmax: 180, cruise: 85, density: 0.60, traffic: [60, 90], gap: 70 },
   { name: 'Défi de la nuit',     goal: 4000, vmax: 190, cruise: 90, density: 0.68, traffic: [65, 95], gap: 60 },
 ];
@@ -59,7 +60,7 @@ export function createSim({ seed, level }) {
   const cfg = levelConfig(level);
   const sim = {
     seed: seed >>> 0, level: Math.max(1, Math.min(LEVELS.length, level | 0)), cfg,
-    tick: 0, z: 0, x: 0, vx: 0, kmh: cfg.cruise, steer: 0, gas: false, brake: false,
+    tick: 0, z: 0, x: 0, vx: 0, kmh: cfg.cruise, steer: 0, gas: false, brake: false, boost: false, boosting: false, energy: 1,
     slow: 0, lives: START_LIVES, invul: 0, hits: 0, status: 'playing',
     rows: [], safeLast: 0, used: new Set(), traffic: [], nextSpawn: 150, spawnIdx: 0, events: [],
   };
@@ -67,20 +68,25 @@ export function createSim({ seed, level }) {
   return sim;
 }
 
-// act : { s: -20..20 (direction), g: bool (accélérer), b: bool (freiner) } — seulement ce qui change.
+// act : { s: -20..20 (direction), g: bool (accélérer), b: bool (freiner), k: bool (boost) } — seulement ce qui change.
 export function step(sim, act) {
   if (sim.status !== 'playing') return;
   if (act) {
     if (act.s !== undefined) sim.steer = clamp(Math.round(act.s), -20, 20) / 20;
     if (act.g !== undefined) sim.gas = !!act.g;
     if (act.b !== undefined) sim.brake = !!act.b;
+    if (act.k !== undefined) sim.boost = !!act.k;
   }
   // vitesse
   const cfg = sim.cfg;
   if (sim.brake) sim.kmh -= 95 * TICK;
   else if (sim.gas) sim.kmh += 34 * TICK;
   else sim.kmh += (sim.kmh > cfg.cruise ? -10 : 10) * TICK * (Math.abs(sim.kmh - cfg.cruise) < 0.3 ? 0 : 1);
-  sim.kmh = clamp(sim.kmh, MIN_KMH, cfg.vmax);
+  // boost : réserve d'énergie qui se vide en roulant gaz + boost, et se recharge sinon
+  sim.boosting = sim.boost && sim.gas && !sim.brake && sim.energy > 0.02;
+  if (sim.boosting) { sim.kmh += 60 * TICK; sim.energy = Math.max(0, sim.energy - BOOST_DRAIN * TICK); }
+  else { sim.energy = Math.min(1, sim.energy + BOOST_REGEN * TICK); if (sim.kmh > cfg.vmax) sim.kmh = sim.gas ? Math.max(cfg.vmax, sim.kmh - 34 * TICK - 30 * TICK) : Math.max(cfg.vmax, sim.kmh - 30 * TICK); }
+  sim.kmh = clamp(sim.kmh, MIN_KMH, cfg.vmax + BOOST_EXTRA);
   const slipped = sim.slow > 0; if (slipped) sim.slow -= 1;
   const v = (sim.kmh / 3.6) * (slipped ? 0.65 : 1);
   sim.speed = v;

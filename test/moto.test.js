@@ -63,7 +63,7 @@ test('chaque rangée garde une voie libre', () => {
 test('accélérer, freiner et rester entre 20 km/h et la vitesse maximale', () => {
   const s = createSim({ seed: 1, level: 1 });
   for (let i = 0; i < 600; i++) step(s, i === 0 ? { g: true } : undefined);
-  assert.equal(Math.round(s.kmh), s.cfg.vmax);
+  assert.equal(Math.round(s.kmh), s.cfg.vmax);   // sans boost : plafonné à la vitesse max
   step(s, { g: false, b: true });
   for (let i = 0; i < 600; i++) step(s, undefined);
   assert.equal(s.kmh, 20);
@@ -112,4 +112,21 @@ test('les véhicules roulent à leur propre vitesse et un choc coûte une vie', 
   const before = s.lives; step(s, undefined);
   assert.equal(s.lives, before - 1); assert.ok(s.invul > 0);
   assert.equal(START_LIVES, 3); assert.ok(ROW > 0);
+});
+
+test('le boost dépasse la vitesse maximale, vide la réserve, puis la recharge', () => {
+  const s = createSim({ seed: 2, level: 1 });
+  step(s, { g: true, k: true });
+  for (let i = 0; i < 60 * 4; i++) { step(s, undefined); if (s.status !== 'playing') break; }
+  assert.ok(s.kmh > s.cfg.vmax, 'au-dessus de la vitesse max avec le boost');
+  assert.ok(s.energy < 1);
+  for (let i = 0; i < 60 * 12; i++) { step(s, i === 0 ? { g: false, k: false } : undefined); if (s.status !== 'playing') break; }
+  assert.ok(s.kmh <= s.cfg.vmax + 0.01, 'retour à la vitesse normale sans boost');
+  assert.ok(s.energy > 0.5, 'la réserve se recharge');
+});
+
+test('sans gaz, le boost ne fait rien', () => {
+  const s = createSim({ seed: 2, level: 1 });
+  step(s, { k: true }); for (let i = 0; i < 300; i++) step(s, undefined);
+  assert.equal(s.boosting, false); assert.equal(s.energy, 1);
 });
