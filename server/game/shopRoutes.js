@@ -1,11 +1,18 @@
 // Boutique de pièces payée en Pi. RÈGLES : le serveur décide du pack, du montant et du crédit ; le navigateur n'envoie
 // que des identifiants. Chaque paiement est vérifié auprès de l'API Pi avant d'être approuvé puis complété, et la commande
 // n'est créditée qu'une seule fois (RPC atomique). Les pièces restent virtuelles : pas de retrait, pas de conversion.
+// 10 coffres d'approvisionnement. Prix en Pi de TEST (estimation : la valeur du Pi n'est pas connue). Le serveur seul fixe prix et pièces.
 export const PACKS = [
-  { id: 'mini',  label: 'Pack Mini',  coins: 300,  pi: 0.3 },
-  { id: 'moyen', label: 'Pack Moyen', coins: 1000, pi: 0.9 },
-  { id: 'grand', label: 'Pack Grand', coins: 2500, pi: 2 },
-  { id: 'geant', label: 'Pack Géant', coins: 6000, pi: 4.5 },
+  { id: 'c1', label: 'Coffre 1000', coins: 1000, pi: 0.5 },
+  { id: 'c2', label: 'Coffre 1500', coins: 1500, pi: 0.7 },
+  { id: 'c3', label: 'Coffre 2000', coins: 2000, pi: 0.9 },
+  { id: 'c4', label: 'Coffre 2500', coins: 2500, pi: 1.1 },
+  { id: 'c5', label: 'Coffre 3000', coins: 3000, pi: 1.3 },
+  { id: 'c6', label: 'Coffre 3500', coins: 3500, pi: 1.5 },
+  { id: 'c7', label: 'Coffre 4000', coins: 4000, pi: 1.7 },
+  { id: 'c8', label: 'Coffre 4500', coins: 4500, pi: 1.9 },
+  { id: 'c9', label: 'Coffre 5000', coins: 5000, pi: 2.1 },
+  { id: 'c10', label: 'Coffre 5500', coins: 5500, pi: 2.3 },
 ];
 const PI_API = 'https://api.minepi.com/v2';
 

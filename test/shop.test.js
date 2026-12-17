@@ -57,8 +57,8 @@ test('achat complet : le serveur fixe le montant, vérifie auprès de Pi, crédi
 test('fraudes : pack inconnu, paiement d’un autre joueur, montant différent, compte sans Pi, pas de clé', async () => {
   const t = await setup();
   assert.equal((await t.call(t.alice, 'POST', '/api/shop/orders', { packId: 'gratuit' })).status, 400);
-  assert.equal((await t.call(t.mail, 'POST', '/api/shop/orders', { packId: 'mini' })).body.error, 'pi_account_required');
-  const o = await t.call(t.alice, 'POST', '/api/shop/orders', { packId: 'mini' });
+  assert.equal((await t.call(t.mail, 'POST', '/api/shop/orders', { packId: PACKS[0].id })).body.error, 'pi_account_required');
+  const o = await t.call(t.alice, 'POST', '/api/shop/orders', { packId: PACKS[0].id });
   // bob essaie d'utiliser la commande d'alice
   t.newPayment('pay-bob-00001', t.bob, o);
   assert.equal((await t.call(t.bob, 'POST', '/api/shop/payments/approve', { paymentId: 'pay-bob-00001' })).body.error, 'payment_mismatch');
@@ -73,17 +73,17 @@ test('fraudes : pack inconnu, paiement d’un autre joueur, montant différent, 
   assert.equal(t.fake.db.aqua_wallets.length, 0);
   t.close();
   const t2 = await setup({ key: '' });
-  assert.equal((await t2.call(t2.alice, 'POST', '/api/shop/orders', { packId: 'mini' })).body.error, 'pi_not_configured');
+  assert.equal((await t2.call(t2.alice, 'POST', '/api/shop/orders', { packId: PACKS[0].id })).body.error, 'pi_not_configured');
   t2.close();
 });
 
 test('paiement resté en suspens : terminé à la reconnexion, ou annulé', async () => {
   const t = await setup();
-  const o = await t.call(t.alice, 'POST', '/api/shop/orders', { packId: 'mini' });
+  const o = await t.call(t.alice, 'POST', '/api/shop/orders', { packId: PACKS[0].id });
   t.newPayment('pay-inc-00001', t.alice, o, { status: { developer_approved: true, transaction_verified: true, developer_completed: false, cancelled: false, user_cancelled: false }, transaction: { txid: 'tx-1' } });
   const r = await t.call(t.alice, 'POST', '/api/shop/payments/incomplete', { paymentId: 'pay-inc-00001' });
   assert.equal(r.status, 200); assert.equal(r.body.credited, true);
-  const o2 = await t.call(t.alice, 'POST', '/api/shop/orders', { packId: 'mini' });
+  const o2 = await t.call(t.alice, 'POST', '/api/shop/orders', { packId: PACKS[0].id });
   t.newPayment('pay-can-00001', t.alice, o2, { status: { cancelled: true } });
   assert.equal((await t.call(t.alice, 'POST', '/api/shop/payments/incomplete', { paymentId: 'pay-can-00001' })).body.cancelled, true);
   assert.equal(t.fake.db.pi_orders[1].status, 'cancelled');

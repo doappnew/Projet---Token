@@ -1,3 +1,4 @@
+import ChestShop from '../components/ChestShop.jsx';
 import React, { useRef, useState } from 'react';
 import { CATEGORY_IDS, CATEGORIES, MODES, countdown } from '../brand.js';
 import { Board, Img, State, XpBar, useApi } from '../components/ui.jsx';
@@ -57,6 +58,8 @@ export default function Home({ token, progress, go, onPlay, onDaily, scrollToCat
           </State>
         </div>
       </section>
+
+      <ChestShop token={token} />
 
       <section className="section-block" ref={catRef}>
         <div className="section-head">

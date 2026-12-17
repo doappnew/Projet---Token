@@ -14,7 +14,7 @@ function Pilot() {
     </svg>
   );
 }
-function Chest({ open }) {
+export function Chest({ open }) {
   return (
     <svg className={`ch-chest${open ? ' open' : ''}`} viewBox="0 0 120 90" aria-hidden="true">
       <defs>
