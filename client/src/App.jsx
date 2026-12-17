@@ -9,6 +9,7 @@ import MotoRush from './components/MotoRush.jsx';
 import GameSelect from './pages/GameSelect.jsx';
 import Home from './pages/Home.jsx';
 import Wallet from './pages/Wallet.jsx';
+import GameHome from './pages/GameHome.jsx';
 import Rankings from './pages/Rankings.jsx';
 import Rewards from './pages/Rewards.jsx';
 import Missions from './pages/Missions.jsx';
@@ -23,6 +24,7 @@ export default function App() {
   const [game, setGame] = useState(null);       // jeu choisi : null = page de choix, 'quiz' = ORQIVANA Quiz
   const [view, setView] = useState(null);         // 'wallet'
   const [openDaily, setOpenDaily] = useState(false);
+  const [inGame, setInGame] = useState(false);   // Moto/Aqua : true = partie en cours, false = espace du jeu
   const [page, setPage] = useState('home');
   const [playing, setPlaying] = useState(null);   // { category, mode } ou { daily: true }
   const [focusCats, setFocusCats] = useState(0);
@@ -54,8 +56,10 @@ export default function App() {
   const open = (data) => { saveToken(data.token); setToken(data.token); setPlayer(data.player); setPage('home'); };
   const logout = () => { saveToken(''); setToken(''); setPlayer(null); setProgress(null); setPlaying(null); setGame(null); setPage('home'); };
   const go = (id) => {
-    if (id === 'games') { setGame(null); setPage('home'); window.scrollTo?.(0, 0); return; }
+    if (id === 'games') { setGame(null); setInGame(false); setOpenDaily(false); setPage('home'); window.scrollTo?.(0, 0); return; }
+    if (id === 'wallet' && (game === 'moto' || game === 'aqua')) { setPage('rewards'); window.scrollTo?.(0, 0); return; }
     if (id === 'wallet') { setGame(null); setView('wallet'); window.scrollTo?.(0, 0); return; }
+    if (id === 'play' && (game === 'moto' || game === 'aqua')) { setOpenDaily(false); setInGame(true); return; }
     if (id === 'play') { setPage('home'); setFocusCats((n) => n + 1); return; }
     setPage(id);
     window.scrollTo?.(0, 0);
@@ -74,9 +78,21 @@ export default function App() {
   if (!game && view === 'wallet') return <Wallet token={token} onExit={() => setView(null)} />;
   if (!game) return <GameSelect player={player} progress={progress} onChoose={(id, ch) => { setOpenDaily(id === 'moto' && !!ch); setGame(id); setPage('home'); }} onWallet={() => setView('wallet')} onLogout={logout} />;
 
-  if (game === 'moto') return <MotoRush token={token} openDaily={openDaily} onExit={() => { setGame(null); setOpenDaily(false); }} />;
-
-  if (game === 'aqua') return <AquaHunt token={token} onExit={() => setGame(null)} onProgress={refreshProgress} />;
+  if (game === 'moto' || game === 'aqua') {
+    if (inGame) {
+      const back = () => { setInGame(false); setOpenDaily(false); };
+      return game === 'moto' ? <MotoRush token={token} openDaily={openDaily} onExit={back} /> : <AquaHunt token={token} onExit={back} onProgress={refreshProgress} />;
+    }
+    const gp = {
+      home: <GameHome game={game} token={token} view="home" onPlay={() => { setOpenDaily(false); setInGame(true); }} onDaily={() => { setOpenDaily(game === 'moto'); setInGame(true); }} />,
+      missions: <GameHome game={game} token={token} view="missions" onPlay={() => setInGame(true)} onDaily={() => { setOpenDaily(game === 'moto'); setInGame(true); }} />,
+      rewards: <Wallet token={token} embedded onExit={() => {}} />,
+      profile: <Profile token={token} player={player} progress={progress} />,
+      friends: <Friends />, help: <Help />, rankings: <Rankings token={token} />,
+      settings: <Settings token={token} player={player} setPlayer={setPlayer} onLogout={logout} onSwitchGame={() => go('games')} />,
+    };
+    return <Shell page={page} go={go} player={player} progress={progress}>{gp[page] || gp.home}</Shell>;
+  }
 
   if (playing) {
     return (

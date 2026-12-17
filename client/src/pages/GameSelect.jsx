@@ -180,12 +180,6 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
         <small>Les pièces et points sont virtuels, sans valeur monétaire.</small>
         <small><a href="/privacy">Confidentialité</a> · <a href="/terms">Conditions d’utilisation</a></small>
       </footer>
-      <nav className="hub-nav" aria-label="Navigation générale">
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><b aria-hidden="true">▦</b><span>Jeux</span></button>
-        <button onClick={() => document.querySelector('.dc')?.scrollIntoView({ behavior: 'smooth' })}><b aria-hidden="true">🔥</b><span>Défis</span></button>
-        {onWallet && <button onClick={onWallet}><b aria-hidden="true">✦</b><span>Portefeuille</span></button>}
-        <button onClick={onLogout}><b aria-hidden="true">⏻</b><span>Déconnexion</span></button>
-      </nav>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { challengesFor, secondsToReset } from '../../../shared/challenges.js';
 const fmt = (s) => `${String(Math.floor(s / 3600)).padStart(2, '0')} h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')} min`;
 
 // Espace « Défis du jour » de l'accueil : une carte par défi, avec le temps restant.
-export default function DailyChallenges({ onChoose }) {
+export default function DailyChallenges({ onChoose, only }) {
   const [left, setLeft] = useState(secondsToReset());
   const [list, setList] = useState(() => challengesFor());
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function DailyChallenges({ onChoose }) {
         <span className="dc-timer" aria-label={`Temps restant : ${fmt(left)}`}>⏳ {fmt(left)}</span>
       </div>
       <div className="dc-row">
-        {list.map((c) => (
+        {list.filter((c) => !only || c.game === only).map((c) => (
           <article key={c.id} className={`dc-card ${c.kind}${c.live ? ' live' : ''}`}>
             <span className="dc-shine" aria-hidden="true" />
             <div className="dc-top">

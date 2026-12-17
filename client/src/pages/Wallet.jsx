@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 
 // « Mon portefeuille » : QIVA gagnés (registre du serveur), adresse du Pi Wallet, retrait. TESTNET : aucune valeur.
-export default function Wallet({ token, onExit }) {
+export default function Wallet({ token, onExit, embedded }) {
   const [d, setD] = useState(null);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
@@ -29,7 +29,7 @@ export default function Wallet({ token, onExit }) {
   if (!d) return <div className="wl"><p className="state" role="status">{err || 'Chargement…'}</p><button className="ghost-btn" onClick={onExit}>← Retour</button></div>;
   return (
     <div className="wl">
-      <button className="ghost-btn" onClick={onExit}>← Retour aux jeux</button>
+      {!embedded && <button className="ghost-btn" onClick={onExit}>← Retour aux jeux</button>}
       <h1>Mon portefeuille</h1>
       <div className="wl-card">
         <small>{d.code} gagnés (testnet, sans valeur)</small>
