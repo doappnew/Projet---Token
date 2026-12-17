@@ -45,6 +45,11 @@ export function TermsBody() {
     <>
       <h3>Le service</h3>
       <p>{APP_NAME} est une plateforme de jeux de culture et d’adresse. La connexion se fait uniquement avec ton compte Pi.</p>
+      <h3>Comment jouer</h3>
+      <p><b>Quiz.</b> Choisis une catégorie (culture, Afrique, sciences, sport, histoire, Web3). Réponds aux questions à choix multiples avant la fin du temps. Tu as 3 vies : une mauvaise réponse en coûte une. La partie s’arrête quand tu n’as plus de vies, que le temps est écoulé ou que toutes les questions sont jouées. Les réponses sont vérifiées par notre serveur.</p>
+      <p><b>Aqua Hunt.</b> Tu es plongeur : touche l’écran pour viser et tirer sur les poissons avant qu’ils s’échappent. Chaque tir consomme une munition ; choisis ton pistolet dans la barre d’armes (les plus puissantes sont verrouillées au départ). Les poissons et les boss rapportent des pièces virtuelles. Quand tu n’as plus de munitions, tu peux recharger, avec des pièces ou avec une recharge gratuite temporaire. Le résultat est recalculé par le serveur à partir de tes tirs.</p>
+      <p><b>Moto Rush (bêta).</b> Choisis un niveau (matin, crépuscule ou nuit). Dirige la moto avec les boutons ◀ ▶ ou en inclinant le téléphone (après autorisation), accélère avec ACCÉLÉRER, ralentis avec FREIN, et utilise BOOST pour une pointe de vitesse (réserve limitée qui se recharge). Double les véhicules et évite barrières, cônes et flaques d’huile. Tu as 3 vies : chaque choc en coûte une. Atteins la ligne d’arrivée pour gagner et débloquer le niveau suivant. Aucune pièce n’est posée sur la route ; la récompense de victoire est pour l’instant seulement visuelle.</p>
+      <p>Les pièces et récompenses de ces jeux restent virtuelles, comme indiqué ci-dessus.</p>
       <h3>Pièces et points virtuels</h3>
       <p>Les pièces, l’XP et les récompenses du jeu sont virtuels. Ils n’ont aucune valeur monétaire, ne sont ni retirables ni convertibles en argent ou en cryptomonnaie, et ne sont pas des produits financiers. Les pièces achetées avec Pi servent uniquement à jouer dans l’application.</p>
       <h3>Achats</h3>
