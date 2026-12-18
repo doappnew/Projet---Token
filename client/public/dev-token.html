@@ -8,8 +8,8 @@ pre{background:#151b34;padding:12px;border-radius:10px;white-space:pre-wrap;word
 <pre id="st">Chargement…</pre><button id="go" disabled>Créer le token d'essai</button><pre id="out"></pre>
 <h1>Pool de liquidité QIVA / Test-Pi</h1>
 <p><small>Repli si le Pi Wallet ne laisse pas saisir. Prix de départ = Test-Pi ÷ QIVA.</small></p>
-<input id="q" inputmode="decimal" value="10000" style="width:100%;padding:12px;margin:4px 0;border-radius:10px;border:0;font-size:16px;box-sizing:border-box"><small>Montant QIVA</small>
-<input id="t" inputmode="decimal" value="10" style="width:100%;padding:12px;margin:4px 0;border-radius:10px;border:0;font-size:16px;box-sizing:border-box"><small>Montant Test-Pi</small>
+<input id="q" inputmode="decimal" value="500" style="width:100%;padding:12px;margin:4px 0;border-radius:10px;border:0;font-size:16px;box-sizing:border-box"><small>Montant QIVA</small>
+<input id="t" inputmode="decimal" value="50" style="width:100%;padding:12px;margin:4px 0;border-radius:10px;border:0;font-size:16px;box-sizing:border-box"><small>Montant Test-Pi</small>
 <button id="pool" disabled>Créer le pool</button><pre id="pout"></pre></div>
 <script>
 const tok=(()=>{try{return localStorage.getItem('orqivana_session')||''}catch{return ''}})();
