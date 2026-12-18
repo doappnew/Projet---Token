@@ -89,6 +89,38 @@ image = "${base}/assets/${tokenCode().toLowerCase()}.png"
       res.status(502).json({ ok: false, error: e?.code || 'testnet_error', detail, steps });
     }
   });
+
+  // Pool de liquidité QIVA / Test-Pi créé depuis le Distributor (repli si l'écran du Pi Wallet ne permet pas la saisie).
+  // Réservé au développeur ; testnet seulement. Le prix de départ = montant Test-Pi / montant QIVA.
+  app.post('/api/dev/token/pool', requireAuth, async (req, res) => {
+    if (!(await isDev(req.playerId))) return res.status(403).json({ error: 'forbidden' });
+    if (!haveKeys()) return res.status(400).json({ error: 'not_configured' });
+    const qiva = Number(req.body?.qiva), testpi = Number(req.body?.testpi);
+    if (!(qiva > 0 && qiva <= 100000) || !(testpi > 0 && testpi <= 1000)) return res.status(400).json({ error: 'bad_amounts' });
+    try {
+      const { sdk, issuer, dist } = await keys();
+      const { Horizon, Asset, Operation, TransactionBuilder, LiquidityPoolAsset, LiquidityPoolFeeV18, getLiquidityPoolId } = sdk;
+      const server = new Horizon.Server(HORIZON);
+      const native = Asset.native(); const token = new Asset(tokenCode(), issuer.publicKey());
+      const poolId = Buffer.from(getLiquidityPoolId('constant_product', { assetA: native, assetB: token, fee: LiquidityPoolFeeV18 })).toString('hex');
+      const acc = await server.loadAccount(dist.publicKey());
+      if (acc.balances.some((b) => b.liquidity_pool_id === poolId)) return res.json({ ok: true, already: true, poolId });
+      const price = testpi / qiva;
+      const fee = String(await server.fetchBaseFee());
+      const tx = new TransactionBuilder(acc, { fee, networkPassphrase: PASSPHRASE })
+        .addOperation(Operation.changeTrust({ asset: new LiquidityPoolAsset(native, token, LiquidityPoolFeeV18) }))
+        .addOperation(Operation.liquidityPoolDeposit({ liquidityPoolId: poolId, maxAmountA: testpi.toFixed(7), maxAmountB: qiva.toFixed(7), minPrice: (price * 0.95).toFixed(7), maxPrice: (price * 1.05).toFixed(7) }))
+        .setTimeout(60).build();
+      tx.sign(dist);
+      const r = await server.submitTransaction(tx);
+      console.log(`devtoken: pool ${tokenCode()}/Test-Pi créé`);
+      res.json({ ok: true, poolId, hash: r.hash, price });
+    } catch (e) {
+      const detail = e?.response?.data?.extras?.result_codes || e?.message || 'erreur';
+      console.log('devtoken: pool échec', JSON.stringify(detail).slice(0, 300));
+      res.status(502).json({ ok: false, error: 'testnet_error', detail });
+    }
+  });
 }
 
 // Utilitaires partagés avec les retraits QIVA (même Distributor et même Issuer dérivé).
