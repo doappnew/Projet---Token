@@ -4,7 +4,7 @@ import { api } from '../api.js';
 const iso = (d) => d.toISOString().slice(0, 10);
 const ago = (n) => iso(new Date(Date.now() - n * 86400000));
 const fdate = (s) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits']];
+const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits'], ['tools', 'Outils']];
 
 function Bars({ data, unit = '' }) {
   const keys = Object.keys(data).sort(); if (!keys.length) return <small>Aucune donnée sur la période.</small>;
@@ -12,6 +12,34 @@ function Bars({ data, unit = '' }) {
   return <div className="ad-bars">{keys.slice(-31).map((k) => <div key={k} title={`${k} : ${data[k]}${unit}`}><i style={{ height: `${Math.max(4, (data[k] / max) * 100)}%` }} /><small>{k.slice(8)}</small></div>)}</div>;
 }
 const Stat = ({ label, value }) => <div className="ad-stat"><b>{value}</b><small>{label}</small></div>;
+
+// Outils testnet : création du pool QIVA / Test-Pi sans ouvrir de page externe.
+function Tools({ token }) {
+  const [q, setQ] = useState('500');
+  const [t, setT] = useState('50');
+  const [out, setOut] = useState('');
+  const [busy, setBusy] = useState(false);
+  const post = async (url, body) => {
+    setBusy(true); setOut('En cours…');
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined });
+      const j = await r.json().catch(() => ({}));
+      setOut(j.ok ? (j.already ? 'Déjà fait.' : `Terminé !${j.price ? `\nPrix de départ : ${j.price} Test-Pi par QIVA` : ''}`) : `Échec : ${j.error || r.status}\n${JSON.stringify(j.detail || '', null, 1)}`);
+    } catch { setOut('Erreur réseau'); }
+    setBusy(false);
+  };
+  return (
+    <div className="wl-card">
+      <b>Pool QIVA / Test-Pi (testnet)</b>
+      <small>Prix de départ = Test-Pi ÷ QIVA. 500 QIVA + 50 Test-Pi = 1 Test-Pi pour 10 QIVA.</small>
+      <input inputMode="decimal" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Montant QIVA" />
+      <input inputMode="decimal" value={t} onChange={(e) => setT(e.target.value)} aria-label="Montant Test-Pi" />
+      <button className="gold-btn" disabled={busy} onClick={() => post('/api/dev/token/pool', { qiva: Number(q.replace(',', '.')), testpi: Number(t.replace(',', '.')) })}>Créer le pool</button>
+      <button className="ghost-btn" disabled={busy} onClick={() => post('/api/dev/token/create')}>Vérifier le token QIVA</button>
+      {out && <pre className="wl-addr" style={{ whiteSpace: 'pre-wrap' }}>{out}</pre>}
+    </div>
+  );
+}
 
 // Espace administrateur : lecture seule.
 export default function Admin({ token, onExit }) {
@@ -25,6 +53,7 @@ export default function Admin({ token, onExit }) {
   const load = useCallback(() => {
     setErr(''); setD(null);
     const qs = `from=${from}&to=${to}`;
+    if (tab === 'tools') { setD({}); return; }
     const url = { stats: `/api/admin/summary?${qs}`, players: `/api/admin/players?q=${encodeURIComponent(q)}`, buys: `/api/admin/purchases?${qs}`, winners: `/api/admin/winners?day=${day}`, wd: '/api/admin/withdrawals' }[tab];
     api(url, { token }).then(setD).catch((e) => setErr(e.status === 403 ? 'Accès réservé à l’administrateur.' : e.message));
   }, [tab, from, to, day, q, token]);
@@ -46,6 +75,7 @@ export default function Admin({ token, onExit }) {
       {err && <div className="wl-msg" role="alert">{err}</div>}
       {!d && !err && <p className="state" role="status">Chargement…</p>}
 
+      {tab === 'tools' && <Tools token={token} />}
       {d && tab === 'stats' && (<>
         <div className="ad-grid">
           <Stat label="Comptes (total)" value={d.players.total} /><Stat label="Comptes Pi" value={d.players.withPi} />
