@@ -879,3 +879,11 @@ img { max-width: 100%; }
 .cs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 0 8px}@media(min-width:700px){.cs-row{grid-template-columns:repeat(4,1fr)}}
 .cs-chest{min-width:0;display:grid;justify-items:center;gap:3px;padding:8px 4px;font-size:.8rem;text-align:center;border-radius:16px;background:linear-gradient(170deg,#12275a,#0a1535);border:1px solid rgba(255,202,53,.4)}
 .cs-svg{width:64px;height:48px}.cs-svg svg{width:100%;height:100%}.cs-price{color:#ffca35;font-weight:700}.cs-price small{font-weight:400;opacity:.8}.cs-chest .gold-btn{width:100%;padding:6px 2px;font-size:.78rem}
+
+/* Anti-débordement : les colonnes de grille ne dépassent jamais l'écran (la rangée des défis défile à l'intérieur). */
+html,body{max-width:100%;overflow-x:hidden}
+.gh{grid-template-columns:minmax(0,1fr)}.gh>*,.wl>*,.wl-card{min-width:0;max-width:100%;box-sizing:border-box}
+.cs-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){.cs-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cs,.gh-hero,.dc-row{max-width:100%;box-sizing:border-box}
+.gh-hero .gold-btn{max-width:100%;white-space:normal}
