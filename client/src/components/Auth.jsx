@@ -12,6 +12,27 @@ export async function piAccessToken() {
   return auth.accessToken;
 }
 
+// Lance un paiement Pi. Le SDK exige une authentification (portée « payments ») dans la page en cours : sinon createPayment ne fait rien.
+// onStatus reçoit des messages d'étape visibles ; un délai prévient si le portefeuille Pi ne s'ouvre pas.
+export async function startPiPayment(payment, callbacks, onStatus = () => {}) {
+  if (!window.Pi) throw new Error('Les achats en Pi fonctionnent uniquement dans le Pi Browser.');
+  onStatus('Connexion à Pi…');
+  await window.Pi.authenticate(['username', 'payments'], (p) => {
+    if (p?.identifier) { try { sessionStorage.setItem('orq_incomplete_payment', p.identifier); } catch { /* ignoré */ } onStatus('Un paiement précédent est en suspens : il sera terminé à la prochaine ouverture.'); }
+  });
+  onStatus('Ouverture du paiement Pi…');
+  let opened = false;
+  const mark = (fn) => (...a) => { opened = true; return fn?.(...a); };
+  const timer = setTimeout(() => { if (!opened) onStatus('Le paiement Pi ne s’ouvre pas. Ferme puis rouvre l’app dans le Pi Browser et réessaie.'); }, 20000);
+  const done = (fn) => (...a) => { clearTimeout(timer); return fn?.(...a); };
+  window.Pi.createPayment(payment, {
+    onReadyForServerApproval: mark(callbacks.onReadyForServerApproval),
+    onReadyForServerCompletion: mark(done(callbacks.onReadyForServerCompletion)),
+    onCancel: mark(done(callbacks.onCancel)),
+    onError: mark(done(callbacks.onError)),
+  });
+}
+
 // Termine (ou annule) un achat resté en suspens ; le serveur vérifie tout auprès de Pi.
 export async function flushIncomplete(token) {
   let id = ''; try { id = sessionStorage.getItem('orq_incomplete_payment') || ''; } catch { /* ignoré */ }

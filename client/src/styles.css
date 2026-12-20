@@ -887,3 +887,4 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(min-width:700px){.cs-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cs,.gh-hero,.dc-row{max-width:100%;box-sizing:border-box}
 .gh-hero .gold-btn{max-width:100%;white-space:normal}
+.cs-toast{position:sticky;bottom:78px;z-index:30;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#0b1633;border:1px solid rgba(255,202,53,.5);box-shadow:0 6px 18px rgba(0,0,0,.5)}

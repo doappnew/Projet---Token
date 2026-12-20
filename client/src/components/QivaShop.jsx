@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api.js';
+import { startPiPayment } from './Auth.jsx';
 import { Chest } from './ChestScene.jsx';
 
 // Boutique de QIVA (testnet) : le joueur paie en π de test, le QIVA arrive dans son solde interne.
@@ -12,11 +13,10 @@ export default function QivaShop({ token, onChange }) {
   useEffect(() => { load(); }, [token]);
 
   const buy = async (c) => {
-    if (!window.Pi) { setMsg({ text: 'Les achats en Pi fonctionnent uniquement dans le Pi Browser.', ok: false }); return; }
     setBusy(c.id); setMsg({ text: '', ok: false });
     try {
       const o = await api('/api/qiva/shop/orders', { method: 'POST', token, body: { chestId: c.id } });
-      window.Pi.createPayment({ amount: o.amountPi, memo: o.memo, metadata: { orderId: o.orderId } }, {
+      await startPiPayment({ amount: o.amountPi, memo: o.memo, metadata: { orderId: o.orderId } }, {
         onReadyForServerApproval: (paymentId) => { api('/api/shop/payments/approve', { method: 'POST', token, body: { paymentId } }).catch((e) => { setMsg({ text: e.message, ok: false }); setBusy(''); }); },
         onReadyForServerCompletion: (paymentId) => {
           api('/api/shop/payments/complete', { method: 'POST', token, body: { paymentId } })
@@ -26,8 +26,8 @@ export default function QivaShop({ token, onChange }) {
         },
         onCancel: () => { setMsg({ text: 'Paiement annulé.', ok: false }); setBusy(''); },
         onError: (err) => { setMsg({ text: `Paiement impossible : ${err?.message || 'erreur Pi'}`, ok: false }); setBusy(''); },
-      });
-    } catch (e) { setMsg({ text: e.message, ok: false }); setBusy(''); }
+      }, (t) => setMsg({ text: t, ok: false }));
+    } catch (e) { setMsg({ text: e?.message || 'Paiement impossible.', ok: false }); setBusy(''); }
   };
 
   if (!d) return <div className="wl-card"><small>{msg.text || 'Chargement de la boutique…'}</small></div>;
@@ -46,7 +46,7 @@ export default function QivaShop({ token, onChange }) {
           </div>
         ))}
       </div>
-      {msg.text && <p className={msg.ok ? 'okmsg' : 'aq-err'} role="status">{msg.text}</p>}
+      {msg.text && <p className={`cs-toast ${msg.ok ? 'okmsg' : 'aq-err'}`} role="status">{msg.text}</p>}
     </div>
   );
 }

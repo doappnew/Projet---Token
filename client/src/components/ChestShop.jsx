@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api.js';
-import { flushIncomplete } from './Auth.jsx';
+import { flushIncomplete, startPiPayment } from './Auth.jsx';
 import { Chest } from './ChestScene.jsx';
 
 // Espace d'approvisionnement : 10 coffres alignés (pièces contre Pi de test). Le navigateur ne choisit jamais un montant :
@@ -25,7 +25,7 @@ export default function ChestShop({ token, onCoins }) {
     setBusy(pack.id); setMsg({ text: '', ok: false });
     try {
       const o = await api('/api/shop/orders', { method: 'POST', token, body: { packId: pack.id } });
-      window.Pi.createPayment({ amount: o.amountPi, memo: o.memo, metadata: { orderId: o.orderId } }, {
+      await startPiPayment({ amount: o.amountPi, memo: o.memo, metadata: { orderId: o.orderId } }, {
         onReadyForServerApproval: (paymentId) => {
           api('/api/shop/payments/approve', { method: 'POST', token, body: { paymentId } }).catch((e) => { setMsg({ text: e.message, ok: false }); setBusy(''); });
         },
@@ -37,8 +37,8 @@ export default function ChestShop({ token, onCoins }) {
         },
         onCancel: () => { setMsg({ text: 'Paiement annulé.', ok: false }); setBusy(''); },
         onError: (err) => { setMsg({ text: `Paiement impossible : ${err?.message || 'erreur Pi'}`, ok: false }); setBusy(''); },
-      });
-    } catch (e) { setMsg({ text: e.message, ok: false }); setBusy(''); }
+      }, (t) => setMsg({ text: t, ok: false }));
+    } catch (e) { setMsg({ text: e?.message || 'Paiement impossible.', ok: false }); setBusy(''); }
   };
 
   return (
@@ -60,7 +60,7 @@ export default function ChestShop({ token, onCoins }) {
         ))}
         {!data && !msg.text && <p className="state">Chargement des coffres…</p>}
       </div>
-      {msg.text && <p className={msg.ok ? 'okmsg' : 'aq-err'} role="status">{msg.text}</p>}
+      {msg.text && <p className={`cs-toast ${msg.ok ? 'okmsg' : 'aq-err'}`} role="status">{msg.text}</p>}
     </section>
   );
 }
