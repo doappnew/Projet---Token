@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { quotePi, CHESTS, saleCfg } from '../server/game/qivaReserve.js';
+import { tierFor, TIERS } from '../shared/tiers.js';
+import { registerQivaShopRoutes } from '../server/game/qivaShopRoutes.js';
+
+test('devis : arrondi vers le haut, marge incluse', () => {
+  assert.equal(quotePi(10, 0.1, 0), 1);
+  assert.ok(quotePi(10, 0.1, 0.05) > 1);
+  assert.ok(quotePi(1, 0.00001, 0) >= 0.0001);
+});
+test('10 coffres QIVA croissants', () => {
+  assert.equal(CHESTS.length, 10);
+  for (let i = 1; i < 10; i++) assert.ok(CHESTS[i].qiva > CHESTS[i - 1].qiva);
+});
+test('paliers de détention', () => {
+  assert.equal(tierFor(50), null);
+  assert.equal(tierFor(100).id, 'bronze');
+  assert.equal(tierFor(2500).id, 'or');
+  assert.equal(TIERS.length, 3);
+});
+test('échange en pièces coupé par défaut', () => {
+  delete process.env.QIVA_SPEND_ENABLED;
+  assert.equal(saleCfg().spendEnabled, false);
+});
+
+function fakeApp() {
+  const routes = {};
+  const reg = (m) => (path, ...h) => { routes[`${m} ${path}`] = h; };
+  return { app: { get: reg('GET'), post: reg('POST') }, routes };
+}
+const call = async (h, req) => {
+  const res = { code: 200, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+  const chain = [...h]; let i = 0;
+  const next = async () => { const f = chain[i++]; if (f) await f(req, res, next); };
+  await next(); return res;
+};
+
+test('boutique : commande refusée si réserve insuffisante, spend refusé si coupé', async () => {
+  process.env.PI_TESTNET_DISTRIBUTOR_SECRET = 'S-test'; process.env.PI_API_KEY = 'k';
+  const supabase = { from: () => ({ select: () => ({ eq: () => ({ single: async () => ({ data: { pi_uid: 'u' } }) }) }) }) };
+  const reserve = { configured: () => true, price: async () => ({ piPerQiva: 0.1, source: 'pool' }), snapshot: async () => ({ available: 3 }) };
+  const { app, routes } = fakeApp();
+  registerQivaShopRoutes(app, { supabase, requireAuth: (rq, rs, n) => n(), reserve });
+  const r = await call(routes['POST /api/qiva/shop/orders'], { playerId: 'p1', body: { chestId: 'q1' } });
+  assert.equal(r.code, 409); assert.equal(r.body.error, 'sold_out');
+  const bad = await call(routes['POST /api/qiva/shop/orders'], { playerId: 'p1', body: { chestId: 'zz' } });
+  assert.equal(bad.code, 400);
+  const sp = await call(routes['POST /api/qiva/spend-coins'], { playerId: 'p1', body: { qiva: 5 } });
+  assert.equal(sp.code, 403);
+  const shop = await call(routes['GET /api/qiva/shop'], { playerId: 'p1' });
+  assert.equal(shop.body.chests[0].soldOut, true);
+});

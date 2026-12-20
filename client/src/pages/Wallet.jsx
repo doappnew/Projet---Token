@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
+import QivaShop from '../components/QivaShop.jsx';
 
 // « Mon portefeuille » : QIVA gagnés (registre du serveur), adresse du Pi Wallet, retrait. TESTNET : aucune valeur.
 export default function Wallet({ token, onExit, embedded }) {
@@ -21,6 +22,11 @@ export default function Wallet({ token, onExit, embedded }) {
     if (!a) throw new Error('Pi n’a pas donné d’adresse. Colle-la à la main.');
     await api('/api/qiva/address', { method: 'POST', token, body: { address: a } }); setMsg('Pi Wallet lié.');
   });
+  const [tier, setTier] = useState(null);
+  const [spend, setSpend] = useState('');
+  const [shop, setShop] = useState(null);
+  useEffect(() => { api('/api/qiva/tier', { token }).then(setTier).catch(() => {}); api('/api/qiva/shop', { token }).then(setShop).catch(() => {}); }, [token, d?.balance]);
+  const spendCoins = () => run(async () => { const r = await api('/api/qiva/spend-coins', { method: 'POST', token, body: { qiva: Number(spend) } }); setMsg(`+${r.added} 🪙 ajoutées à tes pièces de jeu.`); setSpend(''); });
   const withdraw = () => run(async () => {
     const r = await api('/api/qiva/withdraw', { method: 'POST', token, body: { amount: Number(amount) } });
     setMsg(`Envoyé ! ${amount} ${d.code} arrivent dans ton Pi Wallet (testnet). Reçu : ${String(r.txHash).slice(0, 10)}…`); setAmount('');
@@ -38,6 +44,21 @@ export default function Wallet({ token, onExit, embedded }) {
       </div>
       {err && <div className="wl-msg" role="alert">{err}</div>}
       {msg && <div className="wl-msg" role="status">{msg}</div>}
+      <QivaShop token={token} onChange={load} />
+      {shop?.spendEnabled && (
+        <div className="wl-card">
+          <b>Utiliser mon {d.code} pour jouer</b>
+          <small>1 {d.code} = {shop.coinsPerQiva} 🪙 (pièces virtuelles, sans valeur, non retirables).</small>
+          <input type="number" inputMode="numeric" min="1" placeholder={`Montant en ${d.code}`} value={spend} onChange={(e) => setSpend(e.target.value)} />
+          <button className="gold-btn" disabled={busy || !spend} onClick={spendCoins}>Convertir en pièces</button>
+        </div>
+      )}
+      {tier?.linked && (
+        <div className="wl-card">
+          <b>Mon palier : {tier.tier ? tier.tier.label : 'aucun'}</b>
+          <small>Tu détiens {tier.holding} {d.code} dans ton Pi Wallet. {tier.tiers.map((t) => `${t.label} dès ${t.min}`).join(' · ')}. Les paliers donnent des avantages, jamais d’avantage de classement.</small>
+        </div>
+      )}
       <div className="wl-card">
         <b>1. Ton Pi Wallet</b>
         {d.address ? <span className="wl-addr">Lié : {d.address}</span> : <small>Aucune adresse liée.</small>}
@@ -56,7 +77,7 @@ export default function Wallet({ token, onExit, embedded }) {
         <div className="wl-card"><b>Retraits récents</b><div className="wl-list">{d.withdrawals.map((w) => <div key={w.id}><span>{new Date(w.created_at).toLocaleString('fr-FR')}</span><span>{w.amount} · {w.status === 'sent' ? 'envoyé' : w.status === 'failed' ? 'échoué (remboursé)' : 'en cours'}</span></div>)}</div></div>
       )}
       {d.earnings.length > 0 && (
-        <div className="wl-card"><b>Derniers mouvements</b><div className="wl-list">{d.earnings.map((e, i) => <div key={i}><span>{e.kind === 'challenge' ? 'Défi du jour' : e.kind === 'withdraw' ? 'Retrait' : 'Remboursement'}</span><span>{e.delta > 0 ? '+' : ''}{e.delta}</span></div>)}</div></div>
+        <div className="wl-card"><b>Derniers mouvements</b><div className="wl-list">{d.earnings.map((e, i) => <div key={i}><span>{({ challenge: 'Défi du jour', withdraw: 'Retrait', purchase: 'Achat en π', spend: 'Pièces de jeu' }[e.kind] || 'Remboursement')}</span><span>{e.delta > 0 ? '+' : ''}{e.delta}</span></div>)}</div></div>
       )}
       <small>Testnet uniquement : aucune valeur réelle. Le Mainnet viendra plus tard, après vérifications.</small>
     </div>

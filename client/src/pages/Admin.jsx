@@ -4,7 +4,35 @@ import { api } from '../api.js';
 const iso = (d) => d.toISOString().slice(0, 10);
 const ago = (n) => iso(new Date(Date.now() - n * 86400000));
 const fdate = (s) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits'], ['tools', 'Outils']];
+const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits'], ['res', 'Réserves'], ['tools', 'Outils']];
+
+function Reserves({ token }) {
+  const [r, setR] = useState(null); const [err, setErr] = useState(''); const [n, setN] = useState('50'); const [out, setOut] = useState(''); const [busy, setBusy] = useState(false);
+  const load = useCallback(() => { api('/api/admin/reserves', { token }).then(setR).catch((e) => setErr(e.message)); }, [token]);
+  useEffect(load, [load]);
+  const refill = async () => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/refill', { method: 'POST', token, body: { qiva: Number(n) } }); setOut(`Rachat fait : ${j.qiva} QIVA (${String(j.txHash).slice(0, 10)}…)`); } catch (e) { setOut(e.message); } setBusy(false); load(); };
+  if (err) return <div className="wl-card"><small>{err}</small></div>;
+  if (!r) return <div className="wl-card"><small>Chargement…</small></div>;
+  if (!r.configured) return <div className="wl-card"><small>Clé du Distributor non configurée.</small></div>;
+  const ok = r.available > 0;
+  return (
+    <>
+      <div className="wl-card">
+        <b>Réserve QIVA</b>
+        <div className="ad-grid"><Stat label="En réserve (chaîne)" value={r.qiva.toLocaleString('fr-FR')} /><Stat label="Dû aux joueurs" value={r.liabilities.toLocaleString('fr-FR')} /><Stat label="Commandes en cours" value={r.pending} /><Stat label="Vendable" value={r.available.toLocaleString('fr-FR')} /></div>
+        <small>{ok ? 'La réserve couvre les soldes des joueurs.' : 'Attention : plus de QIVA vendable. Les ventes sont refusées, les lots du jour sont reportés.'} Prix : {r.price.piPerQiva.toFixed(4)} π/QIVA ({r.price.source}). Test-Pi du Distributor : {Math.round(r.native)}.</small>
+        <small>Aujourd’hui : {r.soldToday.orders} vente(s), {r.soldToday.qiva} QIVA pour {r.soldToday.pi} π. Rachats : {r.refilledToday}/{r.refillDailyMax}.</small>
+      </div>
+      <div className="wl-card">
+        <b>Recharger la réserve</b>
+        <small>Rachète du QIVA dans le pool avec les Test-Pi du Distributor (plafond par jour).</small>
+        <input type="number" inputMode="numeric" min="1" value={n} onChange={(e) => setN(e.target.value)} />
+        <button className="gold-btn" disabled={busy || !n} onClick={refill}>Racheter dans le pool</button>
+        {out && <pre className="wl-addr" style={{ whiteSpace: 'pre-wrap' }}>{out}</pre>}
+      </div>
+    </>
+  );
+}
 
 function Bars({ data, unit = '' }) {
   const keys = Object.keys(data).sort(); if (!keys.length) return <small>Aucune donnée sur la période.</small>;
@@ -53,7 +81,7 @@ export default function Admin({ token, onExit }) {
   const load = useCallback(() => {
     setErr(''); setD(null);
     const qs = `from=${from}&to=${to}`;
-    if (tab === 'tools') { setD({}); return; }
+    if (tab === 'tools' || tab === 'res') { setD({}); return; }
     const url = { stats: `/api/admin/summary?${qs}`, players: `/api/admin/players?q=${encodeURIComponent(q)}`, buys: `/api/admin/purchases?${qs}`, winners: `/api/admin/winners?day=${day}`, wd: '/api/admin/withdrawals' }[tab];
     api(url, { token }).then(setD).catch((e) => setErr(e.status === 403 ? 'Accès réservé à l’administrateur.' : e.message));
   }, [tab, from, to, day, q, token]);
@@ -76,6 +104,7 @@ export default function Admin({ token, onExit }) {
       {!d && !err && <p className="state" role="status">Chargement…</p>}
 
       {tab === 'tools' && <Tools token={token} />}
+      {tab === 'res' && <Reserves token={token} />}
       {d && tab === 'stats' && (<>
         <div className="ad-grid">
           <Stat label="Comptes (total)" value={d.players.total} /><Stat label="Comptes Pi" value={d.players.withPi} />

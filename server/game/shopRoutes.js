@@ -53,6 +53,12 @@ export function registerShopRoutes(app, { supabase, requireAuth, piFetch = fetch
       const c = await piCall(`/payments/${paymentId}/complete`, 'POST', { txid: tx.txid });
       if (!c.ok && !/already/i.test(String(c.data?.error || c.data?.message || ''))) return res.status(502).json({ error: 'pi_unreachable' });
     }
+    if (String(order.pack_id).startsWith('qiva:')) {   // commande de QIVA : livraison dans le solde interne, une seule fois
+      const q = await supabase.rpc('qiva_credit_order', { p_order: order.id, p_payment: paymentId, p_txid: tx.txid });
+      const row = Array.isArray(q.data) ? q.data[0] : q.data;
+      if (q.error || !row) { console.log(`shop: livraison QIVA ${q.error?.message}`); return res.status(500).json({ error: 'database_error' }); }
+      return res.json({ qiva: true, credited: row.credited, balance: Number(row.balance), packCoins: Number(row.qiva) });
+    }
     const { data, error } = await supabase.rpc('shop_credit_order', { p_order: order.id, p_payment: paymentId, p_txid: tx.txid });
     const r = data?.[0];
     if (error || !r) { console.log(`shop: crédit ${error?.message}`); return res.status(500).json({ error: 'database_error' }); }

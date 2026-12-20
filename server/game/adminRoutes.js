@@ -5,6 +5,18 @@ const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
 const dayOf = (iso) => String(iso).slice(0, 10);
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : null);
 
+// Garde administrateur réutilisable par d'autres modules (même liste ADMIN_USERNAMES / DEV_USERNAMES).
+export function makeAdminGuard(supabase) {
+  return async (req, res, next) => {
+    const list = names();
+    if (list.length) {
+      const { data } = await supabase.from('players').select('pi_username').eq('id', req.playerId).single();
+      if (data?.pi_username && list.includes(String(data.pi_username).toLowerCase())) return next();
+    }
+    res.status(403).json({ error: 'forbidden' });
+  };
+}
+
 export function registerAdminRoutes(app, { supabase, requireAuth }) {
   const isAdmin = async (playerId) => {
     const list = names(); if (!list.length) return false;
@@ -79,10 +91,10 @@ export function registerAdminRoutes(app, { supabase, requireAuth }) {
   app.get('/api/admin/players', requireAuth, guard, async (req, res) => {
     try {
       const q = String(req.query.q || '').trim().replace(/[%,()]/g, '').slice(0, 30);
-      let b = supabase.from('players').select('id, username, pi_username, points, created_at, last_seen_at').order('created_at', { ascending: false }).limit(50);
+      let b = supabase.from('players').select('id, username, pi_username, xp, created_at, last_seen_at').order('created_at', { ascending: false }).limit(50);
       if (q) b = b.or(`username.ilike.%${q}%,pi_username.ilike.%${q}%`);
       const { data, error } = await b; if (error) throw new Error(error.message);
-      res.json({ players: (data || []).map((p) => ({ username: p.username, piUsername: p.pi_username, xp: p.points, createdAt: p.created_at, lastSeenAt: p.last_seen_at })) });
+      res.json({ players: (data || []).map((p) => ({ username: p.username, piUsername: p.pi_username, xp: p.xp, createdAt: p.created_at, lastSeenAt: p.last_seen_at })) });
     } catch (e) { console.log('admin: players', e?.message); res.status(500).json({ error: 'server_error' }); }
   });
 

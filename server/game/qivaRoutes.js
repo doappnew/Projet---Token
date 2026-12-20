@@ -35,13 +35,18 @@ export function cleanInputs(raw) {
   return out;
 }
 
-export function registerQivaRoutes(app, { supabase, requireAuth, loadSdk = () => import('@stellar/stellar-sdk'), fetchImpl = fetch }) {
+export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSdk = () => import('@stellar/stellar-sdk') }) {
   // --- Règlement des jours passés (paresseux, idempotent : un jour n'est réglé qu'une fois) ---
   let settledUpTo = '';
   async function settlePast() {
     const today = utcDay();
     if (settledUpTo === today) return;
     const c = cfg(); const sp = splitPool(c.pool, c.maxWinners);
+    // Règle de trésorerie : un lot n'est distribué que s'il est couvert par la réserve (réserve − soldes dus ≥ lot).
+    if (reserve?.configured?.()) {
+      try { const snap = await reserve.snapshot(); if (snap.qiva - snap.liabilities < c.pool) { console.log(`qiva: lot de ${c.pool} non couvert par la réserve (${snap.qiva - snap.liabilities}) : règlement reporté`); return; } }
+      catch (e) { console.log('qiva: réserve illisible, règlement reporté', e?.message); return; }
+    }
     for (let i = 1; i <= 3; i += 1) {
       const day = utcDay(new Date(Date.now() - i * 86400000));
       const a = await supabase.rpc('qiva_settle_day', { p_day: day, p_challenge: 'moto-seuil', p_pool: sp.threshold, p_max: c.maxWinners, p_per_cap: sp.perWinnerCap, p_weights: null });
