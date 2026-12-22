@@ -63,3 +63,14 @@ test('prix : un pool aberrant est ignoré, un pool normal est suivi', async () =
   const ok = await createReserve({ supabase: {}, loadSdk: make(60, 600) }).price();
   assert.equal(ok.source, 'pool'); assert.ok(Math.abs(ok.piPerQiva - 0.1) < 1e-9);
 });
+
+test('rééquilibrage : le plan ramène le prix vers la cible', async () => {
+  const { createReserve } = await import('../server/game/qivaReserve.js');
+  const r = createReserve({ supabase: {} });
+  const plan = r.rebalancePlan({ testPi: 2893.331, qiva: 36.014 }, 0.1, 2000);
+  assert.ok(plan.sell > 900 && plan.sell < 1100);
+  assert.ok(plan.priceAfter > 0.09 && plan.priceAfter < 0.11);
+  assert.ok(plan.expectedPi > 2700 && plan.expectedPi < 2900);
+  const cap = r.rebalancePlan({ testPi: 2893.331, qiva: 36.014 }, 0.1, 100);
+  assert.equal(cap.sell, 100);
+});

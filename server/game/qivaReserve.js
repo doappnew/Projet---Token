@@ -19,8 +19,8 @@ export function createReserve({ supabase, loadSdk = () => import('@stellar/stell
   let priceCache = null;
   const configured = () => !!process.env.PI_TESTNET_DISTRIBUTOR_SECRET;
 
-  async function price() {
-    if (priceCache && Date.now() - priceCache.at < 30000) return priceCache;
+  async function price(force = false) {
+    if (!force && priceCache && Date.now() - priceCache.at < 30000) return priceCache;
     const fixed = saleCfg().fixedPrice;
     let out = { piPerQiva: fixed, source: 'fixed', reserves: null, at: Date.now() };
     if (configured()) {
@@ -61,5 +61,13 @@ export function createReserve({ supabase, loadSdk = () => import('@stellar/stell
     const liabilities = Number(liab || 0);
     return { ...c, liabilities, pending, available: Math.max(0, c.qiva - liabilities - pending) };
   }
-  return { price, chain, snapshot, configured };
+  // Quantité de QIVA à vendre au pool pour ramener son prix près de la cible (produit constant, frais de 0,3 % inclus).
+  function rebalancePlan(reserves, target, maxQiva) {
+    const { testPi: a, qiva: b } = reserves; const k = a * b;
+    const need = Math.sqrt(k / target) - b;                     // QIVA nets à ajouter
+    const x = Math.min(maxQiva, Math.max(0, Math.ceil(need / 0.997)));
+    const qNew = b + x * 0.997; const aNew = k / qNew;
+    return { sell: x, expectedPi: Math.max(0, a - aNew), priceAfter: aNew / qNew };
+  }
+  return { price, chain, snapshot, configured, rebalancePlan };
 }

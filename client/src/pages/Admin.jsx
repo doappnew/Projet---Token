@@ -11,6 +11,7 @@ function Reserves({ token }) {
   const load = useCallback(() => { api('/api/admin/reserves', { token }).then(setR).catch((e) => setErr(e.message)); }, [token]);
   useEffect(load, [load]);
   const refill = async () => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/refill', { method: 'POST', token, body: { qiva: Number(n) } }); setOut(`Rachat fait : ${j.qiva} QIVA (${String(j.txHash).slice(0, 10)}…)`); } catch (e) { setOut(e.message); } setBusy(false); load(); };
+  const rb = async (confirm) => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/rebalance', { method: 'POST', token, body: { confirm } }); setOut(j.done ? `Fait. ${j.sell} QIVA vendus au pool, environ ${j.expectedPi.toFixed(1)} Test-Pi récupérés. Prix après : ${j.priceAfter.toFixed(4)}.` : j.nothing ? 'Rien à faire : le pool est déjà proche du prix de référence.' : `Aperçu : vendre ${j.sell} QIVA au pool pour récupérer environ ${j.expectedPi.toFixed(1)} Test-Pi. Prix après : ${j.priceAfter.toFixed(4)} (cible ${j.target}). Appuie sur « Exécuter » pour confirmer.`); } catch (e) { setOut(e.message); } setBusy(false); if (confirm) load(); };
   if (err) return <div className="wl-card"><small>{err}</small></div>;
   if (!r) return <div className="wl-card"><small>Chargement…</small></div>;
   if (!r.configured) return <div className="wl-card"><small>Clé du Distributor non configurée.</small></div>;
@@ -28,6 +29,10 @@ function Reserves({ token }) {
         <small>Rachète du QIVA dans le pool avec les Test-Pi du Distributor (plafond par jour).</small>
         <input type="number" inputMode="numeric" min="1" value={n} onChange={(e) => setN(e.target.value)} />
         <button className="gold-btn" disabled={busy || !n} onClick={refill}>Racheter dans le pool</button>
+        <b>Rééquilibrer le pool (testnet)</b>
+        <small>Si le prix du pool est aberrant : le Distributor vend du QIVA au pool pour le ramener près du prix de référence, et récupère des Test-Pi.</small>
+        <button className="ghost-btn" disabled={busy} onClick={() => rb(false)}>Voir l’aperçu</button>
+        <button className="gold-btn" disabled={busy} onClick={() => rb(true)}>Exécuter le rééquilibrage</button>
         {out && <pre className="wl-addr" style={{ whiteSpace: 'pre-wrap' }}>{out}</pre>}
       </div>
     </>

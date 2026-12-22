@@ -86,6 +86,35 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
     } catch (e) { console.log('admin: reserves', e?.message); res.status(500).json({ error: 'server_error' }); }
   });
 
+  // Rééquilibrage du pool (testnet) : le Distributor vend du QIVA au pool pour en ramener le prix près du prix de référence.
+  app.post('/api/admin/reserves/rebalance', requireAuth, guard, async (req, res) => {
+    if (!reserve.configured()) return res.status(400).json({ error: 'not_configured' });
+    try {
+      const c = saleCfg(); const p = await reserve.price(true);
+      if (!p.reserves) return res.status(409).json({ error: 'pool_unavailable' });
+      const maxQiva = Math.max(1, Number(process.env.QIVA_REBALANCE_MAX) || 2000);
+      const plan = reserve.rebalancePlan(p.reserves, c.fixedPrice, maxQiva);
+      const out = { reserves: p.reserves, target: c.fixedPrice, ...plan };
+      if (!req.body?.confirm) return res.json({ ok: true, preview: true, ...out });
+      if (plan.sell < 1) return res.json({ ok: true, nothing: true, ...out });
+      const { sdk, issuer, dist } = await loadTokenKeys(loadSdk);
+      const { Horizon, Asset, Operation, TransactionBuilder } = sdk;
+      const server = new Horizon.Server(HORIZON);
+      const acc = await server.loadAccount(dist.publicKey());
+      const tx = new TransactionBuilder(acc, { fee: String(await server.fetchBaseFee()), networkPassphrase: PASSPHRASE })
+        .addOperation(Operation.pathPaymentStrictSend({ sendAsset: new Asset(tokenCode(), issuer.publicKey()), sendAmount: plan.sell.toFixed(7), destination: dist.publicKey(), destAsset: Asset.native(), destMin: (plan.expectedPi * 0.9).toFixed(7), path: [] }))
+        .setTimeout(60).build();
+      tx.sign(dist);
+      const r = await server.submitTransaction(tx);
+      console.log(`qiva: rééquilibrage, ${plan.sell} ${tokenCode()} vendus au pool`);
+      res.json({ ok: true, done: true, txHash: r.hash, ...out });
+    } catch (e) {
+      const detail = JSON.stringify(e?.response?.data?.extras?.result_codes || e?.message || 'erreur').slice(0, 250);
+      console.log('qiva: rééquilibrage échoué', detail);
+      res.status(502).json({ ok: false, error: 'testnet_error', detail });
+    }
+  });
+
   app.post('/api/admin/reserves/refill', requireAuth, guard, async (req, res) => {
     const qiva = Math.floor(Number(req.body?.qiva));
     const c = saleCfg();
