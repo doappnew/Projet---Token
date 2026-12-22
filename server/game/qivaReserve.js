@@ -8,6 +8,7 @@ export const saleCfg = () => ({
   margin: num(process.env.QIVA_SALE_MARGIN, 0.05),
   fixedPrice: num(process.env.QIVA_FIXED_PRICE, 0.1) || 0.1,   // Pi (test) par QIVA, si le pool est introuvable
   spendEnabled: process.env.QIVA_SPEND_ENABLED === 'true',
+  maxDeviation: Math.max(2, num(process.env.QIVA_MAX_DEVIATION, 20)),
   coinsPerQiva: Math.max(1, Math.floor(num(process.env.QIVA_COINS_PER_QIVA, 20))),
   refillDailyMax: Math.max(1, Math.floor(num(process.env.QIVA_REFILL_DAILY_MAX, 500))),
 });
@@ -31,7 +32,12 @@ export function createReserve({ supabase, loadSdk = () => import('@stellar/stell
         const pool = r.records?.[0];
         const a = Number(pool?.reserves?.find((x) => x.asset === 'native')?.amount);
         const b = Number(pool?.reserves?.find((x) => x.asset !== 'native')?.amount);
-        if (a > 0 && b > 0) out = { piPerQiva: a / b, source: 'pool', reserves: { testPi: a, qiva: b }, at: Date.now() };
+        if (a > 0 && b > 0) {
+          const pp = a / b; const dev = saleCfg().maxDeviation;
+          // Garde-fou : un pool déséquilibré ne doit jamais fixer le prix de vente.
+          if (pp > fixed * dev || pp < fixed / dev) out = { piPerQiva: fixed, source: 'fixed_abnormal', poolPrice: pp, reserves: { testPi: a, qiva: b }, at: Date.now() };
+          else out = { piPerQiva: pp, source: 'pool', reserves: { testPi: a, qiva: b }, at: Date.now() };
+        }
       } catch (e) { console.log('qiva: prix du pool indisponible', e?.message); }
     }
     priceCache = out; return out;

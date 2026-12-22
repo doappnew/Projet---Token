@@ -34,7 +34,7 @@ export default function QivaShop({ token, onChange }) {
   return (
     <div className="wl-card">
       <b>Boutique {d.code}</b>
-      <small>Payée en π de test. Prix du moment : {Number(d.price.piPerQiva).toFixed(4).replace('.', ',')} π par {d.code} ({d.price.source === 'pool' ? 'lu dans le pool' : 'prix fixe'}), marge incluse en plus. Le {d.code} arrive dans ton solde du jeu. Testnet : aucune valeur réelle.</small>
+      <small>Payée en π de test. Prix du moment : {Number(d.price.piPerQiva).toFixed(4).replace('.', ',')} π par {d.code} ({d.price.source === 'pool' ? 'lu dans le pool' : 'prix de référence'}), marge incluse en plus. Le {d.code} arrive dans ton solde du jeu. Testnet : aucune valeur réelle.</small>
       {!d.enabled && <p className="aq-err">La boutique n’est pas encore activée sur ce serveur.</p>}
       <div className="cs-row">
         {d.chests.map((c) => (

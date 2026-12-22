@@ -51,3 +51,15 @@ test('boutique : commande refusée si réserve insuffisante, spend refusé si co
   const shop = await call(routes['GET /api/qiva/shop'], { playerId: 'p1' });
   assert.equal(shop.body.chests[0].soldOut, true);
 });
+
+test('prix : un pool aberrant est ignoré, un pool normal est suivi', async () => {
+  const real = await import('@stellar/stellar-sdk');
+  const { createReserve } = await import('../server/game/qivaReserve.js');
+  process.env.PI_TESTNET_DISTRIBUTOR_SECRET = real.Keypair.random().secret(); process.env.QIVA_FIXED_PRICE = '0.1';
+  const make = (a, b) => async () => ({ ...real, Keypair: real.Keypair, Asset: real.Asset,
+    Horizon: { Server: class { liquidityPools() { return { forAssets: () => ({ call: async () => ({ records: [{ reserves: [{ asset: 'native', amount: String(a) }, { asset: 'QIVA:G', amount: String(b) }] }] }) }) }; } } } });
+  const bad = await createReserve({ supabase: {}, loadSdk: make(48000, 600) }).price();
+  assert.equal(bad.source, 'fixed_abnormal'); assert.equal(bad.piPerQiva, 0.1);
+  const ok = await createReserve({ supabase: {}, loadSdk: make(60, 600) }).price();
+  assert.equal(ok.source, 'pool'); assert.ok(Math.abs(ok.piPerQiva - 0.1) < 1e-9);
+});

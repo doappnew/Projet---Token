@@ -99,7 +99,7 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
       const { Horizon, Asset, Operation, TransactionBuilder } = sdk;
       const server = new Horizon.Server(HORIZON);
       const p = await reserve.price();
-      if (p.source !== 'pool') return res.status(409).json({ error: 'pool_unavailable' });
+      if (p.source !== 'pool') return res.status(409).json({ error: 'pool_unavailable' });   // pool absent ou aberrant : aucun rachat
       const sendMax = (qiva * p.piPerQiva * 1.1).toFixed(7);
       const acc = await server.loadAccount(dist.publicKey());
       const fee = String(await server.fetchBaseFee());
