@@ -22,7 +22,7 @@ export default function ChestShop({ token, onCoins }) {
         <h2>⚡ Essence QIVA</h2>
         {bal !== null && <span className="cs-bal">Solde : <b>{bal.toLocaleString('fr-FR')}</b> QIVA</span>}
       </div>
-      <small className="muted">Le QIVA est l’essence du jeu : tu l’achètes en π, puis tu joues avec. Une plongée coûte 1 QIVA. Testnet : aucune valeur réelle.</small>
+      <small className="muted">Le QIVA est l’essence du jeu : tu l’achètes en π, puis tu joues avec. Chaque tir ou chaque question coûte du QIVA. Testnet : aucune valeur réelle.</small>
       {note && <p className="okmsg">{note}</p>}
       <QivaShop token={token} onChange={load} />
     </section>
