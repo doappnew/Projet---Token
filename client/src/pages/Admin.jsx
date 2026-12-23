@@ -21,7 +21,9 @@ function Reserves({ token }) {
       <div className="wl-card">
         <b>Réserve QIVA</b>
         <div className="ad-grid"><Stat label="En réserve (chaîne)" value={r.qiva.toLocaleString('fr-FR')} /><Stat label="Dû aux joueurs" value={r.liabilities.toLocaleString('fr-FR')} /><Stat label="Commandes en cours" value={r.pending} /><Stat label="Vendable" value={r.available.toLocaleString('fr-FR')} /></div>
-        <small>{ok ? 'La réserve couvre les soldes des joueurs.' : 'Attention : plus de QIVA vendable. Les ventes sont refusées, les lots du jour sont reportés.'} Prix utilisé : {r.price.piPerQiva.toFixed(4)} π/QIVA ({r.price.source === 'pool' ? 'pool' : r.price.source === 'fixed_abnormal' ? 'référence : le pool est aberrant' : 'référence'}).{r.price.reserves ? ` Pool : ${r.price.reserves.testPi.toLocaleString('fr-FR')} Test-Pi pour ${r.price.reserves.qiva.toLocaleString('fr-FR')} QIVA${r.price.poolPrice ? ` (soit ${r.price.poolPrice.toFixed(4)} π/QIVA)` : ''}.` : ' Pool introuvable.'} Test-Pi du Distributor : {Math.round(r.native)}.</small>
+        <small>{ok ? 'La réserve couvre les soldes des joueurs.' : 'Attention : plus de QIVA vendable. Les ventes sont refusées, les lots du jour sont reportés.'} Prix utilisé : {r.price.piPerQiva.toFixed(4)} π/QIVA ({r.price.source === 'pool' ? 'pool' : r.price.source === 'fixed_abnormal' ? 'référence : le pool est aberrant' : 'référence'}).{r.price.reserves ? ` Pool : ${r.price.reserves.testPi.toLocaleString('fr-FR')} Test-Pi pour ${r.price.reserves.qiva.toLocaleString('fr-FR')} QIVA${r.price.poolPrice ? ` (soit ${r.price.poolPrice.toFixed(4)} π/QIVA)` : ''}.` : ' Pool introuvable.'} Test-Pi du Distributor : {r.native.toFixed(2)} (une partie est bloquée par les réserves du compte).</small>
+        <small>Adresse publique du Distributor (pour lui envoyer des Test-Pi depuis ton Pi Wallet) :</small>
+        <span className="wl-addr" style={{ wordBreak: 'break-all' }}>{r.distributor}</span>
         <small>Aujourd’hui : {r.soldToday.orders} vente(s), {r.soldToday.qiva} QIVA pour {r.soldToday.pi} π. Rachats : {r.refilledToday}/{r.refillDailyMax}.</small>
       </div>
       <div className="wl-card">

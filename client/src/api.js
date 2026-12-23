@@ -10,6 +10,7 @@ export const ERRORS = {
   payment_mismatch: 'Ce paiement ne correspond pas à ta commande.',
   payment_not_ready: 'Paiement pas encore confirmé par Pi. Réessaie dans un instant.',
   already_paid: 'Cette commande est déjà payée.',
+  low_balance: 'Le Distributor n’a pas assez de Test-Pi libres. Envoie-lui quelques Test-Pi depuis ton Pi Wallet (adresse affichée dans Réserves).',
   sold_out: 'Ce coffre est épuisé pour le moment. Réessaie plus tard.',
   sale_disabled: 'La boutique de QIVA n’est pas ouverte.',
   spend_disabled: 'L’échange en pièces n’est pas ouvert.',

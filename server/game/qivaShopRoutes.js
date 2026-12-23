@@ -132,7 +132,7 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
     } catch (e) {
       const detail = JSON.stringify(e?.response?.data?.extras?.result_codes || e?.message || 'erreur').slice(0, 250);
       console.log('qiva: rééquilibrage échoué', detail);
-      res.status(502).json({ ok: false, error: 'testnet_error', detail });
+      res.status(502).json({ ok: false, error: /insufficient_balance/.test(detail) ? 'low_balance' : 'testnet_error', detail });
     }
   });
 
@@ -164,7 +164,7 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
     } catch (e) {
       const detail = JSON.stringify(e?.response?.data?.extras?.result_codes || e?.message || 'erreur').slice(0, 250);
       console.log('qiva: rachat échoué', detail);
-      res.status(502).json({ ok: false, error: 'testnet_error', detail });
+      res.status(502).json({ ok: false, error: /insufficient_balance/.test(detail) ? 'low_balance' : 'testnet_error', detail });
     }
   });
 }
