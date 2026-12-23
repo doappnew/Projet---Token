@@ -1,6 +1,7 @@
 import React from 'react';
 import { CATEGORIES, MODE_LABEL } from '../brand.js';
 import { Img, State, XpBar, useApi } from '../components/ui.jsx';
+import TestReceive from '../components/TestReceive.jsx';   // TESTNET uniquement : à retirer de la version Mainnet
 
 export default function Profile({ token, player, progress }) {
   const stats = useApi('/api/game/stats', token);
@@ -15,6 +16,8 @@ export default function Profile({ token, player, progress }) {
           <XpBar p={progress} />
         </div>
       </div>
+
+      <TestReceive token={token} />
 
       <State loading={stats.loading} error={stats.error} onRetry={stats.reload}>
         <div className="stat-grid">

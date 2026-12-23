@@ -41,6 +41,14 @@ export const ERRORS = {
   testnet_error: 'Le testnet Pi ne répond pas. Réessaie plus tard.',
   not_configured: 'Le retrait n’est pas encore configuré.',
   database_error: 'Le serveur rencontre un problème. Réessaie dans un instant.',
+  disabled: 'Le test de réception n’est pas ouvert pour le moment.',
+  already: 'Tu as déjà ta place dans le test de réception.',
+  full: 'Les 5 places du test sont prises.',
+  busy: 'Un envoi est déjà en cours. Réessaie dans une minute.',
+  closed: 'Le test de réception est fermé.',
+  not_testnet: 'Envoi refusé : le paiement n’était pas sur Pi Testnet.',
+  wallet_mismatch: 'Envoi refusé : portefeuille de l’application différent.',
+  a_verifier: 'Envoi en cours de vérification par l’équipe. Ne relance pas.',
 };
 
 export const STORAGE_KEY = 'orqivana_session';

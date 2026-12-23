@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/rules.test.js test/routes.test.js test/aqua.test.js test/shop.test.js test/moto.test.js test/devtoken.test.js test/challenges.test.js test/qiva.test.js test/qivashop.test.js",
+    "test": "node --test test/rules.test.js test/routes.test.js test/aqua.test.js test/shop.test.js test/moto.test.js test/devtoken.test.js test/challenges.test.js test/qiva.test.js test/qivashop.test.js test/testreceive.test.js",
     "build": "npm install --prefix client --include=dev && npm run build --prefix client",
     "start": "node server/index.js",
     "check": "npm test && npm --prefix client run build"
