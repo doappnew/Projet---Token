@@ -517,6 +517,7 @@ function drawHud(ctx, s, sim, hk) {
   if (pl > 0) { ctx.shadowColor = '#ffd23a'; ctx.shadowBlur = 18 * pl; }
   hudPanel(ctx, -176, 10, 166, 34, pl > 0.1); hudCoin(ctx, -156, 27, 11);
   ctx.textAlign = 'left'; ctx.fillStyle = broke ? '#ff9a9a' : '#fff'; ctx.font = '900 17px "Arial Black", system-ui'; ctx.fillText(String(Math.round(shownCoins)), -138, 33);
+  { const w = ctx.measureText(String(Math.round(shownCoins))).width; ctx.font = 'bold 10px system-ui'; ctx.fillStyle = '#a9dff3'; ctx.fillText('munitions', -138 + w + 6, 32); }
   ctx.restore();
   hudPanel(ctx, -176, 52, 166, 34, false);
   ctx.textAlign = 'left'; ctx.fillStyle = '#a9dff3'; ctx.font = 'bold 11px system-ui'; ctx.fillText('1 BALLE =', -166, 74);
@@ -1012,9 +1013,11 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <div className="aq-hero2-txt">
                 <p className="eyebrow">AQUA HUNT · EXPÉDITION SOUS-MARINE</p>
                 <h1>Niveau {level} <span>· {cur.name}</span></h1>
-                <p>Objectif : <b>{cur.target}</b> poissons{cur.boss ? <> et <b>{cur.whales} baleine{cur.whales > 1 ? 's' : ''}</b></> : ''}. Ensuite tu continues tant que tu as des pièces, et tu quittes quand tu veux.</p>
+                <p>Objectif : <b>{cur.target}</b> poissons{cur.boss ? <> et <b>{cur.whales} baleine{cur.whales > 1 ? 's' : ''}</b></> : ''}. Ensuite tu continues tant que tu as des munitions, et tu quittes quand tu veux.</p>
               </div>
             </div>
+
+            <p className="muted" style={{ textAlign: 'center' }}>Chaque plongée coûte <b>{info.runQiva ?? 1} QIVA</b> et te donne <b>{info.runBudget ?? 200} munitions</b> pour cette plongée seulement. Plus tu as de QIVA, plus tu peux plonger.</p>
 
             <div className="aq-tiles">
               <div className="aq-tile"><span className="ic">💰</span><small>Mon essence</small><b>{info.coins} <i>QIVA</i></b></div>
@@ -1120,7 +1123,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           <div className="panel aq-box aq-result" role="status">
             <div className="aq-big" aria-hidden="true">{result.won ? '🏆' : '🌊'}</div>
             <p className="eyebrow">RÉSULTAT DE L’EXPÉDITION</p>
-            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'pieces' ? 'Plus de pièces' : 'Expédition terminée'}</h2>
+            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'pieces' ? 'Plus de munitions' : 'Expédition terminée'}</h2>
             <div className="aq-stats">
               <div><b>{result.captures}</b><small>Captures</small></div>
               <div><b>+{result.earned ?? result.score}</b><small>Gagnées</small></div>
