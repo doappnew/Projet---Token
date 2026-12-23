@@ -1040,7 +1040,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               const st = Math.max(mn, Math.min(stake, top >= mn ? top : mn));
               return (
                 <div style={{ textAlign: 'center', margin: '8px 0' }}>
-                  <p className="muted">Tu engages <b>{st} QIVA</b>. Chaque tir en coûte {weapon?.cost ?? 1} ; le QIVA que tu n’as pas tiré te revient à la fin.</p>
+                  <p className="muted">Tu engages <b>{st} QIVA</b>. Chaque tir en coûte {weapon?.cost ?? 1} : cela fait <b>{Math.floor(st / (weapon?.cost ?? 1))} tirs</b>. Le QIVA que tu n’as pas tiré te revient à la fin.</p>
                   <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
                     {opts.map((n) => (<button key={n} className={n === st ? 'gold-btn' : 'ghost-btn'} disabled={n > top} onClick={() => setStake(n)}>{n} QIVA</button>))}
                   </div>
