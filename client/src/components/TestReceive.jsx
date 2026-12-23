@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
-import { piAccessToken } from './Auth.jsx';
+import { piReceiveAccessToken } from './Auth.jsx';
 
 // TEST DE RÉCEPTION (Pi Testnet uniquement). Composant amovible : ne pas l'inclure dans la version Mainnet.
 // L'application ENVOIE quelques Test-Pi au pionnier : ce n'est pas un paiement fait par lui.
@@ -16,8 +16,15 @@ export default function TestReceive({ token }) {
   const go = async () => {
     setBusy(true); setMsg('');
     try {
-      // Pi n'accepte d'envoyer un paiement à un pionnier que s'il a accordé la portée « payments » à l'app dans cette session.
-      setMsg('Connexion à Pi…'); const accessToken = await piAccessToken(); setMsg('');
+      // Pi n'accepte d'envoyer un paiement à un pionnier que s'il a accordé « payments » et « wallet_address » dans cette session.
+      setMsg('Connexion à Pi…');
+      let accessToken;
+      try { accessToken = await piReceiveAccessToken(); }
+      catch (err) {
+        setMsg(/Pi Browser/.test(String(err?.message)) ? err.message : 'Autorise l’accès à ton portefeuille Pi (wallet) puis réessaie.');
+        setBusy(false); return;                  // fenêtre de Pi refusée : le serveur n'est pas appelé
+      }
+      setMsg('');
       const r = await api('/api/test-receive', { method: 'POST', token, body: { accessToken } }); setMsg(r.status === 'complete' ? 'Test-Pi envoyés. Vérifie ton Pi Wallet Testnet.' : (LABEL[r.status] || 'Demande enregistrée.')); }
     catch (e) { setMsg(e.message); }
     setBusy(false); load();

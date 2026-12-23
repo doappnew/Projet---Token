@@ -88,7 +88,7 @@ export function createTestReceive({ repo, pi, chain, env = process.env, appName 
       const same = !!me?.uid && me.uid === piUid;
       log(`test-receive: controle_pi scopes=${scopes.join(',') || 'aucun'} meme_uid=${same}`);
       if (!same) return { ok: false, error: 'uid_mismatch', http: 409 };
-      if (!scopes.includes('payments')) return { ok: false, error: 'missing_scope', http: 409 };
+      if (!scopes.includes('payments') || !scopes.includes('wallet_address')) return { ok: false, error: 'missing_scope', http: 409 };   // les deux permissions sont exigées pour un paiement application → pionnier
     }
     // 1. Réserver la place.
     const r = await repo.reserve(userId, piUid, amount());

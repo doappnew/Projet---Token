@@ -7,6 +7,8 @@ L'application **envoie** quelques Test-Pi à des pionniers (paiement App → Uti
 - Portefeuille de l'application créé sur **Testnet** et approvisionné en Test-Pi.
 - `PI_API_KEY` de **cette** application.
 
+- Le pionnier doit accepter les permissions `payments` et `wallet_address` au moment du test (fenêtre de Pi).
+
 ## Variables Render (testnet seulement)
 - `TEST_RECEIVE_ENABLED=1`
 - `WALLET_PRIVATE_SEED` : phrase secrète du portefeuille de l'application (**secret**, jamais dans le chat ni dans le code).

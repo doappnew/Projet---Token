@@ -12,6 +12,16 @@ export async function piAccessToken() {
   return auth.accessToken;
 }
 
+// Test de réception (A2U) : Pi exige que le pionnier accorde « payments » ET « wallet_address » dans la session en cours.
+// Fonction séparée : piAccessToken() et la connexion normale ne changent pas.
+export async function piReceiveAccessToken() {
+  if (!window.Pi) throw new Error('Ouvrez cette app dans le Pi Browser pour utiliser Pi.');
+  const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], (p) => {
+    if (p?.identifier) { try { sessionStorage.setItem('orq_incomplete_payment', p.identifier); } catch { /* ignoré */ } }
+  });
+  return auth.accessToken;
+}
+
 // Lance un paiement Pi. Le SDK exige une authentification (portée « payments ») dans la page en cours : sinon createPayment ne fait rien.
 // onStatus reçoit des messages d'étape visibles ; un délai prévient si le portefeuille Pi ne s'ouvre pas.
 export async function startPiPayment(payment, callbacks, onStatus = () => {}) {

@@ -143,8 +143,16 @@ test('aucun secret dans le journal des événements', async () => {
 
 test('contrôle Pi : autorisation « payments » absente ou identifiant différent → refus sans réserver de place', async () => {
   const mk = (me) => { const t = setup(); t.tr = createTestReceive({ repo: t.repo, pi: { me: async () => me, createPayment: async () => { throw new Error('ne doit pas être appelé'); } }, chain: { address: () => 'GAPP' }, env: ENV_ON, log: () => {} }); return t; };
-  let t = mk({ uid: 'pi1', credentials: { scopes: ['username'] } });
+  let t = mk({ uid: 'pi1', credentials: { scopes: ['username', 'payments'] } });
   assert.equal((await t.tr.run(user(), 'tok')).error, 'missing_scope'); assert.equal(t.repo.claims.length, 0);
   t = mk({ uid: 'autre', credentials: { scopes: ['username', 'payments'] } });
   assert.equal((await t.tr.run(user(), 'tok')).error, 'uid_mismatch'); assert.equal(t.repo.claims.length, 0);
+});
+
+test('jeton avec payments seul → missing_scope sans réserver ; payments + wallet_address → l\'envoi continue', async () => {
+  const mk = (scopes) => { const t = setup(); t.tr = createTestReceive({ repo: t.repo, pi: { me: async () => ({ uid: 'pi1', credentials: { scopes } }), createPayment: t.pi?.createPayment || (async () => ({ identifier: 'payZ', network: NETWORK, to_address: 'GDEST', from_address: 'GAPP' })), getPayment: async () => ({}), complete: async () => ({}), cancel: async () => ({}) }, chain: { address: () => 'GAPP', send: async () => ({ hash: 'txZ' }) }, env: ENV_ON, log: () => {} }); return t; };
+  let t = mk(['username', 'payments']);
+  assert.equal((await t.tr.run(user(), 'tok')).error, 'missing_scope'); assert.equal(t.repo.claims.length, 0);
+  t = mk(['username', 'payments', 'wallet_address']);
+  const r = await t.tr.run(user(), 'tok'); assert.equal(r.ok, true); assert.equal(r.status, 'complete'); assert.equal(t.repo.claims.length, 1);
 });
