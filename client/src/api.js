@@ -48,6 +48,8 @@ export const ERRORS = {
   closed: 'Le test de réception est fermé.',
   not_testnet: 'Envoi refusé : le paiement n’était pas sur Pi Testnet.',
   wallet_mismatch: 'Envoi refusé : portefeuille de l’application différent.',
+  missing_scope: 'Pi n’a pas reçu ton autorisation « paiements ». Ferme puis rouvre l’app dans le Pi Browser, accepte la demande de Pi, puis réessaie.',
+  no_destination: 'Pi n’a pas fourni d’adresse de réception. Réessaie plus tard.',
   a_verifier: 'Envoi en cours de vérification par l’équipe. Ne relance pas.',
 };
 
