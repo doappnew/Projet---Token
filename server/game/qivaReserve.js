@@ -18,6 +18,8 @@ export const quotePi = (qiva, price, margin) => Math.max(0.0001, Math.ceil(qiva 
 export function createReserve({ supabase, loadSdk = () => import('@stellar/stellar-sdk') }) {
   let priceCache = null;
   const configured = () => !!process.env.PI_TESTNET_DISTRIBUTOR_SECRET;
+  // Mode interne (app Mainnet sans jeton) : QIVA_MODE=internal. Le joueur paie en Pi, reçoit de l'essence interne.
+  const internal = () => process.env.QIVA_MODE === 'internal';
 
   async function price(force = false) {
     if (!force && priceCache && Date.now() - priceCache.at < 30000) return priceCache;
@@ -69,5 +71,5 @@ export function createReserve({ supabase, loadSdk = () => import('@stellar/stell
     const qNew = b + x * 0.997; const aNew = k / qNew;
     return { sell: x, expectedPi: Math.max(0, a - aNew), priceAfter: aNew / qNew };
   }
-  return { price, chain, snapshot, configured, rebalancePlan };
+  return { price, chain, snapshot, configured, internal, rebalancePlan };
 }

@@ -16,9 +16,9 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
     try {
       const c = saleCfg(); const p = await reserve.price();
       let available = null;
-      if (reserve.configured()) { try { available = (await reserve.snapshot()).available; } catch { /* réserve illisible */ } }
+      if (!reserve.internal?.() && reserve.configured()) { try { available = (await reserve.snapshot()).available; } catch { /* réserve illisible */ } }
       res.json({
-        enabled: c.enabled && reserve.configured() && !!process.env.PI_API_KEY, code: tokenCode(), network: 'testnet',
+        enabled: c.enabled && (reserve.internal?.() || reserve.configured()) && !!process.env.PI_API_KEY, code: tokenCode(), network: reserve.internal?.() ? 'internal' : 'testnet',
         price: { piPerQiva: p.piPerQiva, source: p.source }, margin: c.margin, available,
         chests: CHESTS.map((x) => ({ id: x.id, qiva: x.qiva, pi: quotePi(x.qiva, p.piPerQiva, c.margin), soldOut: available !== null && available < x.qiva })),
         spendEnabled: c.spendEnabled, coinsPerQiva: c.coinsPerQiva,
@@ -29,14 +29,15 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
   app.post('/api/qiva/shop/orders', requireAuth, async (req, res) => {
     try {
       const c = saleCfg();
-      if (!c.enabled || !reserve.configured()) return res.status(503).json({ error: 'sale_disabled' });
+      const internal = !!reserve.internal?.();
+      if (!c.enabled || !(internal || reserve.configured())) return res.status(503).json({ error: 'sale_disabled' });
       if (!process.env.PI_API_KEY) return res.status(503).json({ error: 'pi_not_configured' });
       const chest = CHESTS.find((x) => x.id === req.body?.chestId);
       if (!chest) return res.status(400).json({ error: 'bad_request' });
       if (tooMany(req.playerId)) return res.status(429).json({ error: 'too_many_requests' });
       const { data: player } = await supabase.from('players').select('pi_uid').eq('id', req.playerId).single();
       if (!player?.pi_uid) return res.status(403).json({ error: 'pi_account_required' });
-      const snap = await reserve.snapshot();                      // la réserve doit couvrir la vente
+      const snap = internal ? { available: Infinity } : await reserve.snapshot();   // la réserve doit couvrir la vente (sauf mode interne)
       if (snap.available < chest.qiva) return res.status(409).json({ error: 'sold_out' });
       const p = await reserve.price(); const pi = quotePi(chest.qiva, p.piPerQiva, c.margin);
       const { data: o, error } = await supabase.from('pi_orders').insert({ player_id: req.playerId, pack_id: `qiva:${chest.id}`, coins: chest.qiva, amount_pi: pi }).select('id').single();

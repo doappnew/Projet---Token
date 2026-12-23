@@ -51,6 +51,7 @@ export default function Wallet({ token, onExit, embedded }) {
           <small>Tu détiens {tier.holding} {d.code} dans ton Pi Wallet. {tier.tiers.map((t) => `${t.label} dès ${t.min}`).join(' · ')}. Les paliers donnent des avantages, jamais d’avantage de classement.</small>
         </div>
       )}
+      {d.network !== 'internal' && (<>
       <div className="wl-card">
         <b>1. Ton Pi Wallet</b>
         {d.address ? <span className="wl-addr">Lié : {d.address}</span> : <small>Aucune adresse liée.</small>}
@@ -65,6 +66,8 @@ export default function Wallet({ token, onExit, embedded }) {
         <input type="number" inputMode="numeric" min={d.minWithdraw} placeholder={`Montant (minimum ${d.minWithdraw}, max ${d.dailyWithdraw}/jour)`} value={amount} onChange={(e) => setAmount(e.target.value)} />
         <button className="gold-btn" disabled={busy || !d.address || !amount} onClick={withdraw}>Retirer {d.code}</button>
       </div>
+      </>)}
+      {d.network === 'internal' && <div className="wl-card"><small>L’essence QIVA sert à jouer dans l’app. Elle n’est pas retirable.</small></div>}
       {d.withdrawals.length > 0 && (
         <div className="wl-card"><b>Retraits récents</b><div className="wl-list">{d.withdrawals.map((w) => <div key={w.id}><span>{new Date(w.created_at).toLocaleString('fr-FR')}</span><span>{w.amount} · {w.status === 'sent' ? 'envoyé' : w.status === 'failed' ? 'échoué (remboursé)' : 'en cours'}</span></div>)}</div></div>
       )}

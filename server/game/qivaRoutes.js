@@ -134,7 +134,7 @@ export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSd
       const { data: led } = await supabase.from('qiva_ledger').select('delta, kind, created_at').eq('player_id', req.playerId).order('created_at', { ascending: false }).limit(10);
       let issuer = null;
       if (process.env.PI_TESTNET_DISTRIBUTOR_SECRET) { try { issuer = (await loadTokenKeys(loadSdk)).issuer.publicKey(); } catch { /* ignoré */ } }
-      res.json({ code: tokenCode(), network: 'testnet', issuer, balance: await balanceOf(req.playerId), address: w?.address || null, minWithdraw: c.minWithdraw, dailyWithdraw: c.dailyWithdraw, withdrawals: wd || [], earnings: led || [] });
+      res.json({ code: tokenCode(), network: process.env.QIVA_MODE === 'internal' ? 'internal' : 'testnet', issuer, balance: await balanceOf(req.playerId), address: w?.address || null, minWithdraw: c.minWithdraw, dailyWithdraw: c.dailyWithdraw, withdrawals: wd || [], earnings: led || [] });
     } catch (e) { console.log('qiva: me', e?.message); res.status(500).json({ error: 'server_error' }); }
   });
 
@@ -152,7 +152,7 @@ export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSd
   app.post('/api/qiva/withdraw', requireAuth, async (req, res) => {
     const amount = Math.floor(Number(req.body?.amount));
     if (!Number.isFinite(amount) || amount <= 0) return res.status(400).json({ error: 'bad_amount' });
-    if (!process.env.PI_TESTNET_DISTRIBUTOR_SECRET) return res.status(503).json({ error: 'not_configured' });
+    if (process.env.QIVA_MODE === 'internal' || !process.env.PI_TESTNET_DISTRIBUTOR_SECRET) return res.status(503).json({ error: 'not_configured' });
     const c = cfg();
     const { data: w } = await supabase.from('qiva_wallets').select('address').eq('player_id', req.playerId).maybeSingle();
     if (!w?.address) return res.status(400).json({ error: 'no_address' });
