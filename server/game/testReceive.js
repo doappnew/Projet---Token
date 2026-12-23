@@ -76,9 +76,20 @@ export function createTestReceive({ repo, pi, chain, env = process.env, appName 
     return false;   // reste « envoye » : la reprise automatique réessaiera (aucun nouvel envoi d'argent)
   }
 
-  async function run({ id: userId, pi_uid: piUid }) {
+  async function run({ id: userId, pi_uid: piUid }, accessToken = null) {
     if (!enabled()) return { ok: false, error: 'disabled', http: 403 };
     if (!piUid) return { ok: false, error: 'pi_account_required', http: 403 };
+    // Contrôle auprès de Pi (jeton frais du pionnier) : autorisation « payments » accordée et même identifiant que dans la base.
+    // Aucune place n'est réservée si ce contrôle échoue. Le jeton n'est ni journalisé ni stocké.
+    if (accessToken && pi.me) {
+      let me = null;
+      try { me = await pi.me(accessToken); } catch (e) { log(`test-receive: controle_pi ${codeOf(e)}`); return { ok: false, error: 'pi_verification_failed', http: 502 }; }
+      const scopes = me?.credentials?.scopes || [];
+      const same = !!me?.uid && me.uid === piUid;
+      log(`test-receive: controle_pi scopes=${scopes.join(',') || 'aucun'} meme_uid=${same}`);
+      if (!same) return { ok: false, error: 'uid_mismatch', http: 409 };
+      if (!scopes.includes('payments')) return { ok: false, error: 'missing_scope', http: 409 };
+    }
     // 1. Réserver la place.
     const r = await repo.reserve(userId, piUid, amount());
     if (!r.ok) return { ok: false, error: r.reason, http: r.reason === 'busy' ? 409 : r.reason === 'closed' ? 403 : 409 };
@@ -97,6 +108,7 @@ export function createTestReceive({ repo, pi, chain, env = process.env, appName 
       if (!p.to_address) return { ...(await failSafe(claim, 'no_destination', paymentId)), http: 502 };
       if (p.from_address && p.from_address !== chain.address()) return { ...(await failSafe(claim, 'wallet_mismatch', paymentId)), http: 502 };
     } catch (e) {
+      if (e?.detail) log(`test-receive: detail_pi ${e.detail.replace(/[\r\n]+/g, ' ')}`);   // message renvoyé par Pi (sans secret)
       return { ...(await failSafe(claim, codeOf(e), paymentId)), http: 502 };
     }
     // 4. Statut « envoi », puis transaction signée par le portefeuille de l'application.
@@ -181,10 +193,11 @@ export function piClient(env = process.env, fetchFn = fetch) {
       method, headers: { Authorization: `Key ${env.PI_API_KEY}`, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined,
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(j?.error || `pi_${r.status}`), { code: j?.error || `pi_${r.status}`, status: r.status });
+    if (!r.ok) throw Object.assign(new Error(j?.error || `pi_${r.status}`), { code: j?.error || `pi_${r.status}`, status: r.status, detail: typeof j?.error_message === 'string' ? j.error_message.slice(0, 160) : null });
     return j;
   };
   return {
+    me: (accessToken) => fetchFn('https://api.minepi.com/v2/me', { headers: { Authorization: `Bearer ${accessToken}` } }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error('me_failed'), { code: `pi_${r.status}` }); return j; }),
     createPayment: ({ amount, memo, metadata, uid }) => call('POST', '/payments', { payment: { amount, memo, metadata, uid } }),
     getPayment: (id) => call('GET', `/payments/${encodeURIComponent(id)}`),
     complete: (id, txid) => call('POST', `/payments/${encodeURIComponent(id)}/complete`, { txid }),

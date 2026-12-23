@@ -17,8 +17,8 @@ export default function TestReceive({ token }) {
     setBusy(true); setMsg('');
     try {
       // Pi n'accepte d'envoyer un paiement à un pionnier que s'il a accordé la portée « payments » à l'app dans cette session.
-      setMsg('Connexion à Pi…'); await piAccessToken(); setMsg('');
-      const r = await api('/api/test-receive', { method: 'POST', token }); setMsg(r.status === 'complete' ? 'Test-Pi envoyés. Vérifie ton Pi Wallet Testnet.' : (LABEL[r.status] || 'Demande enregistrée.')); }
+      setMsg('Connexion à Pi…'); const accessToken = await piAccessToken(); setMsg('');
+      const r = await api('/api/test-receive', { method: 'POST', token, body: { accessToken } }); setMsg(r.status === 'complete' ? 'Test-Pi envoyés. Vérifie ton Pi Wallet Testnet.' : (LABEL[r.status] || 'Demande enregistrée.')); }
     catch (e) { setMsg(e.message); }
     setBusy(false); load();
   };

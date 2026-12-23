@@ -30,7 +30,8 @@ export function registerTestReceiveRoutes(app, { supabase, requireAuth, makeGuar
     try {
       const me = await player(req.playerId);
       if (!me) return res.status(404).json({ error: 'not_found' });
-      const r = await tr.run(me);      // le pi_uid vient de la base, jamais du navigateur
+      const at = typeof req.body?.accessToken === 'string' ? req.body.accessToken.slice(0, 2000) : null;
+      const r = await tr.run(me, at);      // le pi_uid vient de la base ; le jeton sert seulement à contrôler le compte auprès de Pi
       const { http, ...out } = r;
       res.status(http || 200).json(out);
     } catch (e) { console.log('test-receive: erreur', String(e?.code || e?.message || 'erreur').slice(0, 60)); res.status(500).json({ error: 'server_error' }); }

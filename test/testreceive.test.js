@@ -140,3 +140,11 @@ test('aucun secret dans le journal des événements', async () => {
   const dump = JSON.stringify(repo.events) + JSON.stringify(repo.claims);
   assert.equal(dump.includes('SSECRETSEEDVALUE'), false); assert.equal(dump.includes('APIKEYVALUE'), false);
 });
+
+test('contrôle Pi : autorisation « payments » absente ou identifiant différent → refus sans réserver de place', async () => {
+  const mk = (me) => { const t = setup(); t.tr = createTestReceive({ repo: t.repo, pi: { me: async () => me, createPayment: async () => { throw new Error('ne doit pas être appelé'); } }, chain: { address: () => 'GAPP' }, env: ENV_ON, log: () => {} }); return t; };
+  let t = mk({ uid: 'pi1', credentials: { scopes: ['username'] } });
+  assert.equal((await t.tr.run(user(), 'tok')).error, 'missing_scope'); assert.equal(t.repo.claims.length, 0);
+  t = mk({ uid: 'autre', credentials: { scopes: ['username', 'payments'] } });
+  assert.equal((await t.tr.run(user(), 'tok')).error, 'uid_mismatch'); assert.equal(t.repo.claims.length, 0);
+});
