@@ -9,7 +9,7 @@ export const Img = ({ name, alt = '', className, width, height }) => (
 export function Logo({ onClick }) {
   return (
     <button className="brand" onClick={onClick} aria-label={`${APP_NAME}, accueil`}>
-      <span className="brand-crown" aria-hidden="true">♛</span>
+      <img className="brand-logo" src="/assets/orqtest.png" alt="" width="40" height="40" style={{ width: 40, height: 40, borderRadius: '50%', flex: 'none' }} />
       <span>{APP_NAME}<small>{APP_TAGLINE}</small></span>
     </button>
   );
