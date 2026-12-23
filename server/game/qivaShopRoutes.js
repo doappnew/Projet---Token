@@ -137,6 +137,39 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
     }
   });
 
+  // Ajout de liquidité au pool (testnet) : le Distributor dépose Test-Pi + QIVA au prix actuel du pool (aucun effet sur le prix).
+  app.post('/api/admin/reserves/deposit', requireAuth, guard, async (req, res) => {
+    if (!reserve.configured()) return res.status(400).json({ error: 'not_configured' });
+    try {
+      const testpi = Number(req.body?.testpi);
+      if (!(testpi >= 1 && testpi <= 5000)) return res.status(400).json({ error: 'bad_amount' });
+      const p = await reserve.price(true);
+      if (!p.reserves || !(p.reserves.qiva > 0 && p.reserves.testPi > 0)) return res.status(409).json({ error: 'pool_unavailable' });
+      const ratio = p.reserves.qiva / p.reserves.testPi;               // QIVA par Test-Pi dans le pool
+      const qiva = Math.ceil(testpi * ratio * 1e4) / 1e4;
+      const out = { testpi, qiva, poolPrice: p.reserves.testPi / p.reserves.qiva, sharePct: 100 * testpi / (p.reserves.testPi + testpi) };
+      if (!req.body?.confirm) return res.json({ ok: true, preview: true, ...out });
+      const { sdk, issuer, dist } = await loadTokenKeys(loadSdk);
+      const { Horizon, Asset, Operation, TransactionBuilder, LiquidityPoolFeeV18, getLiquidityPoolId } = sdk;
+      const server = new Horizon.Server(HORIZON);
+      const native = Asset.native(); const token = new Asset(tokenCode(), issuer.publicKey());
+      const poolId = Buffer.from(getLiquidityPoolId('constant_product', { assetA: native, assetB: token, fee: LiquidityPoolFeeV18 })).toString('hex');
+      const acc = await server.loadAccount(dist.publicKey());
+      const price = testpi / qiva;
+      const tx = new TransactionBuilder(acc, { fee: String(await server.fetchBaseFee()), networkPassphrase: PASSPHRASE })
+        .addOperation(Operation.liquidityPoolDeposit({ liquidityPoolId: poolId, maxAmountA: testpi.toFixed(7), maxAmountB: (qiva * 1.03).toFixed(7), minPrice: (price * 0.9).toFixed(7), maxPrice: (price * 1.1).toFixed(7) }))
+        .setTimeout(60).build();
+      tx.sign(dist);
+      const r = await server.submitTransaction(tx);
+      console.log(`qiva: liquidité ajoutée, ${testpi} Test-Pi + ${qiva} ${tokenCode()}`);
+      res.json({ ok: true, done: true, txHash: r.hash, ...out });
+    } catch (e) {
+      const detail = JSON.stringify(e?.response?.data?.extras?.result_codes || e?.message || 'erreur').slice(0, 250);
+      console.log('qiva: dépôt liquidité échoué', detail);
+      res.status(502).json({ ok: false, error: /insufficient_balance|underfunded/.test(detail) ? 'low_balance' : 'testnet_error', detail });
+    }
+  });
+
   app.post('/api/admin/reserves/refill', requireAuth, guard, async (req, res) => {
     const qiva = Math.floor(Number(req.body?.qiva));
     const c = saleCfg();

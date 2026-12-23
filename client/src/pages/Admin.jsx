@@ -7,11 +7,12 @@ const fdate = (s) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'short', t
 const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits'], ['res', 'Réserves'], ['tools', 'Outils']];
 
 function Reserves({ token }) {
-  const [r, setR] = useState(null); const [err, setErr] = useState(''); const [n, setN] = useState('50'); const [out, setOut] = useState(''); const [busy, setBusy] = useState(false);
+  const [r, setR] = useState(null); const [err, setErr] = useState(''); const [n, setN] = useState('50'); const [out, setOut] = useState(''); const [busy, setBusy] = useState(false); const [dp, setDp] = useState('40');
   const load = useCallback(() => { api('/api/admin/reserves', { token }).then(setR).catch((e) => setErr(e.message)); }, [token]);
   useEffect(load, [load]);
   const refill = async () => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/refill', { method: 'POST', token, body: { qiva: Number(n) } }); setOut(`Rachat fait : ${j.qiva} QIVA (${String(j.txHash).slice(0, 10)}…)`); } catch (e) { setOut(e.message); } setBusy(false); load(); };
   const rb = async (confirm) => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/rebalance', { method: 'POST', token, body: { confirm } }); setOut(j.done ? `Fait. ${j.sell} QIVA vendus au pool, environ ${j.expectedPi.toFixed(1)} Test-Pi récupérés. Prix après : ${j.priceAfter.toFixed(4)}.` : j.nothing ? 'Rien à faire : le pool est déjà proche du prix de référence.' : `Aperçu : vendre ${j.sell} QIVA au pool pour récupérer environ ${j.expectedPi.toFixed(1)} Test-Pi. Prix après : ${j.priceAfter.toFixed(4)} (cible ${j.target}). Appuie sur « Exécuter » pour confirmer.`); } catch (e) { setOut(e.message); } setBusy(false); if (confirm) load(); };
+  const dep = async (confirm) => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/deposit', { method: 'POST', token, body: { testpi: Number(dp), confirm } }); setOut(j.done ? `Fait. ${j.testpi} Test-Pi + ${j.qiva} QIVA ajoutés au pool.` : `Aperçu : ajouter ${j.testpi} Test-Pi + ${j.qiva} QIVA au prix du pool (${j.poolPrice.toFixed(4)}). Le prix ne change pas. Appuie sur « Ajouter au pool ».`); } catch (e) { setOut(e.message); } setBusy(false); if (confirm) load(); };
   if (err) return <div className="wl-card"><small>{err}</small></div>;
   if (!r) return <div className="wl-card"><small>Chargement…</small></div>;
   if (!r.configured) return <div className="wl-card"><small>Clé du Distributor non configurée.</small></div>;
@@ -35,6 +36,11 @@ function Reserves({ token }) {
         <small>Si le prix du pool est aberrant : le Distributor vend du QIVA au pool pour le ramener près du prix de référence, et récupère des Test-Pi.</small>
         <button className="ghost-btn" disabled={busy} onClick={() => rb(false)}>Voir l’aperçu</button>
         <button className="gold-btn" disabled={busy} onClick={() => rb(true)}>Exécuter le rééquilibrage</button>
+        <b>Ajouter de la liquidité au pool</b>
+        <small>Dépose des Test-Pi + le QIVA correspondant (calculé) au prix actuel du pool. Plus le pool est gros, moins le prix bouge.</small>
+        <input type="number" inputMode="numeric" min="1" value={dp} onChange={(e) => setDp(e.target.value)} />
+        <button className="ghost-btn" disabled={busy || !dp} onClick={() => dep(false)}>Voir l’aperçu</button>
+        <button className="gold-btn" disabled={busy || !dp} onClick={() => dep(true)}>Ajouter au pool</button>
         {out && <pre className="wl-addr" style={{ whiteSpace: 'pre-wrap' }}>{out}</pre>}
       </div>
     </>
