@@ -20,6 +20,8 @@ const devNames = () => (process.env.DEV_USERNAMES || '').split(',').map((x) => x
 // LE QIVA EST L'ESSENCE DU JEU : une plongée coûte RUN_QIVA ; le budget de balles de la plongée est fixe et ne vient plus d'un solde.
 // Les captures donnent points et XP, jamais de QIVA (les gains de QIVA viennent des défis du jour, payés par la réserve).
 export const RUN_QIVA = () => Math.max(1, Math.floor(Number(process.env.AQUA_RUN_QIVA) || 1));
+// Mise de départ : le joueur choisit combien de « plongées » il engage d'un coup (1 QIVA = RUN_BUDGET munitions) ; 10 QIVA = 10 × RUN_BUDGET munitions.
+export const MAX_STAKE = () => Math.max(1, Math.floor(Number(process.env.AQUA_MAX_STAKE) || 10));
 export const RUN_BUDGET = () => Math.max(MIN_BUDGET, Math.floor(Number(process.env.AQUA_RUN_BUDGET) || 200));
 export const weaponQiva = (price) => Math.ceil(price / (Number(process.env.QIVA_COINS_PER_QIVA) || 200));
 const TOLERANCE_S = 5;                           // marge sur la durée minimale d'une partie
@@ -65,7 +67,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     res.json({
       ...w, dev: await isDev(req.playerId), devRefill: DEV.refill,
       weapons: WEAPONS.map((x, i) => ({ id: i, name: x.name, power: x.power, cost: x.cost, price: weaponQiva(x.price) })),
-      minBudget: RUN_QIVA(), runQiva: RUN_QIVA(), runBudget: RUN_BUDGET(), qiva: true, refill: REFILL,
+      minBudget: RUN_QIVA(), runQiva: RUN_QIVA(), runBudget: RUN_BUDGET(), maxStake: MAX_STAKE(), qiva: true, refill: REFILL,
       levels: Array.from({ length: Math.max(5, w.maxLevel) }, (_, i) => {
         const c = levelConfig(i + 1);
         return { level: i + 1, name: c.name, target: c.target, boss: c.boss, whales: c.whales };
@@ -103,11 +105,14 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
 
     // Une plongée coûte RUN_QIVA (sauf développeur). Le budget de balles est fixe. Rien n'est rendu en QIVA à la fin.
     const dev = await isDev(req.playerId);
-    const budget = RUN_BUDGET();
+    const stake = req.body?.stake === undefined ? 1 : Number(req.body.stake);
+    if (!Number.isInteger(stake) || stake < 1 || stake > MAX_STAKE()) return res.status(400).json({ error: 'bad_request' });
+    const cost = RUN_QIVA() * stake;
+    const budget = RUN_BUDGET() * stake;
     const ref = `a:${crypto.randomUUID()}`;
     let left = w.coins;
     if (!dev) {
-      const { data: sp, error: se } = await supabase.rpc('qiva_spend', { p_player: req.playerId, p_amount: RUN_QIVA(), p_ref: ref });
+      const { data: sp, error: se } = await supabase.rpc('qiva_spend', { p_player: req.playerId, p_amount: cost, p_ref: ref });
       const r = Array.isArray(sp) ? sp[0] : sp;
       if (se || !r) { console.log(`aqua: spend ${se?.message}`); return res.status(500).json({ error: 'database_error' }); }
       if (!r.ok) return res.status(409).json({ error: 'not_enough_coins', needRefill: true });
@@ -119,7 +124,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
       .insert({ player_id: req.playerId, level, weapon: w.weapon, seed, ammo: budget, packs: 0 })
       .select('id').single();
     if (error || !s) {
-      if (!dev) await supabase.from('qiva_ledger').insert({ player_id: req.playerId, delta: RUN_QIVA(), kind: 'refund', ref: `r:${ref}` }); // remboursement
+      if (!dev) await supabase.from('qiva_ledger').insert({ player_id: req.playerId, delta: cost, kind: 'refund', ref: `r:${ref}` }); // remboursement
       console.log(`aqua: session ${error?.message}`); return res.status(500).json({ error: 'database_error' });
     }
     res.status(201).json({ sessionId: s.id, seed, level, weapon: w.weapon, budget, ammo: budget, maxTicks: MAX_TICKS, coins: left });

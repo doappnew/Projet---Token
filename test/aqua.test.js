@@ -77,6 +77,19 @@ test('sans QIVA on ne plonge pas ; avec du QIVA, une plongée en coûte 1 et le 
   t.close();
 });
 
+test('mise de départ : N QIVA donnent N × 200 munitions ; refus si trop élevée ou supérieure au solde', async () => {
+  const t = await setup();
+  give(t, t.alice, 12);
+  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 10 });
+  assert.equal(s.status, 201); assert.equal(s.body.budget, 2000); assert.equal(s.body.coins, 2); assert.equal(qbal(t, t.alice), 2);
+  const more = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 5 });          // il ne reste que 2 QIVA
+  assert.equal(more.status, 409); assert.equal(more.body.error, 'not_enough_coins'); assert.equal(qbal(t, t.alice), 2);
+  for (const bad of [0, 11, 1.5, 'x']) assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: bad })).status, 400);
+  const two = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 2 });
+  assert.equal(two.status, 201); assert.equal(two.body.budget, 400); assert.equal(qbal(t, t.alice), 0);
+  t.close();
+});
+
 test('partie complète : le serveur rejoue les tirs ; points et XP, mais AUCUN QIVA gagné en tirant', async () => {
   const t = await setup();
   give(t, t.alice, 5); t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 0, weapon: 3, max_level: 1 });

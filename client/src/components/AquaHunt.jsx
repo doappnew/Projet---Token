@@ -565,6 +565,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [pct, setPct] = useState(0);
   const [coinShop, setCoinShop] = useState(false);
   const [bootOut, setBootOut] = useState(false);
+  const [stake, setStake] = useState(1);
   const [tip, setTip] = useState(0);
   const soundRef = useRef(true);
   const [portrait, setPortrait] = useState(false);
@@ -651,7 +652,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         shown += (wanted - shown) * 0.14; if (cap >= 100 && wanted >= 99.9) shown = 100;
         setPct(Math.min(100, shown));
       }, 40);
-      const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level } });
+      const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, stake: Math.max(1, Math.min(stake, Math.floor((info?.coins || 0) / (info?.runQiva ?? 1)), info?.maxStake ?? 10)) } });
       cap = 18;
       await waitAssets((f) => { cap = Math.max(cap, 18 + f * 78); });
       const sim = createSim({ seed: s.seed, level: s.level, weapon: s.weapon, budget: s.budget });
@@ -1017,7 +1018,20 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               </div>
             </div>
 
-            <p className="muted" style={{ textAlign: 'center' }}>Chaque plongée coûte <b>{info.runQiva ?? 1} QIVA</b> et te donne <b>{info.runBudget ?? 200} munitions</b> pour cette plongée seulement. Plus tu as de QIVA, plus tu peux plonger.</p>
+            {(() => {
+              const per = info.runQiva ?? 1, bud = info.runBudget ?? 200, top = Math.max(1, Math.min(info.maxStake ?? 10, Math.floor((info.coins || 0) / per)));
+              const st = Math.min(stake, top);
+              return (
+                <div style={{ textAlign: 'center', margin: '8px 0' }}>
+                  <p className="muted">Ta mise : <b>{st * per} QIVA</b> = <b>{st * bud} munitions</b> pour cette plongée. Plus tu mises, plus tu tires longtemps.</p>
+                  <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+                    {[1, 2, 5, 10].filter((n) => n <= (info.maxStake ?? 10)).map((n) => (
+                      <button key={n} className={n === st ? 'gold-btn' : 'ghost-btn'} disabled={n > top} onClick={() => setStake(n)}>{n * per} QIVA</button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="aq-tiles">
               <div className="aq-tile"><span className="ic">💰</span><small>Mon essence</small><b>{info.coins} <i>QIVA</i></b></div>
