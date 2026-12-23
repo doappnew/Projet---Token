@@ -889,3 +889,5 @@ html,body{max-width:100%;overflow-x:hidden}
 .gh-hero .gold-btn{max-width:100%;white-space:normal}
 .cs-toast{position:sticky;bottom:78px;z-index:30;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#0b1633;border:1px solid rgba(255,202,53,.5);box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .cs-qbal{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.cs-qbal b{color:#ffca35}
+
+.ad-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;background:#0a1535}

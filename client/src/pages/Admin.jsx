@@ -79,6 +79,13 @@ function Tools({ token }) {
 // Espace administrateur : lecture seule.
 export default function Admin({ token, onExit }) {
   const [tab, setTab] = useState('stats');
+  useEffect(() => {
+    // Le bouton « retour » du téléphone ramène à l'app au lieu de quitter.
+    try { window.history.pushState({ ad: 1 }, ''); } catch {}
+    const back = () => onExit();
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
   const [from, setFrom] = useState(ago(29));
   const [to, setTo] = useState(iso(new Date()));
   const [day, setDay] = useState(iso(new Date()));
@@ -96,7 +103,7 @@ export default function Admin({ token, onExit }) {
 
   return (
     <div className="wl ad">
-      <button className="ghost-btn" onClick={onExit}>← Retour aux jeux</button>
+      <div className="ad-bar"><button className="ghost-btn" onClick={onExit}>← Retour à l'app</button><b>{(TABS.find(([id]) => id === tab) || [])[1]}</b></div>
       <h1>🛡 Espace administrateur</h1>
       <div className="ad-tabs">{TABS.map(([id, l]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{l}</button>)}</div>
       {(tab === 'stats' || tab === 'buys') && (
