@@ -44,7 +44,7 @@ export default function MotoRush({ onExit, token, openDaily }) {
     if (!audio.current) { audio.current = createMotoAudio(); audio.current.setMuted(loadPrefs().mute); }
     audio.current.start();
     s.runId = opts?.runId || null; s.sim = createSim({ seed: opts ? opts.seed : newSeed(), level: lv }); s.inputs = []; s.pending = null; s.cmd = { s: 0, g: false, b: false, k: false }; s.acc = 0; s.last = 0; s.hit = 0; s.done = false; s.coast = 0; s.endT = 0; s.level = lv;
-    world.current?.setMood(moodForLevel(lv));
+    world.current?.setCourse(lv);
     setLevel(lv); setResult(null); setDailyRes(null); setIsDaily(!!opts); setCount(3); setScreen('count');
   }, [releaseAll, setScreen]);
 
@@ -99,7 +99,7 @@ export default function MotoRush({ onExit, token, openDaily }) {
         const { createWorld } = await import('./moto3d/scene.js');
         const w = await createWorld(canvas, { level: 1, glbUrl: '/assets/moto/bike.glb' });
         if (dead) { w.dispose(); return; }
-        world.current = w; w.setMood('sunset'); setGl('ok');
+        world.current = w; w.setCourse(3, true); setGl('ok');
         const fit = () => w.resize(canvas.clientWidth || 360, canvas.clientHeight || 640); fit(); ro = new ResizeObserver(fit); ro.observe(canvas);
         s.demo = createSim({ seed: 7, level: 3 });
         const t0 = performance.now();

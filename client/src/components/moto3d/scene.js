@@ -194,7 +194,24 @@ export async function createWorld(canvas, { level = 1, glbUrl = null } = {}) {
     stars.visible = name === 'night'; moon.visible = name === 'night';
     const f = name === 'night' ? 0.25 : 1; ledMatA.color.setScalar(f + 0.3); ledMatB.color.setScalar(f + 0.3);
   }
-  setMood(moodForLevel(level));
+  // Variantes de couleur par course : on garde la scène d'origine (course 1) et on la teinte pour les autres
+  // [terrain, route, ciel, brouillard, moto, fond]
+  const VARIANTS = [
+    null,
+    { terr: [0.55, 1.25, 0.6], road: [1.08, 1.04, 0.95], sky: [0.8, 1.04, 1.18], fog: [0.86, 1.04, 1.1], bike: [1.1, 0.7, 0.7], back: [0.85, 1.1, 1.05] },
+    { terr: [1.1, 0.86, 0.66], road: [1, 0.92, 0.88], sky: [1.08, 0.9, 0.96], fog: [1.06, 0.92, 0.94], bike: [0.8, 0.9, 1.15], back: [1.05, 0.93, 0.95] },
+    { terr: [0.78, 0.8, 0.95], road: [0.86, 0.9, 1.05], sky: [0.95, 0.88, 1.1], fog: [0.95, 0.9, 1.08], bike: [1.1, 1.0, 0.65], back: [0.92, 0.9, 1.08] },
+    { terr: [0.62, 0.85, 1.1], road: [0.85, 0.95, 1.1], sky: [0.9, 0.8, 1.2], fog: [0.9, 0.85, 1.2], bike: [0.75, 1.1, 0.85], back: [0.85, 0.85, 1.15] },
+  ];
+  function setCourse(lv, plain = false) {
+    mood = null; setMood(moodForLevel(lv)); skyMat.color.setRGB(1, 1, 1);
+    const v = plain ? null : VARIANTS[Math.max(1, Math.min(5, lv | 0)) - 1];
+    if (!v) return;
+    const mul = (c, a) => c.multiply(new THREE.Color().setRGB(a[0], a[1], a[2]));
+    mul(terrMat.color, v.terr); mul(roadMat.color, v.road); mul(skyMat.color, v.sky);
+    mul(scene.fog.color, v.fog); mul(scene.background, v.fog); mul(sprite.material.color, v.bike); mul(backMat.color, v.back);
+  }
+  setCourse(level, true);
 
   function resize(w, hgt) {
     renderer.setSize(w, hgt, false); camera.aspect = w / hgt;
@@ -267,5 +284,5 @@ export async function createWorld(canvas, { level = 1, glbUrl = null } = {}) {
     return { fps: 1 / dt, dpr, glb: glbLoaded };
   }
   function dispose() { renderer.dispose(); scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach((x) => { x.map?.dispose?.(); x.dispose(); }); }); }
-  return { draw, resize, setMood, dispose, renderer, glbLoaded: () => glbLoaded };
+  return { draw, resize, setMood, setCourse, dispose, renderer, glbLoaded: () => glbLoaded };
 }
