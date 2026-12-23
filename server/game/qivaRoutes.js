@@ -1,5 +1,6 @@
 // Défi du jour Moto Rush (validé par le serveur), registre QIVA et retrait vers le Pi Wallet. TESTNET uniquement (Horizon testnet fixe).
 // Aucune clé n'est jamais renvoyée ni journalisée. Le QIVA gagné vit dans un registre séparé des pièces de jeu.
+import { randomUUID } from 'node:crypto';
 import { replay, MAX_TICKS } from '../../shared/motoSim.js';
 import { utcDay, motoDaily, secondsToReset } from '../../shared/challenges.js';
 import { HORIZON, PASSPHRASE, tokenCode, loadTokenKeys } from './devTokenRoutes.js';
@@ -8,6 +9,8 @@ const num = (v, d) => { const n = Number(v); return Number.isFinite(n) && n > 0 
 export const cfg = () => ({
   pool: num(process.env.QIVA_DAILY_POOL, 5000),            // lot total du jour
   maxWinners: num(process.env.QIVA_MAX_WINNERS, 100),      // gagnants du défi « seuil »
+  packQiva: (() => { const n = Number(process.env.MOTO_PACK_QIVA); return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 10; })(),   // prix d'un pack de course (0 = gratuit)
+  packFails: num(process.env.MOTO_PACK_FAILS, 3),           // échecs permis dans un pack : au 3e, le pack est brûlé
   attempts: num(process.env.QIVA_RANKED_ATTEMPTS, 10),     // essais classés par jour, identiques pour tous
   minWithdraw: num(process.env.QIVA_MIN_WITHDRAW, 10),
   dailyWithdraw: num(process.env.QIVA_DAILY_WITHDRAW, 2000),
@@ -63,6 +66,22 @@ export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSd
     return (data || []).reduce((s, r) => s + Number(r.delta), 0);
   };
 
+  // Pack de course : on paie une fois (MOTO_PACK_QIVA), puis on enchaîne les courses ; la 3e défaite brûle le pack
+  // et il faut en payer un nouveau pour continuer. L'état se déduit des courses du jour (aucune table en plus).
+  async function packState(playerId, day) {
+    const c = cfg();
+    const { data: runs } = await supabase.from('challenge_runs').select('id, status, won, started_at').eq('player_id', playerId).eq('day', day).order('started_at', { ascending: true });
+    const list = runs || []; let open = false, fails = 0;
+    list.forEach((r, i) => {
+      open = true;
+      const last = i === list.length - 1;
+      const failed = (r.status === 'finished' && !r.won) || r.status === 'rejected' || (r.status === 'active' && !last);   // course abandonnée = échec
+      if (failed) fails += 1;
+      if (fails >= c.packFails) { open = false; fails = 0; }
+    });
+    return { open, fails, used: list.length };
+  }
+
   // --- Défi Moto du jour ---
   app.get('/api/challenges/moto/today', requireAuth, async (req, res) => {
     try {
@@ -71,7 +90,8 @@ export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSd
       const { data: runs } = await supabase.from('challenge_runs').select('id').eq('player_id', req.playerId).eq('day', day);
       const { data: best } = await supabase.from('challenge_results').select('best_ticks').eq('player_id', req.playerId).eq('day', day).eq('challenge_id', 'moto-classement').maybeSingle();
       const d = motoDaily(day);
-      res.json({ day, level: d.level, attemptsUsed: (runs || []).length, attemptsMax: c.attempts, bestTicks: best?.best_ticks ?? null, secondsToReset: secondsToReset(), pool: c.pool, maxWinners: c.maxWinners });
+      const pk = await packState(req.playerId, day);
+      res.json({ day, level: d.level, packQiva: c.packQiva, packOpen: pk.open, packFails: pk.fails, packFailsMax: c.packFails, attemptsUsed: (runs || []).length, attemptsMax: c.attempts, bestTicks: best?.best_ticks ?? null, secondsToReset: secondsToReset(), pool: c.pool, maxWinners: c.maxWinners });
     } catch (e) { console.log('qiva: today', e?.message); res.status(500).json({ error: 'server_error' }); }
   });
 
@@ -81,10 +101,22 @@ export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSd
       const day = utcDay(); const c = cfg(); const d = motoDaily(day);
       const { data: runs } = await supabase.from('challenge_runs').select('id').eq('player_id', req.playerId).eq('day', day);
       if ((runs || []).length >= c.attempts) return res.status(429).json({ error: 'no_attempts_left', attemptsMax: c.attempts });
+      const pk = await packState(req.playerId, day);
+      let ref = null;
+      if (!pk.open && c.packQiva > 0) {   // pas de pack en cours : il faut en acheter un avec le solde de QIVA
+        ref = `mp:${randomUUID()}`;
+        const { data: sp, error: se } = await supabase.rpc('qiva_spend', { p_player: req.playerId, p_amount: c.packQiva, p_ref: ref });
+        const sr = Array.isArray(sp) ? sp[0] : sp;
+        if (se || !sr) { console.log('qiva: pack', se?.message); return res.status(500).json({ error: 'database_error' }); }
+        if (!sr.ok) return res.status(409).json({ error: 'not_enough_coins', packQiva: c.packQiva });
+      }
       const { data: run, error } = await supabase.from('challenge_runs')
         .insert({ player_id: req.playerId, day, challenge_id: 'moto-classement', seed: d.seed, level: d.level }).select('id, seed, level').single();
-      if (error) { console.log('qiva: start', error.message); return res.status(500).json({ error: 'database_error' }); }
-      res.status(201).json({ runId: run.id, seed: Number(run.seed), level: run.level, attemptsUsed: (runs || []).length + 1, attemptsMax: c.attempts });
+      if (error) {
+        if (ref) await supabase.from('qiva_ledger').insert({ player_id: req.playerId, delta: c.packQiva, kind: 'refund', ref: `r:${ref}` });   // pack remboursé si la course n'a pas pu démarrer
+        console.log('qiva: start', error.message); return res.status(500).json({ error: 'database_error' });
+      }
+      res.status(201).json({ charged: ref ? c.packQiva : 0, packFails: pk.fails, packFailsMax: c.packFails, runId: run.id, seed: Number(run.seed), level: run.level, attemptsUsed: (runs || []).length + 1, attemptsMax: c.attempts });
     } catch (e) { console.log('qiva: start', e?.message); res.status(500).json({ error: 'server_error' }); }
   });
 
@@ -107,7 +139,8 @@ export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSd
       const { data, error } = await supabase.rpc('challenge_finish', { p_run: run.id, p_player: req.playerId, p_ticks: r.ticks, p_won: won, p_lives: r.lives, p_hits: r.hits });
       if (error) { console.log('qiva: finish', error.message); return res.status(500).json({ error: 'database_error' }); }
       const row = Array.isArray(data) ? data[0] : data;
-      res.json({ ok: true, won, ticks: r.ticks, lives: r.lives, stars: r.stars, bestTicks: row?.best ?? null, rejected: r.won && !won });
+      const pk2 = await packState(req.playerId, run.day);
+      res.json({ packOpen: pk2.open, packFails: pk2.fails, packBurned: !pk2.open && !won, packFailsMax: cfg().packFails, ok: true, won, ticks: r.ticks, lives: r.lives, stars: r.stars, bestTicks: row?.best ?? null, rejected: r.won && !won });
     } catch (e) { console.log('qiva: finish', e?.message); res.status(500).json({ error: 'server_error' }); }
   });
 

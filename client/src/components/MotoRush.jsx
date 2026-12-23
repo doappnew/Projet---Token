@@ -211,7 +211,8 @@ export default function MotoRush({ onExit, token, openDaily }) {
               <div className="mr-daily">
                 <b>🔥 Course du jour</b>
                 <span>{dailyInfo ? `Niveau ${dailyInfo.level} · même parcours pour tous · essais ${dailyInfo.attemptsUsed}/${dailyInfo.attemptsMax}${dailyInfo.bestTicks ? ` · meilleur ${(dailyInfo.bestTicks / 60).toFixed(1)} s` : ''}` : 'Chargement…'}</span>
-                <button className="gold-btn wide" disabled={!dailyInfo || dailyInfo.attemptsUsed >= dailyInfo.attemptsMax} onClick={startDaily}>Courir le défi du jour ▶</button>
+                {dailyInfo && dailyInfo.packQiva > 0 && <small className="mr-note">{dailyInfo.packOpen ? `Pack en cours : ${dailyInfo.packFails}/${dailyInfo.packFailsMax} échecs. Tu continues sans payer jusqu’au ${dailyInfo.packFailsMax}e échec.` : `Un pack de course coûte ${dailyInfo.packQiva} QIVA, pris sur ton solde. Tu peux échouer ${dailyInfo.packFailsMax - 1} fois et continuer ; au ${dailyInfo.packFailsMax}e échec le pack est perdu.`}</small>}
+                <button className="gold-btn wide" disabled={!dailyInfo || dailyInfo.attemptsUsed >= dailyInfo.attemptsMax} onClick={startDaily}>{dailyInfo && dailyInfo.packQiva > 0 && !dailyInfo.packOpen ? `Courir : pack de ${dailyInfo.packQiva} QIVA ▶` : 'Courir le défi du jour ▶'}</button>
                 {dailyErr && <small className="mr-note" role="alert">{dailyErr}</small>}
                 <DailyBoard token={token} refreshKey={dailyInfo?.attemptsUsed} />
               </div>
@@ -258,6 +259,8 @@ export default function MotoRush({ onExit, token, openDaily }) {
                 <p><b>Jeton de victoire</b> obtenu à l’arrivée. {result.hits === 0 ? 'Sans aucune collision !' : `${result.hits} collision${result.hits > 1 ? 's' : ''}.`}</p>
                 {dailyRes ? (dailyRes.error ? <p className="mr-note">Score non enregistré : {dailyRes.error}</p>
                   : dailyRes.rejected ? <p className="mr-note">Course non validée par le serveur (temps ou jour invalide).</p>
+                  : !dailyRes.won && dailyRes.packBurned ? <p className="mr-note">Pack perdu : {dailyRes.packFailsMax} échecs. Pour continuer, il faudra un nouveau pack.</p>
+                  : !dailyRes.won && dailyRes.packFailsMax && dailyRes.packFails === dailyRes.packFailsMax - 1 ? <p className="mr-note">Attention : encore un échec et ton pack est perdu. Tu peux continuer.</p>
                   : <p className="mr-note">Temps validé : <b>{(dailyRes.ticks / 60).toFixed(1)} s</b>{dailyRes.bestTicks ? ` · meilleur du jour ${(dailyRes.bestTicks / 60).toFixed(1)} s` : ''}. Le lot QIVA du jour est partagé après minuit UTC, dans « Mon portefeuille ».</p>)
                   : <p className="mr-note">Entraînement : récompense visuelle uniquement. Seule la « Course du jour » compte pour le lot.</p>}
               </>

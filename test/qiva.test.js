@@ -87,3 +87,53 @@ test('espace admin : refusé sans pseudo autorisé', async () => {
   assert.equal((await call(app, 'GET', '/api/admin/me')).body.admin, true);
   delete process.env.ADMIN_USERNAMES;
 });
+
+test('Moto Rush : pack payé une fois, on continue après un échec, le 3e échec brûle le pack, un nouveau se paie sur le solde', async () => {
+  const day = new Date().toISOString().slice(0, 10);
+  const T = { challenge_runs: [], qiva_ledger: [{ player_id: 'p1', delta: 25, kind: 'adjust', ref: 'seed' }] };
+  const bal = () => T.qiva_ledger.reduce((a, l) => a + l.delta, 0);
+  let n = 0;
+  const from = (t) => {
+    const st = { f: [], op: 'select', rows: null, ord: null };
+    const b = {
+      select: () => b, eq: (k, v) => { st.f.push((r) => r[k] === v); return b; }, lt: (k, v) => { st.f.push((r) => r[k] < v); return b; }, gte: (k, v) => { st.f.push((r) => r[k] >= v); return b; },
+      in: () => b, is: () => b, not: () => b, limit: () => b, order: () => { st.ord = true; return b; },
+      insert: (r) => { st.op = 'insert'; st.rows = Array.isArray(r) ? r : [r]; return b; },
+      single: () => { st.one = true; return b; }, maybeSingle: () => { st.one = true; return b; },
+      then: (res, rej) => Promise.resolve((() => {
+        const rows = T[t] || (T[t] = []);
+        if (st.op === 'insert') { const out = st.rows.map((r) => { const x = { ...r }; if (t === 'challenge_runs') { x.id = `run${++n}`; x.status = 'active'; x.won = null; x.started_at = new Date(Date.now() + n).toISOString(); } rows.push(x); return x; }); return { data: st.one ? out[0] : out, error: null }; }
+        const d = rows.filter((r) => st.f.every((f) => f(r)));
+        return { data: st.one ? d[0] || null : d, error: null };
+      })()).then(res, rej),
+    };
+    return b;
+  };
+  const rpc = async (name, a) => {
+    if (name === 'qiva_spend') { if (bal() < a.p_amount) return { data: [{ ok: false, balance: bal() }], error: null }; T.qiva_ledger.push({ player_id: a.p_player, delta: -a.p_amount, kind: 'spend', ref: a.p_ref }); return { data: [{ ok: true, balance: bal() }], error: null }; }
+    if (name === 'challenge_finish') { const r = T.challenge_runs.find((x) => x.id === a.p_run); r.status = 'finished'; r.won = a.p_won; return { data: [{ best: null }], error: null }; }
+    return { data: [], error: null };
+  };
+  const app = express(); app.use(express.json());
+  registerQivaRoutes(app, { supabase: { from, rpc }, requireAuth: (req, res, next) => { req.playerId = 'p1'; next(); } });
+  const fail = async (id) => (await call(app, 'POST', `/api/challenges/moto/${id}/finish`, { inputs: [] })).body;
+  const s1 = await call(app, 'POST', '/api/challenges/moto/start');
+  assert.equal(s1.status, 201); assert.equal(s1.body.charged, 10); assert.equal(bal(), 15);
+  assert.equal((await fail(s1.body.runId)).packFails, 1);
+  const s2 = await call(app, 'POST', '/api/challenges/moto/start');
+  assert.equal(s2.body.charged, 0); assert.equal(bal(), 15);                  // même pack : rien à payer
+  assert.equal((await fail(s2.body.runId)).packFails, 2);
+  const s3 = await call(app, 'POST', '/api/challenges/moto/start');
+  assert.equal(s3.body.charged, 0);
+  const f3 = await fail(s3.body.runId);
+  assert.equal(f3.packBurned, true); assert.equal(f3.packOpen, false);       // 3e échec : pack brûlé
+  const s4 = await call(app, 'POST', '/api/challenges/moto/start');
+  assert.equal(s4.body.charged, 10); assert.equal(bal(), 5);                  // nouveau pack, payé sur le solde
+  await fail(s4.body.runId);
+  T.qiva_ledger.length = 0; T.qiva_ledger.push({ player_id: 'p1', delta: 3, kind: 'adjust', ref: 's' });
+  for (const id of ['x']) void id;
+  const s5 = await call(app, 'POST', '/api/challenges/moto/start');
+  assert.equal(s5.status, 201);                                               // pack en cours (1 échec) : pas de nouveau paiement
+  assert.equal(s5.body.charged, 0);
+  assert.ok(day);
+});
