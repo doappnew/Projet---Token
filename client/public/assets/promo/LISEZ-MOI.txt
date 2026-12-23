@@ -1,5 +1,5 @@
 Médias marketing de l'esplanade. Pour chaque nom (hero, aqua, quiz, moto) :
-  <nom>.mp4   vidéo courte en boucle, SANS son, 854 px de large maximum, moins de 1,5 Mo (H.264)
+  <nom>.mp4   vidéo courte en boucle, SANS son, 1280 px de large maximum (720p), moins de 3 Mo (H.264)
   <nom>.webp  image de couverture (affichée pendant le chargement, ou si la vidéo ne marche pas)
 Si l'image ET la vidéo sont absentes, une illustration de secours est affichée.
 Pas de logo de marque réelle, ni logo Pi, ni personnage protégé.
