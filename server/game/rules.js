@@ -78,3 +78,9 @@ export function shuffledOrder(rand = Math.random) {
   }
   return a;
 }
+
+// Trophées du Quiz : seuils de points dans une même partie (100 points par bonne réponse + bonus de rapidité)
+export const QUIZ_TROPHIES = [300, 700, 1200];
+export const quizTrophies = (score) => QUIZ_TROPHIES.filter((t) => score >= t).length;
+// Coût d'une question en QIVA (hors défi du jour, qui reste gratuit : une seule tentative par jour pour tous)
+export const quizQiva = () => { const n = Number(process.env.QUIZ_QIVA); return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 1; };

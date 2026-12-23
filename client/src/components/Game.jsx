@@ -20,7 +20,7 @@ function useCountUp(target, ms = 1100) {
   return v;
 }
 
-const REASONS = { vies: 'Plus de vies', temps: 'Temps écoulé', questions: 'Toutes les questions jouées' };
+const REASONS = { vies: 'Plus de vies', temps: 'Temps écoulé', questions: 'Toutes les questions jouées', qiva: 'Plus de QIVA' };
 
 function Result({ result, daily, onHome, onReplay }) {
   const xp = useCountUp(result.xpEarned);
@@ -35,6 +35,7 @@ function Result({ result, daily, onHome, onReplay }) {
       {result.xpCapped && <p className="muted-text">Limite quotidienne de 600 XP atteinte : reviens demain !</p>}
       <div className="stat-grid compact">
         <div className="stat"><b>{result.score}</b><small>score</small></div>
+        {result.trophies != null && !daily && <div className="stat"><b>{result.trophies} 🏆</b><small>trophées</small></div>}
         <div className="stat"><b>{rate} %</b><small>réussite</small></div>
         <div className="stat"><b>{result.progress.level}</b><small>niveau · {result.progress.rank}</small></div>
       </div>
@@ -54,6 +55,7 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
   const [fb, setFb] = useState(null);
   const [picked, setPicked] = useState(-1);
   const [lives, setLives] = useState(null);
+  const [pts, setPts] = useState({ score: 0, trophies: 0, qiva: 0 });
   const [clock, setClock] = useState(null);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
@@ -81,7 +83,7 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
       : api('/api/game/start', { method: 'POST', token, body: { category, mode } });
     req.then((d) => {
       if (!alive) return;
-      setGame({ gameId: d.gameId }); setQ(d.question); setLives(d.lives); setClock(d.question.clockLeft);
+      setGame({ gameId: d.gameId }); setQ(d.question); setLives(d.lives); setClock(d.question.clockLeft); setPts({ score: 0, trophies: 0, qiva: d.qivaPerQuestion || 0 });
     }).catch((e) => alive && setError(e.message));
     return () => { alive = false; };
   }, [category, mode, daily, token, run]);
@@ -94,7 +96,7 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
     try {
       const d = await api(`/api/game/${game.gameId}/answer`, { method: 'POST', token, body: { position: q.position, choice, awayMs } });
       a.ms = 0; if (a.since) a.since = Date.now();
-      setFb(d); setLives(d.lives);
+      setFb(d); setLives(d.lives); setPts((p) => ({ ...p, score: d.score ?? p.score, trophies: d.trophies ?? p.trophies }));
       nextRef.current = d.finished ? null : d.next;
       if (d.finished) setResult(d.result);
     } catch (e) { setError(e.message); } finally { setBusy(false); }
@@ -144,6 +146,8 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
           <span>Question {q.position}{q.total ? ` / ${q.total}` : ''}</span>
           {lives != null && <span className="lives" aria-label={`${lives} vies`}>{'♥'.repeat(lives)}{'♡'.repeat(Math.max(0, 3 - lives))}</span>}
           {clock != null && <span>⏱ {clock} s</span>}
+          {!daily && <span>Points {pts.score} · 🏆 {pts.trophies}</span>}
+          {pts.qiva > 0 && <span>{pts.qiva} QIVA / question</span>}
         </b>
       </div>
       <div className="quiz-progress" aria-hidden="true"><i style={{ width: `${fb ? 0 : pct}%`, transition: 'width .25s linear' }} /></div>
@@ -166,7 +170,7 @@ export default function Game({ token, category, mode, daily, onExit, onFinished 
           </div>
           {fb && (
             <div className={`explanation ${fb.correct ? 'good' : 'bad'}`} role="status">
-              <b>{fb.correct ? (fb.flag ? '✓ Bonne réponse, mais aucune récompense : réponse trop rapide ou onglet quitté pendant la question.' : `✓ Bonne réponse ! +${fb.gainedXp} XP`) : fb.timedOut ? 'Temps écoulé' : 'Pas tout à fait !'}</b>
+              <b>{fb.newTrophy ? `🏆 Trophée ${fb.trophies} atteint ! Félicitations ! ` : ''}{fb.correct ? (fb.flag ? '✓ Bonne réponse, mais aucune récompense : réponse trop rapide ou onglet quitté pendant la question.' : `✓ Bonne réponse ! +${fb.gainedXp} XP`) : fb.timedOut ? 'Temps écoulé' : 'Pas tout à fait !'}</b>
               <p>{fb.explanation}</p>
               {fb.source && <a href={fb.source} target="_blank" rel="noopener noreferrer">Source</a>}
               <button className="gold-btn" onClick={next}>{fb.finished ? 'Voir mon résultat' : 'Question suivante'} ➜</button>

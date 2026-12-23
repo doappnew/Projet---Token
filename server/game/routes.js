@@ -1,6 +1,6 @@
 import {
   CATEGORIES, MODES, PLAY_MODES, DAILY_XP_CAP,
-  judgeAnswer, cheatFlag, scoreForAnswer, xpForAnswer, shuffledOrder, progress,
+  judgeAnswer, cheatFlag, scoreForAnswer, xpForAnswer, shuffledOrder, progress, quizTrophies, quizQiva,
 } from './rules.js';
 
 const isUuid = (s) => typeof s === 'string' && /^[0-9a-f-]{36}$/i.test(s);
@@ -28,7 +28,15 @@ function allowedSeconds(game, cfg, servedAtMs) {
 
 export function registerGameRoutes(app, { supabase, requireAuth }) {
   // La question envoyée au joueur ne contient JAMAIS la bonne réponse.
+  const NOFUNDS = 'nofunds';
   async function serve(game, cfg, position, questionId) {
+    // Chaque question d'une partie normale coûte du QIVA (débit idempotent : une même question n'est jamais payée deux fois)
+    if (quizQiva() > 0 && PLAY_MODES.includes(game.mode)) {
+      const { data: sp, error: se } = await supabase.rpc('qiva_spend', { p_player: game.player_id, p_amount: quizQiva(), p_ref: `qz:${game.id}:${position}` });
+      const r = Array.isArray(sp) ? sp[0] : sp;
+      if (se || !r) return null;
+      if (!r.ok) return NOFUNDS;
+    }
     const { data: q } = await supabase
       .from('questions').select('id, category, level, question, options').eq('id', questionId).single();
     if (!q) return null;
@@ -92,6 +100,10 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     if (!PLAY_MODES.includes(mode)) return res.status(400).json({ error: 'bad_mode' });
     if (tooManyStarts(req.playerId)) return res.status(429).json({ error: 'too_many_requests' });
     const cfg = MODES[mode];
+    if (quizQiva() > 0) { // il faut au moins de quoi payer la première question
+      const { data: bal } = await supabase.rpc('qiva_balance_of', { p_player: req.playerId });
+      if (Number(bal ?? 0) < quizQiva()) return res.status(409).json({ error: 'not_enough_coins' });
+    }
 
     const { data: ids, error: pickErr } = await supabase.rpc('pick_questions', {
       p_category: category, p_player: req.playerId, p_count: cfg.count,
@@ -109,8 +121,9 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       return res.status(500).json({ error: 'database_error' });
     }
     const first = await serve(game, cfg, 1, ids[0]);
+    if (first === NOFUNDS) return res.status(409).json({ error: 'not_enough_coins' });
     if (!first) return res.status(500).json({ error: 'database_error' });
-    res.status(201).json({ gameId: game.id, mode, lives: cfg.lives, question: first });
+    res.status(201).json({ gameId: game.id, mode, lives: cfg.lives, question: first, qivaPerQuestion: quizQiva() });
   });
 
   app.post('/api/game/:id/answer', requireAuth, async (req, res) => {
@@ -160,7 +173,8 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       ? now.getTime() >= new Date(game.started_at).getTime() + cfg.totalSeconds * 1000 - 500
       : false;
     const total = game.question_ids.length;
-    const finished = position >= total || livesLeft === 0 || clockOver;
+    let finished = position >= total || livesLeft === 0 || clockOver;
+    let noFunds = false;
 
     const body = {
       correct,
@@ -173,11 +187,16 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       flag,
       lives: livesLeft,
     };
+    // Points de la partie en cours et trophées (seuils de points ; la partie continue après chaque trophée)
+    let runScore = 0;
+    for (const a of answers || []) if (a.is_correct && !a.flag) runScore += scoreForAnswer(true, a.time_ms, cfg.seconds);
+    body.score = runScore; body.trophies = quizTrophies(runScore); body.newTrophy = quizTrophies(runScore) > quizTrophies(runScore - body.gainedScore);
 
     if (!finished) {
       const next = await serve(game, cfg, position + 1, game.question_ids[position]);
-      if (!next) return res.status(500).json({ error: 'database_error' });
-      return res.json({ ...body, finished: false, next });
+      if (next === NOFUNDS) { finished = true; noFunds = true; }
+      else if (!next) return res.status(500).json({ error: 'database_error' });
+      else return res.json({ ...body, finished: false, next });
     }
 
     // Fin de partie : le résultat se calcule à partir des réponses enregistrées.
@@ -204,12 +223,12 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       status: 'terminee', score, correct_count: right, xp_earned: granted, finished_at: now.toISOString(),
     }).eq('id', gameId);
 
-    const reason = livesLeft === 0 ? 'vies' : clockOver ? 'temps' : 'questions';
+    const reason = noFunds ? 'qiva' : livesLeft === 0 ? 'vies' : clockOver ? 'temps' : 'questions';
     res.json({
       ...body,
       finished: true,
       result: {
-        mode: game.mode, reason, score, correct: right, answered: (answers || []).length,
+        mode: game.mode, reason, score, trophies: quizTrophies(score), correct: right, answered: (answers || []).length,
         xpEarned: granted, xpCapped: granted < xp, progress: progress(totalXp),
       },
     });

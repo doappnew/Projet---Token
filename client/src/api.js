@@ -1,7 +1,7 @@
 export const ERRORS = {
   invalid_username: 'Pseudo invalide : 3 à 24 caractères (lettres, chiffres, _ . -).',
   too_many_attempts: 'Trop d’essais. Réessayez dans quelques minutes.',
-  not_enough_coins: 'Pas assez de pièces pour jouer. Recharge d’abord.',
+  not_enough_coins: 'Pas assez de QIVA pour jouer. Achète du QIVA avec du π dans la boutique.',
   refill_wait: 'Recharge déjà utilisée récemment : réessaie un peu plus tard.',
   refill_not_needed: 'Tu as encore assez de pièces pour jouer.',
   level_locked: 'Ce niveau n’est pas encore débloqué.',

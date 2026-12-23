@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { createFake } from './fakeSupabase.js';
 import { registerGameRoutes } from '../server/game/routes.js';
 
+process.env.QUIZ_QIVA = '0';   // les anciens tests jouent sans payer ; le paiement a ses propres tests plus bas
 const uid = () => crypto.randomUUID();
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -215,4 +216,36 @@ test('anti-triche : réponse trop rapide ou onglet quitté = bonne réponse sans
   assert.equal(rows.length, 8);
   // un client qui annonce awayMs négatif ou absurde ne peut rien gagner
   t.close();
+});
+
+test('Quiz payant : 1 QIVA par question, refus sans QIVA, la partie va jusqu’au bout même après des erreurs', async () => {
+  process.env.QUIZ_QIVA = '1';
+  try {
+    const t = await setup();
+    const bal = (p) => t.fake.db.qiva_ledger.filter((l) => l.player_id === p.id).reduce((a, l) => a + l.delta, 0);
+    const no = await t.call(t.alice, 'POST', '/api/game/start', { category: 'afrique', mode: 'solo' });
+    assert.equal(no.status, 409); assert.equal(no.body.error, 'not_enough_coins');
+    t.fake.db.qiva_ledger.push({ player_id: t.alice.id, delta: 20, kind: 'adjust', ref: 'seed:a' });
+    const st = await t.call(t.alice, 'POST', '/api/game/start', { category: 'afrique', mode: 'solo' });
+    assert.equal(st.status, 201); assert.equal(bal(t.alice), 19);
+    let d = st; let pos = 1;
+    while (true) {
+      const wrong = (displayedCorrect(t.fake, st.body.gameId, pos) + 1) % 4;   // il se trompe à chaque question
+      d = await t.call(t.alice, 'POST', `/api/game/${st.body.gameId}/answer`, { position: pos, choice: wrong });
+      assert.equal(d.status, 200);
+      if (d.body.finished) break;
+      pos += 1;
+    }
+    assert.equal(pos, 10);                 // les 10 questions sont jouées malgré les erreurs
+    assert.equal(bal(t.alice), 10);        // 10 QIVA dépensés au total
+    assert.equal(d.body.result.trophies, 0);
+    // plus assez de QIVA en cours de route : la partie se termine proprement
+    t.fake.db.qiva_ledger.push({ player_id: t.bob.id, delta: 2, kind: 'adjust', ref: 'seed:b' });
+    const s2 = await t.call(t.bob, 'POST', '/api/game/start', { category: 'afrique', mode: 'solo' });
+    const a1 = await t.call(t.bob, 'POST', `/api/game/${s2.body.gameId}/answer`, { position: 1, choice: displayedCorrect(t.fake, s2.body.gameId, 1) });
+    assert.equal(a1.body.finished, false); assert.equal(a1.body.score > 0, true);
+    const a2 = await t.call(t.bob, 'POST', `/api/game/${s2.body.gameId}/answer`, { position: 2, choice: displayedCorrect(t.fake, s2.body.gameId, 2) });
+    assert.equal(a2.body.finished, true); assert.equal(a2.body.result.reason, 'qiva'); assert.equal(bal(t.bob), 0);
+    t.close();
+  } finally { process.env.QUIZ_QIVA = '0'; }
 });
