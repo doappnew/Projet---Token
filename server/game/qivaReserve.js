@@ -6,13 +6,14 @@ export const num = (v, d) => { const n = Number(v); return Number.isFinite(n) &&
 export const saleCfg = () => ({
   enabled: process.env.QIVA_SALE_ENABLED !== 'false',
   margin: num(process.env.QIVA_SALE_MARGIN, 0.05),
-  fixedPrice: num(process.env.QIVA_FIXED_PRICE, 0.1) || 0.1,   // Pi (test) par QIVA, si le pool est introuvable
+  fixedPrice: num(process.env.QIVA_FIXED_PRICE, 0.001) || 0.001,   // Pi par QIVA : 1 000 QIVA = 1 π, si le pool est introuvable
   spendEnabled: process.env.QIVA_SPEND_ENABLED === 'true',   // ancienne conversion QIVA → pièces : plus utilisée, le QIVA se joue directement
   maxDeviation: Math.max(2, num(process.env.QIVA_MAX_DEVIATION, 20)),
   coinsPerQiva: Math.max(1, Math.floor(num(process.env.QIVA_COINS_PER_QIVA, 200))),
   refillDailyMax: Math.max(1, Math.floor(num(process.env.QIVA_REFILL_DAILY_MAX, 500))),
 });
-export const CHESTS = [5, 10, 20, 30, 50, 75, 100, 150, 200, 300].map((qiva, i) => ({ id: `q${i + 1}`, qiva }));
+// Paquets de QIVA : le QIVA se dépense tir par tir, il faut donc de gros paquets (minimum 500).
+export const CHESTS = [500, 1000, 2500, 5000, 10000].map((qiva, i) => ({ id: `q${i + 1}`, qiva }));
 export const quotePi = (qiva, price, margin) => Math.max(0.0001, Math.ceil(qiva * price * (1 + margin) * 1e4) / 1e4);
 
 export function createReserve({ supabase, loadSdk = () => import('@stellar/stellar-sdk') }) {

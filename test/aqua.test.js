@@ -61,39 +61,31 @@ test('état initial : 0 QIVA, arme de départ, seul le niveau 1 est ouvert, une 
   const r = await t.call(t.alice, 'GET', '/api/aqua/state');
   assert.equal(r.status, 200);
   assert.deepEqual([r.body.coins, r.body.weapon, r.body.maxLevel], [0, 0, 1]);
-  assert.equal(r.body.runQiva, 1); assert.equal(r.body.qiva, true);
+  assert.equal(r.body.minStake, 10); assert.equal(r.body.qiva, true);
   assert.equal(r.body.levels.length, 5);
   t.close();
 });
 
-test('sans QIVA on ne plonge pas ; avec du QIVA, une plongée en coûte 1 et le budget de balles est fixe', async () => {
+test('sans QIVA on ne plonge pas ; la mise est débitée et devient le budget de tirs', async () => {
   const t = await setup();
   const no = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   assert.equal(no.status, 409); assert.equal(no.body.error, 'not_enough_coins'); assert.equal(no.body.needRefill, true);
-  give(t, t.alice, 3);
-  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
-  assert.equal(s.status, 201); assert.equal(s.body.budget, 200); assert.equal(s.body.coins, 2);
-  assert.equal(qbal(t, t.alice), 2);
-  t.close();
-});
-
-test('mise de départ : N QIVA donnent N × 200 munitions ; refus si trop élevée ou supérieure au solde', async () => {
-  const t = await setup();
-  give(t, t.alice, 12);
-  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 10 });
-  assert.equal(s.status, 201); assert.equal(s.body.budget, 2000); assert.equal(s.body.coins, 2); assert.equal(qbal(t, t.alice), 2);
-  const more = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 5 });          // il ne reste que 2 QIVA
-  assert.equal(more.status, 409); assert.equal(more.body.error, 'not_enough_coins'); assert.equal(qbal(t, t.alice), 2);
-  for (const bad of [0, 11, 1.5, 'x']) assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: bad })).status, 400);
-  const two = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 2 });
-  assert.equal(two.status, 201); assert.equal(two.body.budget, 400); assert.equal(qbal(t, t.alice), 0);
+  give(t, t.alice, 1000);
+  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 100 });
+  assert.equal(s.status, 201); assert.equal(s.body.budget, 100); assert.equal(s.body.coins, 900);
+  assert.equal(qbal(t, t.alice), 900);
+  const dflt = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
+  assert.equal(dflt.body.budget, 10); assert.equal(qbal(t, t.alice), 890);
+  for (const bad of [0, 9, 1.5, 'x', 10001]) assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: bad })).status, 400);
+  const more = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 5000 });
+  assert.equal(more.status, 409); assert.equal(more.body.error, 'not_enough_coins'); assert.equal(qbal(t, t.alice), 890);
   t.close();
 });
 
 test('partie complète : le serveur rejoue les tirs ; points et XP, mais AUCUN QIVA gagné en tirant', async () => {
   const t = await setup();
-  give(t, t.alice, 5); t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 0, weapon: 3, max_level: 1 });
-  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
+  give(t, t.alice, 10000); t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 0, weapon: 3, max_level: 1 });
+  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 10000 });
   assert.equal(s.status, 201);
   const bot = playBot({ seed: s.body.seed, level: 1, weapon: 3, budget: s.body.budget });
   assert.equal(bot.sim.objective, true);
@@ -105,8 +97,9 @@ test('partie complète : le serveur rejoue les tirs ; points et XP, mais AUCUN Q
   assert.equal(f.body.captures, 12);
   assert.equal(f.body.score, bot.sim.score);
   assert.equal(f.body.coinsEarned, 0);
-  assert.equal(f.body.wallet.coins, 4);            // 5 - 1 (la plongée) : rien n'est rendu
-  assert.equal(qbal(t, t.alice), 4);
+  assert.equal(f.body.refunded, 10000 - bot.sim.spent);   // seul le QIVA réellement tiré est perdu
+  assert.equal(f.body.wallet.coins, 10000 - bot.sim.spent);
+  assert.equal(qbal(t, t.alice), 10000 - bot.sim.spent);
   assert.equal(f.body.wallet.maxLevel, 2);
   assert.equal(f.body.xpEarned, Math.min(120, 12 * 3 + 20));
   assert.equal(t.alice.xp, f.body.xpEarned);
@@ -115,8 +108,8 @@ test('partie complète : le serveur rejoue les tirs ; points et XP, mais AUCUN Q
 
 test('renvoi réseau : terminer deux fois ne change ni le solde ni l’XP', async () => {
   const t = await setup();
-  give(t, t.alice, 5); t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 0, weapon: 3, max_level: 1 });
-  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
+  give(t, t.alice, 10000); t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 0, weapon: 3, max_level: 1 });
+  const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 10000 });
   const bot = playBot({ seed: s.body.seed, level: 1, weapon: 3, budget: s.body.budget });
   backdate(t, s.body.sessionId, bot.endTick / 60 + 2);
   const body = { shots: bot.shots, endTick: bot.endTick };
@@ -132,7 +125,7 @@ test('renvoi réseau : terminer deux fois ne change ni le solde ni l’XP', asyn
 
 test('triche : cadence, partie trop courte, tirs en trop, session d’un autre ; une partie rejetée ne rend pas le QIVA', async () => {
   const t = await setup();
-  give(t, t.alice, 10);
+  give(t, t.alice, 100);
   const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   const id = s.body.sessionId;
   const fin = (p, sid, body) => t.call(p, 'POST', `/api/aqua/sessions/${sid}/finish`, body);
@@ -142,7 +135,7 @@ test('triche : cadence, partie trop courte, tirs en trop, session d’un autre ;
   assert.equal((await fin(t.alice, id, { shots: [{ t: 5, x: 1, y: 1 }, { t: 2, x: 1, y: 1 }], endTick: 10 })).status, 400);
   assert.equal((await fin(t.alice, id, { shots: [], endTick: 6000 })).status, 400);
   assert.equal(t.fake.db.aqua_sessions[0].status, 'rejected');
-  assert.equal(qbal(t, t.alice), 9);
+  assert.equal(qbal(t, t.alice), 90);
 
   const s2 = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   backdate(t, s2.body.sessionId, 60);
@@ -155,13 +148,13 @@ test('triche : cadence, partie trop courte, tirs en trop, session d’un autre ;
   const many = Array.from({ length: s3.body.budget + 5 }, (_, i) => ({ t: 20 + i * MIN_SHOT_GAP, x: 10, y: 10 }));
   const r3 = await fin(t.alice, s3.body.sessionId, { shots: many, endTick: 20 + many.length * MIN_SHOT_GAP + 5 });
   assert.equal(r3.status, 400);
-  assert.equal(qbal(t, t.alice), 7);
+  assert.equal(qbal(t, t.alice), 70);
   t.close();
 });
 
 test('un résultat inventé ne rapporte rien : tirs dans le vide = zéro capture, zéro QIVA', async () => {
   const t = await setup();
-  give(t, t.alice, 2);
+  give(t, t.alice, 12);
   const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   backdate(t, s.body.sessionId, 30);
   const shots = [{ t: 100, x: 1, y: 1 }, { t: 200, x: 1, y: 1 }];
@@ -170,7 +163,7 @@ test('un résultat inventé ne rapporte rien : tirs dans le vide = zéro capture
   assert.equal(f.body.captures, 0);
   assert.equal(f.body.won, false);
   assert.equal(f.body.coinsEarned, 0);
-  assert.equal(f.body.wallet.coins, 1);
+  assert.equal(f.body.wallet.coins, 2 + 8);   // 12 - 10 engagés + 8 rendus (2 tirs dans le vide)
   assert.equal(f.body.wallet.maxLevel, 1);
   t.close();
 });
@@ -226,9 +219,9 @@ test('les poissons sortent par groupes de la même espèce, avec des résistance
   assert.ok(Math.min(...hps) <= 16 && Math.max(...hps) >= 25, 'des petits fragiles et des gros résistants');
 });
 
-test('perdre une partie : la plongée est consommée, rien n’est rendu, jamais de solde négatif', async () => {
+test('perdre une partie : tout le QIVA engagé est tiré, rien n’est rendu, jamais de solde négatif', async () => {
   const t = await setup();
-  give(t, t.alice, 1);
+  give(t, t.alice, 10);
   const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   backdate(t, s.body.sessionId, 40);
   const shots = Array.from({ length: 10 }, (_, i) => ({ t: 30 + i * MIN_SHOT_GAP, x: 1, y: 1, w: 0 }));
@@ -264,7 +257,7 @@ test('niveaux sans fin : la difficulté monte après le niveau 5 et la baleine d
   for (const d of dirs.values()) assert.equal(d.size, 1, 'une baleine ne fait jamais demi-tour');
   // un niveau 6 se joue sur le serveur dès qu'il est débloqué
   const t = await setup();
-  give(t, t.alice, 2); t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 0, weapon: 0, max_level: 6 });
+  give(t, t.alice, 10); t.fake.db.aqua_wallets.push({ player_id: t.alice.id, coins: 0, weapon: 0, max_level: 6 });
   const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 6 });
   assert.equal(s.status, 201);
   const st2 = await t.call(t.alice, 'GET', '/api/aqua/state');
@@ -280,7 +273,7 @@ test('mode développeur : plonge sans QIVA, tous les pistolets ; un joueur norma
     assert.equal(dst.body.dev, true); assert.equal(dst.body.weapon, 3);
     t.fake.db.players.find((p) => p.id === t.bob.id).username = 'alicedev'; // le pseudo libre ne donne aucun droit
     const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
-    assert.equal(s.status, 201); assert.equal(s.body.budget, 200);
+    assert.equal(s.status, 201); assert.equal(s.body.budget, 10);
     assert.equal(qbal(t, t.alice), 0);              // le développeur ne paie pas
     const st = await t.call(t.bob, 'GET', '/api/aqua/state');
     assert.equal(st.body.dev, false);
@@ -304,4 +297,13 @@ test('stratégie : poissons dorés (mise ×3), poissons blindés (piège) et bon
   assert.ok(armored.spent > 100);
   const big = kill({ size: 120, hp: 24, maxHp: 24 }, 3); assert.equal(big.score, 20 + 6); // Titan : 2 balles de 10, bonus 30 %
   const bigSmallGun = kill({ size: 120, hp: 24, maxHp: 24 }, 0); assert.equal(bigSmallGun.score, 24 + 2); // débutant : 24 balles, bonus 10 %
+});
+
+test('trophées : seuils de points de plus en plus éloignés, comptés selon le score', async () => {
+  const { trophyAt } = await import('../shared/aquaSim.js');
+  assert.deepEqual([1, 2, 3, 4].map(trophyAt), [50, 200, 500, 1000]);
+  const bot = playBot({ seed: 11, level: 1, weapon: 3, budget: 20000 });
+  let n = 0; while (bot.sim.score >= trophyAt(n + 1)) n++;
+  assert.equal(bot.sim.trophies, n);
+  assert.ok(bot.sim.trophies >= 1);
 });

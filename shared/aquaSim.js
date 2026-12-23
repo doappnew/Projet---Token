@@ -76,6 +76,9 @@ const range = (sim, a, b) => a + rnd(sim) * (b - a);
 // Onde triangulaire de période 1, valeurs de -1 à 1 (remplace sin)
 const tri = (u) => { const f = u - Math.floor(u); return f < 0.5 ? 4 * f - 1 : 3 - 4 * f; };
 
+// Trophées : des seuils de POINTS de plus en plus éloignés (50, 200, 500, 1 000, 1 750, 2 800…). Franchir un seuil
+// affiche un trophée, la partie continue, et la mer devient plus dure (poissons plus résistants et plus rapides).
+export const trophyAt = (n) => Math.round(25 * n * (n + 1) * (n + 2) / 3);
 export const MAX_LEVEL = 99;
 export const BOSS_STAY = 35; // secondes avant que la baleine ne quitte la zone
 // Au-delà du niveau 5, la difficulté continue de monter progressivement (formule de la V2 du prototype)
@@ -99,7 +102,7 @@ export function createSim({ seed, level, weapon, budget, ammo }) {
   const sim = {
     rng: seed | 0, level, weapon, budget: start, startBudget: start, spent: 0,
     tick: 0, time: 0, spawn: 0, nextId: 1, objective: false,
-    fish: [], obstacles: [], captured: 0, score: 0, shots: 0,
+    fish: [], obstacles: [], captured: 0, score: 0, trophies: 0, shots: 0,
     whalesSpawned: 0, bossKills: 0, bossKilled: false, lastShotTick: -1000,
     status: 'playing', reason: null, violation: null, emit: true, events: [],
   };
@@ -119,7 +122,7 @@ function pickSpecies(sim) {
 
 // Un poisson d'une espèce donnée. La résistance et la valeur viennent de l'espèce et montent avec le niveau.
 function makeFish(sim, speciesIndex, x, y, dir, speed, tough = false) {
-  const sp = SPECIES[speciesIndex], lvl = 1 + (sim.level - 1) * 0.2;
+  const sp = SPECIES[speciesIndex], lvl = 1 + (sim.level - 1) * 0.2 + sim.trophies * 0.15;
   const size = range(sim, sp.size[0], sp.size[1]);
   const hp = Math.max(1, Math.round(range(sim, sp.hp[0], sp.hp[1] + 1) * lvl * (tough ? TOUGH_HP : 1)));
   return {
@@ -145,7 +148,7 @@ function spawnGroup(sim) {
   const idx = gold ? Math.floor(rnd(sim) * 4) : pickSpecies(sim), sp = SPECIES[idx];  // les dorés sont de petites espèces
   const fromLeft = rnd(sim) > 0.5, dir = fromLeft ? 1 : -1;
   const tough = !gold && !armor && rnd(sim) < Math.min(0.4, 0.18 + sim.level * 0.03); // des groupes entiers de poissons têtus
-  const speed = range(sim, cfg.speed[0], cfg.speed[1]) * sp.speed * (gold ? 1.35 : 1), baseY = range(sim, 110, H - 150);
+  const speed = range(sim, cfg.speed[0], cfg.speed[1]) * sp.speed * (gold ? 1.35 : 1) * (1 + Math.min(10, sim.trophies) * 0.04), baseY = range(sim, 110, H - 150);
   for (let i = 0; i < sp.group; i++) {
     const f = makeFish(sim, idx, 0, 0, dir, speed * range(sim, 0.94, 1.06), tough);
     if (gold) f.gold = true;
@@ -197,7 +200,8 @@ function fire(sim, x, y, w) {
       if (target.hp <= 0) {
         sim.fish = sim.fish.filter((f) => f !== target);
         target.value = target.paid + Math.max(1, Math.round(target.bonusAcc)); // pièces payées + bonus (10 % de base)
-        sim.captured += 1; sim.score += target.value; sim.budget += target.value; // l'argent gagné est tout de suite utilisable
+        sim.captured += 1; sim.score += target.value; // les captures donnent des POINTS, jamais de QIVA : le budget ne remonte pas
+        while (sim.score >= trophyAt(sim.trophies + 1)) { sim.trophies += 1; emit(sim, { type: 'trophy', n: sim.trophies }); }
         if (target.boss) { sim.bossKills += 1; sim.bossKilled = true; }
         emit(sim, { type: 'capture', value: target.value, gold: target.gold, armor: target.armor, boss: target.boss, x: target.x, y: target.y, species: target.species, size: target.size });
       }

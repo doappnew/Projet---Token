@@ -10,8 +10,9 @@ test('devis : arrondi vers le haut, marge incluse', () => {
   assert.ok(quotePi(1, 0.00001, 0) >= 0.0001);
 });
 test('10 coffres QIVA croissants', () => {
-  assert.equal(CHESTS.length, 10);
-  for (let i = 1; i < 10; i++) assert.ok(CHESTS[i].qiva > CHESTS[i - 1].qiva);
+  assert.equal(CHESTS.length, 5);
+  assert.equal(CHESTS[0].qiva, 500);
+  for (let i = 1; i < CHESTS.length; i++) assert.ok(CHESTS[i].qiva > CHESTS[i - 1].qiva);
 });
 test('paliers de détention', () => {
   assert.equal(tierFor(50), null);

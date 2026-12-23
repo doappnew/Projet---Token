@@ -2,7 +2,7 @@ import CoinShop from './CoinShop.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { Logo } from './ui.jsx';
-import { W, H, TICK, MIN_SHOT_GAP, levelConfig, createSim, step, WEAPONS } from '../../../shared/aquaSim.js';
+import { W, H, TICK, MIN_SHOT_GAP, levelConfig, createSim, step, WEAPONS, trophyAt } from '../../../shared/aquaSim.js';
 
 // ORQIVANA AQUA HUNT. Le dessin et les sensations sont côté navigateur ; le résultat, les pièces et l'XP
 // viennent uniquement du serveur, qui rejoue la partie à partir des tirs envoyés à la fin.
@@ -492,8 +492,19 @@ function hudWeapon(ctx, cx, cy, k, on) {
   ctx.strokeStyle = 'rgba(120,230,255,.9)'; ctx.lineWidth = 2; for (let i = 0; i <= k; i++) { ctx.beginPath(); ctx.moveTo(-15 - i * 3, -3 - i); ctx.lineTo(-22 - i * 3, -5 - i * 1.5); ctx.moveTo(-15 - i * 3, 3 + i); ctx.lineTo(-22 - i * 3, 5 + i * 1.5); ctx.stroke(); }
   ctx.restore();
 }
+// Trophée : cadre doré avec des rayons de lumière qui tournent doucement (pas de flash ni de tremblement)
+function drawTrophy(ctx, t) {
+  if (!t) return;
+  const k = Math.min(1, t.age / 0.4), out = t.age > 2.8 ? Math.max(0, 1 - (t.age - 2.8) / 0.6) : 1, a = k * out, cx = W / 2, cy = H / 2 - 20;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.scale(0.7 + 0.3 * k, 0.7 + 0.3 * k);
+  for (let i = 0; i < 14; i++) { ctx.save(); ctx.rotate(t.age * 0.35 + (i * Math.PI * 2) / 14); const g = ctx.createLinearGradient(0, 0, 0, -190); g.addColorStop(0, 'rgba(255,220,110,.5)'); g.addColorStop(1, 'rgba(255,220,110,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(9, 0); ctx.lineTo(0, -190); ctx.fill(); ctx.restore(); }
+  ctx.fillStyle = 'rgba(8,20,48,.78)'; ctx.beginPath(); ctx.arc(0, 0, 105, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '80px system-ui'; ctx.fillText('🏆', 0, -10);
+  ctx.fillStyle = '#ffe9a8'; ctx.font = '900 20px "Arial Black", system-ui'; ctx.fillText(`TROPHÉE ${t.n}`, 0, 55); ctx.font = 'bold 13px system-ui'; ctx.fillStyle = '#fff'; ctx.fillText('Félicitations !', 0, 78);
+  ctx.restore(); ctx.textBaseline = 'alphabetic';
+}
 function drawHud(ctx, s, sim, hk) {
-  const gun = WEAPONS[s.gun], shownCoins = Math.max(0, sim.budget - (s.pend || 0)), broke = sim.budget < gun.cost;
+  const gun = WEAPONS[s.gun], shownCoins = Math.max(0, sim.budget), broke = sim.budget < gun.cost;
   const cfg = levelConfig(sim.level), el = Math.floor(sim.tick / 60), clock = `${Math.floor(el / 60)}:${String(el % 60).padStart(2, '0')}`;
   ctx.textBaseline = 'alphabetic';
   // en haut à gauche : marque + niveau / objectif / progression / temps
@@ -506,22 +517,24 @@ function drawHud(ctx, s, sim, hk) {
   ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.font = '12px system-ui'; ctx.fillStyle = sim.objective ? '#7dffb8' : '#fff'; ctx.fillText(sim.objective ? '✅ Objectif atteint · continue ou quitte' : `Objectif : 🐠 ${Math.min(sim.captured, cfg.target)}/${cfg.target}${cfg.boss ? ' + 🐋' : ' poissons'}`, 22, 90);
   ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(22, 98, 176, 8);
   ctx.fillStyle = '#4ff0a8'; ctx.fillRect(22, 98, 176 * Math.min(1, sim.captured / cfg.target), 8);
-  ctx.fillStyle = '#ffd23a'; ctx.font = 'bold 12px system-ui'; ctx.fillText(`Gagné : ${sim.score} · Dépensé : ${sim.spent}`, 22, 122);
+  { const shown = Math.max(0, sim.score - (s.pend || 0)), pl2 = s.pulse || 0, nextT = trophyAt(sim.trophies + 1), prevT = sim.trophies ? trophyAt(sim.trophies) : 0;
+    ctx.fillStyle = '#ffd23a'; ctx.font = `bold ${12 + Math.round(pl2 * 2)}px system-ui`; ctx.fillText(`Points : ${shown} · 🏆 ${sim.trophies}`, 22, 121);
+    ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(22, 126, 176, 4); ctx.fillStyle = '#ffd23a'; ctx.fillRect(22, 126, 176 * Math.max(0, Math.min(1, (shown - prevT) / (nextT - prevT))), 4); }
   ctx.restore();
   // logo (grand écran)
   if (hk <= 1.2) hudLogo(ctx);
   // en haut à droite : pièces, munitions, baleine
   ctx.save(); ctx.translate(W, 0); ctx.scale(hk, hk);
-  const pl = s.pulse || 0;
+  const pl = 0;
   ctx.save(); ctx.translate(-93, 27); ctx.scale(1 + pl * 0.12, 1 + pl * 0.12); ctx.translate(93, -27);
   if (pl > 0) { ctx.shadowColor = '#ffd23a'; ctx.shadowBlur = 18 * pl; }
   hudPanel(ctx, -176, 10, 166, 34, pl > 0.1); hudCoin(ctx, -156, 27, 11);
   ctx.textAlign = 'left'; ctx.fillStyle = broke ? '#ff9a9a' : '#fff'; ctx.font = '900 17px "Arial Black", system-ui'; ctx.fillText(String(Math.round(shownCoins)), -138, 33);
-  { const w = ctx.measureText(String(Math.round(shownCoins))).width; ctx.font = 'bold 10px system-ui'; ctx.fillStyle = '#a9dff3'; ctx.fillText('munitions', -138 + w + 6, 32); }
+  { const w = ctx.measureText(String(Math.round(shownCoins))).width; ctx.font = 'bold 10px system-ui'; ctx.fillStyle = '#a9dff3'; ctx.fillText('QIVA', -138 + w + 6, 32); }
   ctx.restore();
   hudPanel(ctx, -176, 52, 166, 34, false);
-  ctx.textAlign = 'left'; ctx.fillStyle = '#a9dff3'; ctx.font = 'bold 11px system-ui'; ctx.fillText('1 BALLE =', -166, 74);
-  ctx.textAlign = 'right'; ctx.fillStyle = broke ? '#ff9a9a' : '#8fffd1'; ctx.font = '900 18px "Arial Black", system-ui'; ctx.fillText(`${gun.cost} pièce${gun.cost > 1 ? 's' : ''}`, -20, 75);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#a9dff3'; ctx.font = 'bold 11px system-ui'; ctx.fillText('1 TIR =', -166, 74);
+  ctx.textAlign = 'right'; ctx.fillStyle = broke ? '#ff9a9a' : '#8fffd1'; ctx.font = '900 18px "Arial Black", system-ui'; ctx.fillText(`${gun.cost} QIVA`, -20, 75);
   const boss = sim.fish.find((f) => f.boss);
   if (boss) {
     const pct = Math.max(0, boss.hp / boss.maxHp);
@@ -565,7 +578,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [pct, setPct] = useState(0);
   const [coinShop, setCoinShop] = useState(false);
   const [bootOut, setBootOut] = useState(false);
-  const [stake, setStake] = useState(1);
+  const [stake, setStake] = useState(10);
   const [tip, setTip] = useState(0);
   const soundRef = useRef(true);
   const [portrait, setPortrait] = useState(false);
@@ -652,7 +665,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         shown += (wanted - shown) * 0.14; if (cap >= 100 && wanted >= 99.9) shown = 100;
         setPct(Math.min(100, shown));
       }, 40);
-      const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, stake: Math.max(1, Math.min(stake, Math.floor((info?.coins || 0) / (info?.runQiva ?? 1)), info?.maxStake ?? 10)) } });
+      const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, stake: Math.max(info?.minStake ?? 10, Math.min(stake, Math.floor(info?.coins || 0), info?.maxStake ?? 10000)) } });
       cap = 18;
       await waitAssets((f) => { cap = Math.max(cap, 18 + f * 78); });
       const sim = createSim({ seed: s.seed, level: s.level, weapon: s.weapon, budget: s.budget });
@@ -730,7 +743,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const lastT = Math.max(sim.lastShotTick, s.lastQueuedTick ?? -1e9); // inclut les tirs déjà en file d'attente (pas encore joués)
       if (sim.tick - lastT < MIN_SHOT_GAP) return; // même règle que le serveur
       const gun = WEAPONS[s.gun];
-      if (sim.budget < gun.cost) { say('Pas assez de pièces pour ce pistolet : choisis-en un moins cher.'); s.fireHeld = false; return; } // jamais envoyé : le serveur le refuserait
+      if (sim.budget < gun.cost) { say('Pas assez de QIVA pour ce pistolet : choisis-en un moins cher.'); s.fireHeld = false; return; } // jamais envoyé : le serveur le refuserait
       const p = aimPoint();
       const shot = { t: sim.tick, x: p.x, y: p.y, w: s.gun };
       s.shots.push(shot); s.queue = (s.queue || []).concat(shot); s.lastQueuedTick = sim.tick;
@@ -794,6 +807,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       for (const ev of sim.events) {
         if (ev.type === 'shot') { s.rings.push({ x: ev.x, y: ev.y, life: 0.18, blocked: ev.blocked }); if (ev.blocked) sfx('dry'); }
         else if (ev.type === 'hit') { burstFire(ev.x, ev.y, 1 + (ev.w || 0) * 0.35); sfx('hit', ev.w || 0); }
+        else if (ev.type === 'trophy') { s.trophy = { n: ev.n, age: 0 }; say(`Trophée ${ev.n} ! Continue, le prochain est plus difficile.`); sfx('win'); }
         else if (ev.type === 'objective') { say('Objectif atteint ! Niveau suivant débloqué. Continue ou quitte quand tu veux.'); sfx('win'); }
       else if (ev.type === 'capture') { if (ev.gold) say('Poisson doré : ta mise revient ×3 !'); burstFire(ev.x, ev.y, 1.6 + Math.min(2.2, (ev.size || 40) / 70)); burstCoins(ev); say(ev.boss ? 'Baleine capturée ! Belle maîtrise !' : `Capture réussie : +${ev.value} pièces virtuelles`); sfx('win'); }
         else if (ev.type === 'miss') say('Raté ! Anticipe la trajectoire du poisson.');
@@ -833,7 +847,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         const dts = Math.min(0.05, dt);
         if (s.fx.length > (PERF.q ? 45 : 120)) s.fx.splice(0, s.fx.length - (PERF.q ? 45 : 120));
         s.fx = s.fx.filter((p) => (p.life += dts) < p.max); s.fx.forEach((p) => { p.x += p.vx * dts; p.y += p.vy * dts; if (p.kind === 'fire') p.vy -= 60 * dts; p.vx *= 1 - dts * 2.5; if (p.kind !== 'fire') p.vy += p.kind === 'spark' ? 300 * dts : 0; });
-        { const hk = s.hk || 1, tx = W - 156 * hk, ty = 27 * hk;
+        { const hk = s.hk || 1, tx = 60 * hk, ty = 117 * hk;
           s.coins = s.coins.filter((c) => {
             c.age += dts;
             if (c.age < c.delay) { c.x += c.vx * dts; c.y += c.vy * dts; c.vx *= 1 - dts * 3; c.vy = c.vy * (1 - dts * 3) + 160 * dts; c.sx = c.x; c.sy = c.y; return true; }
@@ -842,6 +856,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             if (t >= 1) { s.pend = Math.max(0, s.pend - c.amt); s.pulse = 1; if (!s.lastChime || ts - s.lastChime > 70) { s.lastChime = ts; sfx('chime', c.spin | 0); } return false; }
             return true;
           });
+          if (s.trophy && (s.trophy.age += dts) > 3.4) s.trophy = null;
           s.floats = s.floats.filter((f) => (f.age += dts) < 1.1); s.pulse = Math.max(0, (s.pulse || 0) - dts * 4); }
         s.rings = s.rings.filter((r) => (r.life -= dts) > 0);
         s.projectiles = s.projectiles.filter((q) => (q.age += dts) < q.life);
@@ -957,6 +972,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       const hk = Math.min(1.7, Math.max(1, (0.6 * W) / s.cssW)); s.hk = hk;
       showBossLabel = false; // la barre de la baleine du bandeau suffit
       drawHud(ctx, s, sim, hk);
+      drawTrophy(ctx, s.trophy);
       ctx.textAlign = 'left';
 
       if (sim.status !== 'playing' && !s.done) { s.done = true; finish({ sessionId: s.sessionId, shots: s.shots, endTick: sim.tick }); return; }
@@ -1014,20 +1030,19 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <div className="aq-hero2-txt">
                 <p className="eyebrow">AQUA HUNT · EXPÉDITION SOUS-MARINE</p>
                 <h1>Niveau {level} <span>· {cur.name}</span></h1>
-                <p>Objectif : <b>{cur.target}</b> poissons{cur.boss ? <> et <b>{cur.whales} baleine{cur.whales > 1 ? 's' : ''}</b></> : ''}. Ensuite tu continues tant que tu as des munitions, et tu quittes quand tu veux.</p>
+                <p>Objectif : <b>{cur.target}</b> poissons{cur.boss ? <> et <b>{cur.whales} baleine{cur.whales > 1 ? 's' : ''}</b></> : ''}. Les poissons te donnent des points : à chaque seuil, un trophée ! Tu continues tant que tu as du QIVA engagé, et tu quittes quand tu veux.</p>
               </div>
             </div>
 
             {(() => {
-              const per = info.runQiva ?? 1, bud = info.runBudget ?? 200, top = Math.max(1, Math.min(info.maxStake ?? 10, Math.floor((info.coins || 0) / per)));
-              const st = Math.min(stake, top);
+              const mn = info.minStake ?? 10, top = Math.min(info.maxStake ?? 10000, Math.floor(info.coins || 0));
+              const opts = [...new Set([mn, 50, 100, 500, 1000, 5000].filter((n) => n >= mn && n <= (info.maxStake ?? 10000)))];
+              const st = Math.max(mn, Math.min(stake, top >= mn ? top : mn));
               return (
                 <div style={{ textAlign: 'center', margin: '8px 0' }}>
-                  <p className="muted">Ta mise : <b>{st * per} QIVA</b> = <b>{st * bud} munitions</b> pour cette plongée. Plus tu mises, plus tu tires longtemps.</p>
+                  <p className="muted">Tu engages <b>{st} QIVA</b>. Chaque tir en coûte {weapon?.cost ?? 1} ; le QIVA que tu n’as pas tiré te revient à la fin.</p>
                   <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-                    {[1, 2, 5, 10].filter((n) => n <= (info.maxStake ?? 10)).map((n) => (
-                      <button key={n} className={n === st ? 'gold-btn' : 'ghost-btn'} disabled={n > top} onClick={() => setStake(n)}>{n * per} QIVA</button>
-                    ))}
+                    {opts.map((n) => (<button key={n} className={n === st ? 'gold-btn' : 'ghost-btn'} disabled={n > top} onClick={() => setStake(n)}>{n} QIVA</button>))}
                   </div>
                 </div>
               );
@@ -1035,7 +1050,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
             <div className="aq-tiles">
               <div className="aq-tile"><span className="ic">💰</span><small>Mon essence</small><b>{info.coins} <i>QIVA</i></b></div>
-              <div className="aq-tile"><span className="ic">🔫</span><small>Pistolet</small><b>{weapon?.name?.replace('Lanceur ', '')}</b><em>{weapon?.cost} 🪙 / balle</em></div>
+              <div className="aq-tile"><span className="ic">🔫</span><small>Pistolet</small><b>{weapon?.name?.replace('Lanceur ', '')}</b><em>{weapon?.cost} QIVA / tir</em></div>
               <div className="aq-tile"><span className="ic">🗺️</span><small>Niveaux ouverts</small><b>{info.maxLevel}</b></div>
             </div>
 
@@ -1081,16 +1096,16 @@ export default function AquaHunt({ token, onExit, onProgress }) {
 
             {error && <p className="aq-err" role="alert">{error}</p>}
             <button className="gold-btn wide aq-buy" disabled={busy} onClick={() => setCoinShop(true)}>⚡ Acheter du QIVA avec Pi</button>
-            {info.coins < (info.minBudget || 0) && !info.dev && (
+            {info.coins < (info.minStake ?? 10) && !info.dev && (
               <div className="aq-refill">
-                <p><b>Plus d’essence.</b> Une plongée coûte {info.runQiva ?? 1} QIVA : achète du QIVA avec du π pour jouer.</p>
+                <p><b>Pas assez de QIVA.</b> Il en faut au moins {info.minStake ?? 10} pour plonger : achète du QIVA avec du π.</p>
                 <button className="gold-btn wide" onClick={() => setCoinShop(true)}>⚡ Acheter du QIVA</button>
                 <small className="muted">Le QIVA s’obtient en π (testnet) ou dans les défis du jour.</small>
               </div>
             )}
             <div className="aq-cta">
               <button type="button" className={`aq-snd${sound ? ' on' : ''}`} aria-pressed={sound} aria-label="Son" onClick={() => toggleSound(!sound)}>{sound ? '🔊' : '🔇'}</button>
-              <button className="gold-btn aq-plonge" disabled={busy || (info.coins < (info.minBudget || 0) && !info.dev)} onClick={start}>{busy ? 'Préparation…' : 'PLONGER →'}</button>
+              <button className="gold-btn aq-plonge" disabled={busy || (info.coins < (info.minStake ?? 10) && !info.dev)} onClick={start}>{busy ? 'Préparation…' : 'PLONGER →'}</button>
             </div>
           </div>
         )}
@@ -1129,7 +1144,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <div className="bx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(pct)}><div style={{ width: `${pct}%` }} /></div>
               <p className="bx-pct">{Math.round(pct)}<small> %</small></p>
             </div>
-            <p className="bx-tip" key={tip}>{['Les poissons dorés te rendent ta mise ×3.', 'Un poisson blindé résiste au petit pistolet : change d’arme.', 'La baleine ne passe qu’une seule fois : prépare le Titan.', 'Chaque balle coûte des pièces : vise bien avant de tirer.', 'Les gros poissons paient mieux avec les gros pistolets.'][tip % 5]}</p>
+            <p className="bx-tip" key={tip}>{['Les poissons dorés te rendent ta mise ×3.', 'Un poisson blindé résiste au petit pistolet : change d’arme.', 'La baleine ne passe qu’une seule fois : prépare le Titan.', 'Chaque tir coûte du QIVA : vise bien avant de tirer.', 'Les gros poissons paient mieux avec les gros pistolets.'][tip % 5]}</p>
           </div>
         )}
 
@@ -1137,12 +1152,13 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           <div className="panel aq-box aq-result" role="status">
             <div className="aq-big" aria-hidden="true">{result.won ? '🏆' : '🌊'}</div>
             <p className="eyebrow">RÉSULTAT DE L’EXPÉDITION</p>
-            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'pieces' ? 'Plus de munitions' : 'Expédition terminée'}</h2>
+            <h2>{result.won ? 'Niveau réussi !' : result.reason === 'pieces' ? 'Plus de QIVA engagé' : 'Expédition terminée'}</h2>
             <div className="aq-stats">
               <div><b>{result.captures}</b><small>Captures</small></div>
-              <div><b>+{result.earned ?? result.score}</b><small>Gagnées</small></div>
-              <div><b>−{result.spent ?? 0}</b><small>Dépensées en balles</small></div>
               <div><b>{result.score}</b><small>Points</small></div>
+              <div><b>{result.trophies ?? 0}</b><small>Trophées 🏆</small></div>
+              <div><b>−{result.spent ?? 0}</b><small>QIVA tirés</small></div>
+              <div><b>+{result.refunded ?? 0}</b><small>QIVA rendus</small></div>
               <div><b>+{result.xpEarned}</b><small>XP{result.xpCapped ? ' (plafond du jour)' : ''}</small></div>
             </div>
             {result.won && result.wallet.maxLevel > level && <p>Nouveau niveau débloqué : {result.wallet.maxLevel} !</p>}
