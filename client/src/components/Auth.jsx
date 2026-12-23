@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { api } from '../api.js';
 import { APP_NAME, APP_TAGLINE } from '../brand.js';
-import { Img } from './ui.jsx';
+import { Img, LangToggle } from './ui.jsx';
+import { useLang } from '../i18n.js';
 
 export async function piAccessToken() {
   if (!window.Pi) throw new Error('Ouvrez cette app dans le Pi Browser pour utiliser Pi.');
@@ -55,6 +56,7 @@ export async function flushIncomplete(token) {
 }
 
 export default function Auth({ onOpen, server }) {
+  const { tr } = useLang();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const piLogin = async () => {
@@ -65,16 +67,18 @@ export default function Auth({ onOpen, server }) {
   const inPi = typeof window !== 'undefined' && !!window.Pi;
   return (
     <div className="auth-page">
+      <LangToggle className="top" />
       <div className="auth-art"><Img name="mascotte-orqivana" alt="Mascotte officielle ORQIVANA" width={416} height={415} /></div>
       <div className="auth-card panel">
         <h1 className="wordmark">{APP_NAME}</h1>
         <p className="tagline">{APP_TAGLINE}</p>
-        <p className="muted-text center">La connexion se fait uniquement avec ton compte Pi.</p>
-        <button className="gold-btn wide" onClick={piLogin} disabled={busy}>{busy ? 'Connexion…' : 'Se connecter avec Pi'}</button>
-        {!inPi && <p className="muted-text center">Ouvre ORQIVANA dans le Pi Browser pour te connecter.</p>}
+        <LangToggle className="center" />
+        <p className="muted-text center">{tr('La connexion se fait uniquement avec ton compte Pi.', 'Sign-in is only done with your Pi account.')}</p>
+        <button className="gold-btn wide" onClick={piLogin} disabled={busy}>{busy ? tr('Connexion…', 'Signing in…') : tr('Se connecter avec Pi', 'Sign in with Pi')}</button>
+        {!inPi && <p className="muted-text center">{tr('Ouvre ORQIVANA dans le Pi Browser pour te connecter.', 'Open ORQIVANA in Pi Browser to sign in.')}</p>}
         {error && <p className="err" role="alert">{error}</p>}
-        <p className="muted-text center"><a href="/privacy">Confidentialité</a> · <a href="/terms">Conditions</a></p>
-        <p className="muted-text center">Serveur : {server}</p>
+        <p className="muted-text center"><a href="/privacy">{tr('Confidentialité', 'Privacy')}</a> · <a href="/terms">{tr('Conditions', 'Terms')}</a></p>
+        <p className="muted-text center">{tr('Serveur', 'Server')} : {server}</p>
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
 import React from 'react';
-import { Img, Logo, XpBar } from './ui.jsx';
+import { Img, Logo, XpBar, LangToggle } from './ui.jsx';
+import { useLang } from '../i18n.js';
 
+const EN = { 'Changer de jeu': 'Switch game', Accueil: 'Home', Classements: 'Rankings', Récompenses: 'Rewards', Missions: 'Missions', Amis: 'Friends', Portefeuille: 'Wallet', Aide: 'Help', Jouer: 'Play', Profil: 'Profile', Plus: 'More' };
 const NAV = [
   ['games', '▦', 'Changer de jeu'], ['home', '⌂', 'Accueil'], ['rankings', '▤', 'Classements'], ['rewards', '♜', 'Récompenses'],
   ['missions', '⚑', 'Missions'], ['friends', '♧', 'Amis'], ['wallet', '✦', 'Portefeuille'], ['help', '?', 'Aide'],
@@ -11,6 +13,8 @@ const BOTTOM = [
 ];
 
 export default function Shell({ page, go, player, progress, children }) {
+  const { lang, tr } = useLang();
+  const L = (x) => (lang === 'en' ? EN[x] || x : x);
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -19,12 +23,13 @@ export default function Shell({ page, go, player, progress, children }) {
           <Img name="mascotte-orqivana" alt="" width={56} height={56} />
           <span>
             <b>{player.username}</b>
-            <small>Niveau {progress?.level ?? 1} · {progress?.rank ?? 'Débutant'}</small>
+            <small>{tr('Niveau', 'Level')} {progress?.level ?? 1} · {progress?.rank ?? tr('Débutant', 'Beginner')}</small>
             <XpBar p={progress} label={false} />
           </span>
         </button>
         <div className="top-stat"><b>★ {(progress?.xp ?? 0).toLocaleString('fr-FR')}</b><small>XP</small></div>
-        <div className="top-stat"><b>◔ {progress?.xpToday ?? 0}/{progress?.dailyCap ?? 600}</b><small>XP aujourd’hui</small></div>
+        <div className="top-stat"><b>◔ {progress?.xpToday ?? 0}/{progress?.dailyCap ?? 600}</b><small>{tr('XP aujourd’hui', 'XP today')}</small></div>
+        <LangToggle />
         <button className="round" onClick={() => go('settings')} aria-label="Paramètres">⚙</button>
       </header>
 
@@ -32,11 +37,11 @@ export default function Shell({ page, go, player, progress, children }) {
         <nav className="side-links" aria-label="Navigation principale">
           {NAV.map(([id, ico, label]) => (
             <button key={id} className={page === id ? 'active' : ''} aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
-              <span aria-hidden="true">{ico}</span>{label}
+              <span aria-hidden="true">{ico}</span>{L(label)}
             </button>
           ))}
         </nav>
-        <div className="side-note"><span aria-hidden="true">✦</span><b>Prêt à relever<br />un nouveau défi ?</b><small>Chaque question est une occasion d’apprendre.</small></div>
+        <div className="side-note"><span aria-hidden="true">✦</span><b>{tr(<>Prêt à relever<br />un nouveau défi ?</>, <>Ready for<br />a new challenge?</>)}</b><small>{tr('Chaque question est une occasion d’apprendre.', 'Every question is a chance to learn.')}</small></div>
       </aside>
 
       <main className="main-content">{children}</main>
@@ -44,7 +49,7 @@ export default function Shell({ page, go, player, progress, children }) {
       <nav className="bottom-nav" aria-label="Navigation mobile">
         {BOTTOM.map(([id, ico, label]) => (
           <button key={id} className={`${page === id ? 'active' : ''} ${id === 'play' ? 'play-btn' : ''}`} onClick={() => go(id)}>
-            <b aria-hidden="true">{ico}</b><span>{label}</span>
+            <b aria-hidden="true">{ico}</b><span>{L(label)}</span>
           </button>
         ))}
       </nav>

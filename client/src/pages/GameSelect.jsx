@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { GAMES } from '../games.js';
-import { Logo, XpBar } from '../components/ui.jsx';
+import { Logo, XpBar, LangToggle } from '../components/ui.jsx';
+import { useLang } from '../i18n.js';
 import { APP_NAME } from '../brand.js';
 import DailyChallenges from '../components/DailyChallenges.jsx';
 
@@ -82,13 +83,15 @@ function HeroCarousel({ onChoose }) {
 
 const CATS = [['culture-generale', 'Culture générale'], ['afrique', 'Afrique'], ['sciences-technologies', 'Sciences'], ['sport', 'Sport'], ['histoire-civilisations', 'Histoire'], ['crypto-web3', 'Crypto & Web3']];
 const STEPS = [
-  ['🎮', 'Joue', 'Quiz ou chasse sous-marine : choisis ton jeu et lance-toi en quelques secondes.'],
-  ['🪙', 'Gagne des pièces', 'Chaque bonne réponse et chaque capture te rapportent XP et pièces virtuelles.'],
-  ['🏆', 'Progresse', 'Monte de niveau, réussis les défis du jour et grimpe dans les classements.'],
+  ['🎮', 'Joue', 'Quiz ou chasse sous-marine : choisis ton jeu et lance-toi en quelques secondes.', 'Play', 'Quiz, underwater hunt or moto: pick your game and start in seconds.'],
+  ['🪙', 'Gagne des pièces', 'Chaque bonne réponse et chaque capture te rapportent XP et pièces virtuelles.', 'Earn points', 'Every right answer and every catch earns you XP and points.'],
+  ['🏆', 'Progresse', 'Monte de niveau, réussis les défis du jour et grimpe dans les classements.', 'Level up', 'Gain levels, complete daily challenges and climb the rankings.'],
 ];
 
 // Esplanade d'accueil : une vitrine à faire défiler qui met les jeux en avant.
 export default function GameSelect({ player, progress, onChoose, onLogout, onWallet, onAdmin }) {
+  const { lang, tr } = useLang();
+  const G = (g, k) => (lang === 'en' && g.en?.[k]) || g[k];
   const games = useRef(null);
   const toGames = () => games.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const first = GAMES.find((g) => g.available);
@@ -97,6 +100,7 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
       <header className="esp-top">
         <Logo />
         <div className="esp-me">
+          <LangToggle />
           <span className="esp-avatar" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>
           <b>{player.username}</b>
           {onAdmin && <button className="esp-out" onClick={onAdmin} aria-label="Espace administrateur" title="Administrateur">🛡</button>}
@@ -110,11 +114,11 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
         <div className="esp-hero-shade" aria-hidden="true" />
         <div className="esp-hero-text">
           <span className="esp-badge">🏆 PLAY • LEARN • WIN</span>
-          <h1>Joue. <span>Apprends.</span> Gagne.</h1>
-          <p>Des jeux rapides, des défis chaque jour et des classements pour montrer qui tu es.</p>
+          <h1>{tr(<>Joue. <span>Apprends.</span> Gagne.</>, <>Play. <span>Learn.</span> Win.</>)}</h1>
+          <p>{tr('Des jeux rapides, des défis chaque jour et des classements pour montrer qui tu es.', 'Quick games, daily challenges and rankings to show who you are.')}</p>
           <div className="esp-cta">
-            <button className="gold-btn esp-big" onClick={() => first && onChoose(first.id)}>▶ Jouer maintenant</button>
-            <button className="ghost-btn" onClick={toGames}>Voir les jeux ↓</button>
+            <button className="gold-btn esp-big" onClick={() => first && onChoose(first.id)}>{tr('▶ Jouer maintenant', '▶ Play now')}</button>
+            <button className="ghost-btn" onClick={toGames}>{tr('Voir les jeux ↓', 'See the games ↓')}</button>
           </div>
         </div>
       </section>
@@ -122,14 +126,14 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
       <section className="esp-card panel">
         <div className="esp-card-id">
           <span className="esp-avatar big" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>
-          <div><small>BIENVENUE</small><b>{player.username}</b>{progress && <em>Niveau {progress.level} · {progress.rank}</em>}</div>
+          <div><small>{tr('BIENVENUE', 'WELCOME')}</small><b>{player.username}</b>{progress && <em>{tr('Niveau', 'Level')} {progress.level} · {progress.rank}</em>}</div>
         </div>
         {progress && <XpBar p={progress} />}
         <div className="esp-quick" role="group" aria-label="Accès rapide">
           {GAMES.map((g) => (
             <button key={g.id} className={`esp-chip${g.available ? '' : ' off'}`} disabled={!g.available} onClick={() => onChoose(g.id)}
               aria-label={g.available ? `Jouer à ${g.title}` : `${g.title}, bientôt disponible`}>
-              <span aria-hidden="true">{g.icon}</span><b>{g.title.replace('ORQIVANA ', '')}</b><small>{g.available ? 'Jouer' : 'Bientôt'}</small>
+              <span aria-hidden="true">{g.icon}</span><b>{g.title.replace('ORQIVANA ', '')}</b><small>{g.available ? tr('Jouer', 'Play') : tr('Bientôt', 'Soon')}</small>
             </button>
           ))}
         </div>
@@ -142,34 +146,34 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
       </div></div>
 
       <section className="esp-games" ref={games}>
-        <h2>Nos jeux</h2>
+        <h2>{tr('Nos jeux', 'Our games')}</h2>
         {GAMES.map((g, i) => (
           <article key={g.id} className={`esp-game gs-${g.id}${g.available ? '' : ' soon'}${i % 2 ? ' alt' : ''}`}>
             <div className="esp-game-art">
               <Promo name={g.promo} fallback={g.image ? `/assets/${g.image}.webp` : ''} icon={g.icon} alt="" />
-              {!g.available && <em className="soon-tag">Bientôt disponible</em>}
+              {!g.available && <em className="soon-tag">{tr('Bientôt disponible', 'Coming soon')}</em>}
             </div>
             <div className="esp-game-body">
-              <small>{g.tagline}</small>
+              <small>{G(g, 'tagline')}</small>
               <h3>{g.title}</h3>
-              <p>{g.text}</p>
+              <p>{G(g, 'text')}</p>
               {g.available
-                ? <button className="gold-btn" onClick={() => onChoose(g.id)} aria-label={`Jouer à ${g.title}`}>Jouer ▶</button>
-                : <button className="ghost-btn" disabled>À venir</button>}
+                ? <button className="gold-btn" onClick={() => onChoose(g.id)} aria-label={`Jouer à ${g.title}`}>{tr('Jouer ▶', 'Play ▶')}</button>
+                : <button className="ghost-btn" disabled>{tr('À venir', 'Soon')}</button>}
             </div>
           </article>
         ))}
       </section>
 
       <section className="esp-steps">
-        <h2>Comment ça marche</h2>
+        <h2>{tr('Comment ça marche', 'How it works')}</h2>
         <div className="esp-steps-grid">
-          {STEPS.map(([ic, t, p]) => <div className="panel esp-step" key={t}><span aria-hidden="true">{ic}</span><h3>{t}</h3><p>{p}</p></div>)}
+          {STEPS.map(([ic, t, p, te, pe]) => <div className="panel esp-step" key={t}><span aria-hidden="true">{ic}</span><h3>{tr(t, te)}</h3><p>{tr(p, pe)}</p></div>)}
         </div>
       </section>
 
       <section className="esp-cats">
-        <h2>6 univers de questions</h2>
+        <h2>{tr('6 univers de questions', '6 question universes')}</h2>
         <div className="esp-cats-row">
           {CATS.map(([id, label]) => <div key={id}><img src={`/assets/${id}.webp`} alt="" loading="lazy" draggable="false" /><span>{label}</span></div>)}
         </div>
@@ -178,8 +182,8 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
       <footer className="esp-foot">
         <b>{APP_NAME}</b>
         <span>PLAY • LEARN • WIN</span>
-        <small>Les pièces et points sont virtuels, sans valeur monétaire.</small>
-        <small><a href="/privacy">Confidentialité</a> · <a href="/terms">Conditions d’utilisation</a></small>
+        <small>{tr('Les pièces et points sont virtuels, sans valeur monétaire.', 'Coins and points are virtual, with no monetary value.')}</small>
+        <small><a href="/privacy">{tr('Confidentialité', 'Privacy')}</a> · <a href="/terms">{tr('Conditions d’utilisation', 'Terms of use')}</a></small>
       </footer>
     </div>
   );
