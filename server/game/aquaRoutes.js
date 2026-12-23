@@ -20,7 +20,7 @@ const devNames = () => (process.env.DEV_USERNAMES || '').split(',').map((x) => x
 // LE QIVA SE DÉPENSE DANS LE JEU : le joueur engage une mise (en QIVA) avant de plonger ; chaque tir en coûte 1 (ou plus
 // selon le lanceur). Ce qui n'est pas tiré lui est rendu à la fin. Les captures donnent des points et des trophées,
 // jamais de QIVA (les gains de QIVA viennent des défis du jour, payés par la réserve).
-export const MIN_STAKE = () => Math.max(1, Math.floor(Number(process.env.AQUA_MIN_STAKE) || 10));
+export const MIN_STAKE = () => Math.max(1, Math.floor(Number(process.env.AQUA_MIN_STAKE) || 1));
 export const MAX_STAKE = () => Math.max(MIN_STAKE(), Math.floor(Number(process.env.AQUA_MAX_STAKE) || 10000));
 export const weaponQiva = (price) => Math.ceil(price / (Number(process.env.QIVA_COINS_PER_QIVA) || 200));
 const TOLERANCE_S = 5;                           // marge sur la durée minimale d'une partie

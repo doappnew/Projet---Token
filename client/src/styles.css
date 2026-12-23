@@ -898,3 +898,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .lang-toggle button.on { background: linear-gradient(#ffd54a, #f5a300); color: #1a2a44; }
 .lang-toggle.top { position: absolute; top: 12px; right: 12px; z-index: 5; }
 .lang-toggle.center { margin: 4px auto 10px; }
+.esp-out.esp-wallet { width: auto; border-radius: 999px; padding: 0 12px 0 10px; gap: 6px; display: inline-flex; align-items: center; background: linear-gradient(#ffd54a, #f5a300); color: #1a2a44; font-weight: 800; font-size: 12px; }
+.esp-out.esp-wallet span { white-space: nowrap; }
+@media (max-width: 380px) { .esp-out.esp-wallet span { display: none; } .esp-out.esp-wallet { padding: 0 9px; } }

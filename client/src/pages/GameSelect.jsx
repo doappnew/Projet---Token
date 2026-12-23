@@ -104,7 +104,16 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
           <span className="esp-avatar" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>
           <b>{player.username}</b>
           {onAdmin && <button className="esp-out" onClick={onAdmin} aria-label="Espace administrateur" title="Administrateur">🛡</button>}
-          {onWallet && <button className="esp-out" onClick={onWallet} aria-label="Mon portefeuille" title="Mon portefeuille">✦</button>}
+          {onWallet && (
+            <button className="esp-out esp-wallet" onClick={onWallet} aria-label={tr('Mon portefeuille', 'My wallet')} title={tr('Mon portefeuille', 'My wallet')}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H17a1 1 0 0 1 1 1v1.5" />
+                <rect x="3" y="7.5" width="18" height="12" rx="2.5" />
+                <path d="M16.5 13.5h4.5v3h-4.5a1.5 1.5 0 0 1 0-3z" fill="currentColor" />
+              </svg>
+              <span>{tr('Portefeuille', 'Wallet')}</span>
+            </button>
+          )}
           <button className="esp-out" onClick={onLogout} aria-label="Déconnexion" title="Déconnexion">⏻</button>
         </div>
       </header>

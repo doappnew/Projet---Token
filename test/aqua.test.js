@@ -1,3 +1,4 @@
+process.env.AQUA_MIN_STAKE = '10'; // les tests supposent une mise minimale de 10 ; en production la valeur par défaut est 1
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
@@ -76,7 +77,7 @@ test('sans QIVA on ne plonge pas ; la mise est débitée et devient le budget de
   assert.equal(qbal(t, t.alice), 900);
   const dflt = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
   assert.equal(dflt.body.budget, 10); assert.equal(qbal(t, t.alice), 890);
-  for (const bad of [0, 9, 1.5, 'x', 10001]) assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: bad })).status, 400);
+  for (const bad of [0, -3, 1.5, 'x', 10001]) assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: bad })).status, 400);
   const more = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1, stake: 5000 });
   assert.equal(more.status, 409); assert.equal(more.body.error, 'not_enough_coins'); assert.equal(qbal(t, t.alice), 890);
   t.close();

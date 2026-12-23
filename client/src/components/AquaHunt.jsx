@@ -578,7 +578,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
   const [pct, setPct] = useState(0);
   const [coinShop, setCoinShop] = useState(false);
   const [bootOut, setBootOut] = useState(false);
-  const [stake, setStake] = useState(10);
+  const playStake = () => { const c = Math.floor(info?.coins || 0); return Math.max(1, Math.min(c > 0 ? c : 1000, info?.maxStake ?? 10000)); }; // tout le solde de QIVA ; le QIVA non tiré est rendu
   const [tip, setTip] = useState(0);
   const soundRef = useRef(true);
   const [portrait, setPortrait] = useState(false);
@@ -665,7 +665,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
         shown += (wanted - shown) * 0.14; if (cap >= 100 && wanted >= 99.9) shown = 100;
         setPct(Math.min(100, shown));
       }, 40);
-      const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, stake: Math.max(info?.minStake ?? 10, Math.min(stake, Math.floor(info?.coins || 0), info?.maxStake ?? 10000)) } });
+      const s = await api('/api/aqua/sessions', { method: 'POST', token, body: { level, stake: playStake() } });
       cap = 18;
       await waitAssets((f) => { cap = Math.max(cap, 18 + f * 78); });
       const sim = createSim({ seed: s.seed, level: s.level, weapon: s.weapon, budget: s.budget });
@@ -1034,19 +1034,9 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               </div>
             </div>
 
-            {(() => {
-              const mn = info.minStake ?? 10, top = Math.min(info.maxStake ?? 10000, Math.floor(info.coins || 0));
-              const opts = [...new Set([mn, 50, 100, 500, 1000, 5000].filter((n) => n >= mn && n <= (info.maxStake ?? 10000)))];
-              const st = Math.max(mn, Math.min(stake, top >= mn ? top : mn));
-              return (
-                <div style={{ textAlign: 'center', margin: '8px 0' }}>
-                  <p className="muted">Tu engages <b>{st} QIVA</b>. Chaque tir en coûte {weapon?.cost ?? 1} : cela fait <b>{Math.floor(st / (weapon?.cost ?? 1))} tirs</b>. Le QIVA que tu n’as pas tiré te revient à la fin.</p>
-                  <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-                    {opts.map((n) => (<button key={n} className={n === st ? 'gold-btn' : 'ghost-btn'} disabled={n > top} onClick={() => setStake(n)}>{n} QIVA</button>))}
-                  </div>
-                </div>
-              );
-            })()}
+            <div style={{ textAlign: 'center', margin: '8px 0' }}>
+              <p className="muted">Tu joues avec ton solde : <b>{Math.floor(info.coins || 0)} QIVA</b>. Chaque tir en coûte {weapon?.cost ?? 1}. La partie s’arrête quand ton QIVA est épuisé, ou quand tu quittes : le QIVA non tiré te reste.</p>
+            </div>
 
             <div className="aq-tiles">
               <div className="aq-tile"><span className="ic">💰</span><small>Mon essence</small><b>{info.coins} <i>QIVA</i></b></div>
@@ -1120,7 +1110,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             <div className={`aq-canvas-wrap${portrait ? ' rot' : ''}${fill ? ' fill' : ''}`}>
               <canvas ref={canvasRef} width={W} height={H} className="aq-canvas" aria-label="Jeu Aqua Hunt : touche un poisson pour le viser, appuie sur le bouton TIR pour tirer" />
               {screen === 'paused' && <div className="aq-overlay"><h2>Pause</h2><button className="gold-btn" onClick={resume}>Reprendre</button></div>}
-              {screen === 'sending' && <div className="aq-overlay"><h2>Calcul du résultat…</h2><p>Le serveur vérifie ta partie.</p></div>}
+              {screen === 'sending' && <div className="aq-overlay" style={{ background: 'transparent', pointerEvents: 'none' }}><p style={{ position: 'absolute', bottom: 14, left: 0, right: 0, textAlign: 'center', opacity: .8 }}>Fin de partie…</p></div>}
             </div>
             <div className="aq-fab">
               <button className="round" onClick={screen === 'paused' ? resume : pause} disabled={screen === 'sending'} aria-label={screen === 'paused' ? 'Reprendre' : 'Pause'}>{screen === 'paused' ? '▶' : '⏸'}</button>
