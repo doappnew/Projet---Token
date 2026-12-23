@@ -136,4 +136,12 @@ test('Moto Rush : session de course payée sur le solde, on continue après un �
   assert.equal(s5.status, 201);                                               // pack en cours (1 échec) : pas de nouveau paiement
   assert.equal(s5.body.charged, 0);
   assert.ok(day);
+  // une autre course, au choix : son propre prix, sa propre session, pas de classement
+  T.qiva_ledger.push({ player_id: 'p1', delta: 100, kind: 'adjust', ref: 'more' });
+  const dl = motoDaily(day).level, other = dl === 5 ? 4 : 5;
+  const before = bal();
+  const so = await call(app, 'POST', '/api/challenges/moto/start', { level: other });
+  assert.equal(so.status, 201); assert.equal(so.body.charged, 20); assert.equal(so.body.daily, false); assert.equal(bal(), before - 20);
+  assert.equal((await call(app, 'POST', '/api/challenges/moto/start', { level: 9 })).status, 400);
+  const ff = await fail(so.body.runId); assert.equal(ff.daily, false); assert.equal(ff.sessionFails, 1);
 });

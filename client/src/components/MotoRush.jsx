@@ -61,9 +61,9 @@ export default function MotoRush({ onExit, token, openDaily }) {
     setDailyErr(''); api('/api/challenges/moto/today', { token }).then(setDailyInfo).catch((e) => setDailyErr(e.message || 'Défi indisponible'));
   }, [token]);
   useEffect(() => { if (screen === 'menu') loadDaily(); }, [screen, loadDaily]);
-  const startDaily = useCallback(async () => {
+  const startDaily = useCallback(async (lv) => {
     setDailyErr('');
-    try { const r = await api('/api/challenges/moto/start', { method: 'POST', token }); start(r.level, { seed: r.seed, runId: r.runId }); }
+    try { const r = await api('/api/challenges/moto/start', { method: 'POST', token, body: typeof lv === 'number' ? { level: lv } : {} }); start(r.level, { seed: r.seed, runId: r.runId }); }
     catch (e) { setDailyErr(e.message || 'Impossible de lancer la course du jour'); loadDaily(); }
   }, [token, start, loadDaily]);
   const autoRef = useRef(false);
@@ -212,7 +212,7 @@ export default function MotoRush({ onExit, token, openDaily }) {
                 <b>🔥 Course du jour</b>
                 <span>{dailyInfo ? `Niveau ${dailyInfo.level} · même parcours pour tous · essais ${dailyInfo.attemptsUsed}/${dailyInfo.attemptsMax}${dailyInfo.bestTicks ? ` · meilleur ${(dailyInfo.bestTicks / 60).toFixed(1)} s` : ''}` : 'Chargement…'}</span>
                 {dailyInfo && dailyInfo.sessionQiva > 0 && <small className="mr-note">{dailyInfo.sessionOpen ? `Session en cours : ${dailyInfo.sessionFails}/${dailyInfo.sessionFailsMax} échecs. Tu continues sans payer jusqu’au ${dailyInfo.sessionFailsMax}e échec.` : `Course de ${dailyInfo.sessionQiva} QIVA, pris sur ton solde. Tu peux échouer ${dailyInfo.sessionFailsMax - 1} fois et continuer ; au ${dailyInfo.sessionFailsMax}e échec la session est terminée, et il faut en lancer une nouvelle.`}</small>}
-                <button className="gold-btn wide" disabled={!dailyInfo || dailyInfo.attemptsUsed >= dailyInfo.attemptsMax} onClick={startDaily}>{dailyInfo && dailyInfo.sessionQiva > 0 && !dailyInfo.sessionOpen ? `Courir · ${dailyInfo.sessionQiva} QIVA ▶` : 'Courir le défi du jour ▶'}</button>
+                <button className="gold-btn wide" disabled={!dailyInfo || dailyInfo.attemptsUsed >= dailyInfo.attemptsMax} onClick={() => startDaily()}>{dailyInfo && dailyInfo.sessionQiva > 0 && !dailyInfo.sessionOpen ? `Courir · ${dailyInfo.sessionQiva} QIVA ▶` : 'Courir le défi du jour ▶'}</button>
                 {dailyErr && <small className="mr-note" role="alert">{dailyErr}</small>}
                 <DailyBoard token={token} refreshKey={dailyInfo?.attemptsUsed} />
               </div>
@@ -221,8 +221,8 @@ export default function MotoRush({ onExit, token, openDaily }) {
               {LEVELS.map((l, i) => {
                 const n = i + 1, ok = n <= save.unlocked, b = save.best[n];
                 return (
-                  <button key={l.name} className={`mr-level${ok ? '' : ' off'}`} disabled={!ok} onClick={() => start(n)}>
-                    <b>{ok ? MOOD_ICON[moodForLevel(n)] : '🔒'}</b><span>{n}. {l.name}<small>{l.goal} m{b ? ` · ${'★'.repeat(b.stars)}${'☆'.repeat(3 - b.stars)}` : ''}</small></span>
+                  <button key={l.name} className={`mr-level${ok ? '' : ' off'}`} disabled={!ok} onClick={() => (token && dailyInfo?.courses ? startDaily(n) : start(n))}>
+                    <b>{ok ? MOOD_ICON[moodForLevel(n)] : '🔒'}</b><span>{n}. {l.name}<small>{l.goal} m{dailyInfo?.courses?.[i] ? ` · ${dailyInfo.courses[i].open ? `session en cours ${dailyInfo.courses[i].fails}/${dailyInfo.sessionFailsMax}` : `${dailyInfo.courses[i].price} QIVA`}${dailyInfo.courses[i].daily ? ' · classée' : ''}` : ''}{b ? ` · ${'★'.repeat(b.stars)}${'☆'.repeat(3 - b.stars)}` : ''}</small></span>
                   </button>
                 );
               })}
