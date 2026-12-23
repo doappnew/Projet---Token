@@ -10,7 +10,7 @@ export const Img = ({ name, alt = '', className, width, height }) => (
 export function Logo({ onClick }) {
   return (
     <button className="brand" onClick={onClick} aria-label={`${APP_NAME}, accueil`}>
-      <img className="brand-logo" src="/assets/logo-orqivana-icone.webp" alt="" width="40" height="40" style={{ width: 40, height: 40, borderRadius: 10, flex: 'none' }} />
+      <img className="brand-logo" src="/assets/logo-orqivana-rond.webp" alt="" width="44" height="44" style={{ width: 44, height: 44, borderRadius: "50%", flex: 'none' }} />
       <span>{APP_NAME}<small>{APP_TAGLINE}</small></span>
     </button>
   );

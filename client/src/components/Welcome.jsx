@@ -32,7 +32,7 @@ export function Splash({ onDone }) {
           <Img name="mascotte-orqivana" alt="Mascotte ORQIVANA tenant une coupe" width={416} height={415} />
           <span className="sp-spark a" aria-hidden="true">✦</span><span className="sp-spark b" aria-hidden="true">✦</span>
         </div>
-        <img src="/assets/logo-orqivana-icone.webp" alt="Logo ORQIVANA" width="84" height="84" style={{ width: 84, height: 84, borderRadius: 20, margin: '0 auto 6px', display: 'block' }} />
+        <img src="/assets/logo-orqivana-rond.webp" alt="Logo ORQIVANA" width="110" height="110" style={{ width: 110, height: 110, borderRadius: "50%", margin: '0 auto 6px', display: 'block' }} />
         <h1 className="wordmark">{APP_NAME}</h1>
         <p className="tagline">{APP_TAGLINE}</p>
         <div className="sp-cats" aria-hidden="true">
