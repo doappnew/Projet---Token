@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { HORIZON, PASSPHRASE, tokenCode, loadTokenKeys } from './devTokenRoutes.js';
 import { makeAdminGuard } from './adminRoutes.js';
 import { CHESTS, saleCfg, quotePi } from './qivaReserve.js';
+import { PACKS } from './shopRoutes.js';
 import { TIERS, tierFor } from '../../shared/tiers.js';
 
 export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, loadSdk = () => import('@stellar/stellar-sdk') }) {
@@ -55,6 +56,26 @@ export function registerQivaShopRoutes(app, { supabase, requireAuth, reserve, lo
     const r = Array.isArray(data) ? data[0] : data;
     if (!r?.ok) return res.status(400).json({ error: r?.reason || 'refused', balance: Number(r?.balance ?? 0) });
     res.json({ ok: true, balance: Number(r.balance), coins: r.coins, added: qiva * c.coinsPerQiva });
+  });
+
+  // Coffres de pièces payés en QIVA : le QIVA est l'essence du jeu. Prix = pièces / pièces par QIVA (arrondi au-dessus), fixé par le serveur.
+  app.get('/api/qiva/chests', requireAuth, async (req, res) => {
+    const c = saleCfg();
+    const { data } = await supabase.rpc('qiva_balance_of', { p_player: req.playerId });
+    res.json({ enabled: c.spendEnabled, coinsPerQiva: c.coinsPerQiva, balance: Number(data ?? 0), chests: PACKS.map((k) => ({ id: k.id, coins: k.coins, qiva: Math.ceil(k.coins / c.coinsPerQiva) })) });
+  });
+  app.post('/api/qiva/buy-chest', requireAuth, async (req, res) => {
+    const c = saleCfg();
+    if (!c.spendEnabled) return res.status(403).json({ error: 'spend_disabled' });
+    const pack = PACKS.find((k) => k.id === req.body?.packId);
+    if (!pack) return res.status(400).json({ error: 'bad_request' });
+    if (tooMany(req.playerId)) return res.status(429).json({ error: 'too_many_requests' });
+    const qiva = Math.ceil(pack.coins / c.coinsPerQiva);
+    const { data, error } = await supabase.rpc('qiva_buy_coins', { p_player: req.playerId, p_qiva: qiva, p_coins: pack.coins, p_ref: `s:${randomUUID()}` });
+    if (error) { console.log('qiva: buy-chest', error.message); return res.status(500).json({ error: 'database_error' }); }
+    const r = Array.isArray(data) ? data[0] : data;
+    if (!r?.ok) return res.status(400).json({ error: r?.reason || 'refused', balance: Number(r?.balance ?? 0), qiva });
+    res.json({ ok: true, balance: Number(r.balance), coins: r.coins, added: pack.coins, qiva });
   });
 
   // Paliers de détention : solde QIVA du Pi Wallet lié (lu sur le testnet)

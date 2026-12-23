@@ -7,9 +7,9 @@ export const saleCfg = () => ({
   enabled: process.env.QIVA_SALE_ENABLED !== 'false',
   margin: num(process.env.QIVA_SALE_MARGIN, 0.05),
   fixedPrice: num(process.env.QIVA_FIXED_PRICE, 0.1) || 0.1,   // Pi (test) par QIVA, si le pool est introuvable
-  spendEnabled: process.env.QIVA_SPEND_ENABLED === 'true',
+  spendEnabled: process.env.QIVA_SPEND_ENABLED !== 'false',   // testnet : le QIVA est l'essence du jeu. À couper (false) avant Mainnet tant que l'avis juridique manque.
   maxDeviation: Math.max(2, num(process.env.QIVA_MAX_DEVIATION, 20)),
-  coinsPerQiva: Math.max(1, Math.floor(num(process.env.QIVA_COINS_PER_QIVA, 20))),
+  coinsPerQiva: Math.max(1, Math.floor(num(process.env.QIVA_COINS_PER_QIVA, 200))),
   refillDailyMax: Math.max(1, Math.floor(num(process.env.QIVA_REFILL_DAILY_MAX, 500))),
 });
 export const CHESTS = [5, 10, 20, 30, 50, 75, 100, 150, 200, 300].map((qiva, i) => ({ id: `q${i + 1}`, qiva }));

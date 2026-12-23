@@ -35,13 +35,10 @@ export const ERRORS = {
   no_trustline: 'Active QIVA dans ton Pi Wallet (More Tokens → QIVA → ajouter), puis réessaie.',
   account_not_found: 'Ton portefeuille testnet est introuvable ou pas encore activé.',
   below_min: 'Montant trop faible (minimum affiché plus bas).',
-  daily_cap: 'Plafond de retrait du jour atteint.',
-  insufficient: 'Solde QIVA insuffisant.',
   in_progress: 'Un retrait est déjà en cours. Patiente un instant.',
   send_failed: 'Envoi impossible pour le moment. Ton solde a été remboursé.',
   testnet_error: 'Le testnet Pi ne répond pas. Réessaie plus tard.',
   not_configured: 'Le retrait n’est pas encore configuré.',
-  bad_amount: 'Montant invalide.',
   database_error: 'Le serveur rencontre un problème. Réessaie dans un instant.',
 };
 
