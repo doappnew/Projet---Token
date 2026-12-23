@@ -38,21 +38,13 @@ export default function Wallet({ token, onExit, embedded }) {
       {!embedded && <button className="ghost-btn" onClick={onExit}>← Retour aux jeux</button>}
       <h1>Mon portefeuille</h1>
       <div className="wl-card">
-        <small>{d.code} gagnés (testnet, sans valeur)</small>
+        <small>Mon essence {d.code} (testnet, sans valeur)</small>
         <div className="wl-bal">{d.balance.toLocaleString('fr-FR')} {d.code}</div>
-        <small>Gagnés dans les défis du jour. Distincts des pièces de jeu.</small>
+        <small>Achetés en π ou gagnés dans les défis du jour. C’est avec ce solde que tu joues.</small>
       </div>
       {err && <div className="wl-msg" role="alert">{err}</div>}
       {msg && <div className="wl-msg" role="status">{msg}</div>}
       <QivaShop token={token} onChange={load} />
-      {shop?.spendEnabled && (
-        <div className="wl-card">
-          <b>Utiliser mon {d.code} pour jouer</b>
-          <small>1 {d.code} = {shop.coinsPerQiva} 🪙 (pièces virtuelles, sans valeur, non retirables).</small>
-          <input type="number" inputMode="numeric" min="1" placeholder={`Montant en ${d.code}`} value={spend} onChange={(e) => setSpend(e.target.value)} />
-          <button className="gold-btn" disabled={busy || !spend} onClick={spendCoins}>Convertir en pièces</button>
-        </div>
-      )}
       {tier?.linked && (
         <div className="wl-card">
           <b>Mon palier : {tier.tier ? tier.tier.label : 'aucun'}</b>

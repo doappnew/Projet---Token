@@ -19,12 +19,9 @@ test('paliers de détention', () => {
   assert.equal(tierFor(2500).id, 'or');
   assert.equal(TIERS.length, 3);
 });
-test('échange en pièces : actif en testnet, coupé par QIVA_SPEND_ENABLED=false', () => {
+test('ancienne conversion en pièces : coupée par défaut (le QIVA se joue directement)', () => {
   delete process.env.QIVA_SPEND_ENABLED;
-  assert.equal(saleCfg().spendEnabled, true);
-  process.env.QIVA_SPEND_ENABLED = 'false';
   assert.equal(saleCfg().spendEnabled, false);
-  delete process.env.QIVA_SPEND_ENABLED;
 });
 
 function fakeApp() {
@@ -49,9 +46,7 @@ test('boutique : commande refusée si réserve insuffisante, spend refusé si co
   assert.equal(r.code, 409); assert.equal(r.body.error, 'sold_out');
   const bad = await call(routes['POST /api/qiva/shop/orders'], { playerId: 'p1', body: { chestId: 'zz' } });
   assert.equal(bad.code, 400);
-  process.env.QIVA_SPEND_ENABLED = 'false';
   const sp = await call(routes['POST /api/qiva/spend-coins'], { playerId: 'p1', body: { qiva: 5 } });
-  delete process.env.QIVA_SPEND_ENABLED;
   assert.equal(sp.code, 403);
   const shop = await call(routes['GET /api/qiva/shop'], { playerId: 'p1' });
   assert.equal(shop.body.chests[0].soldOut, true);
@@ -81,7 +76,7 @@ test('rééquilibrage : le plan ramène le prix vers la cible', async () => {
 });
 
 test('coffres de pièces payés en QIVA : prix fixé par le serveur, refus si solde insuffisant', async () => {
-  process.env.PI_TESTNET_DISTRIBUTOR_SECRET = 'S-test'; delete process.env.QIVA_SPEND_ENABLED;
+  process.env.PI_TESTNET_DISTRIBUTOR_SECRET = 'S-test'; process.env.QIVA_SPEND_ENABLED = 'true';
   const calls = [];
   const supabase = { rpc: async (fn, args) => { calls.push([fn, args]); return fn === 'qiva_buy_coins' ? { data: [{ ok: args.p_qiva <= 5, reason: 'insufficient', balance: 5, coins: 1000 }] } : { data: 5 }; } };
   const { app, routes } = fakeApp();

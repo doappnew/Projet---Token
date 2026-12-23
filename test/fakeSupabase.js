@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 
 export function createFake(seed = {}) {
   const db = {
-    players: [], questions: [], games: [], game_answers: [], points_ledger: [], daily_challenges: [], aqua_wallets: [], aqua_sessions: [], pi_orders: [],
+    players: [], questions: [], games: [], game_answers: [], points_ledger: [], daily_challenges: [], aqua_wallets: [], aqua_sessions: [], pi_orders: [], qiva_ledger: [],
     ...seed,
   };
   let autoId = 1;
@@ -65,6 +65,7 @@ export function createFake(seed = {}) {
       insert(rows) { st.op = 'insert'; st.rows = Array.isArray(rows) ? rows : [rows]; return b; },
       update(patch) { st.op = 'update'; st.patch = patch; return b; },
       eq(c, v) { st.filters.push((r) => r[c] === v); return b; },
+      lt(c, v) { st.filters.push((r) => r[c] < v); return b; },
       gt(c, v) { st.filters.push((r) => r[c] > v); return b; },
       gte(c, v) { st.filters.push((r) => r[c] >= v); return b; },
       in(c, vs) { st.filters.push((r) => vs.includes(r[c])); return b; },
@@ -84,7 +85,17 @@ export function createFake(seed = {}) {
     if (!w) { w = { player_id: id, coins: 120, weapon: 0, max_level: 1 }; db.aqua_wallets.push(w); }
     return w;
   };
+  const qbal = (id) => db.qiva_ledger.filter((l) => l.player_id === id).reduce((a, l) => a + l.delta, 0);
   const rpcs = {
+    qiva_balance_of: ({ p_player }) => qbal(p_player),
+    qiva_spend: ({ p_player, p_amount, p_ref }) => {
+      const bal = qbal(p_player);
+      if (p_amount <= 0) return [{ ok: false, balance: bal }];
+      if (db.qiva_ledger.some((l) => l.player_id === p_player && l.ref === p_ref)) return [{ ok: true, balance: bal }];
+      if (bal < p_amount) return [{ ok: false, balance: bal }];
+      db.qiva_ledger.push({ player_id: p_player, delta: -p_amount, kind: 'spend', ref: p_ref });
+      return [{ ok: true, balance: bal - p_amount }];
+    },
     aqua_wallet: ({ p_player }) => { const w = wallet(p_player); return [{ coins: w.coins, weapon: w.weapon, max_level: w.max_level }]; },
     aqua_spend: ({ p_player, p_amount }) => { const w = wallet(p_player); if (p_amount < 0 || w.coins < p_amount) return -1; w.coins -= p_amount; return w.coins; },
     aqua_earn: ({ p_player, p_amount }) => { const w = wallet(p_player); w.coins += Math.max(p_amount, 0); return w.coins; },

@@ -17,6 +17,11 @@ export const REFILL = { amount: 150, cooldownMin: 60 };
 // définie sur le serveur, jamais côté navigateur) ne sont jamais bloqués : recharge sans attente, solde remis à niveau.
 export const DEV = { refill: 5000, floor: 1000 };
 const devNames = () => (process.env.DEV_USERNAMES || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+// LE QIVA EST L'ESSENCE DU JEU : une plongée coûte RUN_QIVA ; le budget de balles de la plongée est fixe et ne vient plus d'un solde.
+// Les captures donnent points et XP, jamais de QIVA (les gains de QIVA viennent des défis du jour, payés par la réserve).
+export const RUN_QIVA = () => Math.max(1, Math.floor(Number(process.env.AQUA_RUN_QIVA) || 1));
+export const RUN_BUDGET = () => Math.max(MIN_BUDGET, Math.floor(Number(process.env.AQUA_RUN_BUDGET) || 200));
+export const weaponQiva = (price) => Math.ceil(price / (Number(process.env.QIVA_COINS_PER_QIVA) || 200));
 const TOLERANCE_S = 5;                           // marge sur la durée minimale d'une partie
 
 // Limite simple : 10 sessions lancées par minute et par joueur
@@ -50,7 +55,8 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
       await supabase.from('aqua_wallets').update({ weapon: WEAPONS.length - 1 }).eq('player_id', playerId);
       w.weapon = WEAPONS.length - 1;
     }
-    return { coins: w.coins, weapon: w.weapon, maxLevel: w.max_level };
+    const { data: q } = await supabase.rpc('qiva_balance_of', { p_player: playerId });
+    return { coins: Number(q ?? 0), weapon: w.weapon, maxLevel: w.max_level };   // « coins » = solde de QIVA (nom gardé pour le client)
   };
 
   app.get('/api/aqua/state', requireAuth, async (req, res) => {
@@ -58,8 +64,8 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     if (!w) return res.status(500).json({ error: 'database_error' });
     res.json({
       ...w, dev: await isDev(req.playerId), devRefill: DEV.refill,
-      weapons: WEAPONS.map((x, i) => ({ id: i, name: x.name, power: x.power, cost: x.cost, price: x.price })),
-      minBudget: MIN_BUDGET, refill: REFILL,
+      weapons: WEAPONS.map((x, i) => ({ id: i, name: x.name, power: x.power, cost: x.cost, price: weaponQiva(x.price) })),
+      minBudget: RUN_QIVA(), runQiva: RUN_QIVA(), runBudget: RUN_BUDGET(), qiva: true, refill: REFILL,
       levels: Array.from({ length: Math.max(5, w.maxLevel) }, (_, i) => {
         const c = levelConfig(i + 1);
         return { level: i + 1, name: c.name, target: c.target, boss: c.boss, whales: c.whales };
@@ -71,30 +77,21 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
   app.post('/api/aqua/shop/weapon', requireAuth, async (req, res) => {
     const id = Number(req.body?.weapon);
     if (!Number.isInteger(id) || id < 1 || id >= WEAPONS.length) return res.status(400).json({ error: 'bad_request' });
-    const { data, error } = await supabase.rpc('aqua_buy_weapon', { p_player: req.playerId, p_weapon: id, p_price: WEAPONS[id].price });
-    const r = data?.[0];
+    const w0 = await wallet(req.playerId);
+    if (!w0) return res.status(500).json({ error: 'database_error' });
+    if (w0.weapon >= id) return res.status(409).json({ error: 'already_owned' });
+    const ref = `w:${req.playerId}:${id}`;
+    const { data, error } = await supabase.rpc('qiva_spend', { p_player: req.playerId, p_amount: weaponQiva(WEAPONS[id].price), p_ref: ref });
+    const r = Array.isArray(data) ? data[0] : data;
     if (error || !r) return res.status(500).json({ error: 'database_error' });
-    if (r.result === 'already') return res.status(409).json({ error: 'already_owned' });
-    if (r.result === 'poor') return res.status(409).json({ error: 'not_enough_coins' });
-    res.json({ coins: r.coins, weapon: r.weapon });
+    if (!r.ok) return res.status(409).json({ error: 'not_enough_coins' });
+    const { error: ue } = await supabase.from('aqua_wallets').update({ weapon: id, updated_at: new Date().toISOString() }).eq('player_id', req.playerId).lt('weapon', id);
+    if (ue) { await supabase.from('qiva_ledger').insert({ player_id: req.playerId, delta: weaponQiva(WEAPONS[id].price), kind: 'refund', ref: `rw:${ref}` }); return res.status(500).json({ error: 'database_error' }); }
+    res.json({ coins: Number(r.balance), weapon: id });
   });
 
-  app.post('/api/aqua/refill', requireAuth, async (req, res) => {
-    if (await isDev(req.playerId)) { // développeur : pas d'attente, pas de condition
-      const { data, error } = await supabase.rpc('aqua_earn', { p_player: req.playerId, p_amount: DEV.refill });
-      if (error) return res.status(500).json({ error: 'database_error' });
-      const w = await wallet(req.playerId);
-      return res.json({ coins: w ? w.coins : data, granted: DEV.refill, dev: true });
-    }
-    const { data, error } = await supabase.rpc('aqua_refill', {
-      p_player: req.playerId, p_amount: REFILL.amount, p_below: MIN_BUDGET, p_cooldown_minutes: REFILL.cooldownMin,
-    });
-    const r = data?.[0];
-    if (error || !r) { console.log(`aqua: refill ${error?.message}`); return res.status(500).json({ error: 'database_error' }); }
-    if (r.result === 'not_needed') return res.status(409).json({ error: 'refill_not_needed', coins: r.coins });
-    if (r.result === 'wait') return res.status(429).json({ error: 'refill_wait', coins: r.coins, nextAt: r.next_at });
-    res.json({ coins: r.coins, granted: REFILL.amount });
-  });
+  // Plus de recharge gratuite : l'essence (QIVA) s'obtient en π ou dans les défis du jour.
+  app.post('/api/aqua/refill', requireAuth, (req, res) => res.status(410).json({ error: 'refill_disabled' }));
 
   app.post('/api/aqua/sessions', requireAuth, async (req, res) => {
     const level = Number(req.body?.level);
@@ -104,23 +101,25 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     if (!w) return res.status(500).json({ error: 'database_error' });
     if (level > w.maxLevel) return res.status(403).json({ error: 'level_locked' });
 
-    // Le joueur joue avec TOUTES ses pièces : elles sont mises de côté au départ (donc brûlées si la partie n'est jamais
-    // terminée), chaque balle en consomme (selon le lanceur), chaque capture en rapporte, le reste est rendu à la fin.
-    // Sous le minimum, il faut recharger avant de jouer.
-    if (w.coins < DEV.floor && await isDev(req.playerId)) { // développeur : jamais bloqué
-      await supabase.rpc('aqua_earn', { p_player: req.playerId, p_amount: DEV.floor - w.coins }); w.coins = DEV.floor;
+    // Une plongée coûte RUN_QIVA (sauf développeur). Le budget de balles est fixe. Rien n'est rendu en QIVA à la fin.
+    const dev = await isDev(req.playerId);
+    const budget = RUN_BUDGET();
+    const ref = `a:${crypto.randomUUID()}`;
+    let left = w.coins;
+    if (!dev) {
+      const { data: sp, error: se } = await supabase.rpc('qiva_spend', { p_player: req.playerId, p_amount: RUN_QIVA(), p_ref: ref });
+      const r = Array.isArray(sp) ? sp[0] : sp;
+      if (se || !r) { console.log(`aqua: spend ${se?.message}`); return res.status(500).json({ error: 'database_error' }); }
+      if (!r.ok) return res.status(409).json({ error: 'not_enough_coins', needRefill: true });
+      left = Number(r.balance);
     }
-    if (w.coins < MIN_BUDGET) return res.status(409).json({ error: 'not_enough_coins', needRefill: true });
-    const budget = w.coins;
-    const { data: left } = await supabase.rpc('aqua_spend', { p_player: req.playerId, p_amount: budget });
-    if (left == null || left < 0) return res.status(409).json({ error: 'not_enough_coins', needRefill: true });
     const seed = crypto.randomInt(1, 2 ** 31 - 1);
     const { data: s, error } = await supabase
       .from('aqua_sessions')
       .insert({ player_id: req.playerId, level, weapon: w.weapon, seed, ammo: budget, packs: 0 })
       .select('id').single();
     if (error || !s) {
-      await supabase.rpc('aqua_earn', { p_player: req.playerId, p_amount: budget }); // remboursement
+      if (!dev) await supabase.from('qiva_ledger').insert({ player_id: req.playerId, delta: RUN_QIVA(), kind: 'refund', ref: `r:${ref}` }); // remboursement
       console.log(`aqua: session ${error?.message}`); return res.status(500).json({ error: 'database_error' });
     }
     res.status(201).json({ sessionId: s.id, seed, level, weapon: w.weapon, budget, ammo: budget, maxTicks: MAX_TICKS, coins: left });
@@ -147,7 +146,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
       const w = await wallet(req.playerId);
       return res.json({
         repeated: true, won: session.won, captures: session.captures, score: session.score,
-        coinsEarned: (session.coins_earned ?? 0) - (session.ammo ?? 0), xpEarned: session.xp_earned ?? 0, wallet: w,
+        coinsEarned: 0, xpEarned: session.xp_earned ?? 0, wallet: w,
       });
     }
     if (session.status !== 'active') return res.status(409).json({ error: 'session_rejected' });
@@ -169,7 +168,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     const boss = sim.bossKilled;
     // Pièces virtuelles : le solde mis de côté au départ, moins les balles tirées, plus les captures = sim.budget (rendu).
     const earned = sim.score, spent = sim.spent, net = sim.budget - session.ammo;
-    const coins = Math.max(sim.budget, 0);
+    const coins = 0;   // plus de pièces rendues : le QIVA n'est jamais gagné en tirant
     const { data: st, error } = await supabase.rpc('aqua_settle', {
       p_session: id, p_player: req.playerId, p_captures: sim.captured, p_score: sim.score, p_boss: boss, p_won: won,
       p_ticks: sim.tick, p_shots: sim.shots, p_coins: coins, p_level: session.level,
@@ -179,7 +178,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     if (!r.settled) { // une autre requête l'a déjà clôturée
       return res.status(409).json({ error: 'already_finished' });
     }
-    const walletCoins = r.coins;
+    const w2 = await wallet(req.playerId); const walletCoins = w2 ? w2.coins : 0;
 
     const wantXp = aquaXp({ captures: sim.captured, won, boss });
     let granted = 0, totalXp = null;
@@ -193,7 +192,7 @@ export function registerAquaRoutes(app, { supabase, requireAuth }) {
     }
     res.json({
       won, reason: sim.reason || (sim.status === 'playing' ? 'abandon' : null), boss,
-      captures: sim.captured, score: sim.score, shots: sim.shots, coinsEarned: net, earned, spent,
+      captures: sim.captured, score: sim.score, shots: sim.shots, coinsEarned: 0, earned, spent,
       xpEarned: granted, xpCapped: granted < wantXp,
       wallet: { coins: walletCoins, weapon: session.weapon, maxLevel: r.max_level },
       progress: totalXp != null ? progress(totalXp) : null,

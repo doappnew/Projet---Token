@@ -984,7 +984,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
       <header className="gs-top">
         <Logo onClick={onExit} />
         <div className="gs-user">
-          {info && <span className="aq-coins" aria-label="Pièces virtuelles">🪙 {info.coins}</span>}
+          {info && <span className="aq-coins" aria-label="Solde de QIVA">⚡ {info.coins} QIVA</span>}
           <button className="ghost-btn" onClick={() => (screen === 'playing' || screen === 'paused' ? endNow() : onExit())}>
             {screen === 'playing' || screen === 'paused' ? 'Quitter la partie' : '▦ Jeux'}
           </button>
@@ -1017,7 +1017,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             </div>
 
             <div className="aq-tiles">
-              <div className="aq-tile"><span className="ic">💰</span><small>Mon solde</small><b>{info.coins} <i>🪙</i></b></div>
+              <div className="aq-tile"><span className="ic">💰</span><small>Mon essence</small><b>{info.coins} <i>QIVA</i></b></div>
               <div className="aq-tile"><span className="ic">🔫</span><small>Pistolet</small><b>{weapon?.name?.replace('Lanceur ', '')}</b><em>{weapon?.cost} 🪙 / balle</em></div>
               <div className="aq-tile"><span className="ic">🗺️</span><small>Niveaux ouverts</small><b>{info.maxLevel}</b></div>
             </div>
@@ -1044,7 +1044,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
                       <b>{w.name.replace('Lanceur ', '')}</b>
                       <small>{w.cost} 🪙 / balle</small>
                       <small>Puissance {w.power}</small>
-                      <em>{owned ? '✓ à toi' : `🔒 ${w.price} 🪙`}</em>
+                      <em>{owned ? '✓ à toi' : `🔒 ${w.price} QIVA`}</em>
                     </div>
                   );
                 })}
@@ -1063,13 +1063,12 @@ export default function AquaHunt({ token, onExit, onProgress }) {
             </section>
 
             {error && <p className="aq-err" role="alert">{error}</p>}
-            <button className="gold-btn wide aq-buy" disabled={busy} onClick={() => setCoinShop(true)}>🪙 Acheter des pièces avec Pi</button>
-            {info.dev && <button className="ghost-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `🛠 Mode développeur : +${info.devRefill ?? 5000} 🪙`}</button>}
+            <button className="gold-btn wide aq-buy" disabled={busy} onClick={() => setCoinShop(true)}>⚡ Acheter du QIVA avec Pi</button>
             {info.coins < (info.minBudget || 0) && !info.dev && (
               <div className="aq-refill">
-                <p><b>Plus assez de pièces pour jouer.</b> Il te faut au moins {info.minBudget} 🪙 : recharge pour revenir dans le jeu.</p>
-                <button className="gold-btn wide" disabled={busy} onClick={refill}>{busy ? 'Recharge…' : `Recharger +${info.refill?.amount ?? 150} 🪙`}</button>
-                <small className="muted">Recharge gratuite temporaire, une fois par heure. La recharge officielle arrivera plus tard.</small>
+                <p><b>Plus d’essence.</b> Une plongée coûte {info.runQiva ?? 1} QIVA : achète du QIVA avec du π pour jouer.</p>
+                <button className="gold-btn wide" onClick={() => setCoinShop(true)}>⚡ Acheter du QIVA</button>
+                <small className="muted">Le QIVA s’obtient en π (testnet) ou dans les défis du jour.</small>
               </div>
             )}
             <div className="aq-cta">
@@ -1126,7 +1125,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
               <div><b>{result.captures}</b><small>Captures</small></div>
               <div><b>+{result.earned ?? result.score}</b><small>Gagnées</small></div>
               <div><b>−{result.spent ?? 0}</b><small>Dépensées en balles</small></div>
-              <div><b>{result.coinsEarned > 0 ? '+' : ''}{result.coinsEarned}</b><small>Bilan en pièces</small></div>
+              <div><b>{result.score}</b><small>Points</small></div>
               <div><b>+{result.xpEarned}</b><small>XP{result.xpCapped ? ' (plafond du jour)' : ''}</small></div>
             </div>
             {result.won && result.wallet.maxLevel > level && <p>Nouveau niveau débloqué : {result.wallet.maxLevel} !</p>}
@@ -1145,12 +1144,12 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           <div className="panel aq-modal" role="dialog" aria-modal="true" aria-label="Atelier d’équipement" onClick={(e) => e.stopPropagation()}>
             <button className="round aq-close" onClick={() => setShop(false)} aria-label="Fermer">✕</button>
             <h2>Atelier sous-marin</h2>
-            <p className="muted">Les pièces virtuelles se gagnent en jouant. Un meilleur lanceur t’aide, il ne s’achète pas avec de l’argent réel.</p>
+            <p className="muted">Les lanceurs s’achètent une fois avec du QIVA. Tes tirs rapportent des points et de l’XP, jamais de QIVA : le QIVA se gagne dans les défis du jour.</p>
             {info.weapons.map((w) => (
               <div key={w.id} className="aq-weapon">
                 <div><b>{w.name}</b><small>Puissance {w.power} · {w.cost} 🪙 par balle</small></div>
                 <button className="ghost-btn" disabled={busy || w.id <= info.weapon || (w.id > info.weapon && w.price > info.coins)} onClick={() => buy(w.id)}>
-                  {w.id <= info.weapon ? 'Débloqué' : `${w.price} 🪙`}
+                  {w.id <= info.weapon ? 'Débloqué' : `${w.price} QIVA`}
                 </button>
               </div>
             ))}
@@ -1158,7 +1157,7 @@ export default function AquaHunt({ token, onExit, onProgress }) {
           </div>
         </div>
       )}
-      <footer className="aq-foot">Pièces virtuelles sans valeur monétaire · aucun achat réel · aucune conversion</footer>
+      <footer className="aq-foot">Testnet : le QIVA n’a aucune valeur réelle · les points de partie ne se convertissent pas en QIVA</footer>
     </div>
   );
 }
