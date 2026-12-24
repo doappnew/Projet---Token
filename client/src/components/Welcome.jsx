@@ -58,13 +58,13 @@ export function TermsGate({ onAccept }) {
         <h1 className="wordmark small">{APP_NAME}</h1>
         <LangToggle className="center" />
         <h2>{tr('Avant de commencer', 'Before you start')}</h2>
-        <p className="muted-text center">{tr('Lis la politique de confidentialité et les conditions d’utilisation jusqu’en bas.', 'Read the privacy policy and the terms of use to the end. (The legal texts are currently in French.)')}</p>
-        <div className="gate-scroll legal-body" onScroll={onScroll} tabIndex={0} aria-label="Politique de confidentialité et conditions d’utilisation">
-          <h2>Politique de confidentialité</h2>
+        <p className="muted-text center">{tr('Lis la politique de confidentialité et les conditions d’utilisation jusqu’en bas.', 'Read the privacy policy and the terms of use to the end.')}</p>
+        <div className="gate-scroll legal-body" onScroll={onScroll} tabIndex={0} aria-label={tr('Politique de confidentialité et conditions d’utilisation', 'Privacy policy and terms of use')}>
+          <h2>{tr('Politique de confidentialité', 'Privacy policy')}</h2>
           <PrivacyBody />
-          <h2>Conditions d’utilisation</h2>
+          <h2>{tr('Conditions d’utilisation', 'Terms of use')}</h2>
           <TermsBody />
-          <p className="muted-text center">— Fin du document —</p>
+          <p className="muted-text center">{tr('— Fin du document —', '— End of document —')}</p>
         </div>
         {!end && <p className="gate-hint">{tr('↓ Fais défiler jusqu’en bas pour continuer', '↓ Scroll to the bottom to continue')}</p>}
         <label className={`gate-check${end ? '' : ' off'}`}>

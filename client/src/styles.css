@@ -595,10 +595,11 @@ img { max-width: 100%; }
 
 /* ===== Conditions à lire ===== */
 .gate { min-height: 100dvh; display: grid; place-items: center; padding: 12px; }
-.gate-card { width: min(560px, 100%); display: grid; gap: 10px; max-height: calc(100dvh - 24px); }
+.gate-card { width: min(560px, 100%); display: flex; flex-direction: column; gap: 10px; max-height: calc(100dvh - 24px); overflow: hidden; }
+.gate-card > * { flex: none; }
 .gate-card h2 { margin: 0; text-align: center; }
 .wordmark.small { font-size: 26px; text-align: center; margin: 0; }
-.gate-scroll { overflow-y: auto; max-height: 48dvh; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.25); }
+.gate-scroll { flex: 1 1 auto !important; min-height: 110px; overflow-y: auto; max-height: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.25); }
 .gate-scroll h2 { text-align: left; font-size: 18px; margin: 10px 0 4px; color: var(--gold2); }
 .gate-hint { margin: 0; text-align: center; color: var(--gold2); font-size: 13px; animation: sp-tw 1s ease-in-out infinite alternate; }
 .gate-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }

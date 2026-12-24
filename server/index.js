@@ -26,6 +26,9 @@ const supabase =
     ? createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY, { auth: { persistSession: false } })
     : null;
 
+// Diagnostic au démarrage : indique SEULEMENT si chaque réglage est présent (jamais les valeurs).
+console.log(`config: SUPABASE_URL=${!!SUPABASE_URL} SUPABASE_SERVICE_KEY=${!!SUPABASE_SERVICE_KEY} JWT_SECRET=${!!JWT_SECRET} PI_API_KEY=${!!process.env.PI_API_KEY} PI_VALIDATION_KEY=${!!PI_VALIDATION_KEY} ADMIN_USERNAMES=${!!process.env.ADMIN_USERNAMES} QIVA_MODE=${process.env.QIVA_MODE || '-'} base_de_donnees=${supabase ? 'oui' : 'non'}`);
+
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Render place un proxy devant le serveur : nécessaire pour lire la vraie IP
