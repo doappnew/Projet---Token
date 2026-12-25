@@ -1183,3 +1183,14 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (max-width: 560px) { .esp-me { max-width: none; } .esp-top .brand small { display: none; } .esp-top .brand { min-width: 0; } .esp-top .brand-logo { width: 38px !important; height: 38px !important; } }
 
 button.esp-avatar { padding: 0; cursor: pointer; }
+
+/* En-tête du quiz sur petit téléphone : on retire le slogan et on resserre */
+@media (max-width: 560px) {
+  .topbar { gap: 6px; }
+  .topbar .brand small { display: none; }
+  .topbar .brand { min-width: 0; font-size: 16px; }
+  .topbar .brand-logo { width: 38px !important; height: 38px !important; }
+  .topbar .player-mini { margin-left: auto; flex: none; }
+  .topbar .lang-toggle button, .topbar .lang-toggle > * { padding-left: 9px; padding-right: 9px; }
+  .topbar .round { flex: none; width: 36px; height: 36px; }
+}
