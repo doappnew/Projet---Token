@@ -1,3 +1,4 @@
+import { getLang, useLang } from './i18n.js';
 import React, { useCallback, useEffect, useState } from 'react';
 import { api, readToken, saveToken, errText } from './api.js';
 import Auth from './components/Auth.jsx';
@@ -77,8 +78,8 @@ export default function App() {
   if (!token) return <Auth onOpen={open} server={server} />;
   if (!player) {
     return (
-      <div className="game-shell"><p className="state" role="status">{bootError || 'Connexion…'}</p>
-        {bootError && <button className="ghost-btn" onClick={logout}>Retour à la connexion</button>}</div>
+      <div className="game-shell"><p className="state" role="status">{bootError || (getLang() === 'en' ? 'Connecting…' : 'Connexion…')}</p>
+        {bootError && <button className="ghost-btn" onClick={logout}>{getLang() === 'en' ? 'Back to sign-in' : 'Retour à la connexion'}</button>}</div>
     );
   }
 

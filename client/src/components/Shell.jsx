@@ -28,7 +28,7 @@ export default function Shell({ page, go, player, progress, children }) {
             <XpBar p={progress} label={false} />
           </span>
         </button>
-        <div className="top-stat"><b>★ {(progress?.xp ?? 0).toLocaleString('fr-FR')}</b><small>XP</small></div>
+        <div className="top-stat"><b>★ {(progress?.xp ?? 0).toLocaleString(lang === 'en' ? 'en-US' : 'fr-FR')}</b><small>XP</small></div>
         <div className="top-stat"><b>◔ {progress?.xpToday ?? 0}/{progress?.dailyCap ?? 600}</b><small>{tr('XP aujourd’hui', 'XP today')}</small></div>
         <LangToggle />
         <button className="round" onClick={() => go('settings')} aria-label={tr('Paramètres', 'Settings')}>⚙</button>

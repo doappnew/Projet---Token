@@ -1,0 +1,662 @@
+[
+ {
+  "question": "Which statement best describes the storming of the Bastille?",
+  "options": [
+   "18 Brumaire",
+   "The coup d’état of 2 December 1851",
+   "14 July 1789",
+   "The flight to Varennes"
+  ],
+  "explanation": "This event became a major symbol of the French Revolution."
+ },
+ {
+  "question": "Which statement best describes the Congress of Vienna?",
+  "options": [
+   "The end of the Crimean War",
+   "The creation of the European Union",
+   "German unification",
+   "The reorganization of Europe after the Napoleonic wars"
+  ],
+  "explanation": "The victorious powers sought to restore a European balance and to contain France."
+ },
+ {
+  "question": "Which statement best describes the Peace of Westphalia (1648)?",
+  "options": [
+   "The strengthening of state sovereignty in the European order",
+   "The creation of the UN",
+   "The end of the Napoleonic wars",
+   "The birth of NATO"
+  ],
+  "explanation": "The 1648 treaties ended the Thirty Years’ War and became a reference for state sovereignty."
+ },
+ {
+  "question": "Which statement best describes the Haitian Revolution?",
+  "options": [
+   "The first British colony in America",
+   "The building of the Panama Canal",
+   "The first independent Black republic, proclaimed in 1804",
+   "The immediate abolition of slavery worldwide"
+  ],
+  "explanation": "The revolution led by slaves and freedmen led to Haiti’s independence."
+ },
+ {
+  "question": "Which statement best describes the Berlin Conference (1884–1885)?",
+  "options": [
+   "The creation of the African Union",
+   "Setting rules among European powers for their claims in Africa",
+   "The independence of Ghana",
+   "The end of apartheid"
+  ],
+  "explanation": "It contributed to the colonial partition of Africa, without African representation."
+ },
+ {
+  "question": "Which statement best describes the British Industrial Revolution?",
+  "options": [
+   "The disappearance of maritime trade",
+   "The combination of coal, capital, innovations and markets",
+   "The discovery of electricity alone",
+   "The abolition of private property"
+  ],
+  "explanation": "These factors fostered mechanization and growth in industrial output."
+ },
+ {
+  "question": "Which statement best describes the Meiji Restoration (1868)?",
+  "options": [
+   "The surrender of 1945",
+   "The proclamation of a Japanese republic",
+   "The centralization of imperial power and the modernization of Japan",
+   "The creation of the Mongol Empire"
+  ],
+  "explanation": "It ended the Tokugawa shogunate and accelerated the transformation of the Japanese state."
+ },
+ {
+  "question": "Which statement best describes the fall of Constantinople (1453)?",
+  "options": [
+   "The signing of the Treaty of Rome",
+   "The birth of the Persian Empire",
+   "The capture of the city by the Ottomans",
+   "The Roman conquest of Gaul"
+  ],
+  "explanation": "This event ended the Byzantine Empire and changed regional balances."
+ },
+ {
+  "question": "Which statement best describes the Magna Carta (1215)?",
+  "options": [
+   "A peace treaty between France and Spain",
+   "A text limiting some powers of the King of England",
+   "An American declaration of independence",
+   "An Ottoman commercial code"
+  ],
+  "explanation": "It became a historic reference for constitutionalism, even if its initial scope was limited."
+ },
+ {
+  "question": "Which statement best describes the decolonization of British India?",
+  "options": [
+   "The creation of ASEAN",
+   "The annexation of India by Japan",
+   "The independence of India and the 1947 partition",
+   "The immediate reunification of the subcontinent"
+  ],
+  "explanation": "The end of British rule came with the creation of India and Pakistan."
+ },
+ {
+  "question": "Which statement best describes the Bandung Conference (1955)?",
+  "options": [
+   "The founding of NATO",
+   "The dissolution of the Ottoman Empire",
+   "The creation of the European Union",
+   "The promotion of Afro-Asian cooperation and non-alignment"
+  ],
+  "explanation": "It brought together states from Asia and Africa during the Cold War."
+ },
+ {
+  "question": "Which statement best describes the Russian Revolution of 1917?",
+  "options": [
+   "The restoration of absolute monarchy",
+   "The creation of the League of Nations",
+   "Finland’s independence in 1809",
+   "The fall of the tsarist regime followed by the Bolshevik takeover"
+  ],
+  "explanation": "The two sequences of 1917 upended Russia’s political regime and influenced the 20th century."
+ },
+ {
+  "question": "Which statement best describes the United Nations?",
+  "options": [
+   "Setting global interest rates",
+   "Directing all central banks",
+   "Maintaining international peace and security and fostering cooperation",
+   "Organizing the Olympic Games"
+  ],
+  "explanation": "The UN is an intergovernmental organization founded in 1945."
+ },
+ {
+  "question": "Which statement best describes GDP at purchasing power parity?",
+  "options": [
+   "Measuring gold reserves",
+   "Correcting for differences in price levels between countries",
+   "Calculating the unemployment rate",
+   "Measuring only exports"
+  ],
+  "explanation": "PPP allows fairer comparison of the volumes of goods and services people can obtain."
+ },
+ {
+  "question": "Which statement best describes the Human Development Index?",
+  "options": [
+   "Ranking countries by surface area",
+   "Combining notably health, education and standard of living",
+   "Measuring only income inequality",
+   "Measuring only industrial output"
+  ],
+  "explanation": "The HDI is multidimensional but does not capture every aspect of well-being."
+ },
+ {
+  "question": "Which statement best describes the separation of powers?",
+  "options": [
+   "Merging the three powers",
+   "Dividing legislative, executive and judicial functions",
+   "Giving all decisions to the army",
+   "Abolishing judicial review"
+  ],
+  "explanation": "This organization aims to limit the concentration of political power."
+ },
+ {
+  "question": "Which statement best describes inflation?",
+  "options": [
+   "A rise in production only",
+   "A general fall in prices",
+   "A general and lasting rise in the price level",
+   "Unemployment falling to zero"
+  ],
+  "explanation": "It reduces the purchasing power of money when incomes do not rise as fast."
+ },
+ {
+  "question": "Which statement best describes biodiversity?",
+  "options": [
+   "The number of domestic species only",
+   "The diversity of living beings, their genes and their ecosystems",
+   "The amount of annual rainfall",
+   "The variety of landscapes alone"
+  ],
+  "explanation": "It includes several levels of organization of life."
+ },
+ {
+  "question": "Which statement best describes soft power?",
+  "options": [
+   "Closing borders",
+   "The ability to influence through attraction and persuasion",
+   "Domination by military force alone",
+   "Exclusive control of raw materials"
+  ],
+  "explanation": "Culture, values and diplomacy can contribute to a state’s power of attraction."
+ },
+ {
+  "question": "Which statement best describes disinformation?",
+  "options": [
+   "The deliberate spreading of misleading information",
+   "Any journalistic error",
+   "A reasoned opinion",
+   "Clearly labelled satire"
+  ],
+  "explanation": "It differs from an unintentional mistake by the intent to deceive."
+ },
+ {
+  "question": "Which statement best describes a consensus mechanism?",
+  "options": [
+   "Removing cryptographic keys",
+   "Allowing participants to agree on the state of the ledger",
+   "Making all transactions private",
+   "Automatically converting tokens into fiat money"
+  ],
+  "explanation": "It helps a distributed network converge on a shared transaction history."
+ },
+ {
+  "question": "Which statement best describes a Sybil attack?",
+  "options": [
+   "A rise in a token’s price",
+   "The physical theft of a server",
+   "A submarine cable outage",
+   "Creating many identities to influence a network"
+  ],
+  "explanation": "Defences rely notably on identity cost, resources or reputation mechanisms."
+ },
+ {
+  "question": "Which statement best describes MEV?",
+  "options": [
+   "The total value of tokens issued",
+   "A consensus type without blocks",
+   "The value extracted by influencing the inclusion or ordering of transactions",
+   "A hardware wallet standard"
+  ],
+  "explanation": "Block producers or specialized actors can profit from their ability to order transactions."
+ },
+ {
+  "question": "Which statement best describes a private key?",
+  "options": [
+   "A cryptographic secret that notably allows signing transactions",
+   "A public address to share",
+   "A password provided by an explorer",
+   "A transaction identifier"
+  ],
+  "explanation": "Whoever controls the key can generally control the associated assets."
+ },
+ {
+  "question": "Which statement best describes a smart contract?",
+  "options": [
+   "A paper contract kept in a safe",
+   "A program executed according to the rules of a blockchain",
+   "A traditional bank wallet",
+   "A social network that is decentralized by definition"
+  ],
+  "explanation": "It automates operations but can contain design or code errors."
+ },
+ {
+  "question": "Which statement best describes photosynthesis?",
+  "options": [
+   "Nuclear fusion",
+   "The conversion of light energy into chemical energy",
+   "Alcoholic fermentation",
+   "The decomposition of rocks by wind"
+  ],
+  "explanation": "Photosynthetic organisms use light to produce organic compounds."
+ },
+ {
+  "question": "Which statement best describes geostationary orbit?",
+  "options": [
+   "A trajectory leaving the solar system",
+   "A circular equatorial orbit whose period matches Earth’s rotation",
+   "A low polar orbit",
+   "An orbit around the Moon"
+  ],
+  "explanation": "A satellite appears fixed relative to an observer on the ground."
+ },
+ {
+  "question": "Which statement best describes the Higgs boson?",
+  "options": [
+   "A constituent of protons just like quarks",
+   "The particle responsible for all gravity",
+   "A particle associated with the Higgs field",
+   "Direct proof of dark matter"
+  ],
+  "explanation": "Its experimental discovery in 2012 confirmed an important piece of the Standard Model."
+ },
+ {
+  "question": "Which statement best describes natural selection?",
+  "options": [
+   "A theory limited to fossil organisms",
+   "A voluntary transformation of individuals",
+   "A mechanism in which heritable traits influence reproductive success",
+   "A process that always creates perfection"
+  ],
+  "explanation": "Trait frequencies can change over generations according to environmental pressures."
+ },
+ {
+  "question": "Which statement best describes plate tectonics?",
+  "options": [
+   "The formation of clouds",
+   "Tidal variations only",
+   "The movement of large lithospheric plates",
+   "The daily rotation of continents"
+  ],
+  "explanation": "Their interactions explain earthquakes, volcanism and mountain building."
+ },
+ {
+  "question": "Which statement best describes general relativity?",
+  "options": [
+   "A theory describing gravitation as a curvature of spacetime",
+   "A theory of combustion",
+   "A law of household electricity",
+   "A theory of natural selection"
+  ],
+  "explanation": "Matter and energy influence the geometry of spacetime."
+ },
+ {
+  "question": "Which statement best describes DNA?",
+  "options": [
+   "A blood transport protein",
+   "A molecule that carries genetic information in most organisms",
+   "A simple sugar",
+   "A bone mineral"
+  ],
+  "explanation": "Its double-helix structure is made of nucleotides."
+ },
+ {
+  "question": "Which statement best describes radiocarbon dating?",
+  "options": [
+   "A method used to estimate the age of relatively recent organic material",
+   "A direct measurement of longitude",
+   "A method reserved for very old igneous rocks",
+   "An analysis of fossil temperature"
+  ],
+  "explanation": "It relies on the radioactive decay of carbon-14 and requires calibration."
+ },
+ {
+  "question": "Which statement best describes the tennis Grand Slam?",
+  "options": [
+   "Winning the Olympics and three leagues",
+   "Winning only Wimbledon",
+   "Winning four consecutive matches",
+   "Winning all four major tournaments in a single year"
+  ],
+  "explanation": "The four tournaments are the Australian Open, Roland-Garros, Wimbledon and the US Open."
+ },
+ {
+  "question": "Which statement best describes zone defence in basketball?",
+  "options": [
+   "Deliberately leaving the key open",
+   "Marking only the ball handler",
+   "Protecting areas of the court rather than following one opponent only",
+   "Defending without ever changing position"
+  ],
+  "explanation": "Players share zones and adjust to the ball and the attackers."
+ },
+ {
+  "question": "Which statement best describes drafting in cycling?",
+  "options": [
+   "A nutrition method",
+   "An increase in gravity",
+   "A braking technique on descents",
+   "Reduced aerodynamic drag behind another rider"
+  ],
+  "explanation": "The rider in the slipstream generally spends less energy at a comparable speed."
+ },
+ {
+  "question": "Which statement best describes the offside rule in football?",
+  "options": [
+   "A shot taken from the centre circle",
+   "Touching the ball with the hand",
+   "An offence linked to a player’s position and involvement when a teammate plays the ball",
+   "A foul committed in the penalty area"
+  ],
+  "explanation": "Position alone is not enough: active involvement is also required under the Laws of the Game."
+ },
+ {
+  "question": "Which statement best describes the 4 × 100 metres relay?",
+  "options": [
+   "A jumping event",
+   "An individual 400-metre race",
+   "A four-kilometre race",
+   "An athletics race where four athletes each run 100 metres"
+  ],
+  "explanation": "Passing the baton within the regulated zone is decisive."
+ },
+ {
+  "question": "Which statement best describes VO₂ max?",
+  "options": [
+   "The maximum amount of oxygen the body can use per unit of time",
+   "Maximum arm strength",
+   "The amount of lactate at rest",
+   "Resting heart rate only"
+  ],
+  "explanation": "It is an important indicator of aerobic capacity, influenced by several factors."
+ },
+ {
+  "question": "Which statement best describes the Mali Empire?",
+  "options": [
+   "The modern Ghana Empire",
+   "The Kingdom of Dahomey in the 20th century",
+   "The empire associated with the reign of Mansa Musa in the 14th century",
+   "The Mutapa Empire only"
+  ],
+  "explanation": "Mansa Musa is known notably for his pilgrimage to Mecca and the empire’s wealth."
+ },
+ {
+  "question": "Which statement best describes Timbuktu?",
+  "options": [
+   "A capital of the Kongo Empire",
+   "A historic centre of trade, learning and manuscripts",
+   "An ancient Roman capital",
+   "An Indian Ocean port"
+  ],
+  "explanation": "The city played a major role in Sahelian intellectual and commercial networks."
+ },
+ {
+  "question": "Which statement best describes the Kingdom of Dahomey?",
+  "options": [
+   "An empire of southern Africa",
+   "A kingdom of the Nile valley",
+   "A former kingdom located in present-day Benin",
+   "A city-state of North Africa"
+  ],
+  "explanation": "It developed an important political and military organization in the Gulf of Guinea region."
+ },
+ {
+  "question": "Which statement best describes the Organisation of African Unity?",
+  "options": [
+   "A European military alliance",
+   "A continental central bank",
+   "An organization created in 2002 to replace the UN",
+   "An organization founded in 1963 and replaced by the African Union"
+  ],
+  "explanation": "It aimed notably to support decolonization and the unity of the continent."
+ },
+ {
+  "question": "Which statement best describes apartheid?",
+  "options": [
+   "A system of economic federalism",
+   "A cultural Pan-African movement only",
+   "An institutionalized system of racial segregation in South Africa",
+   "A policy of non-alignment"
+  ],
+  "explanation": "It legally organized the political and social domination of the white minority."
+ },
+ {
+  "question": "Which statement best describes the African Continental Free Trade Area?",
+  "options": [
+   "An agricultural colonization programme",
+   "A single currency already adopted by all countries",
+   "A project to reduce barriers to trade within Africa",
+   "A military alliance"
+  ],
+  "explanation": "AfCFTA aims to strengthen trade and economic integration across the continent."
+ },
+ {
+  "question": "Which statement best describes the Timbuktu manuscripts?",
+  "options": [
+   "Texts engraved by the Romans",
+   "Exclusively colonial archives",
+   "Portuguese sea charts only",
+   "Written sources testifying to West African scholarly traditions"
+  ],
+  "explanation": "They cover notably law, theology, sciences and literature."
+ },
+ {
+  "question": "Which statement best describes the Great Wall of China?",
+  "options": [
+   "A trade canal built by the Mongols",
+   "A natural border with no construction",
+   "A set of fortifications built and reworked by different dynasties",
+   "An imperial palace"
+  ],
+  "explanation": "It is not a single structure built in one period."
+ },
+ {
+  "question": "Which statement best describes China’s policy of reform and opening-up?",
+  "options": [
+   "The immediate adoption of a multiparty system",
+   "Closing off from world trade",
+   "The gradual introduction of market mechanisms and openness to foreign investment",
+   "The total privatization of the state"
+  ],
+  "explanation": "Launched from 1978, it transformed the Chinese economy without ending the Communist Party’s central political role."
+ },
+ {
+  "question": "Which statement best describes ASEAN?",
+  "options": [
+   "A UN specialized agency created in 1945",
+   "A monetary alliance in Central Asia",
+   "A European organization",
+   "A regional cooperation organization in Southeast Asia"
+  ],
+  "explanation": "It was founded in 1967 to promote regional cooperation."
+ },
+ {
+  "question": "Which statement best describes the Silk Road?",
+  "options": [
+   "A single paved road between Rome and Beijing",
+   "A 20th-century railway line",
+   "A modern maritime canal",
+   "A set of trade networks linking different regions of Asia, Europe and Africa"
+  ],
+  "explanation": "These networks also fostered cultural, religious and technical exchanges."
+ },
+ {
+  "question": "Which statement best describes the caste system in India?",
+  "options": [
+   "A historically complex social hierarchy linked notably to the varna and jati categories",
+   "An electoral system",
+   "A British military institution",
+   "A single official linguistic division"
+  ],
+  "explanation": "Social realities vary by region and period; the system is not reducible to four simple groups."
+ },
+ {
+  "question": "Which statement best describes the Maastricht Treaty?",
+  "options": [
+   "The Treaty of Versailles",
+   "The Treaty of Tordesillas",
+   "The treaty signed in 1992 that founded the European Union",
+   "The Peace of Westphalia"
+  ],
+  "explanation": "It deepened European integration and prepared notably the Economic and Monetary Union."
+ },
+ {
+  "question": "Which statement best describes the Renaissance?",
+  "options": [
+   "An 18th-century industrial revolution",
+   "A military alliance",
+   "A movement of artistic, intellectual and scientific renewal that began in Italy and spread across Europe",
+   "An exclusively religious movement"
+  ],
+  "explanation": "It drew notably on ancient heritage and new humanist practices."
+ },
+ {
+  "question": "Which statement best describes the Protestant Reformation?",
+  "options": [
+   "The fall of Constantinople",
+   "The birth of the European Union",
+   "The creation of Islam",
+   "A 16th-century religious movement that deeply transformed Western Christianity"
+  ],
+  "explanation": "Criticisms of church practices and theological debates contributed to confessional fragmentation."
+ },
+ {
+  "question": "Which statement best describes European integration?",
+  "options": [
+   "A medieval peace treaty",
+   "An exclusively military alliance",
+   "A process of economic and political integration begun after the Second World War",
+   "A project for a single empire"
+  ],
+  "explanation": "It was built first on sectoral and economic communities before deeper institutional ties."
+ },
+ {
+  "question": "Which statement best describes Machu Picchu?",
+  "options": [
+   "An Aztec capital",
+   "A Brazilian colonial port",
+   "A major site of the Inca civilization in the Peruvian Andes",
+   "A Maya city in Mexico"
+  ],
+  "explanation": "The site is linked to the expansion and organization of the Inca Empire."
+ },
+ {
+  "question": "Which statement best describes the separation of powers in the United States?",
+  "options": [
+   "The division of legislative, executive and judicial functions",
+   "The abolition of the executive branch",
+   "The fusion of powers",
+   "The subordination of courts to Congress"
+  ],
+  "explanation": "The system of checks and balances aims to limit the concentration of power."
+ },
+ {
+  "question": "Which statement best describes the Monroe Doctrine (1823)?",
+  "options": [
+   "The declared opposition to new European colonial interventions in the Americas",
+   "The end of the Civil War",
+   "The creation of NAFTA",
+   "The proclamation of Brazil’s independence"
+  ],
+  "explanation": "It became a major reference of US foreign policy, with changing interpretations afterwards."
+ },
+ {
+  "question": "Which statement best describes the Maya civilization?",
+  "options": [
+   "A Mesoamerican civilization known notably for its cities, writing and astronomical knowledge",
+   "An Amazonian empire",
+   "A civilization of the southern Andes",
+   "A Phoenician colony"
+  ],
+  "explanation": "Maya societies went through varied periods and political organizations."
+ },
+ {
+  "question": "Which statement best describes NAFTA?",
+  "options": [
+   "A free-trade agreement between Canada, the United States and Mexico that took effect in 1994",
+   "A South American military alliance",
+   "A common currency of the Americas",
+   "A founding treaty of the UN"
+  ],
+  "explanation": "It was replaced in 2020 by the USMCA."
+ },
+ {
+  "question": "Which statement best describes the Great Barrier Reef?",
+  "options": [
+   "A reef in New Zealand",
+   "A vast reef system off Queensland, Australia",
+   "An underwater volcano near Samoa",
+   "A Fijian archipelago"
+  ],
+  "explanation": "It is one of the best-known coral systems in the world and a vulnerable ecosystem."
+ },
+ {
+  "question": "Which statement best describes traditional Polynesian navigation?",
+  "options": [
+   "The observation of stars, waves, winds, birds and currents",
+   "Coastal navigation only",
+   "The use of steam engines",
+   "The exclusive use of GPS"
+  ],
+  "explanation": "This knowledge enabled long-distance voyages across the Pacific."
+ },
+ {
+  "question": "Which statement best describes the vulnerability of Pacific island states?",
+  "options": [
+   "Exposure to sea-level rise, erosion, salinization and extreme events",
+   "Systematic proximity to the poles",
+   "The disappearance of all maritime activity",
+   "A total absence of biodiversity"
+  ],
+  "explanation": "The low elevation of many islands increases climatic and human risks."
+ },
+ {
+  "question": "Which statement best describes the Treaty of Waitangi?",
+  "options": [
+   "An agreement signed in 1840 between British representatives and many Māori chiefs",
+   "A decolonization agreement for Fiji",
+   "A constitution of Papua New Guinea",
+   "A treaty between Australia and Indonesia"
+  ],
+  "explanation": "It holds a central place in New Zealand’s political and legal history."
+ },
+ {
+  "question": "Which statement best describes Aboriginal Australians?",
+  "options": [
+   "A people who arrived with British settlers",
+   "The Indigenous peoples of Australia, with diverse cultures and languages",
+   "An exclusively Polynesian island population",
+   "A group of European origin"
+  ],
+  "explanation": "Their societies have very ancient histories, knowledge and ties to the land."
+ },
+ {
+  "question": "Which statement best describes Melanesia?",
+  "options": [
+   "A large Pacific region including notably Papua New Guinea, Fiji, Vanuatu and the Solomon Islands",
+   "A region of the Atlantic Ocean",
+   "A part of Central Asia",
+   "An Arctic archipelago"
+  ],
+  "explanation": "Regional classifications of the Pacific usually distinguish Melanesia, Micronesia and Polynesia."
+ }
+]

@@ -1,0 +1,772 @@
+[
+ {
+  "question": "Which country won the 2018 FIFA World Cup?",
+  "options": [
+   "Brazil",
+   "Croatia",
+   "Belgium",
+   "France"
+  ],
+  "explanation": "France beat Croatia 4–2 in the final, in Moscow."
+ },
+ {
+  "question": "Which country won the 2022 FIFA World Cup?",
+  "options": [
+   "Argentina",
+   "France",
+   "Morocco",
+   "Croatia"
+  ],
+  "explanation": "Argentina beat France on penalties after a 3–3 draw, in Qatar."
+ },
+ {
+  "question": "How many rings are there in the Olympic symbol?",
+  "options": [
+   "Four",
+   "Six",
+   "Seven",
+   "Five"
+  ],
+  "explanation": "The five rings represent the five continents united by Olympism."
+ },
+ {
+  "question": "On which surface is the French Open (Roland-Garros) played?",
+  "options": [
+   "Wood",
+   "Grass",
+   "Hard court",
+   "Clay"
+  ],
+  "explanation": "Roland-Garros is the major clay-court tournament."
+ },
+ {
+  "question": "On which surface is Wimbledon played?",
+  "options": [
+   "Grass",
+   "Clay",
+   "Hard court",
+   "Sand"
+  ],
+  "explanation": "Wimbledon has been played on grass since 1877."
+ },
+ {
+  "question": "What colour is the Tour de France leader’s jersey?",
+  "options": [
+   "Red",
+   "Yellow",
+   "Green",
+   "White"
+  ],
+  "explanation": "The yellow jersey is worn by the overall leader."
+ },
+ {
+  "question": "How many players per team are on the court in basketball?",
+  "options": [
+   "Six",
+   "Seven",
+   "Five",
+   "Four"
+  ],
+  "explanation": "Each team fields five players at a time."
+ },
+ {
+  "question": "Which city hosted the 2024 Summer Olympics?",
+  "options": [
+   "Los Angeles",
+   "Paris",
+   "London",
+   "Tokyo"
+  ],
+  "explanation": "Paris hosted the Games of the XXXIII Olympiad in 2024."
+ },
+ {
+  "question": "What is the official distance of a marathon?",
+  "options": [
+   "42 km",
+   "40 km",
+   "45,195 km",
+   "42,195 km"
+  ],
+  "explanation": "The marathon has measured 42.195 km since the 1908 London Games."
+ },
+ {
+  "question": "How many FIFA World Cups has Brazil won?",
+  "options": [
+   "Three",
+   "Five",
+   "Four",
+   "Six"
+  ],
+  "explanation": "Brazil won in 1958, 1962, 1970, 1994 and 2002."
+ },
+ {
+  "question": "Which country hosted the first FIFA World Cup in Africa, in 2010?",
+  "options": [
+   "Nigeria",
+   "Egypt",
+   "Morocco",
+   "South Africa"
+  ],
+  "explanation": "The 2010 World Cup was played in South Africa."
+ },
+ {
+  "question": "Which country has won the most Africa Cup of Nations titles?",
+  "options": [
+   "Nigeria",
+   "Cameroon",
+   "Ghana",
+   "Egypt"
+  ],
+  "explanation": "Egypt has seven titles, a tournament record."
+ },
+ {
+  "question": "How many players does a rugby union team field?",
+  "options": [
+   "Fifteen",
+   "Seven",
+   "Eleven",
+   "Thirteen"
+  ],
+  "explanation": "Rugby union is played fifteen against fifteen."
+ },
+ {
+  "question": "How many players per team are on the court in volleyball?",
+  "options": [
+   "Seven",
+   "Eight",
+   "Five",
+   "Six"
+  ],
+  "explanation": "A volleyball team fields six players."
+ },
+ {
+  "question": "Which country won the 2006 World Cup by beating France in the final?",
+  "options": [
+   "Spain",
+   "Italy",
+   "Portugal",
+   "Germany"
+  ],
+  "explanation": "Italy won on penalties after a 1–1 draw."
+ },
+ {
+  "question": "What does the word “love” mean in tennis scoring?",
+  "options": [
+   "Advantage",
+   "Deuce",
+   "One point",
+   "Zero points"
+  ],
+  "explanation": "“Love” means zero in tennis scoring."
+ },
+ {
+  "question": "In which city were the first modern Olympic Games held, in 1896?",
+  "options": [
+   "Rome",
+   "London",
+   "Athens",
+   "Paris"
+  ],
+  "explanation": "The 1896 Games took place in Athens, at the initiative of Pierre de Coubertin."
+ },
+ {
+  "question": "Which player has won the most Ballon d’Or awards?",
+  "options": [
+   "Cristiano Ronaldo",
+   "Michel Platini",
+   "Lionel Messi",
+   "Johan Cruyff"
+  ],
+  "explanation": "Lionel Messi holds the record for Ballon d’Or wins."
+ },
+ {
+  "question": "Which athlete holds the 100 m world record of 9.58 s?",
+  "options": [
+   "Justin Gatlin",
+   "Carl Lewis",
+   "Tyson Gay",
+   "Usain Bolt"
+  ],
+  "explanation": "Usain Bolt ran 9.58 s at the 2009 World Championships in Berlin."
+ },
+ {
+  "question": "Which gymnast scored the first perfect 10 at the Olympics, in 1976?",
+  "options": [
+   "Olga Korbut",
+   "Larisa Latynina",
+   "Simone Biles",
+   "Nadia Comăneci"
+  ],
+  "explanation": "Nadia Comăneci was 14 at the Montreal Games."
+ },
+ {
+  "question": "Which swimmer won 23 Olympic gold medals?",
+  "options": [
+   "Ian Thorpe",
+   "Michael Phelps",
+   "Ryan Lochte",
+   "Mark Spitz"
+  ],
+  "explanation": "Michael Phelps holds the record for Olympic gold medals."
+ },
+ {
+  "question": "How many times did Rafael Nadal win the French Open?",
+  "options": [
+   "Ten",
+   "Sixteen",
+   "Fourteen",
+   "Twelve"
+  ],
+  "explanation": "Rafael Nadal won the French Open fourteen times."
+ },
+ {
+  "question": "In which African city did Muhammad Ali beat George Foreman in 1974?",
+  "options": [
+   "Kinshasa",
+   "Nairobi",
+   "Lagos",
+   "Cairo"
+  ],
+  "explanation": "The “Rumble in the Jungle” took place in Kinshasa, then in Zaire."
+ },
+ {
+  "question": "Which country won the 2023 FIFA Women’s World Cup?",
+  "options": [
+   "The United States",
+   "Germany",
+   "Spain",
+   "England"
+  ],
+  "explanation": "Spain beat England 1–0 in the final."
+ },
+ {
+  "question": "Which country won the 2023 Rugby World Cup?",
+  "options": [
+   "South Africa",
+   "France",
+   "New Zealand",
+   "England"
+  ],
+  "explanation": "The Springboks won their fourth world title."
+ },
+ {
+  "question": "Who invented basketball, in 1891?",
+  "options": [
+   "Walter Camp",
+   "William Morgan",
+   "Abner Doubleday",
+   "James Naismith"
+  ],
+  "explanation": "James Naismith devised the game in Springfield, Massachusetts."
+ },
+ {
+  "question": "How many Grand Slam singles titles did Serena Williams win?",
+  "options": [
+   "18",
+   "21",
+   "23",
+   "25"
+  ],
+  "explanation": "Serena Williams won 23 Grand Slam singles titles."
+ },
+ {
+  "question": "Which country won the Africa Cup of Nations played in 2024?",
+  "options": [
+   "Senegal",
+   "Ivory Coast",
+   "Nigeria",
+   "Egypt"
+  ],
+  "explanation": "Host nation Ivory Coast beat Nigeria in the final."
+ },
+ {
+  "question": "Which club has won the most Champions League titles?",
+  "options": [
+   "Liverpool",
+   "Bayern Munich",
+   "Real Madrid",
+   "AC Milan"
+  ],
+  "explanation": "Real Madrid holds the record for European Cup / Champions League wins."
+ },
+ {
+  "question": "Which African country reached the 2022 World Cup semi-finals?",
+  "options": [
+   "Senegal",
+   "Morocco",
+   "Cameroon",
+   "Ghana"
+  ],
+  "explanation": "Morocco became the first African team in a World Cup semi-final."
+ },
+ {
+  "question": "Which Ethiopian runner won the 1960 Rome Olympic marathon barefoot?",
+  "options": [
+   "Kenenisa Bekele",
+   "Abebe Bikila",
+   "Haile Gebrselassie",
+   "Mamo Wolde"
+  ],
+  "explanation": "Abebe Bikila became the first Black African Olympic marathon champion."
+ },
+ {
+  "question": "Which Cameroonian striker, aged 38, scored at the 1990 World Cup?",
+  "options": [
+   "Samuel Eto’o",
+   "Patrick M’Boma",
+   "Thomas N’Kono",
+   "Roger Milla"
+  ],
+  "explanation": "Roger Milla scored four goals and made his corner-flag dance famous."
+ },
+ {
+  "question": "How many Tours de France did Eddy Merckx win?",
+  "options": [
+   "Five",
+   "Four",
+   "Three",
+   "Seven"
+  ],
+  "explanation": "Eddy Merckx won five Tours, between 1969 and 1974."
+ },
+ {
+  "question": "Which team won the very first Super Bowl, in 1967?",
+  "options": [
+   "The New York Giants",
+   "The Green Bay Packers",
+   "The Dallas Cowboys",
+   "The Kansas City Chiefs"
+  ],
+  "explanation": "Green Bay beat Kansas City 35–10."
+ },
+ {
+  "question": "Which Argentine player scored the “Hand of God” goal against England in 1986?",
+  "options": [
+   "Diego Maradona",
+   "Jorge Valdano",
+   "Gabriel Batistuta",
+   "Mario Kempes"
+  ],
+  "explanation": "Diego Maradona scored that goal and then a second, famous one."
+ },
+ {
+  "question": "Which competition has pitted England against Australia at cricket since 1882?",
+  "options": [
+   "The Ryder Cup",
+   "The Commonwealth Cup",
+   "The Tri-Series",
+   "The Ashes"
+  ],
+  "explanation": "The Ashes is one of sport’s oldest rivalries."
+ },
+ {
+  "question": "What colour jacket does the winner of the Masters at Augusta receive?",
+  "options": [
+   "Yellow",
+   "Green",
+   "Blue",
+   "Red"
+  ],
+  "explanation": "The Masters winner puts on the famous green jacket."
+ },
+ {
+  "question": "How many Formula One world titles has Lewis Hamilton won?",
+  "options": [
+   "Eight",
+   "Six",
+   "Seven",
+   "Five"
+  ],
+  "explanation": "Lewis Hamilton equalled Michael Schumacher with seven titles."
+ },
+ {
+  "question": "Which Kenyan marathoner ran a marathon in under two hours in 2019, in a non-record event?",
+  "options": [
+   "Eliud Kipchoge",
+   "David Rudisha",
+   "Kelvin Kiptum",
+   "Geoffrey Mutai"
+  ],
+  "explanation": "Eliud Kipchoge ran 1:59:40 in Vienna."
+ },
+ {
+  "question": "How many World Cups did Pelé win?",
+  "options": [
+   "Four",
+   "One",
+   "Three",
+   "Two"
+  ],
+  "explanation": "Pelé won in 1958, 1962 and 1970."
+ },
+ {
+  "question": "Which planet is closest to the Sun?",
+  "options": [
+   "Mars",
+   "Earth",
+   "Mercury",
+   "Venus"
+  ],
+  "explanation": "Mercury orbits about 58 million km from the Sun."
+ },
+ {
+  "question": "What is the chemical formula of water?",
+  "options": [
+   "NaCl",
+   "CO₂",
+   "H₂O",
+   "O₂"
+  ],
+  "explanation": "A water molecule has two hydrogen atoms and one oxygen atom."
+ },
+ {
+  "question": "What is the longest bone in the human body?",
+  "options": [
+   "The radius",
+   "The femur",
+   "The tibia",
+   "The humerus"
+  ],
+  "explanation": "The femur, in the thigh, is about a quarter of an adult’s height."
+ },
+ {
+  "question": "How many planets are in the solar system?",
+  "options": [
+   "Ten",
+   "Seven",
+   "Eight",
+   "Nine"
+  ],
+  "explanation": "Pluto stopped being a planet in 2006: eight remain."
+ },
+ {
+  "question": "Which gas do plants absorb for photosynthesis?",
+  "options": [
+   "Oxygen",
+   "Hydrogen",
+   "Carbon dioxide",
+   "Nitrogen"
+  ],
+  "explanation": "Plants turn CO₂ and water into sugars using light."
+ },
+ {
+  "question": "Which planet is nicknamed the Red Planet?",
+  "options": [
+   "Mercury",
+   "Saturn",
+   "Jupiter",
+   "Mars"
+  ],
+  "explanation": "Mars owes its colour to the iron oxide in its soil."
+ },
+ {
+  "question": "What is the chemical symbol of gold?",
+  "options": [
+   "Ag",
+   "Au",
+   "Or",
+   "Gd"
+  ],
+  "explanation": "Au comes from the Latin “aurum”."
+ },
+ {
+  "question": "What is the chemical symbol of iron?",
+  "options": [
+   "Ir",
+   "Fr",
+   "Fe",
+   "F"
+  ],
+  "explanation": "Fe comes from the Latin “ferrum”."
+ },
+ {
+  "question": "What is the approximate speed of light in a vacuum?",
+  "options": [
+   "30 000 km/s",
+   "150 000 km/s",
+   "3 000 000 km/s",
+   "300 000 km/s"
+  ],
+  "explanation": "Light travels about 300,000 km every second."
+ },
+ {
+  "question": "What is the largest organ of the human body?",
+  "options": [
+   "The liver",
+   "The intestine",
+   "The lungs",
+   "The skin"
+  ],
+  "explanation": "The skin covers about 2 m² in an adult."
+ },
+ {
+  "question": "What is the pH of a neutral solution at 25 °C?",
+  "options": [
+   "7",
+   "0",
+   "10",
+   "14"
+  ],
+  "explanation": "A solution with pH 7 is neither acidic nor basic."
+ },
+ {
+  "question": "What is the most abundant element in the universe?",
+  "options": [
+   "Carbon",
+   "Hydrogen",
+   "Oxygen",
+   "Helium"
+  ],
+  "explanation": "Hydrogen makes up about 75% of ordinary matter."
+ },
+ {
+  "question": "Who discovered penicillin, in 1928?",
+  "options": [
+   "Marie Curie",
+   "Robert Koch",
+   "Louis Pasteur",
+   "Alexander Fleming"
+  ],
+  "explanation": "Alexander Fleming noticed a mould destroying bacteria."
+ },
+ {
+  "question": "How many chromosomes does an ordinary human cell have?",
+  "options": [
+   "23",
+   "48",
+   "46",
+   "44"
+  ],
+  "explanation": "Human cells contain 23 pairs of chromosomes."
+ },
+ {
+  "question": "Which unit measures force in the International System?",
+  "options": [
+   "The joule",
+   "The pascal",
+   "The newton",
+   "The watt"
+  ],
+  "explanation": "The newton is named after Isaac Newton."
+ },
+ {
+  "question": "Who formulated the theory of relativity?",
+  "options": [
+   "Albert Einstein",
+   "Galileo",
+   "Isaac Newton",
+   "Niels Bohr"
+  ],
+  "explanation": "Einstein published special relativity in 1905 and general relativity in 1915."
+ },
+ {
+  "question": "Who was the first human in space, in 1961?",
+  "options": [
+   "Alan Shepard",
+   "Neil Armstrong",
+   "Buzz Aldrin",
+   "Yuri Gagarin"
+  ],
+  "explanation": "Yuri Gagarin orbited the Earth aboard Vostok 1."
+ },
+ {
+  "question": "Which mission landed the first humans on the Moon, in 1969?",
+  "options": [
+   "Apollo 8",
+   "Apollo 11",
+   "Apollo 13",
+   "Gemini 4"
+  ],
+  "explanation": "Neil Armstrong and Buzz Aldrin walked on the Moon on 20 July 1969."
+ },
+ {
+  "question": "Who created the first version of the periodic table?",
+  "options": [
+   "Dmitri Mendeleev",
+   "Marie Curie",
+   "John Dalton",
+   "Antoine Lavoisier"
+  ],
+  "explanation": "Mendeleev published his table in 1869 and left gaps for unknown elements."
+ },
+ {
+  "question": "What is the atomic number of carbon?",
+  "options": [
+   "8",
+   "4",
+   "12",
+   "6"
+  ],
+  "explanation": "Carbon has six protons."
+ },
+ {
+  "question": "Which organelle produces most of the cell’s energy?",
+  "options": [
+   "The ribosome",
+   "The mitochondrion",
+   "The nucleus",
+   "The Golgi apparatus"
+  ],
+  "explanation": "Mitochondria make ATP, the cell’s energy currency."
+ },
+ {
+  "question": "Which gas makes up about 78% of Earth’s atmosphere?",
+  "options": [
+   "Argon",
+   "Oxygen",
+   "Carbon dioxide",
+   "Nitrogen"
+  ],
+  "explanation": "Nitrogen dominates the air, ahead of oxygen (about 21%)."
+ },
+ {
+  "question": "Who discovered radioactivity, in 1896?",
+  "options": [
+   "Ernest Rutherford",
+   "Wilhelm Röntgen",
+   "Pierre Curie",
+   "Henri Becquerel"
+  ],
+  "explanation": "Becquerel observed radiation from uranium; the Curies later studied it."
+ },
+ {
+  "question": "What was the first artificial Earth satellite, launched in 1957?",
+  "options": [
+   "Explorer 1",
+   "Vostok 1",
+   "Sputnik 1",
+   "Telstar 1"
+  ],
+  "explanation": "The Soviet Union launched Sputnik 1 on 4 October 1957."
+ },
+ {
+  "question": "What is the unit of frequency in the International System?",
+  "options": [
+   "The hertz",
+   "The ohm",
+   "The watt",
+   "The volt"
+  ],
+  "explanation": "One hertz is one cycle per second."
+ },
+ {
+  "question": "Who invented the World Wide Web, in 1989, at CERN?",
+  "options": [
+   "Bill Gates",
+   "Vint Cerf",
+   "Tim Berners-Lee",
+   "Steve Jobs"
+  ],
+  "explanation": "Tim Berners-Lee proposed the Web to share documents among researchers."
+ },
+ {
+  "question": "Who developed the rabies vaccine, in 1885?",
+  "options": [
+   "Louis Pasteur",
+   "Robert Koch",
+   "Alexander Fleming",
+   "Edward Jenner"
+  ],
+  "explanation": "Louis Pasteur first vaccinated a boy bitten by a rabid dog."
+ },
+ {
+  "question": "Which British mathematician helped break the Enigma machine?",
+  "options": [
+   "Alan Turing",
+   "John von Neumann",
+   "Charles Babbage",
+   "Ada Lovelace"
+  ],
+  "explanation": "Alan Turing worked at Bletchley Park during the Second World War."
+ },
+ {
+  "question": "What is the approximate value of gravity at Earth’s surface?",
+  "options": [
+   "24,8 m/s²",
+   "9,81 m/s²",
+   "3,71 m/s²",
+   "1,62 m/s²"
+  ],
+  "explanation": "On Earth, a free-falling object accelerates at about 9.81 m/s²."
+ },
+ {
+  "question": "In which year was the discovery of the Higgs boson announced at CERN?",
+  "options": [
+   "2000",
+   "2015",
+   "2012",
+   "2008"
+  ],
+  "explanation": "The announcement was made on 4 July 2012."
+ },
+ {
+  "question": "Which scientist discovered the laws of heredity by crossing pea plants?",
+  "options": [
+   "Charles Darwin",
+   "Louis Pasteur",
+   "Gregor Mendel",
+   "Thomas Morgan"
+  ],
+  "explanation": "Gregor Mendel, a Czech monk, published his results in 1866."
+ },
+ {
+  "question": "What is the smallest bone in the human body?",
+  "options": [
+   "The incus",
+   "The malleus",
+   "The coccyx",
+   "The stapes"
+  ],
+  "explanation": "The stapes, in the middle ear, is about 3 mm long."
+ },
+ {
+  "question": "Which star is the closest to the Sun?",
+  "options": [
+   "Betelgeuse",
+   "Aldebaran",
+   "Sirius",
+   "Proxima Centauri"
+  ],
+  "explanation": "Proxima Centauri is about 4.2 light-years away."
+ },
+ {
+  "question": "Which scientist received a Nobel Prize in Physics and then one in Chemistry?",
+  "options": [
+   "Rosalind Franklin",
+   "Marie Curie",
+   "Lise Meitner",
+   "Dorothy Hodgkin"
+  ],
+  "explanation": "Marie Curie was honoured in 1903 (physics) and 1911 (chemistry)."
+ },
+ {
+  "question": "Which metal is liquid at room temperature?",
+  "options": [
+   "Mercury",
+   "Lead",
+   "Zinc",
+   "Tin"
+  ],
+  "explanation": "Mercury melts at about −39 °C."
+ },
+ {
+  "question": "Which researchers described the double-helix structure of DNA in 1953?",
+  "options": [
+   "Pasteur and Koch",
+   "Hershey and Chase",
+   "Watson and Crick",
+   "Meselson and Stahl"
+  ],
+  "explanation": "Watson and Crick drew notably on Rosalind Franklin’s images."
+ },
+ {
+  "question": "How long does sunlight take to reach Earth?",
+  "options": [
+   "About 8 minutes",
+   "About 8 seconds",
+   "About 1 hour",
+   "About 8 days"
+  ],
+  "explanation": "The Sun is about 150 million km away: light takes a little over eight minutes."
+ }
+]

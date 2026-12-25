@@ -1,0 +1,1753 @@
+[
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Révolution française",
+  "region": "Histoire",
+  "question": "En quelle année la Bastille a-t-elle été prise ?",
+  "options": [
+   "1804",
+   "1776",
+   "1789",
+   "1793"
+  ],
+  "correct_index": 2,
+  "explanation": "La prise de la Bastille a eu lieu le 14 juillet 1789.",
+  "source_url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Napoléon",
+  "region": "Histoire",
+  "question": "Dans quelle bataille de 1815 Napoléon a-t-il été définitivement vaincu ?",
+  "options": [
+   "Trafalgar",
+   "Waterloo",
+   "Leipzig",
+   "Austerlitz"
+  ],
+  "correct_index": 1,
+  "explanation": "Il a été battu par Wellington et Blücher en Belgique.",
+  "source_url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Explorations",
+  "region": "Histoire",
+  "question": "Quel navigateur portugais a contourné le cap de Bonne-Espérance en 1488 ?",
+  "options": [
+   "Magellan",
+   "Pedro Álvares Cabral",
+   "Vasco de Gama",
+   "Bartolomeu Dias"
+  ],
+  "correct_index": 3,
+  "explanation": "Vasco de Gama a ensuite atteint l’Inde en 1498.",
+  "source_url": "https://en.wikipedia.org/wiki/Bartolomeu_Dias",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Explorations",
+  "region": "Histoire",
+  "question": "Quel navigateur a atteint l’Inde par la mer en 1498 ?",
+  "options": [
+   "Christophe Colomb",
+   "Amerigo Vespucci",
+   "Vasco de Gama",
+   "Henri le Navigateur"
+  ],
+  "correct_index": 2,
+  "explanation": "Il est arrivé à Calicut.",
+  "source_url": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "États-Unis",
+  "region": "Histoire",
+  "question": "Quel président américain a proclamé l’émancipation des esclaves en 1863 ?",
+  "options": [
+   "Thomas Jefferson",
+   "Ulysses Grant",
+   "George Washington",
+   "Abraham Lincoln"
+  ],
+  "correct_index": 3,
+  "explanation": "Lincoln a été assassiné en 1865.",
+  "source_url": "https://en.wikipedia.org/wiki/Emancipation_Proclamation",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Russie",
+  "region": "Histoire",
+  "question": "Quelle révolution a porté les bolcheviks au pouvoir en Russie en 1917 ?",
+  "options": [
+   "La révolution orange",
+   "La révolution de Février seule",
+   "La révolution d’Octobre",
+   "La révolution de 1905"
+  ],
+  "correct_index": 2,
+  "explanation": "Lénine a dirigé le nouveau gouvernement.",
+  "source_url": "https://en.wikipedia.org/wiki/October_Revolution",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Guerre froide",
+  "region": "Histoire",
+  "question": "En quelle année le mur de Berlin est-il tombé ?",
+  "options": [
+   "1991",
+   "1989",
+   "1961",
+   "1975"
+  ],
+  "correct_index": 1,
+  "explanation": "La chute a eu lieu le 9 novembre 1989.",
+  "source_url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Asie",
+  "region": "Histoire",
+  "question": "Quel mouvement non-violent Gandhi a-t-il mené pour l’indépendance de l’Inde ?",
+  "options": [
+   "Le panafricanisme",
+   "La guérilla",
+   "La lutte armée",
+   "La désobéissance civile"
+  ],
+  "correct_index": 3,
+  "explanation": "La marche du sel date de 1930.",
+  "source_url": "https://en.wikipedia.org/wiki/Salt_March",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Afrique",
+  "region": "Histoire",
+  "question": "En quelle année l’apartheid a-t-il officiellement pris fin en Afrique du Sud ?",
+  "options": [
+   "1980",
+   "2000",
+   "1986",
+   "1994"
+  ],
+  "correct_index": 3,
+  "explanation": "Les premières élections multiraciales se sont tenues en avril 1994.",
+  "source_url": "https://en.wikipedia.org/wiki/Apartheid",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Afrique",
+  "region": "Histoire",
+  "question": "Quel Burkinabè, surnommé le « Che africain », a dirigé son pays de 1983 à 1987 ?",
+  "options": [
+   "Sangoulé Lamizana",
+   "Maurice Yaméogo",
+   "Thomas Sankara",
+   "Blaise Compaoré"
+  ],
+  "correct_index": 2,
+  "explanation": "Sankara a rebaptisé la Haute-Volta en Burkina Faso.",
+  "source_url": "https://en.wikipedia.org/wiki/Thomas_Sankara",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Bénin",
+  "region": "Histoire",
+  "question": "En quelle année le Dahomey est-il devenu indépendant ?",
+  "options": [
+   "1958",
+   "1960",
+   "1975",
+   "1964"
+  ],
+  "correct_index": 1,
+  "explanation": "Il a proclamé son indépendance le 1er août 1960.",
+  "source_url": "https://en.wikipedia.org/wiki/Benin",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Bénin",
+  "region": "Histoire",
+  "question": "Quel nom le Dahomey a-t-il pris en 1975 ?",
+  "options": [
+   "Porto-Novo",
+   "Bénin",
+   "Togo",
+   "Ouidah"
+  ],
+  "correct_index": 1,
+  "explanation": "Le nom actuel du pays date de 1975.",
+  "source_url": "https://en.wikipedia.org/wiki/Benin",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Antiquité",
+  "region": "Histoire",
+  "question": "Quelle cité grecque est célèbre pour son système de démocratie directe ?",
+  "options": [
+   "Corinthe",
+   "Athènes",
+   "Thèbes",
+   "Sparte"
+  ],
+  "correct_index": 1,
+  "explanation": "La démocratie athénienne est née au Ve siècle av. J.-C.",
+  "source_url": "https://en.wikipedia.org/wiki/Athenian_democracy",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "Quel événement de 1066 a fait de Guillaume le Conquérant le roi d’Angleterre ?",
+  "options": [
+   "La bataille de Bouvines",
+   "La bataille de Poitiers",
+   "La bataille d’Azincourt",
+   "La bataille d’Hastings"
+  ],
+  "correct_index": 3,
+  "explanation": "Il a vaincu le roi Harold.",
+  "source_url": "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "Quelle épidémie a tué une grande part de la population européenne au XIVe siècle ?",
+  "options": [
+   "La peste noire",
+   "La variole",
+   "La grippe espagnole",
+   "Le choléra"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle a frappé l’Europe à partir de 1347.",
+  "source_url": "https://en.wikipedia.org/wiki/Black_Death",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Antiquité",
+  "region": "Histoire",
+  "question": "Quel traité de 1648 a mis fin à la guerre de Trente Ans ?",
+  "options": [
+   "Le traité de Vienne",
+   "Le traité de Verdun",
+   "Le traité de Utrecht",
+   "Les traités de Westphalie"
+  ],
+  "correct_index": 3,
+  "explanation": "Il est souvent vu comme l’origine de la souveraineté des États.",
+  "source_url": "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Rome antique",
+  "region": "Histoire",
+  "question": "Quel empereur a légalisé le christianisme par l’édit de Milan en 313 ?",
+  "options": [
+   "Théodose",
+   "Néron",
+   "Dioclétien",
+   "Constantin Ier"
+  ],
+  "correct_index": 3,
+  "explanation": "Constantin a aussi fondé Constantinople.",
+  "source_url": "https://en.wikipedia.org/wiki/Edict_of_Milan",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Rome antique",
+  "region": "Histoire",
+  "question": "Quelle guerre a opposé Rome et Carthage et s’est conclue par la destruction de Carthage en 146 av. J.-C. ?",
+  "options": [
+   "La guerre de Jugurtha",
+   "La troisième guerre punique",
+   "La première guerre punique",
+   "La guerre des Gaules"
+  ],
+  "correct_index": 1,
+  "explanation": "Rome a rasé la ville.",
+  "source_url": "https://en.wikipedia.org/wiki/Third_Punic_War",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "Quel royaume chrétien d’Afrique orientale résista longtemps, avec Lalibela pour ville sainte ?",
+  "options": [
+   "Le Soudan",
+   "La Somalie",
+   "L’Éthiopie",
+   "L’Érythrée seule"
+  ],
+  "correct_index": 2,
+  "explanation": "Les églises de Lalibela sont taillées dans la roche.",
+  "source_url": "https://en.wikipedia.org/wiki/Lalibela",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Éthiopie",
+  "region": "Histoire",
+  "question": "Quelle bataille de 1896 a vu l’Éthiopie vaincre l’Italie ?",
+  "options": [
+   "Gondar",
+   "Adoua",
+   "Tigré",
+   "Magdala"
+  ],
+  "correct_index": 1,
+  "explanation": "La victoire a préservé l’indépendance de l’Éthiopie.",
+  "source_url": "https://en.wikipedia.org/wiki/Battle_of_Adwa",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Afrique",
+  "region": "Histoire",
+  "question": "Quel État africain n’a jamais été colonisé de façon durable, avec le Liberia ?",
+  "options": [
+   "Le Kenya",
+   "L’Éthiopie",
+   "Le Ghana",
+   "Le Mali"
+  ],
+  "correct_index": 1,
+  "explanation": "L’Éthiopie n’a été occupée que de 1936 à 1941.",
+  "source_url": "https://en.wikipedia.org/wiki/Ethiopia",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Afrique",
+  "region": "Histoire",
+  "question": "Quel État africain a été fondé en 1847 par d’anciens esclaves américains ?",
+  "options": [
+   "Le Ghana",
+   "La Sierra Leone",
+   "Le Liberia",
+   "Le Gabon"
+  ],
+  "correct_index": 2,
+  "explanation": "La capitale Monrovia porte le nom du président Monroe.",
+  "source_url": "https://en.wikipedia.org/wiki/Liberia",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Amériques",
+  "region": "Histoire",
+  "question": "Quelle civilisation avait pour capitale Tenochtitlan, prise par Cortés en 1521 ?",
+  "options": [
+   "Les Mayas",
+   "Les Incas",
+   "Les Olmèques",
+   "Les Aztèques"
+  ],
+  "correct_index": 3,
+  "explanation": "La ville se trouvait à l’emplacement de Mexico.",
+  "source_url": "https://en.wikipedia.org/wiki/Tenochtitlan",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Amériques",
+  "region": "Histoire",
+  "question": "Quel conquistador a renversé l’Empire inca à partir de 1532 ?",
+  "options": [
+   "Diego de Almagro",
+   "Francisco Pizarro",
+   "Vasco Núñez de Balboa",
+   "Hernán Cortés"
+  ],
+  "correct_index": 1,
+  "explanation": "Il a capturé l’empereur Atahualpa.",
+  "source_url": "https://en.wikipedia.org/wiki/Francisco_Pizarro",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Amériques",
+  "region": "Histoire",
+  "question": "Quel libérateur a conduit l’indépendance du Venezuela, de la Colombie et d’autres pays sud-américains ?",
+  "options": [
+   "Bernardo O’Higgins",
+   "Francisco de Miranda",
+   "José de San Martín",
+   "Simón Bolívar"
+  ],
+  "correct_index": 3,
+  "explanation": "Il est surnommé « El Libertador ».",
+  "source_url": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Asie",
+  "region": "Histoire",
+  "question": "Quel événement de 1853-1854 a ouvert le Japon aux Occidentaux ?",
+  "options": [
+   "La restauration Meiji",
+   "La guerre russo-japonaise",
+   "La bataille de Sekigahara",
+   "L’arrivée du commodore Perry"
+  ],
+  "correct_index": 3,
+  "explanation": "Perry a exigé l’ouverture de ports.",
+  "source_url": "https://en.wikipedia.org/wiki/Perry_Expedition",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Asie",
+  "region": "Histoire",
+  "question": "Quelle guerre de 1839-1842 a opposé la Chine et le Royaume-Uni ?",
+  "options": [
+   "La révolte des Taiping",
+   "La guerre des Boxers",
+   "La première guerre de l’opium",
+   "La guerre sino-japonaise"
+  ],
+  "correct_index": 2,
+  "explanation": "Elle s’est conclue par le traité de Nankin.",
+  "source_url": "https://en.wikipedia.org/wiki/First_Opium_War",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Asie",
+  "region": "Histoire",
+  "question": "Quel dirigeant a proclamé la République populaire de Chine en 1949 ?",
+  "options": [
+   "Chiang Kai-shek",
+   "Mao Zedong",
+   "Sun Yat-sen",
+   "Deng Xiaoping"
+  ],
+  "correct_index": 1,
+  "explanation": "Il l’a annoncé place Tian’anmen.",
+  "source_url": "https://en.wikipedia.org/wiki/Mao_Zedong",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Europe",
+  "region": "Histoire",
+  "question": "Quelle maison royale a régné sur la France de 987 à 1792, sous différentes branches ?",
+  "options": [
+   "Les Carolingiens",
+   "Les Habsbourg",
+   "Les Capétiens",
+   "Les Mérovingiens"
+  ],
+  "correct_index": 2,
+  "explanation": "Hugues Capet a fondé la dynastie.",
+  "source_url": "https://en.wikipedia.org/wiki/Capetian_dynasty",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Europe",
+  "region": "Histoire",
+  "question": "Quelle reine d’Angleterre a régné de 1558 à 1603 ?",
+  "options": [
+   "Marie Ire",
+   "Élisabeth Ire",
+   "Anne",
+   "Victoria"
+  ],
+  "correct_index": 1,
+  "explanation": "Son règne est une période de grande culture.",
+  "source_url": "https://en.wikipedia.org/wiki/Elizabeth_I",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Europe",
+  "region": "Histoire",
+  "question": "Quel traité de 1957 a fondé la Communauté économique européenne ?",
+  "options": [
+   "Le traité de Maastricht",
+   "Le traité de Paris",
+   "Le traité de Rome",
+   "Le traité de Lisbonne"
+  ],
+  "correct_index": 2,
+  "explanation": "Six pays l’ont signé.",
+  "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Rome",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Seconde Guerre mondiale",
+  "region": "Histoire",
+  "question": "Quel débarquement a eu lieu en Normandie le 6 juin 1944 ?",
+  "options": [
+   "Le Jour J",
+   "Dunkerque",
+   "L’opération Torch",
+   "L’opération Barbarossa"
+  ],
+  "correct_index": 0,
+  "explanation": "Les Alliés ont lancé l’opération Overlord.",
+  "source_url": "https://en.wikipedia.org/wiki/Normandy_landings",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Antiquité",
+  "region": "Histoire",
+  "question": "En quelle année Alexandre le Grand est-il mort à Babylone ?",
+  "options": [
+   "356 av. J.-C.",
+   "323 av. J.-C.",
+   "331 av. J.-C.",
+   "300 av. J.-C."
+  ],
+  "correct_index": 1,
+  "explanation": "Il avait 32 ans.",
+  "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "Quel empereur germanique est allé à Canossa en 1077 s’humilier devant le pape ?",
+  "options": [
+   "Frédéric Barberousse",
+   "Henri IV",
+   "Charles Quint",
+   "Otton Ier"
+  ],
+  "correct_index": 1,
+  "explanation": "Il s’opposait à Grégoire VII dans la querelle des Investitures.",
+  "source_url": "https://en.wikipedia.org/wiki/Walk_to_Canossa",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "Quel royaume africain, au Bénin actuel, était célèbre pour ses amazones ?",
+  "options": [
+   "Le Kongo",
+   "Le Dahomey",
+   "Le Bénin médiéval",
+   "Le royaume Ashanti"
+  ],
+  "correct_index": 1,
+  "explanation": "Ces guerrières formaient un corps d’élite.",
+  "source_url": "https://en.wikipedia.org/wiki/Dahomey_Amazons",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Bénin",
+  "region": "Histoire",
+  "question": "Quelle ville béninoise fut un grand port de la traite négrière, avec sa Porte du Non-Retour ?",
+  "options": [
+   "Abomey",
+   "Parakou",
+   "Ouidah",
+   "Natitingou"
+  ],
+  "correct_index": 2,
+  "explanation": "La Route des esclaves relie la ville à la plage.",
+  "source_url": "https://en.wikipedia.org/wiki/Ouidah",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Afrique",
+  "region": "Histoire",
+  "question": "Quelle reine a dirigé le royaume Ndongo-Matamba au XVIIe siècle et résisté aux Portugais ?",
+  "options": [
+   "Yaa Asantewaa",
+   "Amina",
+   "Ranavalona",
+   "Nzinga"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle a négocié et combattu pour son royaume.",
+  "source_url": "https://en.wikipedia.org/wiki/Nzinga_of_Ndongo_and_Matamba",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Afrique",
+  "region": "Histoire",
+  "question": "Quelle reine ashanti a mené la guerre du Trône d’or contre les Britanniques en 1900 ?",
+  "options": [
+   "Amina",
+   "Nzinga",
+   "Taytu",
+   "Yaa Asantewaa"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle a défendu le trône d’or Asante.",
+  "source_url": "https://en.wikipedia.org/wiki/Yaa_Asantewaa",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Europe",
+  "region": "Histoire",
+  "question": "Quelle bataille de 1815, après l’exil à l’île d’Elbe, a clos les « Cent-Jours » ?",
+  "options": [
+   "Wagram",
+   "Iéna",
+   "Waterloo",
+   "Austerlitz"
+  ],
+  "correct_index": 2,
+  "explanation": "Napoléon fut exilé à Sainte-Hélène.",
+  "source_url": "https://en.wikipedia.org/wiki/Hundred_Days",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Révolution française",
+  "region": "Histoire",
+  "question": "Quel révolutionnaire a été surnommé « l’Incorruptible » ?",
+  "options": [
+   "Camille Desmoulins",
+   "Jean-Paul Marat",
+   "Georges Danton",
+   "Maximilien de Robespierre"
+  ],
+  "correct_index": 3,
+  "explanation": "Il a été guillotiné en 1794.",
+  "source_url": "https://en.wikipedia.org/wiki/Maximilien_Robespierre",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel artiste a peint le plafond de la chapelle Sixtine ?",
+  "options": [
+   "Raphaël",
+   "Botticelli",
+   "Léonard de Vinci",
+   "Michel-Ange"
+  ],
+  "correct_index": 3,
+  "explanation": "Il l’a peint entre 1508 et 1512.",
+  "source_url": "https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel peintre néerlandais a créé « La Jeune Fille à la perle » ?",
+  "options": [
+   "Johannes Vermeer",
+   "Rembrandt",
+   "Jan Steen",
+   "Frans Hals"
+  ],
+  "correct_index": 0,
+  "explanation": "Vermeer a vécu à Delft.",
+  "source_url": "https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Architecture",
+  "region": "Culture",
+  "question": "Quel architecte a conçu la Sagrada Família à Barcelone ?",
+  "options": [
+   "Frank Gehry",
+   "Le Corbusier",
+   "Santiago Calatrava",
+   "Antoni Gaudí"
+  ],
+  "correct_index": 3,
+  "explanation": "Les travaux ont commencé en 1882.",
+  "source_url": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Architecture",
+  "region": "Culture",
+  "question": "Dans quel pays se trouve le Taj Mahal ?",
+  "options": [
+   "L’Iran",
+   "Le Bangladesh",
+   "L’Inde",
+   "Le Pakistan"
+  ],
+  "correct_index": 2,
+  "explanation": "Il a été construit au XVIIe siècle pour Mumtaz Mahal.",
+  "source_url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel compositeur autrichien a écrit « La Flûte enchantée » ?",
+  "options": [
+   "Gustav Mahler",
+   "Wolfgang Amadeus Mozart",
+   "Franz Schubert",
+   "Joseph Haydn"
+  ],
+  "correct_index": 1,
+  "explanation": "L’opéra a été créé en 1791.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Magic_Flute",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel pays est le berceau du reggae ?",
+  "options": [
+   "Cuba",
+   "Le Brésil",
+   "Haïti",
+   "La Jamaïque"
+  ],
+  "correct_index": 3,
+  "explanation": "Bob Marley l’a popularisé dans le monde.",
+  "source_url": "https://en.wikipedia.org/wiki/Reggae",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel pays est le berceau de la samba ?",
+  "options": [
+   "L’Argentine",
+   "Cuba",
+   "Le Brésil",
+   "Le Portugal"
+  ],
+  "correct_index": 2,
+  "explanation": "Elle est au cœur du carnaval de Rio.",
+  "source_url": "https://en.wikipedia.org/wiki/Samba",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Danse",
+  "region": "Culture",
+  "question": "Quelle danse est née à Buenos Aires ?",
+  "options": [
+   "La valse",
+   "Le flamenco",
+   "Le tango",
+   "La salsa"
+  ],
+  "correct_index": 2,
+  "explanation": "Le tango est né vers la fin du XIXe siècle.",
+  "source_url": "https://en.wikipedia.org/wiki/Tango",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Cinéma",
+  "region": "Culture",
+  "question": "Quel réalisateur a tourné « Pulp Fiction » ?",
+  "options": [
+   "Quentin Tarantino",
+   "Steven Spielberg",
+   "Martin Scorsese",
+   "David Fincher"
+  ],
+  "correct_index": 0,
+  "explanation": "Le film a remporté la Palme d’or en 1994.",
+  "source_url": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Cinéma",
+  "region": "Culture",
+  "question": "Quel film d’Alfred Hitchcock contient la scène de la douche ?",
+  "options": [
+   "Fenêtre sur cour",
+   "Les Oiseaux",
+   "Psychose",
+   "Vertigo"
+  ],
+  "correct_index": 2,
+  "explanation": "Le film date de 1960.",
+  "source_url": "https://en.wikipedia.org/wiki/Psycho_(1960_film)",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Quel auteur a créé le détective Sherlock Holmes ?",
+  "options": [
+   "Arthur Conan Doyle",
+   "Georges Simenon",
+   "Edgar Allan Poe",
+   "Agatha Christie"
+  ],
+  "correct_index": 0,
+  "explanation": "Le personnage apparaît en 1887.",
+  "source_url": "https://en.wikipedia.org/wiki/Sherlock_Holmes",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Quel écrivain a créé le personnage d’Harry Potter ?",
+  "options": [
+   "J. K. Rowling",
+   "C. S. Lewis",
+   "J. R. R. Tolkien",
+   "Roald Dahl"
+  ],
+  "correct_index": 0,
+  "explanation": "Le premier tome est paru en 1997.",
+  "source_url": "https://en.wikipedia.org/wiki/J._K._Rowling",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Fêtes",
+  "region": "Culture",
+  "question": "Quelle fête hindoue est appelée « fête des lumières » ?",
+  "options": [
+   "Navratri",
+   "Eid",
+   "Holi",
+   "Diwali"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle a lieu en octobre ou novembre.",
+  "source_url": "https://en.wikipedia.org/wiki/Diwali",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Fêtes",
+  "region": "Culture",
+  "question": "Quel pays organise la fête de Oktoberfest, célèbre pour la bière ?",
+  "options": [
+   "La Belgique",
+   "La Suisse",
+   "L’Autriche",
+   "L’Allemagne"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle se tient à Munich.",
+  "source_url": "https://en.wikipedia.org/wiki/Oktoberfest",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Bénin",
+  "region": "Culture",
+  "question": "Quelle fête annuelle du 10 janvier célèbre les religions endogènes au Bénin ?",
+  "options": [
+   "La Tabaski",
+   "La fête du Vodun",
+   "La fête de la Gaani",
+   "Le Zangbeto"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle se déroule notamment à Ouidah.",
+  "source_url": "https://en.wikipedia.org/wiki/Vodun",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel peintre a réalisé « Les Demoiselles d’Avignon » en 1907 ?",
+  "options": [
+   "Henri Matisse",
+   "Georges Braque",
+   "Pablo Picasso",
+   "Paul Gauguin"
+  ],
+  "correct_index": 2,
+  "explanation": "L’œuvre est une étape vers le cubisme.",
+  "source_url": "https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel mouvement artistique Salvador Dalí a-t-il illustré ?",
+  "options": [
+   "Le surréalisme",
+   "Le cubisme",
+   "Le réalisme",
+   "Le dadaïsme"
+  ],
+  "correct_index": 0,
+  "explanation": "« La Persistance de la mémoire » date de 1931.",
+  "source_url": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel peintre mexicaine est connue pour ses autoportraits ?",
+  "options": [
+   "Frida Kahlo",
+   "Georgia O’Keeffe",
+   "Remedios Varo",
+   "Tamara de Lempicka"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle a vécu à la Casa Azul de Mexico.",
+  "source_url": "https://en.wikipedia.org/wiki/Frida_Kahlo",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Architecture",
+  "region": "Culture",
+  "question": "Quel architecte suisse-français est associé à la Villa Savoye ?",
+  "options": [
+   "Le Corbusier",
+   "Oscar Niemeyer",
+   "Auguste Perret",
+   "Mies van der Rohe"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle date de 1931 à Poissy.",
+  "source_url": "https://en.wikipedia.org/wiki/Villa_Savoye",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Architecture",
+  "region": "Culture",
+  "question": "Quel architecte a conçu le musée Guggenheim de Bilbao ?",
+  "options": [
+   "Zaha Hadid",
+   "Frank Gehry",
+   "Norman Foster",
+   "Renzo Piano"
+  ],
+  "correct_index": 1,
+  "explanation": "Le musée a ouvert en 1997.",
+  "source_url": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel compositeur russe a écrit « Le Lac des cygnes » ?",
+  "options": [
+   "Sergueï Rachmaninov",
+   "Igor Stravinski",
+   "Piotr Ilitch Tchaïkovski",
+   "Nikolaï Rimski-Korsakov"
+  ],
+  "correct_index": 2,
+  "explanation": "Le ballet date de 1877.",
+  "source_url": "https://en.wikipedia.org/wiki/Swan_Lake",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quelle chanteuse sud-africaine était surnommée « Mama Africa » ?",
+  "options": [
+   "Miriam Makeba",
+   "Angélique Kidjo",
+   "Cesária Évora",
+   "Aretha Franklin"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle a dénoncé l’apartheid.",
+  "source_url": "https://en.wikipedia.org/wiki/Miriam_Makeba",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quelle chanteuse béninoise est célèbre dans le monde pour ses disques et son action avec l’Unicef ?",
+  "options": [
+   "Yvonne Chaka Chaka",
+   "Angélique Kidjo",
+   "Miriam Makeba",
+   "Aïcha Koné"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle a gagné plusieurs Grammy Awards.",
+  "source_url": "https://en.wikipedia.org/wiki/Ang%C3%A9lique_Kidjo",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Cinéma",
+  "region": "Culture",
+  "question": "Quel réalisateur japonais a tourné « Les Sept Samouraïs » ?",
+  "options": [
+   "Kenji Mizoguchi",
+   "Yasujirō Ozu",
+   "Akira Kurosawa",
+   "Hayao Miyazaki"
+  ],
+  "correct_index": 2,
+  "explanation": "Le film date de 1954.",
+  "source_url": "https://en.wikipedia.org/wiki/Seven_Samurai",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Cinéma",
+  "region": "Culture",
+  "question": "Quel film a remporté l’Oscar du meilleur film en 2020, premier film non anglophone à le faire ?",
+  "options": [
+   "Joker",
+   "Roma",
+   "1917",
+   "Parasite"
+  ],
+  "correct_index": 3,
+  "explanation": "Il est du Sud-Coréen Bong Joon-ho.",
+  "source_url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « 1984 » ?",
+  "options": [
+   "Aldous Huxley",
+   "Ray Bradbury",
+   "George Orwell",
+   "H. G. Wells"
+  ],
+  "correct_index": 2,
+  "explanation": "Le roman date de 1949.",
+  "source_url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Quel poète a écrit « Les Fleurs du mal » ?",
+  "options": [
+   "Charles Baudelaire",
+   "Paul Verlaine",
+   "Arthur Rimbaud",
+   "Stéphane Mallarmé"
+  ],
+  "correct_index": 0,
+  "explanation": "Le recueil date de 1857.",
+  "source_url": "https://en.wikipedia.org/wiki/Les_Fleurs_du_mal",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Quel romancier colombien a reçu le prix Nobel de littérature en 1982 ?",
+  "options": [
+   "Mario Vargas Llosa",
+   "Gabriel García Márquez",
+   "Octavio Paz",
+   "Carlos Fuentes"
+  ],
+  "correct_index": 1,
+  "explanation": "Il est l’auteur de « Cent ans de solitude ».",
+  "source_url": "https://en.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Langues",
+  "region": "Culture",
+  "question": "Quelle langue compte le plus de locuteurs natifs dans le monde ?",
+  "options": [
+   "L’anglais",
+   "Le mandarin",
+   "L’espagnol",
+   "L’hindi"
+  ],
+  "correct_index": 1,
+  "explanation": "Environ 900 millions de personnes le parlent comme langue maternelle.",
+  "source_url": "https://en.wikipedia.org/wiki/Mandarin_Chinese",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Langues",
+  "region": "Culture",
+  "question": "Quelle langue est la plus parlée en Afrique, avec des locuteurs en Tanzanie, au Kenya et en RDC ?",
+  "options": [
+   "Le swahili",
+   "Le zoulou",
+   "Le haoussa",
+   "L’amharique"
+  ],
+  "correct_index": 0,
+  "explanation": "Le swahili est langue officielle de l’Union africaine.",
+  "source_url": "https://en.wikipedia.org/wiki/Swahili_language",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel peintre est à l’origine du mouvement De Stijl avec Mondrian ?",
+  "options": [
+   "Kazimir Malevitch",
+   "Theo van Doesburg",
+   "Wassily Kandinsky",
+   "Paul Klee"
+  ],
+  "correct_index": 1,
+  "explanation": "De Stijl est un mouvement néerlandais de 1917.",
+  "source_url": "https://en.wikipedia.org/wiki/De_Stijl",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Architecture",
+  "region": "Culture",
+  "question": "Quel architecte brésilien a dessiné les bâtiments principaux de Brasilia ?",
+  "options": [
+   "Lúcio Costa",
+   "Oscar Niemeyer",
+   "Paulo Mendes da Rocha",
+   "Roberto Burle Marx"
+  ],
+  "correct_index": 1,
+  "explanation": "La ville a été inaugurée en 1960.",
+  "source_url": "https://en.wikipedia.org/wiki/Oscar_Niemeyer",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel compositeur français a écrit le « Boléro » ?",
+  "options": [
+   "Claude Debussy",
+   "Maurice Ravel",
+   "Georges Bizet",
+   "Erik Satie"
+  ],
+  "correct_index": 1,
+  "explanation": "Il date de 1928.",
+  "source_url": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Quel Nigérian a été le premier lauréat africain du Nobel de littérature ?",
+  "options": [
+   "Ben Okri",
+   "Chinua Achebe",
+   "Chimamanda Ngozi Adichie",
+   "Wole Soyinka"
+  ],
+  "correct_index": 3,
+  "explanation": "Il l’a reçu en 1986.",
+  "source_url": "https://en.wikipedia.org/wiki/Wole_Soyinka",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Que désigne le terme « altcoin » ?",
+  "options": [
+   "Une banque centrale",
+   "Une cryptomonnaie autre que Bitcoin",
+   "Un portefeuille matériel",
+   "Une pièce physique"
+  ],
+  "correct_index": 1,
+  "explanation": "Le mot vient de « alternative coin ».",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’un jeton (token) ?",
+  "options": [
+   "Un mot de passe oral",
+   "Un type de processeur",
+   "Un actif numérique émis sur une blockchain existante",
+   "Un site web"
+  ],
+  "correct_index": 2,
+  "explanation": "À la différence d’une pièce native, il n’a pas sa propre chaîne.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une adresse de portefeuille ?",
+  "options": [
+   "Un mot de passe secret",
+   "Une clé privée",
+   "Un identifiant public pour recevoir des actifs",
+   "Un numéro de téléphone"
+  ],
+  "correct_index": 2,
+  "explanation": "On peut la partager sans risque, contrairement à la clé privée.",
+  "source_url": "https://en.wikipedia.org/wiki/Public_key_address",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Quelle bonne pratique protège le mieux une phrase de récupération ?",
+  "options": [
+   "La partager en capture d’écran",
+   "La noter hors ligne et la garder en lieu sûr",
+   "L’envoyer au support",
+   "La stocker dans ses e-mails"
+  ],
+  "correct_index": 1,
+  "explanation": "Quiconque la possède peut vider le portefeuille.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency_wallet",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Que faire si un inconnu vous promet de doubler vos cryptos si vous lui en envoyez ?",
+  "options": [
+   "Envoyer un petit montant",
+   "Accepter s’il paraît poli",
+   "Donner votre clé privée",
+   "Refuser, c’est une arnaque"
+  ],
+  "correct_index": 3,
+  "explanation": "Aucun service sérieux ne double vos fonds.",
+  "source_url": "https://en.wikipedia.org/wiki/Advance-fee_scam",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Pi Network",
+  "region": "Crypto & Web3",
+  "question": "Que signifie « KYC » dans l’écosystème Pi ?",
+  "options": [
+   "Un type de minage",
+   "Une vérification d’identité des utilisateurs",
+   "Une application",
+   "Un jeton"
+  ],
+  "correct_index": 1,
+  "explanation": "La vérification KYC est nécessaire pour migrer vers le Mainnet.",
+  "source_url": "https://en.wikipedia.org/wiki/Know_your_customer",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’un nœud (node) ?",
+  "options": [
+   "Un ordinateur qui participe au réseau blockchain",
+   "Un compte bancaire",
+   "Une application mobile",
+   "Un type de pièce"
+  ],
+  "correct_index": 0,
+  "explanation": "Les nœuds stockent et vérifient les données.",
+  "source_url": "https://en.wikipedia.org/wiki/Node_(networking)",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une transaction sur blockchain ?",
+  "options": [
+   "Un message privé",
+   "Un abonnement",
+   "Un transfert de valeur enregistré dans un bloc",
+   "Un virus"
+  ],
+  "correct_index": 2,
+  "explanation": "Une fois confirmée, elle est difficile à modifier.",
+  "source_url": "https://en.wikipedia.org/wiki/Blockchain",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "À quoi sert un « explorateur de blocs » ?",
+  "options": [
+   "À prêter de l’argent",
+   "À créer des portefeuilles",
+   "À consulter publiquement les transactions et adresses",
+   "À miner des pièces"
+  ],
+  "correct_index": 2,
+  "explanation": "Il permet de vérifier qu’un paiement a eu lieu.",
+  "source_url": "https://en.wikipedia.org/wiki/Blockchain_explorer",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Quel algorithme de hachage Bitcoin utilise-t-il pour sa preuve de travail ?",
+  "options": [
+   "Scrypt",
+   "SHA-256",
+   "SHA-1",
+   "MD5"
+  ],
+  "correct_index": 1,
+  "explanation": "Il produit une empreinte de 256 bits.",
+  "source_url": "https://en.wikipedia.org/wiki/SHA-2",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Qu’appelle-t-on « le bloc de genèse » ?",
+  "options": [
+   "Le tout premier bloc d’une blockchain",
+   "Un bloc de récompense",
+   "Le dernier bloc miné",
+   "Un bloc de test"
+  ],
+  "correct_index": 0,
+  "explanation": "Celui de Bitcoin a été miné en janvier 2009.",
+  "source_url": "https://en.wikipedia.org/wiki/Genesis_block",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Ethereum",
+  "region": "Crypto & Web3",
+  "question": "Quel est le langage de programmation de contrats intelligents le plus utilisé sur Ethereum ?",
+  "options": [
+   "Solidity",
+   "Cobol",
+   "Rust",
+   "Python"
+  ],
+  "correct_index": 0,
+  "explanation": "Solidity a été créé pour la machine virtuelle d’Ethereum.",
+  "source_url": "https://en.wikipedia.org/wiki/Solidity",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Ethereum",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que l’EVM ?",
+  "options": [
+   "Un exchange",
+   "Une monnaie stable",
+   "La machine virtuelle qui exécute les contrats d’Ethereum",
+   "Un portefeuille matériel"
+  ],
+  "correct_index": 2,
+  "explanation": "EVM signifie Ethereum Virtual Machine.",
+  "source_url": "https://en.wikipedia.org/wiki/Ethereum",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Ethereum",
+  "region": "Crypto & Web3",
+  "question": "Quelle mise à jour a fait passer Ethereum à la preuve d’enjeu en 2022 ?",
+  "options": [
+   "The Merge",
+   "The Halving",
+   "The Fork",
+   "The Burn"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle a réduit fortement la consommation d’énergie.",
+  "source_url": "https://en.wikipedia.org/wiki/Ethereum",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que l’authentification à deux facteurs ?",
+  "options": [
+   "Un second compte bancaire",
+   "Une vérification avec deux preuves d’identité différentes",
+   "Un mot de passe doublé",
+   "Un chiffrement de portefeuille"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle réduit le risque de prise de contrôle du compte.",
+  "source_url": "https://en.wikipedia.org/wiki/Multi-factor_authentication",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’un « rug pull » ?",
+  "options": [
+   "Une mise à jour du réseau",
+   "Un type de minage",
+   "Une arnaque où les créateurs d’un projet abandonnent et emportent les fonds",
+   "Un piratage de portefeuille"
+  ],
+  "correct_index": 2,
+  "explanation": "Les jetons deviennent alors sans valeur.",
+  "source_url": "https://en.wikipedia.org/wiki/Rug_pull",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une attaque « man-in-the-middle » ?",
+  "options": [
+   "Un attaquant intercepte et peut modifier une communication",
+   "Une panne de serveur",
+   "Un piratage physique",
+   "Un test de sécurité public"
+  ],
+  "correct_index": 0,
+  "explanation": "Le chiffrement de bout en bout aide à s’en protéger.",
+  "source_url": "https://en.wikipedia.org/wiki/Man-in-the-middle_attack",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Réglementation",
+  "region": "Crypto & Web3",
+  "question": "Que vise la réglementation européenne MiCA ?",
+  "options": [
+   "Interdire tous les jetons",
+   "Supprimer les banques",
+   "Créer une cryptomonnaie d’État",
+   "Encadrer les crypto-actifs dans l’Union européenne"
+  ],
+  "correct_index": 3,
+  "explanation": "MiCA signifie Markets in Crypto-Assets.",
+  "source_url": "https://en.wikipedia.org/wiki/Markets_in_Crypto-Assets",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Cryptographie",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une signature numérique ?",
+  "options": [
+   "Une preuve cryptographique qu’un message vient bien de son auteur",
+   "Un code PIN",
+   "Un fichier compressé",
+   "Une photo de signature"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle utilise la clé privée de l’auteur.",
+  "source_url": "https://en.wikipedia.org/wiki/Digital_signature",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Cryptographie",
+  "region": "Crypto & Web3",
+  "question": "Quel type de cryptographie utilise une paire de clés publique et privée ?",
+  "options": [
+   "La cryptographie asymétrique",
+   "La cryptographie symétrique",
+   "Le hachage seul",
+   "Le codage ASCII"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle est à la base des portefeuilles de cryptomonnaies.",
+  "source_url": "https://en.wikipedia.org/wiki/Public-key_cryptography",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Scalabilité",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que le « sharding » ?",
+  "options": [
+   "Le prêt de jetons",
+   "La division d’une base de données en parties traitées en parallèle",
+   "La suppression de blocs",
+   "La fusion de deux monnaies"
+  ],
+  "correct_index": 1,
+  "explanation": "Il vise à accélérer le traitement des blockchains.",
+  "source_url": "https://en.wikipedia.org/wiki/Shard_(database_architecture)",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Web3",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une application décentralisée (dApp) ?",
+  "options": [
+   "Une application sans internet",
+   "Une application dont la logique s’exécute sur une blockchain",
+   "Une application gratuite",
+   "Une application bancaire"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle utilise souvent des contrats intelligents.",
+  "source_url": "https://en.wikipedia.org/wiki/Decentralized_application",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Quel mécanisme limite le rythme de création des blocs Bitcoin ?",
+  "options": [
+   "L’ajustement de difficulté",
+   "Le halving seul",
+   "Le choix des mineurs",
+   "Un vote hebdomadaire"
+  ],
+  "correct_index": 0,
+  "explanation": "La difficulté s’ajuste tous les 2 016 blocs.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que le réseau Lightning ?",
+  "options": [
+   "Une cryptomonnaie concurrente",
+   "Un exchange",
+   "Une couche 2 pour des paiements Bitcoin rapides",
+   "Un portefeuille matériel"
+  ],
+  "correct_index": 2,
+  "explanation": "Il utilise des canaux de paiement hors chaîne.",
+  "source_url": "https://en.wikipedia.org/wiki/Lightning_Network",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Cryptographie",
+  "region": "Crypto & Web3",
+  "question": "Quel type de preuve permet de prouver une information sans la révéler ?",
+  "options": [
+   "Une signature manuscrite",
+   "Une preuve à divulgation nulle de connaissance",
+   "Un hachage simple",
+   "Une preuve de travail"
+  ],
+  "correct_index": 1,
+  "explanation": "Ces preuves sont aussi appelées zk-proofs.",
+  "source_url": "https://en.wikipedia.org/wiki/Zero-knowledge_proof",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Consensus",
+  "region": "Crypto & Web3",
+  "question": "Quel problème le « problème des généraux byzantins » illustre-t-il ?",
+  "options": [
+   "La vitesse du réseau",
+   "La compression de données",
+   "La gestion de l’énergie",
+   "S’accorder malgré des participants potentiellement malhonnêtes"
+  ],
+  "correct_index": 3,
+  "explanation": "C’est un problème central des systèmes distribués.",
+  "source_url": "https://en.wikipedia.org/wiki/Byzantine_fault",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Stellar",
+  "region": "Crypto & Web3",
+  "question": "Quel protocole de consensus est utilisé par le réseau Stellar ?",
+  "options": [
+   "Le Raft",
+   "Le protocole de consensus Stellar (SCP)",
+   "La preuve d’enjeu délégué",
+   "La preuve de travail"
+  ],
+  "correct_index": 1,
+  "explanation": "Il repose sur des « quorum slices ».",
+  "source_url": "https://en.wikipedia.org/wiki/Stellar_(payment_network)",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que l’« oracle problem » ?",
+  "options": [
+   "Le coût du gas",
+   "Comment fournir de façon fiable des données externes à une blockchain",
+   "Le choix d’un wallet",
+   "L’impossibilité de miner"
+  ],
+  "correct_index": 1,
+  "explanation": "Les blockchains sont isolées du monde extérieur.",
+  "source_url": "https://en.wikipedia.org/wiki/Blockchain_oracle",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que la « tokenisation » d’un actif ?",
+  "options": [
+   "Convertir un actif en espèces",
+   "Détruire un actif",
+   "Représenter un actif par un jeton sur une blockchain",
+   "Stocker un actif hors ligne"
+  ],
+  "correct_index": 2,
+  "explanation": "Elle peut s’appliquer à l’immobilier ou aux œuvres d’art.",
+  "source_url": "https://en.wikipedia.org/wiki/Tokenization_(data_security)",
+  "verified_at": null
+ }
+]

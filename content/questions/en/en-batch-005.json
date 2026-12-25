@@ -1,0 +1,5032 @@
+[
+ {
+  "question": "What is the capital of Egypt?",
+  "options": [
+   "Rabat",
+   "Cairo",
+   "Abuja",
+   "Porto-Novo"
+  ],
+  "explanation": "The capital of Egypt is Cairo."
+ },
+ {
+  "question": "Cairo is the capital of which country?",
+  "options": [
+   "Ethiopia",
+   "Egypt",
+   "Ghana",
+   "Morocco"
+  ],
+  "explanation": "Cairo is the capital of Egypt."
+ },
+ {
+  "question": "What is the official currency of Egypt?",
+  "options": [
+   "The taka",
+   "The hryvnia",
+   "The Egyptian pound",
+   "The sol"
+  ],
+  "explanation": "The Egyptian pound is the official currency of Egypt."
+ },
+ {
+  "question": "What is the capital of Nigeria?",
+  "options": [
+   "Addis Ababa",
+   "Abuja",
+   "Dakar",
+   "Algiers"
+  ],
+  "explanation": "The capital of Nigeria is Abuja."
+ },
+ {
+  "question": "Abuja is the capital of which country?",
+  "options": [
+   "South Africa",
+   "Egypt",
+   "Algeria",
+   "Nigeria"
+  ],
+  "explanation": "Abuja is the capital of Nigeria."
+ },
+ {
+  "question": "What is the official currency of Nigeria?",
+  "options": [
+   "The Uruguayan peso",
+   "The CFP franc",
+   "The naira",
+   "The hryvnia"
+  ],
+  "explanation": "The naira is the official currency of Nigeria."
+ },
+ {
+  "question": "What is the official currency of South Africa?",
+  "options": [
+   "The forint",
+   "The som",
+   "The Eastern Caribbean dollar",
+   "The rand"
+  ],
+  "explanation": "The rand is the official currency of South Africa."
+ },
+ {
+  "question": "What is the capital of Morocco?",
+  "options": [
+   "Dakar",
+   "Rabat",
+   "Porto-Novo",
+   "Yaoundé"
+  ],
+  "explanation": "The capital of Morocco is Rabat."
+ },
+ {
+  "question": "Rabat is the capital of which country?",
+  "options": [
+   "Ghana",
+   "Morocco",
+   "Kenya",
+   "Egypt"
+  ],
+  "explanation": "Rabat is the capital of Morocco."
+ },
+ {
+  "question": "What is the official currency of Morocco?",
+  "options": [
+   "The Trinidad and Tobago dollar",
+   "The tala",
+   "The Moroccan dirham",
+   "The lempira"
+  ],
+  "explanation": "The Moroccan dirham is the official currency of Morocco."
+ },
+ {
+  "question": "What is the capital of Algeria?",
+  "options": [
+   "Algiers",
+   "Addis Ababa",
+   "Accra",
+   "Cairo"
+  ],
+  "explanation": "The capital of Algeria is Algiers."
+ },
+ {
+  "question": "Algiers is the capital of which country?",
+  "options": [
+   "Senegal",
+   "South Africa",
+   "Algeria",
+   "Benin"
+  ],
+  "explanation": "Algiers is the capital of Algeria."
+ },
+ {
+  "question": "What is the official currency of Algeria?",
+  "options": [
+   "The Chilean peso",
+   "The Australian dollar",
+   "The Philippine peso",
+   "The Algerian dinar"
+  ],
+  "explanation": "The Algerian dinar is the official currency of Algeria."
+ },
+ {
+  "question": "What is the capital of Kenya?",
+  "options": [
+   "Algiers",
+   "Nairobi",
+   "Dakar",
+   "Yaoundé"
+  ],
+  "explanation": "The capital of Kenya is Nairobi."
+ },
+ {
+  "question": "Nairobi is the capital of which country?",
+  "options": [
+   "Ivory Coast",
+   "Kenya",
+   "Ghana",
+   "Nigeria"
+  ],
+  "explanation": "Nairobi is the capital of Kenya."
+ },
+ {
+  "question": "What is the official currency of Kenya?",
+  "options": [
+   "The Kenyan shilling",
+   "The Eastern Caribbean dollar",
+   "The CFA franc",
+   "The Singapore dollar"
+  ],
+  "explanation": "The Kenyan shilling is the official currency of Kenya."
+ },
+ {
+  "question": "What is the capital of Ethiopia?",
+  "options": [
+   "Algiers",
+   "Nairobi",
+   "Addis Ababa",
+   "Accra"
+  ],
+  "explanation": "The capital of Ethiopia is Addis Ababa."
+ },
+ {
+  "question": "Addis Ababa is the capital of which country?",
+  "options": [
+   "Ethiopia",
+   "Tunisia",
+   "Nigeria",
+   "Ghana"
+  ],
+  "explanation": "Addis Ababa is the capital of Ethiopia."
+ },
+ {
+  "question": "What is the official currency of Ethiopia?",
+  "options": [
+   "The Azerbaijani manat",
+   "The birr",
+   "The yuan",
+   "The New Zealand dollar"
+  ],
+  "explanation": "The birr is the official currency of Ethiopia."
+ },
+ {
+  "question": "What is the capital of Ghana?",
+  "options": [
+   "Porto-Novo",
+   "Cairo",
+   "Tunis",
+   "Accra"
+  ],
+  "explanation": "The capital of Ghana is Accra."
+ },
+ {
+  "question": "Accra is the capital of which country?",
+  "options": [
+   "Senegal",
+   "Tunisia",
+   "Ethiopia",
+   "Ghana"
+  ],
+  "explanation": "Accra is the capital of Ghana."
+ },
+ {
+  "question": "What is the official currency of Ghana?",
+  "options": [
+   "The Australian dollar",
+   "The Indonesian rupiah",
+   "The cedi",
+   "The Swiss franc"
+  ],
+  "explanation": "The cedi is the official currency of Ghana."
+ },
+ {
+  "question": "What is the capital of Senegal?",
+  "options": [
+   "Yaoundé",
+   "Accra",
+   "Dakar",
+   "Tunis"
+  ],
+  "explanation": "The capital of Senegal is Dakar."
+ },
+ {
+  "question": "Dakar is the capital of which country?",
+  "options": [
+   "Ghana",
+   "Senegal",
+   "South Africa",
+   "Tunisia"
+  ],
+  "explanation": "Dakar is the capital of Senegal."
+ },
+ {
+  "question": "What is the official currency of Senegal?",
+  "options": [
+   "The Barbadian dollar",
+   "The tugrik",
+   "The guaraní",
+   "The CFA franc"
+  ],
+  "explanation": "The CFA franc is the official currency of Senegal."
+ },
+ {
+  "question": "What is the official currency of Ivory Coast?",
+  "options": [
+   "The Mexican peso",
+   "The ngultrum",
+   "The kyat",
+   "The CFA franc"
+  ],
+  "explanation": "The CFA franc is the official currency of Ivory Coast."
+ },
+ {
+  "question": "What is the capital of Tunisia?",
+  "options": [
+   "Accra",
+   "Porto-Novo",
+   "Algiers",
+   "Tunis"
+  ],
+  "explanation": "The capital of Tunisia is Tunis."
+ },
+ {
+  "question": "Tunis is the capital of which country?",
+  "options": [
+   "Senegal",
+   "Cameroon",
+   "Tunisia",
+   "Algeria"
+  ],
+  "explanation": "Tunis is the capital of Tunisia."
+ },
+ {
+  "question": "What is the official currency of Tunisia?",
+  "options": [
+   "The Turkish lira",
+   "The Czech koruna",
+   "The Eastern Caribbean dollar",
+   "The Tunisian dinar"
+  ],
+  "explanation": "The Tunisian dinar is the official currency of Tunisia."
+ },
+ {
+  "question": "What is the capital of the Democratic Republic of the Congo?",
+  "options": [
+   "Maputo",
+   "Luanda",
+   "Khartoum",
+   "Kinshasa"
+  ],
+  "explanation": "The capital of the Democratic Republic of the Congo is Kinshasa."
+ },
+ {
+  "question": "Kinshasa is the capital of which country?",
+  "options": [
+   "The Republic of the Congo",
+   "The Democratic Republic of the Congo",
+   "Mozambique",
+   "Guinea"
+  ],
+  "explanation": "Kinshasa is the capital of the Democratic Republic of the Congo."
+ },
+ {
+  "question": "What is the official currency of the Democratic Republic of the Congo?",
+  "options": [
+   "The Libyan dinar",
+   "The CFA franc",
+   "The Congolese franc",
+   "The Namibian dollar"
+  ],
+  "explanation": "The Congolese franc is the official currency of the Democratic Republic of the Congo."
+ },
+ {
+  "question": "What is the capital of Cameroon?",
+  "options": [
+   "Rabat",
+   "Yaoundé",
+   "Porto-Novo",
+   "Tunis"
+  ],
+  "explanation": "The capital of Cameroon is Yaoundé."
+ },
+ {
+  "question": "Yaoundé is the capital of which country?",
+  "options": [
+   "Cameroon",
+   "Ghana",
+   "Egypt",
+   "Senegal"
+  ],
+  "explanation": "Yaoundé is the capital of Cameroon."
+ },
+ {
+  "question": "What is the official currency of Cameroon?",
+  "options": [
+   "The Eastern Caribbean dollar",
+   "The Nepalese rupee",
+   "The CFA franc",
+   "The naira"
+  ],
+  "explanation": "The CFA franc is the official currency of Cameroon."
+ },
+ {
+  "question": "Porto-Novo is the official capital of which country?",
+  "options": [
+   "Benin",
+   "Cameroon",
+   "Ethiopia",
+   "Tunisia"
+  ],
+  "explanation": "Porto-Novo is the official capital of Benin."
+ },
+ {
+  "question": "What is the official currency of Benin?",
+  "options": [
+   "The forint",
+   "The ruble",
+   "The Eastern Caribbean dollar",
+   "The CFA franc"
+  ],
+  "explanation": "The CFA franc is the official currency of Benin."
+ },
+ {
+  "question": "What is the capital of Togo?",
+  "options": [
+   "Khartoum",
+   "Lomé",
+   "N'Djamena",
+   "Bamako"
+  ],
+  "explanation": "The capital of Togo is Lomé."
+ },
+ {
+  "question": "Lomé is the capital of which country?",
+  "options": [
+   "Sudan",
+   "The Democratic Republic of the Congo",
+   "Chad",
+   "Togo"
+  ],
+  "explanation": "Lomé is the capital of Togo."
+ },
+ {
+  "question": "What is the official currency of Togo?",
+  "options": [
+   "The Tanzanian shilling",
+   "The CFA franc",
+   "The Namibian dollar",
+   "The Zambian kwacha"
+  ],
+  "explanation": "The CFA franc is the official currency of Togo."
+ },
+ {
+  "question": "What is the capital of Mali?",
+  "options": [
+   "Libreville",
+   "Bamako",
+   "Kigali",
+   "Antananarivo"
+  ],
+  "explanation": "The capital of Mali is Bamako."
+ },
+ {
+  "question": "Bamako is the capital of which country?",
+  "options": [
+   "Mali",
+   "Chad",
+   "Zambia",
+   "Niger"
+  ],
+  "explanation": "Bamako is the capital of Mali."
+ },
+ {
+  "question": "What is the official currency of Mali?",
+  "options": [
+   "The metical",
+   "The Zambian kwacha",
+   "The kwanza",
+   "The CFA franc"
+  ],
+  "explanation": "The CFA franc is the official currency of Mali."
+ },
+ {
+  "question": "What is the capital of Burkina Faso?",
+  "options": [
+   "Tripoli",
+   "Libreville",
+   "Ouagadougou",
+   "Maputo"
+  ],
+  "explanation": "The capital of Burkina Faso is Ouagadougou."
+ },
+ {
+  "question": "Ouagadougou is the capital of which country?",
+  "options": [
+   "Zambia",
+   "Burkina Faso",
+   "Libya",
+   "The Republic of the Congo"
+  ],
+  "explanation": "Ouagadougou is the capital of Burkina Faso."
+ },
+ {
+  "question": "What is the official currency of Burkina Faso?",
+  "options": [
+   "The CFA franc",
+   "The pula",
+   "The Tanzanian shilling",
+   "The Zambian kwacha"
+  ],
+  "explanation": "The CFA franc is the official currency of Burkina Faso."
+ },
+ {
+  "question": "What is the capital of Niger?",
+  "options": [
+   "Niamey",
+   "Kampala",
+   "Tripoli",
+   "Khartoum"
+  ],
+  "explanation": "The capital of Niger is Niamey."
+ },
+ {
+  "question": "Niamey is the capital of which country?",
+  "options": [
+   "Chad",
+   "Rwanda",
+   "Niger",
+   "Gabon"
+  ],
+  "explanation": "Niamey is the capital of Niger."
+ },
+ {
+  "question": "What is the official currency of Niger?",
+  "options": [
+   "The Ugandan shilling",
+   "The Namibian dollar",
+   "The pula",
+   "The CFA franc"
+  ],
+  "explanation": "The CFA franc is the official currency of Niger."
+ },
+ {
+  "question": "What is the capital of Chad?",
+  "options": [
+   "Kinshasa",
+   "Tripoli",
+   "N'Djamena",
+   "Luanda"
+  ],
+  "explanation": "The capital of Chad is N'Djamena."
+ },
+ {
+  "question": "N'Djamena is the capital of which country?",
+  "options": [
+   "Tanzania",
+   "Chad",
+   "Uganda",
+   "Guinea"
+  ],
+  "explanation": "N'Djamena is the capital of Chad."
+ },
+ {
+  "question": "What is the official currency of Chad?",
+  "options": [
+   "The CFA franc",
+   "The ariary",
+   "The Rwandan franc",
+   "The Guinean franc"
+  ],
+  "explanation": "The CFA franc is the official currency of Chad."
+ },
+ {
+  "question": "What is the capital of Guinea?",
+  "options": [
+   "Conakry",
+   "N'Djamena",
+   "Lusaka",
+   "Antananarivo"
+  ],
+  "explanation": "The capital of Guinea is Conakry."
+ },
+ {
+  "question": "Conakry is the capital of which country?",
+  "options": [
+   "Botswana",
+   "Madagascar",
+   "Guinea",
+   "Gabon"
+  ],
+  "explanation": "Conakry is the capital of Guinea."
+ },
+ {
+  "question": "What is the official currency of Guinea?",
+  "options": [
+   "The CFA franc",
+   "The Guinean franc",
+   "The pula",
+   "The Zambian kwacha"
+  ],
+  "explanation": "The Guinean franc is the official currency of Guinea."
+ },
+ {
+  "question": "What is the capital of Libya?",
+  "options": [
+   "Tripoli",
+   "Kampala",
+   "Brazzaville",
+   "Kinshasa"
+  ],
+  "explanation": "The capital of Libya is Tripoli."
+ },
+ {
+  "question": "Tripoli is the capital of which country?",
+  "options": [
+   "Libya",
+   "The Democratic Republic of the Congo",
+   "Angola",
+   "Mali"
+  ],
+  "explanation": "Tripoli is the capital of Libya."
+ },
+ {
+  "question": "What is the official currency of Libya?",
+  "options": [
+   "The CFA franc",
+   "The metical",
+   "The Namibian dollar",
+   "The Libyan dinar"
+  ],
+  "explanation": "The Libyan dinar is the official currency of Libya."
+ },
+ {
+  "question": "What is the capital of Sudan?",
+  "options": [
+   "Harare",
+   "Kampala",
+   "Khartoum",
+   "Dodoma"
+  ],
+  "explanation": "The capital of Sudan is Khartoum."
+ },
+ {
+  "question": "Khartoum is the capital of which country?",
+  "options": [
+   "Namibia",
+   "Chad",
+   "Sudan",
+   "Angola"
+  ],
+  "explanation": "Khartoum is the capital of Sudan."
+ },
+ {
+  "question": "What is the official currency of Sudan?",
+  "options": [
+   "The Congolese franc",
+   "The kwanza",
+   "The CFA franc",
+   "The Sudanese pound"
+  ],
+  "explanation": "The Sudanese pound is the official currency of Sudan."
+ },
+ {
+  "question": "What is the official capital of Tanzania?",
+  "options": [
+   "Maputo",
+   "Dodoma",
+   "Khartoum",
+   "Bamako"
+  ],
+  "explanation": "The official capital of Tanzania is Dodoma."
+ },
+ {
+  "question": "Dodoma is the official capital of which country?",
+  "options": [
+   "Mozambique",
+   "Tanzania",
+   "Gabon",
+   "Niger"
+  ],
+  "explanation": "Dodoma is the official capital of Tanzania."
+ },
+ {
+  "question": "What is the official currency of Tanzania?",
+  "options": [
+   "The pula",
+   "The Libyan dinar",
+   "The CFA franc",
+   "The Tanzanian shilling"
+  ],
+  "explanation": "The Tanzanian shilling is the official currency of Tanzania."
+ },
+ {
+  "question": "What is the capital of Uganda?",
+  "options": [
+   "Gaborone",
+   "Kampala",
+   "Kinshasa",
+   "Tripoli"
+  ],
+  "explanation": "The capital of Uganda is Kampala."
+ },
+ {
+  "question": "Kampala is the capital of which country?",
+  "options": [
+   "Uganda",
+   "Zambia",
+   "Zimbabwe",
+   "Gabon"
+  ],
+  "explanation": "Kampala is the capital of Uganda."
+ },
+ {
+  "question": "What is the official currency of Uganda?",
+  "options": [
+   "The Ugandan shilling",
+   "The Namibian dollar",
+   "The Sudanese pound",
+   "The pula"
+  ],
+  "explanation": "The Ugandan shilling is the official currency of Uganda."
+ },
+ {
+  "question": "What is the capital of Zambia?",
+  "options": [
+   "Ouagadougou",
+   "Lusaka",
+   "Luanda",
+   "N'Djamena"
+  ],
+  "explanation": "The capital of Zambia is Lusaka."
+ },
+ {
+  "question": "Lusaka is the capital of which country?",
+  "options": [
+   "Tanzania",
+   "Angola",
+   "Libya",
+   "Zambia"
+  ],
+  "explanation": "Lusaka is the capital of Zambia."
+ },
+ {
+  "question": "What is the official currency of Zambia?",
+  "options": [
+   "The Namibian dollar",
+   "The CFA franc",
+   "The metical",
+   "The Zambian kwacha"
+  ],
+  "explanation": "The Zambian kwacha is the official currency of Zambia."
+ },
+ {
+  "question": "What is the capital of Zimbabwe?",
+  "options": [
+   "Kigali",
+   "Antananarivo",
+   "Lusaka",
+   "Harare"
+  ],
+  "explanation": "The capital of Zimbabwe is Harare."
+ },
+ {
+  "question": "Harare is the capital of which country?",
+  "options": [
+   "Mozambique",
+   "Angola",
+   "Zimbabwe",
+   "Guinea"
+  ],
+  "explanation": "Harare is the capital of Zimbabwe."
+ },
+ {
+  "question": "What is the capital of Angola?",
+  "options": [
+   "Kampala",
+   "Ouagadougou",
+   "Khartoum",
+   "Luanda"
+  ],
+  "explanation": "The capital of Angola is Luanda."
+ },
+ {
+  "question": "Luanda is the capital of which country?",
+  "options": [
+   "The Republic of the Congo",
+   "Gabon",
+   "Libya",
+   "Angola"
+  ],
+  "explanation": "Luanda is the capital of Angola."
+ },
+ {
+  "question": "What is the official currency of Angola?",
+  "options": [
+   "The Rwandan franc",
+   "The kwanza",
+   "The Tanzanian shilling",
+   "The CFA franc"
+  ],
+  "explanation": "The kwanza is the official currency of Angola."
+ },
+ {
+  "question": "What is the capital of Mozambique?",
+  "options": [
+   "Gaborone",
+   "Maputo",
+   "Niamey",
+   "N'Djamena"
+  ],
+  "explanation": "The capital of Mozambique is Maputo."
+ },
+ {
+  "question": "Maputo is the capital of which country?",
+  "options": [
+   "Mali",
+   "Rwanda",
+   "Mozambique",
+   "Botswana"
+  ],
+  "explanation": "Maputo is the capital of Mozambique."
+ },
+ {
+  "question": "What is the official currency of Mozambique?",
+  "options": [
+   "The metical",
+   "The CFA franc",
+   "The Libyan dinar",
+   "The Rwandan franc"
+  ],
+  "explanation": "The metical is the official currency of Mozambique."
+ },
+ {
+  "question": "What is the capital of Namibia?",
+  "options": [
+   "Brazzaville",
+   "Gaborone",
+   "Windhoek",
+   "Kigali"
+  ],
+  "explanation": "The capital of Namibia is Windhoek."
+ },
+ {
+  "question": "Windhoek is the capital of which country?",
+  "options": [
+   "Niger",
+   "Namibia",
+   "Burkina Faso",
+   "Zambia"
+  ],
+  "explanation": "Windhoek is the capital of Namibia."
+ },
+ {
+  "question": "What is the official currency of Namibia?",
+  "options": [
+   "The Guinean franc",
+   "The Sudanese pound",
+   "The Tanzanian shilling",
+   "The Namibian dollar"
+  ],
+  "explanation": "The Namibian dollar is the official currency of Namibia."
+ },
+ {
+  "question": "What is the capital of Botswana?",
+  "options": [
+   "Gaborone",
+   "Kinshasa",
+   "Harare",
+   "Lomé"
+  ],
+  "explanation": "The capital of Botswana is Gaborone."
+ },
+ {
+  "question": "Gaborone is the capital of which country?",
+  "options": [
+   "Botswana",
+   "Namibia",
+   "Gabon",
+   "The Republic of the Congo"
+  ],
+  "explanation": "Gaborone is the capital of Botswana."
+ },
+ {
+  "question": "What is the official currency of Botswana?",
+  "options": [
+   "The Guinean franc",
+   "The pula",
+   "The ariary",
+   "The CFA franc"
+  ],
+  "explanation": "The pula is the official currency of Botswana."
+ },
+ {
+  "question": "What is the capital of Madagascar?",
+  "options": [
+   "Kigali",
+   "Tripoli",
+   "Luanda",
+   "Antananarivo"
+  ],
+  "explanation": "The capital of Madagascar is Antananarivo."
+ },
+ {
+  "question": "Antananarivo is the capital of which country?",
+  "options": [
+   "The Republic of the Congo",
+   "Madagascar",
+   "Mali",
+   "Gabon"
+  ],
+  "explanation": "Antananarivo is the capital of Madagascar."
+ },
+ {
+  "question": "What is the official currency of Madagascar?",
+  "options": [
+   "The ariary",
+   "The CFA franc",
+   "The Ugandan shilling",
+   "The Congolese franc"
+  ],
+  "explanation": "The ariary is the official currency of Madagascar."
+ },
+ {
+  "question": "What is the capital of Mauritius?",
+  "options": [
+   "Bangui",
+   "Maseru",
+   "Port Louis",
+   "Lilongwe"
+  ],
+  "explanation": "The capital of Mauritius is Port Louis."
+ },
+ {
+  "question": "Port Louis is the capital of which country?",
+  "options": [
+   "Mauritius",
+   "South Sudan",
+   "The Central African Republic",
+   "Mauritania"
+  ],
+  "explanation": "Port Louis is the capital of Mauritius."
+ },
+ {
+  "question": "What is the official currency of Mauritius?",
+  "options": [
+   "The leone",
+   "The loti",
+   "The Mauritian rupee",
+   "The CFA franc"
+  ],
+  "explanation": "The Mauritian rupee is the official currency of Mauritius."
+ },
+ {
+  "question": "What is the capital of the Republic of the Congo?",
+  "options": [
+   "N'Djamena",
+   "Kigali",
+   "Brazzaville",
+   "Bamako"
+  ],
+  "explanation": "The capital of the Republic of the Congo is Brazzaville."
+ },
+ {
+  "question": "Brazzaville is the capital of which country?",
+  "options": [
+   "Gabon",
+   "Sudan",
+   "The Democratic Republic of the Congo",
+   "The Republic of the Congo"
+  ],
+  "explanation": "Brazzaville is the capital of the Republic of the Congo."
+ },
+ {
+  "question": "What is the official currency of the Republic of the Congo?",
+  "options": [
+   "The kwanza",
+   "The pula",
+   "The CFA franc",
+   "The Sudanese pound"
+  ],
+  "explanation": "The CFA franc is the official currency of the Republic of the Congo."
+ },
+ {
+  "question": "What is the capital of Gabon?",
+  "options": [
+   "Dodoma",
+   "N'Djamena",
+   "Kinshasa",
+   "Libreville"
+  ],
+  "explanation": "The capital of Gabon is Libreville."
+ },
+ {
+  "question": "Libreville is the capital of which country?",
+  "options": [
+   "Botswana",
+   "Chad",
+   "Niger",
+   "Gabon"
+  ],
+  "explanation": "Libreville is the capital of Gabon."
+ },
+ {
+  "question": "What is the official currency of Gabon?",
+  "options": [
+   "The Guinean franc",
+   "The CFA franc",
+   "The Libyan dinar",
+   "The Tanzanian shilling"
+  ],
+  "explanation": "The CFA franc is the official currency of Gabon."
+ },
+ {
+  "question": "What is the capital of Rwanda?",
+  "options": [
+   "N'Djamena",
+   "Khartoum",
+   "Libreville",
+   "Kigali"
+  ],
+  "explanation": "The capital of Rwanda is Kigali."
+ },
+ {
+  "question": "Kigali is the capital of which country?",
+  "options": [
+   "Tanzania",
+   "Zimbabwe",
+   "Niger",
+   "Rwanda"
+  ],
+  "explanation": "Kigali is the capital of Rwanda."
+ },
+ {
+  "question": "What is the official currency of Rwanda?",
+  "options": [
+   "The Zambian kwacha",
+   "The CFA franc",
+   "The Sudanese pound",
+   "The Rwandan franc"
+  ],
+  "explanation": "The Rwandan franc is the official currency of Rwanda."
+ },
+ {
+  "question": "What is the official capital of Burundi?",
+  "options": [
+   "Malabo",
+   "Monrovia",
+   "Gitega",
+   "Lilongwe"
+  ],
+  "explanation": "The official capital of Burundi is Gitega."
+ },
+ {
+  "question": "Gitega is the official capital of which country?",
+  "options": [
+   "Eritrea",
+   "Burundi",
+   "Djibouti",
+   "Somalia"
+  ],
+  "explanation": "Gitega is the official capital of Burundi."
+ },
+ {
+  "question": "What is the official currency of Burundi?",
+  "options": [
+   "The Burundian franc",
+   "The CFA franc",
+   "The South Sudanese pound",
+   "The Liberian dollar"
+  ],
+  "explanation": "The Burundian franc is the official currency of Burundi."
+ },
+ {
+  "question": "What is the capital of Somalia?",
+  "options": [
+   "Mogadishu",
+   "Banjul",
+   "Freetown",
+   "Asmara"
+  ],
+  "explanation": "The capital of Somalia is Mogadishu."
+ },
+ {
+  "question": "Mogadishu is the capital of which country?",
+  "options": [
+   "Eritrea",
+   "Somalia",
+   "Gambia",
+   "Sierra Leone"
+  ],
+  "explanation": "Mogadishu is the capital of Somalia."
+ },
+ {
+  "question": "What is the official currency of Somalia?",
+  "options": [
+   "The Somali shilling",
+   "The CFA franc",
+   "The leone",
+   "The dalasi"
+  ],
+  "explanation": "The Somali shilling is the official currency of Somalia."
+ },
+ {
+  "question": "What is the capital of Eritrea?",
+  "options": [
+   "Asmara",
+   "Juba",
+   "Monrovia",
+   "Port Louis"
+  ],
+  "explanation": "The capital of Eritrea is Asmara."
+ },
+ {
+  "question": "Asmara is the capital of which country?",
+  "options": [
+   "Liberia",
+   "Equatorial Guinea",
+   "Eritrea",
+   "Burundi"
+  ],
+  "explanation": "Asmara is the capital of Eritrea."
+ },
+ {
+  "question": "What is the official currency of Eritrea?",
+  "options": [
+   "The Somali shilling",
+   "The leone",
+   "The nakfa",
+   "The dalasi"
+  ],
+  "explanation": "The nakfa is the official currency of Eritrea."
+ },
+ {
+  "question": "What is the capital of Djibouti?",
+  "options": [
+   "Bissau",
+   "Freetown",
+   "Asmara",
+   "Djibouti"
+  ],
+  "explanation": "The capital of Djibouti is Djibouti."
+ },
+ {
+  "question": "What is the official currency of Djibouti?",
+  "options": [
+   "The nakfa",
+   "The Somali shilling",
+   "The leone",
+   "The Djiboutian franc"
+  ],
+  "explanation": "The Djiboutian franc is the official currency of Djibouti."
+ },
+ {
+  "question": "What is the capital of Mauritania?",
+  "options": [
+   "Djibouti",
+   "Gitega",
+   "Nouakchott",
+   "Maseru"
+  ],
+  "explanation": "The capital of Mauritania is Nouakchott."
+ },
+ {
+  "question": "Nouakchott is the capital of which country?",
+  "options": [
+   "Gambia",
+   "Mauritania",
+   "Guinea-Bissau",
+   "Djibouti"
+  ],
+  "explanation": "Nouakchott is the capital of Mauritania."
+ },
+ {
+  "question": "What is the official currency of Mauritania?",
+  "options": [
+   "The Burundian franc",
+   "The dalasi",
+   "The ouguiya",
+   "The leone"
+  ],
+  "explanation": "The ouguiya is the official currency of Mauritania."
+ },
+ {
+  "question": "What is the capital of Gambia?",
+  "options": [
+   "Lilongwe",
+   "Gitega",
+   "Asmara",
+   "Banjul"
+  ],
+  "explanation": "The capital of Gambia is Banjul."
+ },
+ {
+  "question": "Banjul is the capital of which country?",
+  "options": [
+   "Somalia",
+   "Gambia",
+   "Equatorial Guinea",
+   "Mauritania"
+  ],
+  "explanation": "Banjul is the capital of Gambia."
+ },
+ {
+  "question": "What is the official currency of Gambia?",
+  "options": [
+   "The Malawian kwacha",
+   "The Mauritian rupee",
+   "The Djiboutian franc",
+   "The dalasi"
+  ],
+  "explanation": "The dalasi is the official currency of Gambia."
+ },
+ {
+  "question": "What is the capital of Guinea-Bissau?",
+  "options": [
+   "Maseru",
+   "Bissau",
+   "Monrovia",
+   "Bangui"
+  ],
+  "explanation": "The capital of Guinea-Bissau is Bissau."
+ },
+ {
+  "question": "Bissau is the capital of which country?",
+  "options": [
+   "Malawi",
+   "Lesotho",
+   "Guinea-Bissau",
+   "The Central African Republic"
+  ],
+  "explanation": "Bissau is the capital of Guinea-Bissau."
+ },
+ {
+  "question": "What is the official currency of Guinea-Bissau?",
+  "options": [
+   "The Djiboutian franc",
+   "The CFA franc",
+   "The Burundian franc",
+   "The leone"
+  ],
+  "explanation": "The CFA franc is the official currency of Guinea-Bissau."
+ },
+ {
+  "question": "What is the capital of Sierra Leone?",
+  "options": [
+   "Nouakchott",
+   "Bissau",
+   "Banjul",
+   "Freetown"
+  ],
+  "explanation": "The capital of Sierra Leone is Freetown."
+ },
+ {
+  "question": "Freetown is the capital of which country?",
+  "options": [
+   "Malawi",
+   "Mauritius",
+   "Sierra Leone",
+   "Djibouti"
+  ],
+  "explanation": "Freetown is the capital of Sierra Leone."
+ },
+ {
+  "question": "What is the official currency of Sierra Leone?",
+  "options": [
+   "The South Sudanese pound",
+   "The nakfa",
+   "The leone",
+   "The dalasi"
+  ],
+  "explanation": "The leone is the official currency of Sierra Leone."
+ },
+ {
+  "question": "What is the capital of Liberia?",
+  "options": [
+   "Maseru",
+   "Monrovia",
+   "Gitega",
+   "Bissau"
+  ],
+  "explanation": "The capital of Liberia is Monrovia."
+ },
+ {
+  "question": "Monrovia is the capital of which country?",
+  "options": [
+   "Burundi",
+   "Sierra Leone",
+   "Liberia",
+   "Malawi"
+  ],
+  "explanation": "Monrovia is the capital of Liberia."
+ },
+ {
+  "question": "What is the official currency of Liberia?",
+  "options": [
+   "The ouguiya",
+   "The Somali shilling",
+   "The CFA franc",
+   "The Liberian dollar"
+  ],
+  "explanation": "The Liberian dollar is the official currency of Liberia."
+ },
+ {
+  "question": "What is the capital of Cape Verde?",
+  "options": [
+   "Victoria",
+   "Praia",
+   "São Tomé",
+   "Moroni"
+  ],
+  "explanation": "The capital of Cape Verde is Praia."
+ },
+ {
+  "question": "Praia is the capital of which country?",
+  "options": [
+   "Cape Verde",
+   "Seychelles",
+   "São Tomé and Príncipe",
+   "Comoros"
+  ],
+  "explanation": "Praia is the capital of Cape Verde."
+ },
+ {
+  "question": "What is the official currency of Cape Verde?",
+  "options": [
+   "The Comorian franc",
+   "The Seychellois rupee",
+   "The dobra",
+   "The Cape Verdean escudo"
+  ],
+  "explanation": "The Cape Verdean escudo is the official currency of Cape Verde."
+ },
+ {
+  "question": "What is the capital of São Tomé and Príncipe?",
+  "options": [
+   "Moroni",
+   "Praia",
+   "Victoria",
+   "São Tomé"
+  ],
+  "explanation": "The capital of São Tomé and Príncipe is São Tomé."
+ },
+ {
+  "question": "São Tomé is the capital of which country?",
+  "options": [
+   "Comoros",
+   "Seychelles",
+   "São Tomé and Príncipe",
+   "Cape Verde"
+  ],
+  "explanation": "São Tomé is the capital of São Tomé and Príncipe."
+ },
+ {
+  "question": "What is the official currency of São Tomé and Príncipe?",
+  "options": [
+   "The Cape Verdean escudo",
+   "The Comorian franc",
+   "The dobra",
+   "The Seychellois rupee"
+  ],
+  "explanation": "The dobra is the official currency of São Tomé and Príncipe."
+ },
+ {
+  "question": "What is the capital of Equatorial Guinea?",
+  "options": [
+   "Lilongwe",
+   "Maseru",
+   "Bissau",
+   "Malabo"
+  ],
+  "explanation": "The capital of Equatorial Guinea is Malabo."
+ },
+ {
+  "question": "Malabo is the capital of which country?",
+  "options": [
+   "Equatorial Guinea",
+   "The Central African Republic",
+   "Malawi",
+   "Mauritius"
+  ],
+  "explanation": "Malabo is the capital of Equatorial Guinea."
+ },
+ {
+  "question": "What is the official currency of Equatorial Guinea?",
+  "options": [
+   "The Liberian dollar",
+   "The CFA franc",
+   "The leone",
+   "The Somali shilling"
+  ],
+  "explanation": "The CFA franc is the official currency of Equatorial Guinea."
+ },
+ {
+  "question": "What is the capital of the Central African Republic?",
+  "options": [
+   "Gitega",
+   "Bangui",
+   "Juba",
+   "Asmara"
+  ],
+  "explanation": "The capital of the Central African Republic is Bangui."
+ },
+ {
+  "question": "Bangui is the capital of which country?",
+  "options": [
+   "The Central African Republic",
+   "Sierra Leone",
+   "Lesotho",
+   "South Sudan"
+  ],
+  "explanation": "Bangui is the capital of the Central African Republic."
+ },
+ {
+  "question": "What is the official currency of the Central African Republic?",
+  "options": [
+   "The CFA franc",
+   "The leone",
+   "The nakfa",
+   "The Burundian franc"
+  ],
+  "explanation": "The CFA franc is the official currency of the Central African Republic."
+ },
+ {
+  "question": "What is the capital of South Sudan?",
+  "options": [
+   "Juba",
+   "Port Louis",
+   "Nouakchott",
+   "Lilongwe"
+  ],
+  "explanation": "The capital of South Sudan is Juba."
+ },
+ {
+  "question": "Juba is the capital of which country?",
+  "options": [
+   "Sierra Leone",
+   "Liberia",
+   "South Sudan",
+   "Eritrea"
+  ],
+  "explanation": "Juba is the capital of South Sudan."
+ },
+ {
+  "question": "What is the official currency of South Sudan?",
+  "options": [
+   "The nakfa",
+   "The Burundian franc",
+   "The South Sudanese pound",
+   "The Mauritian rupee"
+  ],
+  "explanation": "The South Sudanese pound is the official currency of South Sudan."
+ },
+ {
+  "question": "What is the capital of Malawi?",
+  "options": [
+   "Freetown",
+   "Malabo",
+   "Lilongwe",
+   "Bissau"
+  ],
+  "explanation": "The capital of Malawi is Lilongwe."
+ },
+ {
+  "question": "Lilongwe is the capital of which country?",
+  "options": [
+   "Malawi",
+   "Burundi",
+   "Somalia",
+   "Djibouti"
+  ],
+  "explanation": "Lilongwe is the capital of Malawi."
+ },
+ {
+  "question": "What is the official currency of Malawi?",
+  "options": [
+   "The Malawian kwacha",
+   "The CFA franc",
+   "The Djiboutian franc",
+   "The South Sudanese pound"
+  ],
+  "explanation": "The Malawian kwacha is the official currency of Malawi."
+ },
+ {
+  "question": "What is the capital of Lesotho?",
+  "options": [
+   "Malabo",
+   "Gitega",
+   "Bissau",
+   "Maseru"
+  ],
+  "explanation": "The capital of Lesotho is Maseru."
+ },
+ {
+  "question": "Maseru is the capital of which country?",
+  "options": [
+   "Sierra Leone",
+   "Lesotho",
+   "Mauritius",
+   "Gambia"
+  ],
+  "explanation": "Maseru is the capital of Lesotho."
+ },
+ {
+  "question": "What is the official currency of Lesotho?",
+  "options": [
+   "The dalasi",
+   "The leone",
+   "The South Sudanese pound",
+   "The loti"
+  ],
+  "explanation": "The loti is the official currency of Lesotho."
+ },
+ {
+  "question": "What is the capital of Comoros?",
+  "options": [
+   "Victoria",
+   "Moroni",
+   "São Tomé",
+   "Praia"
+  ],
+  "explanation": "The capital of Comoros is Moroni."
+ },
+ {
+  "question": "Moroni is the capital of which country?",
+  "options": [
+   "Cape Verde",
+   "São Tomé and Príncipe",
+   "Seychelles",
+   "Comoros"
+  ],
+  "explanation": "Moroni is the capital of Comoros."
+ },
+ {
+  "question": "What is the official currency of Comoros?",
+  "options": [
+   "The dobra",
+   "The Comorian franc",
+   "The Cape Verdean escudo",
+   "The Seychellois rupee"
+  ],
+  "explanation": "The Comorian franc is the official currency of Comoros."
+ },
+ {
+  "question": "What is the capital of Seychelles?",
+  "options": [
+   "Praia",
+   "São Tomé",
+   "Victoria",
+   "Moroni"
+  ],
+  "explanation": "The capital of Seychelles is Victoria."
+ },
+ {
+  "question": "Victoria is the capital of which country?",
+  "options": [
+   "Cape Verde",
+   "Seychelles",
+   "São Tomé and Príncipe",
+   "Comoros"
+  ],
+  "explanation": "Victoria is the capital of Seychelles."
+ },
+ {
+  "question": "What is the official currency of Seychelles?",
+  "options": [
+   "The Cape Verdean escudo",
+   "The Comorian franc",
+   "The Seychellois rupee",
+   "The dobra"
+  ],
+  "explanation": "The Seychellois rupee is the official currency of Seychelles."
+ },
+ {
+  "question": "What is the capital of France?",
+  "options": [
+   "London",
+   "Madrid",
+   "Moscow",
+   "Paris"
+  ],
+  "explanation": "The capital of France is Paris."
+ },
+ {
+  "question": "Paris is the capital of which country?",
+  "options": [
+   "Sweden",
+   "Spain",
+   "France",
+   "Austria"
+  ],
+  "explanation": "Paris is the capital of France."
+ },
+ {
+  "question": "Berlin is the capital of which country?",
+  "options": [
+   "Switzerland",
+   "Spain",
+   "Germany",
+   "France"
+  ],
+  "explanation": "Berlin is the capital of Germany."
+ },
+ {
+  "question": "What is the capital of Italy?",
+  "options": [
+   "Rome",
+   "Bern",
+   "Moscow",
+   "Oslo"
+  ],
+  "explanation": "The capital of Italy is Rome."
+ },
+ {
+  "question": "Rome is the capital of which country?",
+  "options": [
+   "Poland",
+   "Italy",
+   "Austria",
+   "Greece"
+  ],
+  "explanation": "Rome is the capital of Italy."
+ },
+ {
+  "question": "Madrid is the capital of which country?",
+  "options": [
+   "Portugal",
+   "Spain",
+   "The Netherlands",
+   "France"
+  ],
+  "explanation": "Madrid is the capital of Spain."
+ },
+ {
+  "question": "What is the capital of the United Kingdom?",
+  "options": [
+   "Lisbon",
+   "Brussels",
+   "London",
+   "Paris"
+  ],
+  "explanation": "The capital of the United Kingdom is London."
+ },
+ {
+  "question": "London is the capital of which country?",
+  "options": [
+   "Norway",
+   "The United Kingdom",
+   "Greece",
+   "Austria"
+  ],
+  "explanation": "London is the capital of the United Kingdom."
+ },
+ {
+  "question": "What is the official currency of the United Kingdom?",
+  "options": [
+   "The U.S. dollar",
+   "The Belize dollar",
+   "The pound sterling",
+   "The CFA franc"
+  ],
+  "explanation": "The pound sterling is the official currency of the United Kingdom."
+ },
+ {
+  "question": "Lisbon is the capital of which country?",
+  "options": [
+   "The United Kingdom",
+   "Belgium",
+   "Russia",
+   "Portugal"
+  ],
+  "explanation": "Lisbon is the capital of Portugal."
+ },
+ {
+  "question": "What is the capital of the Netherlands?",
+  "options": [
+   "Vienna",
+   "Paris",
+   "Bern",
+   "Amsterdam"
+  ],
+  "explanation": "The capital of the Netherlands is Amsterdam."
+ },
+ {
+  "question": "Amsterdam is the capital of which country?",
+  "options": [
+   "France",
+   "Germany",
+   "Italy",
+   "The Netherlands"
+  ],
+  "explanation": "Amsterdam is the capital of the Netherlands."
+ },
+ {
+  "question": "What is the capital of Belgium?",
+  "options": [
+   "Brussels",
+   "Rome",
+   "Oslo",
+   "Bern"
+  ],
+  "explanation": "The capital of Belgium is Brussels."
+ },
+ {
+  "question": "Brussels is the capital of which country?",
+  "options": [
+   "Switzerland",
+   "Belgium",
+   "The Netherlands",
+   "Italy"
+  ],
+  "explanation": "Brussels is the capital of Belgium."
+ },
+ {
+  "question": "What is the capital of Switzerland?",
+  "options": [
+   "Bern",
+   "Warsaw",
+   "Vienna",
+   "London"
+  ],
+  "explanation": "The capital of Switzerland is Bern."
+ },
+ {
+  "question": "Bern is the capital of which country?",
+  "options": [
+   "Poland",
+   "Greece",
+   "Russia",
+   "Switzerland"
+  ],
+  "explanation": "Bern is the capital of Switzerland."
+ },
+ {
+  "question": "What is the official currency of Switzerland?",
+  "options": [
+   "The CFA franc",
+   "The Egyptian pound",
+   "The Swiss franc",
+   "The kyat"
+  ],
+  "explanation": "The Swiss franc is the official currency of Switzerland."
+ },
+ {
+  "question": "What is the capital of Austria?",
+  "options": [
+   "Berlin",
+   "Vienna",
+   "Brussels",
+   "Amsterdam"
+  ],
+  "explanation": "The capital of Austria is Vienna."
+ },
+ {
+  "question": "Vienna is the capital of which country?",
+  "options": [
+   "Spain",
+   "Greece",
+   "The United Kingdom",
+   "Austria"
+  ],
+  "explanation": "Vienna is the capital of Austria."
+ },
+ {
+  "question": "What is the capital of Greece?",
+  "options": [
+   "Athens",
+   "Vienna",
+   "Rome",
+   "Bern"
+  ],
+  "explanation": "The capital of Greece is Athens."
+ },
+ {
+  "question": "Athens is the capital of which country?",
+  "options": [
+   "Greece",
+   "Switzerland",
+   "Austria",
+   "The Netherlands"
+  ],
+  "explanation": "Athens is the capital of Greece."
+ },
+ {
+  "question": "Stockholm is the capital of which country?",
+  "options": [
+   "Germany",
+   "France",
+   "Spain",
+   "Sweden"
+  ],
+  "explanation": "Stockholm is the capital of Sweden."
+ },
+ {
+  "question": "What is the official currency of Sweden?",
+  "options": [
+   "The Swedish krona",
+   "The Eastern Caribbean dollar",
+   "The lempira",
+   "The Qatari riyal"
+  ],
+  "explanation": "The Swedish krona is the official currency of Sweden."
+ },
+ {
+  "question": "What is the capital of Norway?",
+  "options": [
+   "Warsaw",
+   "Oslo",
+   "Athens",
+   "Lisbon"
+  ],
+  "explanation": "The capital of Norway is Oslo."
+ },
+ {
+  "question": "Oslo is the capital of which country?",
+  "options": [
+   "Greece",
+   "Austria",
+   "Norway",
+   "Poland"
+  ],
+  "explanation": "Oslo is the capital of Norway."
+ },
+ {
+  "question": "What is the official currency of Norway?",
+  "options": [
+   "The Norwegian krone",
+   "The sol",
+   "The baht",
+   "The yen"
+  ],
+  "explanation": "The Norwegian krone is the official currency of Norway."
+ },
+ {
+  "question": "What is the capital of Russia?",
+  "options": [
+   "Paris",
+   "Rome",
+   "Moscow",
+   "Madrid"
+  ],
+  "explanation": "The capital of Russia is Moscow."
+ },
+ {
+  "question": "Moscow is the capital of which country?",
+  "options": [
+   "Belgium",
+   "The Netherlands",
+   "Greece",
+   "Russia"
+  ],
+  "explanation": "Moscow is the capital of Russia."
+ },
+ {
+  "question": "What is the official currency of Russia?",
+  "options": [
+   "The Argentine peso",
+   "The ruble",
+   "The pound sterling",
+   "The ariary"
+  ],
+  "explanation": "The ruble is the official currency of Russia."
+ },
+ {
+  "question": "Warsaw is the capital of which country?",
+  "options": [
+   "Poland",
+   "Germany",
+   "The Netherlands",
+   "Greece"
+  ],
+  "explanation": "Warsaw is the capital of Poland."
+ },
+ {
+  "question": "What is the official currency of Poland?",
+  "options": [
+   "The vatu",
+   "The zloty",
+   "The Solomon Islands dollar",
+   "The leone"
+  ],
+  "explanation": "The zloty is the official currency of Poland."
+ },
+ {
+  "question": "What is the capital of Ireland?",
+  "options": [
+   "Zagreb",
+   "Prague",
+   "Sofia",
+   "Dublin"
+  ],
+  "explanation": "The capital of Ireland is Dublin."
+ },
+ {
+  "question": "Dublin is the capital of which country?",
+  "options": [
+   "Romania",
+   "Finland",
+   "Ireland",
+   "Czechia"
+  ],
+  "explanation": "Dublin is the capital of Ireland."
+ },
+ {
+  "question": "What is the capital of Denmark?",
+  "options": [
+   "Sofia",
+   "Copenhagen",
+   "Budapest",
+   "Prague"
+  ],
+  "explanation": "The capital of Denmark is Copenhagen."
+ },
+ {
+  "question": "Copenhagen is the capital of which country?",
+  "options": [
+   "Croatia",
+   "Ireland",
+   "Iceland",
+   "Denmark"
+  ],
+  "explanation": "Copenhagen is the capital of Denmark."
+ },
+ {
+  "question": "What is the official currency of Denmark?",
+  "options": [
+   "The Danish krone",
+   "The Czech koruna",
+   "The Serbian dinar",
+   "The Icelandic króna"
+  ],
+  "explanation": "The Danish krone is the official currency of Denmark."
+ },
+ {
+  "question": "What is the capital of Finland?",
+  "options": [
+   "Zagreb",
+   "Helsinki",
+   "Dublin",
+   "Sofia"
+  ],
+  "explanation": "The capital of Finland is Helsinki."
+ },
+ {
+  "question": "Helsinki is the capital of which country?",
+  "options": [
+   "Denmark",
+   "Finland",
+   "Czechia",
+   "Serbia"
+  ],
+  "explanation": "Helsinki is the capital of Finland."
+ },
+ {
+  "question": "What is the capital of Hungary?",
+  "options": [
+   "Copenhagen",
+   "Belgrade",
+   "Reykjavik",
+   "Budapest"
+  ],
+  "explanation": "The capital of Hungary is Budapest."
+ },
+ {
+  "question": "Budapest is the capital of which country?",
+  "options": [
+   "Bulgaria",
+   "Hungary",
+   "Finland",
+   "Ireland"
+  ],
+  "explanation": "Budapest is the capital of Hungary."
+ },
+ {
+  "question": "What is the official currency of Hungary?",
+  "options": [
+   "The Serbian dinar",
+   "The forint",
+   "The Czech koruna",
+   "The Danish krone"
+  ],
+  "explanation": "The forint is the official currency of Hungary."
+ },
+ {
+  "question": "What is the capital of Czechia?",
+  "options": [
+   "Kyiv",
+   "Belgrade",
+   "Reykjavik",
+   "Prague"
+  ],
+  "explanation": "The capital of Czechia is Prague."
+ },
+ {
+  "question": "Prague is the capital of which country?",
+  "options": [
+   "Bulgaria",
+   "Hungary",
+   "Finland",
+   "Czechia"
+  ],
+  "explanation": "Prague is the capital of Czechia."
+ },
+ {
+  "question": "What is the official currency of Czechia?",
+  "options": [
+   "The forint",
+   "The Czech koruna",
+   "The Danish krone",
+   "The Romanian leu"
+  ],
+  "explanation": "The Czech koruna is the official currency of Czechia."
+ },
+ {
+  "question": "What is the capital of Romania?",
+  "options": [
+   "Helsinki",
+   "Bucharest",
+   "Sofia",
+   "Budapest"
+  ],
+  "explanation": "The capital of Romania is Bucharest."
+ },
+ {
+  "question": "Bucharest is the capital of which country?",
+  "options": [
+   "Romania",
+   "Ireland",
+   "Czechia",
+   "Denmark"
+  ],
+  "explanation": "Bucharest is the capital of Romania."
+ },
+ {
+  "question": "What is the official currency of Romania?",
+  "options": [
+   "The Czech koruna",
+   "The Romanian leu",
+   "The forint",
+   "The hryvnia"
+  ],
+  "explanation": "The Romanian leu is the official currency of Romania."
+ },
+ {
+  "question": "What is the capital of Ukraine?",
+  "options": [
+   "Helsinki",
+   "Kyiv",
+   "Copenhagen",
+   "Sofia"
+  ],
+  "explanation": "The capital of Ukraine is Kyiv."
+ },
+ {
+  "question": "Kyiv is the capital of which country?",
+  "options": [
+   "Iceland",
+   "Serbia",
+   "Denmark",
+   "Ukraine"
+  ],
+  "explanation": "Kyiv is the capital of Ukraine."
+ },
+ {
+  "question": "What is the official currency of Ukraine?",
+  "options": [
+   "The hryvnia",
+   "The forint",
+   "The Czech koruna",
+   "The Romanian leu"
+  ],
+  "explanation": "The hryvnia is the official currency of Ukraine."
+ },
+ {
+  "question": "What is the capital of Iceland?",
+  "options": [
+   "Zagreb",
+   "Sofia",
+   "Reykjavik",
+   "Helsinki"
+  ],
+  "explanation": "The capital of Iceland is Reykjavik."
+ },
+ {
+  "question": "Reykjavik is the capital of which country?",
+  "options": [
+   "Iceland",
+   "Finland",
+   "Hungary",
+   "Ireland"
+  ],
+  "explanation": "Reykjavik is the capital of Iceland."
+ },
+ {
+  "question": "What is the official currency of Iceland?",
+  "options": [
+   "The Serbian dinar",
+   "The Icelandic króna",
+   "The hryvnia",
+   "The forint"
+  ],
+  "explanation": "The Icelandic króna is the official currency of Iceland."
+ },
+ {
+  "question": "What is the capital of Croatia?",
+  "options": [
+   "Zagreb",
+   "Dublin",
+   "Budapest",
+   "Helsinki"
+  ],
+  "explanation": "The capital of Croatia is Zagreb."
+ },
+ {
+  "question": "Zagreb is the capital of which country?",
+  "options": [
+   "Serbia",
+   "Croatia",
+   "Finland",
+   "Ukraine"
+  ],
+  "explanation": "Zagreb is the capital of Croatia."
+ },
+ {
+  "question": "What is the capital of Serbia?",
+  "options": [
+   "Helsinki",
+   "Belgrade",
+   "Bucharest",
+   "Reykjavik"
+  ],
+  "explanation": "The capital of Serbia is Belgrade."
+ },
+ {
+  "question": "Belgrade is the capital of which country?",
+  "options": [
+   "Croatia",
+   "Denmark",
+   "Ireland",
+   "Serbia"
+  ],
+  "explanation": "Belgrade is the capital of Serbia."
+ },
+ {
+  "question": "What is the official currency of Serbia?",
+  "options": [
+   "The Danish krone",
+   "The hryvnia",
+   "The Serbian dinar",
+   "The Czech koruna"
+  ],
+  "explanation": "The Serbian dinar is the official currency of Serbia."
+ },
+ {
+  "question": "What is the capital of Bulgaria?",
+  "options": [
+   "Bucharest",
+   "Belgrade",
+   "Sofia",
+   "Helsinki"
+  ],
+  "explanation": "The capital of Bulgaria is Sofia."
+ },
+ {
+  "question": "Sofia is the capital of which country?",
+  "options": [
+   "Romania",
+   "Finland",
+   "Czechia",
+   "Bulgaria"
+  ],
+  "explanation": "Sofia is the capital of Bulgaria."
+ },
+ {
+  "question": "Bratislava is the capital of which country?",
+  "options": [
+   "Belarus",
+   "Slovakia",
+   "Albania",
+   "Cyprus"
+  ],
+  "explanation": "Bratislava is the capital of Slovakia."
+ },
+ {
+  "question": "What is the capital of Slovenia?",
+  "options": [
+   "Riga",
+   "Sarajevo",
+   "Luxembourg",
+   "Ljubljana"
+  ],
+  "explanation": "The capital of Slovenia is Ljubljana."
+ },
+ {
+  "question": "Ljubljana is the capital of which country?",
+  "options": [
+   "Luxembourg",
+   "Slovenia",
+   "Cyprus",
+   "Albania"
+  ],
+  "explanation": "Ljubljana is the capital of Slovenia."
+ },
+ {
+  "question": "What is the capital of Lithuania?",
+  "options": [
+   "Ljubljana",
+   "Vilnius",
+   "Luxembourg",
+   "Bratislava"
+  ],
+  "explanation": "The capital of Lithuania is Vilnius."
+ },
+ {
+  "question": "Vilnius is the capital of which country?",
+  "options": [
+   "Slovenia",
+   "Belarus",
+   "Lithuania",
+   "Slovakia"
+  ],
+  "explanation": "Vilnius is the capital of Lithuania."
+ },
+ {
+  "question": "What is the capital of Latvia?",
+  "options": [
+   "Chișinău",
+   "Riga",
+   "Ljubljana",
+   "Vilnius"
+  ],
+  "explanation": "The capital of Latvia is Riga."
+ },
+ {
+  "question": "Riga is the capital of which country?",
+  "options": [
+   "Latvia",
+   "North Macedonia",
+   "Malta",
+   "Luxembourg"
+  ],
+  "explanation": "Riga is the capital of Latvia."
+ },
+ {
+  "question": "Tallinn is the capital of which country?",
+  "options": [
+   "Latvia",
+   "Estonia",
+   "Slovenia",
+   "Slovakia"
+  ],
+  "explanation": "Tallinn is the capital of Estonia."
+ },
+ {
+  "question": "What is the capital of Belarus?",
+  "options": [
+   "Valletta",
+   "Tallinn",
+   "Sarajevo",
+   "Minsk"
+  ],
+  "explanation": "The capital of Belarus is Minsk."
+ },
+ {
+  "question": "Minsk is the capital of which country?",
+  "options": [
+   "Belarus",
+   "Cyprus",
+   "Latvia",
+   "Slovenia"
+  ],
+  "explanation": "Minsk is the capital of Belarus."
+ },
+ {
+  "question": "What is the official currency of Belarus?",
+  "options": [
+   "The Moldovan leu",
+   "The lek",
+   "The denar",
+   "The Belarusian ruble"
+  ],
+  "explanation": "The Belarusian ruble is the official currency of Belarus."
+ },
+ {
+  "question": "What is the capital of Luxembourg?",
+  "options": [
+   "Tallinn",
+   "Ljubljana",
+   "Vilnius",
+   "Luxembourg"
+  ],
+  "explanation": "The capital of Luxembourg is Luxembourg."
+ },
+ {
+  "question": "What is the capital of Albania?",
+  "options": [
+   "Minsk",
+   "Tirana",
+   "Chișinău",
+   "Luxembourg"
+  ],
+  "explanation": "The capital of Albania is Tirana."
+ },
+ {
+  "question": "Tirana is the capital of which country?",
+  "options": [
+   "Bosnia and Herzegovina",
+   "Moldova",
+   "Albania",
+   "Luxembourg"
+  ],
+  "explanation": "Tirana is the capital of Albania."
+ },
+ {
+  "question": "What is the official currency of Albania?",
+  "options": [
+   "The convertible mark",
+   "The denar",
+   "The lek",
+   "The Moldovan leu"
+  ],
+  "explanation": "The lek is the official currency of Albania."
+ },
+ {
+  "question": "What is the capital of North Macedonia?",
+  "options": [
+   "Ljubljana",
+   "Tallinn",
+   "Skopje",
+   "Luxembourg"
+  ],
+  "explanation": "The capital of North Macedonia is Skopje."
+ },
+ {
+  "question": "Skopje is the capital of which country?",
+  "options": [
+   "Albania",
+   "Moldova",
+   "North Macedonia",
+   "Bosnia and Herzegovina"
+  ],
+  "explanation": "Skopje is the capital of North Macedonia."
+ },
+ {
+  "question": "What is the official currency of North Macedonia?",
+  "options": [
+   "The denar",
+   "The Belarusian ruble",
+   "The convertible mark",
+   "The lek"
+  ],
+  "explanation": "The denar is the official currency of North Macedonia."
+ },
+ {
+  "question": "What is the capital of Bosnia and Herzegovina?",
+  "options": [
+   "Riga",
+   "Nicosia",
+   "Sarajevo",
+   "Vilnius"
+  ],
+  "explanation": "The capital of Bosnia and Herzegovina is Sarajevo."
+ },
+ {
+  "question": "Sarajevo is the capital of which country?",
+  "options": [
+   "Cyprus",
+   "Albania",
+   "Bosnia and Herzegovina",
+   "Malta"
+  ],
+  "explanation": "Sarajevo is the capital of Bosnia and Herzegovina."
+ },
+ {
+  "question": "What is the official currency of Bosnia and Herzegovina?",
+  "options": [
+   "The lek",
+   "The Moldovan leu",
+   "The convertible mark",
+   "The Belarusian ruble"
+  ],
+  "explanation": "The convertible mark is the official currency of Bosnia and Herzegovina."
+ },
+ {
+  "question": "What is the capital of Moldova?",
+  "options": [
+   "Riga",
+   "Ljubljana",
+   "Nicosia",
+   "Chișinău"
+  ],
+  "explanation": "The capital of Moldova is Chișinău."
+ },
+ {
+  "question": "Chișinău is the capital of which country?",
+  "options": [
+   "Estonia",
+   "Albania",
+   "Moldova",
+   "Malta"
+  ],
+  "explanation": "Chișinău is the capital of Moldova."
+ },
+ {
+  "question": "What is the official currency of Moldova?",
+  "options": [
+   "The Belarusian ruble",
+   "The Moldovan leu",
+   "The denar",
+   "The convertible mark"
+  ],
+  "explanation": "The Moldovan leu is the official currency of Moldova."
+ },
+ {
+  "question": "What is the capital of Malta?",
+  "options": [
+   "Sarajevo",
+   "Valletta",
+   "Tallinn",
+   "Chișinău"
+  ],
+  "explanation": "The capital of Malta is Valletta."
+ },
+ {
+  "question": "Valletta is the capital of which country?",
+  "options": [
+   "Latvia",
+   "North Macedonia",
+   "Malta",
+   "Slovakia"
+  ],
+  "explanation": "Valletta is the capital of Malta."
+ },
+ {
+  "question": "What is the capital of Cyprus?",
+  "options": [
+   "Vilnius",
+   "Ljubljana",
+   "Luxembourg",
+   "Nicosia"
+  ],
+  "explanation": "The capital of Cyprus is Nicosia."
+ },
+ {
+  "question": "Nicosia is the capital of which country?",
+  "options": [
+   "Cyprus",
+   "Luxembourg",
+   "Albania",
+   "Latvia"
+  ],
+  "explanation": "Nicosia is the capital of Cyprus."
+ },
+ {
+  "question": "What is the capital of Montenegro?",
+  "options": [
+   "Nicosia",
+   "Andorra la Vella",
+   "Podgorica",
+   "Vaduz"
+  ],
+  "explanation": "The capital of Montenegro is Podgorica."
+ },
+ {
+  "question": "Podgorica is the capital of which country?",
+  "options": [
+   "Liechtenstein",
+   "Andorra",
+   "Montenegro",
+   "North Macedonia"
+  ],
+  "explanation": "Podgorica is the capital of Montenegro."
+ },
+ {
+  "question": "What is the capital of Andorra?",
+  "options": [
+   "Podgorica",
+   "Vaduz",
+   "Valletta",
+   "Andorra la Vella"
+  ],
+  "explanation": "The capital of Andorra is Andorra la Vella."
+ },
+ {
+  "question": "Andorra la Vella is the capital of which country?",
+  "options": [
+   "Liechtenstein",
+   "Andorra",
+   "Montenegro",
+   "Cyprus"
+  ],
+  "explanation": "Andorra la Vella is the capital of Andorra."
+ },
+ {
+  "question": "What is the capital of Liechtenstein?",
+  "options": [
+   "Podgorica",
+   "Ljubljana",
+   "Vaduz",
+   "Andorra la Vella"
+  ],
+  "explanation": "The capital of Liechtenstein is Vaduz."
+ },
+ {
+  "question": "Vaduz is the capital of which country?",
+  "options": [
+   "Liechtenstein",
+   "Andorra",
+   "Montenegro",
+   "Bosnia and Herzegovina"
+  ],
+  "explanation": "Vaduz is the capital of Liechtenstein."
+ },
+ {
+  "question": "What is the official currency of Liechtenstein?",
+  "options": [
+   "The lek",
+   "The Swiss franc",
+   "The convertible mark",
+   "The Moldovan leu"
+  ],
+  "explanation": "The Swiss franc is the official currency of Liechtenstein."
+ },
+ {
+  "question": "Beijing is the capital of which country?",
+  "options": [
+   "Japan",
+   "Vietnam",
+   "India",
+   "China"
+  ],
+  "explanation": "Beijing is the capital of China."
+ },
+ {
+  "question": "What is the official currency of China?",
+  "options": [
+   "The Algerian dinar",
+   "The balboa",
+   "The Liberian dollar",
+   "The yuan"
+  ],
+  "explanation": "The yuan is the official currency of China."
+ },
+ {
+  "question": "Tokyo is the capital of which country?",
+  "options": [
+   "Japan",
+   "Iraq",
+   "Turkey",
+   "Indonesia"
+  ],
+  "explanation": "Tokyo is the capital of Japan."
+ },
+ {
+  "question": "What is the official currency of Japan?",
+  "options": [
+   "The New Zealand dollar",
+   "The Somali shilling",
+   "The dobra",
+   "The yen"
+  ],
+  "explanation": "The yen is the official currency of Japan."
+ },
+ {
+  "question": "New Delhi is the capital of which country?",
+  "options": [
+   "India",
+   "Saudi Arabia",
+   "South Korea",
+   "Japan"
+  ],
+  "explanation": "New Delhi is the capital of India."
+ },
+ {
+  "question": "What is the official currency of India?",
+  "options": [
+   "The Indian rupee",
+   "The dalasi",
+   "The ariary",
+   "The cedi"
+  ],
+  "explanation": "The Indian rupee is the official currency of India."
+ },
+ {
+  "question": "Seoul is the capital of which country?",
+  "options": [
+   "China",
+   "Indonesia",
+   "South Korea",
+   "Saudi Arabia"
+  ],
+  "explanation": "Seoul is the capital of South Korea."
+ },
+ {
+  "question": "What is the official currency of South Korea?",
+  "options": [
+   "The loti",
+   "The CFP franc",
+   "The South Korean won",
+   "The Chilean peso"
+  ],
+  "explanation": "The South Korean won is the official currency of South Korea."
+ },
+ {
+  "question": "Bangkok is the capital of which country?",
+  "options": [
+   "Thailand",
+   "Saudi Arabia",
+   "Indonesia",
+   "Vietnam"
+  ],
+  "explanation": "Bangkok is the capital of Thailand."
+ },
+ {
+  "question": "What is the official currency of Thailand?",
+  "options": [
+   "The cedi",
+   "The Swiss franc",
+   "The baht",
+   "The naira"
+  ],
+  "explanation": "The baht is the official currency of Thailand."
+ },
+ {
+  "question": "Hanoi is the capital of which country?",
+  "options": [
+   "South Korea",
+   "India",
+   "Vietnam",
+   "Thailand"
+  ],
+  "explanation": "Hanoi is the capital of Vietnam."
+ },
+ {
+  "question": "What is the official currency of Vietnam?",
+  "options": [
+   "The dong",
+   "The córdoba",
+   "The U.S. dollar",
+   "The Colombian peso"
+  ],
+  "explanation": "The dong is the official currency of Vietnam."
+ },
+ {
+  "question": "What is the capital of Indonesia?",
+  "options": [
+   "Manila",
+   "Tokyo",
+   "Riyadh",
+   "Jakarta"
+  ],
+  "explanation": "The capital of Indonesia is Jakarta."
+ },
+ {
+  "question": "Jakarta is the capital of which country?",
+  "options": [
+   "Iraq",
+   "Indonesia",
+   "Iran",
+   "India"
+  ],
+  "explanation": "Jakarta is the capital of Indonesia."
+ },
+ {
+  "question": "What is the official currency of Indonesia?",
+  "options": [
+   "The Rwandan franc",
+   "The CFA franc",
+   "The hryvnia",
+   "The Indonesian rupiah"
+  ],
+  "explanation": "The Indonesian rupiah is the official currency of Indonesia."
+ },
+ {
+  "question": "What is the capital of the Philippines?",
+  "options": [
+   "Beijing",
+   "New Delhi",
+   "Tokyo",
+   "Manila"
+  ],
+  "explanation": "The capital of the Philippines is Manila."
+ },
+ {
+  "question": "Manila is the capital of which country?",
+  "options": [
+   "China",
+   "Japan",
+   "The Philippines",
+   "Iraq"
+  ],
+  "explanation": "Manila is the capital of the Philippines."
+ },
+ {
+  "question": "What is the official currency of the Philippines?",
+  "options": [
+   "The nakfa",
+   "The Ugandan shilling",
+   "The Philippine peso",
+   "The baht"
+  ],
+  "explanation": "The Philippine peso is the official currency of the Philippines."
+ },
+ {
+  "question": "Riyadh is the capital of which country?",
+  "options": [
+   "Indonesia",
+   "The Philippines",
+   "Saudi Arabia",
+   "South Korea"
+  ],
+  "explanation": "Riyadh is the capital of Saudi Arabia."
+ },
+ {
+  "question": "What is the official currency of Saudi Arabia?",
+  "options": [
+   "The Surinamese dollar",
+   "The Saudi riyal",
+   "The forint",
+   "The Comorian franc"
+  ],
+  "explanation": "The Saudi riyal is the official currency of Saudi Arabia."
+ },
+ {
+  "question": "What is the capital of Iran?",
+  "options": [
+   "Tehran",
+   "Islamabad",
+   "Beijing",
+   "Tokyo"
+  ],
+  "explanation": "The capital of Iran is Tehran."
+ },
+ {
+  "question": "Tehran is the capital of which country?",
+  "options": [
+   "Iran",
+   "Turkey",
+   "Indonesia",
+   "Vietnam"
+  ],
+  "explanation": "Tehran is the capital of Iran."
+ },
+ {
+  "question": "What is the official currency of Iran?",
+  "options": [
+   "The New Zealand dollar",
+   "The Swedish krona",
+   "The Congolese franc",
+   "The Iranian rial"
+  ],
+  "explanation": "The Iranian rial is the official currency of Iran."
+ },
+ {
+  "question": "What is the capital of Turkey?",
+  "options": [
+   "Hanoi",
+   "Ankara",
+   "Manila",
+   "Islamabad"
+  ],
+  "explanation": "The capital of Turkey is Ankara."
+ },
+ {
+  "question": "Ankara is the capital of which country?",
+  "options": [
+   "The Philippines",
+   "Turkey",
+   "Iraq",
+   "Vietnam"
+  ],
+  "explanation": "Ankara is the capital of Turkey."
+ },
+ {
+  "question": "What is the official currency of Turkey?",
+  "options": [
+   "The Namibian dollar",
+   "The dong",
+   "The Turkish lira",
+   "The Philippine peso"
+  ],
+  "explanation": "The Turkish lira is the official currency of Turkey."
+ },
+ {
+  "question": "What is the capital of Pakistan?",
+  "options": [
+   "Jakarta",
+   "Hanoi",
+   "Ankara",
+   "Islamabad"
+  ],
+  "explanation": "The capital of Pakistan is Islamabad."
+ },
+ {
+  "question": "Islamabad is the capital of which country?",
+  "options": [
+   "Iraq",
+   "Turkey",
+   "Pakistan",
+   "Vietnam"
+  ],
+  "explanation": "Islamabad is the capital of Pakistan."
+ },
+ {
+  "question": "What is the official currency of Pakistan?",
+  "options": [
+   "The nakfa",
+   "The Guyanese dollar",
+   "The Philippine peso",
+   "The Pakistani rupee"
+  ],
+  "explanation": "The Pakistani rupee is the official currency of Pakistan."
+ },
+ {
+  "question": "What is the capital of Iraq?",
+  "options": [
+   "Baghdad",
+   "New Delhi",
+   "Seoul",
+   "Islamabad"
+  ],
+  "explanation": "The capital of Iraq is Baghdad."
+ },
+ {
+  "question": "Baghdad is the capital of which country?",
+  "options": [
+   "Iran",
+   "Pakistan",
+   "Iraq",
+   "Turkey"
+  ],
+  "explanation": "Baghdad is the capital of Iraq."
+ },
+ {
+  "question": "What is the official currency of Iraq?",
+  "options": [
+   "The yen",
+   "The Australian dollar",
+   "The Iraqi dinar",
+   "The paʻanga"
+  ],
+  "explanation": "The Iraqi dinar is the official currency of Iraq."
+ },
+ {
+  "question": "What is the capital of Malaysia?",
+  "options": [
+   "Abu Dhabi",
+   "Kuala Lumpur",
+   "Beirut",
+   "Doha"
+  ],
+  "explanation": "The capital of Malaysia is Kuala Lumpur."
+ },
+ {
+  "question": "Kuala Lumpur is the capital of which country?",
+  "options": [
+   "Malaysia",
+   "Qatar",
+   "Afghanistan",
+   "Nepal"
+  ],
+  "explanation": "Kuala Lumpur is the capital of Malaysia."
+ },
+ {
+  "question": "What is the official currency of Malaysia?",
+  "options": [
+   "The tugrik",
+   "The ringgit",
+   "The Singapore dollar",
+   "The riel"
+  ],
+  "explanation": "The ringgit is the official currency of Malaysia."
+ },
+ {
+  "question": "What is the capital of Bangladesh?",
+  "options": [
+   "Dhaka",
+   "Kabul",
+   "Kathmandu",
+   "Beirut"
+  ],
+  "explanation": "The capital of Bangladesh is Dhaka."
+ },
+ {
+  "question": "Dhaka is the capital of which country?",
+  "options": [
+   "Jordan",
+   "Bangladesh",
+   "Syria",
+   "North Korea"
+  ],
+  "explanation": "Dhaka is the capital of Bangladesh."
+ },
+ {
+  "question": "What is the official currency of Bangladesh?",
+  "options": [
+   "The taka",
+   "The kyat",
+   "The tenge",
+   "The kip"
+  ],
+  "explanation": "The taka is the official currency of Bangladesh."
+ },
+ {
+  "question": "What is the capital of Nepal?",
+  "options": [
+   "Damascus",
+   "Doha",
+   "Abu Dhabi",
+   "Kathmandu"
+  ],
+  "explanation": "The capital of Nepal is Kathmandu."
+ },
+ {
+  "question": "Kathmandu is the capital of which country?",
+  "options": [
+   "Uzbekistan",
+   "Afghanistan",
+   "Nepal",
+   "Kazakhstan"
+  ],
+  "explanation": "Kathmandu is the capital of Nepal."
+ },
+ {
+  "question": "What is the official currency of Nepal?",
+  "options": [
+   "The UAE dirham",
+   "The North Korean won",
+   "The Nepalese rupee",
+   "The kip"
+  ],
+  "explanation": "The Nepalese rupee is the official currency of Nepal."
+ },
+ {
+  "question": "What is the capital of the United Arab Emirates?",
+  "options": [
+   "Kuwait City",
+   "Vientiane",
+   "Abu Dhabi",
+   "Dhaka"
+  ],
+  "explanation": "The capital of the United Arab Emirates is Abu Dhabi."
+ },
+ {
+  "question": "Abu Dhabi is the capital of which country?",
+  "options": [
+   "Kazakhstan",
+   "Uzbekistan",
+   "The United Arab Emirates",
+   "Lebanon"
+  ],
+  "explanation": "Abu Dhabi is the capital of the United Arab Emirates."
+ },
+ {
+  "question": "What is the official currency of the United Arab Emirates?",
+  "options": [
+   "The taka",
+   "The UAE dirham",
+   "The kyat",
+   "The Kuwaiti dinar"
+  ],
+  "explanation": "The UAE dirham is the official currency of the United Arab Emirates."
+ },
+ {
+  "question": "What is the capital of Qatar?",
+  "options": [
+   "Ulaanbaatar",
+   "Beirut",
+   "Phnom Penh",
+   "Doha"
+  ],
+  "explanation": "The capital of Qatar is Doha."
+ },
+ {
+  "question": "Doha is the capital of which country?",
+  "options": [
+   "Syria",
+   "Malaysia",
+   "North Korea",
+   "Qatar"
+  ],
+  "explanation": "Doha is the capital of Qatar."
+ },
+ {
+  "question": "What is the official currency of Qatar?",
+  "options": [
+   "The Nepalese rupee",
+   "The Kuwaiti dinar",
+   "The kyat",
+   "The Qatari riyal"
+  ],
+  "explanation": "The Qatari riyal is the official currency of Qatar."
+ },
+ {
+  "question": "What is the capital of Kuwait?",
+  "options": [
+   "Kathmandu",
+   "Astana",
+   "Phnom Penh",
+   "Kuwait City"
+  ],
+  "explanation": "The capital of Kuwait is Kuwait City."
+ },
+ {
+  "question": "What is the official currency of Kuwait?",
+  "options": [
+   "The Jordanian dinar",
+   "The Singapore dollar",
+   "The Kuwaiti dinar",
+   "The UAE dirham"
+  ],
+  "explanation": "The Kuwaiti dinar is the official currency of Kuwait."
+ },
+ {
+  "question": "What is the capital of Jordan?",
+  "options": [
+   "Amman",
+   "Phnom Penh",
+   "Ulaanbaatar",
+   "Beirut"
+  ],
+  "explanation": "The capital of Jordan is Amman."
+ },
+ {
+  "question": "Amman is the capital of which country?",
+  "options": [
+   "Syria",
+   "Nepal",
+   "Jordan",
+   "Kazakhstan"
+  ],
+  "explanation": "Amman is the capital of Jordan."
+ },
+ {
+  "question": "What is the official currency of Jordan?",
+  "options": [
+   "The Jordanian dinar",
+   "The North Korean won",
+   "The UAE dirham",
+   "The Singapore dollar"
+  ],
+  "explanation": "The Jordanian dinar is the official currency of Jordan."
+ },
+ {
+  "question": "What is the capital of Lebanon?",
+  "options": [
+   "Beirut",
+   "Kathmandu",
+   "Doha",
+   "Ulaanbaatar"
+  ],
+  "explanation": "The capital of Lebanon is Beirut."
+ },
+ {
+  "question": "Beirut is the capital of which country?",
+  "options": [
+   "Myanmar",
+   "Lebanon",
+   "Malaysia",
+   "Mongolia"
+  ],
+  "explanation": "Beirut is the capital of Lebanon."
+ },
+ {
+  "question": "What is the official currency of Lebanon?",
+  "options": [
+   "The Lebanese pound",
+   "The riel",
+   "The Qatari riyal",
+   "The taka"
+  ],
+  "explanation": "The Lebanese pound is the official currency of Lebanon."
+ },
+ {
+  "question": "What is the capital of Syria?",
+  "options": [
+   "Kuwait City",
+   "Abu Dhabi",
+   "Damascus",
+   "Tashkent"
+  ],
+  "explanation": "The capital of Syria is Damascus."
+ },
+ {
+  "question": "Damascus is the capital of which country?",
+  "options": [
+   "Laos",
+   "Syria",
+   "Cambodia",
+   "Lebanon"
+  ],
+  "explanation": "Damascus is the capital of Syria."
+ },
+ {
+  "question": "What is the capital of Afghanistan?",
+  "options": [
+   "Abu Dhabi",
+   "Amman",
+   "Astana",
+   "Kabul"
+  ],
+  "explanation": "The capital of Afghanistan is Kabul."
+ },
+ {
+  "question": "Kabul is the capital of which country?",
+  "options": [
+   "Malaysia",
+   "Afghanistan",
+   "Kuwait",
+   "Singapore"
+  ],
+  "explanation": "Kabul is the capital of Afghanistan."
+ },
+ {
+  "question": "What is the official currency of Afghanistan?",
+  "options": [
+   "The afghani",
+   "The ringgit",
+   "The UAE dirham",
+   "The tenge"
+  ],
+  "explanation": "The afghani is the official currency of Afghanistan."
+ },
+ {
+  "question": "What is the capital of Mongolia?",
+  "options": [
+   "Pyongyang",
+   "Kuala Lumpur",
+   "Ulaanbaatar",
+   "Amman"
+  ],
+  "explanation": "The capital of Mongolia is Ulaanbaatar."
+ },
+ {
+  "question": "Ulaanbaatar is the capital of which country?",
+  "options": [
+   "North Korea",
+   "Uzbekistan",
+   "Myanmar",
+   "Mongolia"
+  ],
+  "explanation": "Ulaanbaatar is the capital of Mongolia."
+ },
+ {
+  "question": "What is the official currency of Mongolia?",
+  "options": [
+   "The UAE dirham",
+   "The tugrik",
+   "The Kuwaiti dinar",
+   "The Lebanese pound"
+  ],
+  "explanation": "The tugrik is the official currency of Mongolia."
+ },
+ {
+  "question": "What is the capital of North Korea?",
+  "options": [
+   "Kuwait City",
+   "Doha",
+   "Pyongyang",
+   "Beirut"
+  ],
+  "explanation": "The capital of North Korea is Pyongyang."
+ },
+ {
+  "question": "Pyongyang is the capital of which country?",
+  "options": [
+   "Qatar",
+   "North Korea",
+   "Singapore",
+   "The United Arab Emirates"
+  ],
+  "explanation": "Pyongyang is the capital of North Korea."
+ },
+ {
+  "question": "What is the official currency of North Korea?",
+  "options": [
+   "The tenge",
+   "The North Korean won",
+   "The Nepalese rupee",
+   "The UAE dirham"
+  ],
+  "explanation": "The North Korean won is the official currency of North Korea."
+ },
+ {
+  "question": "Astana is the capital of which country?",
+  "options": [
+   "Malaysia",
+   "Singapore",
+   "Kazakhstan",
+   "Cambodia"
+  ],
+  "explanation": "Astana is the capital of Kazakhstan."
+ },
+ {
+  "question": "What is the official currency of Kazakhstan?",
+  "options": [
+   "The som",
+   "The ringgit",
+   "The afghani",
+   "The tenge"
+  ],
+  "explanation": "The tenge is the official currency of Kazakhstan."
+ },
+ {
+  "question": "What is the capital of Uzbekistan?",
+  "options": [
+   "Phnom Penh",
+   "Tashkent",
+   "Kuala Lumpur",
+   "Pyongyang"
+  ],
+  "explanation": "The capital of Uzbekistan is Tashkent."
+ },
+ {
+  "question": "Tashkent is the capital of which country?",
+  "options": [
+   "Jordan",
+   "Kuwait",
+   "The United Arab Emirates",
+   "Uzbekistan"
+  ],
+  "explanation": "Tashkent is the capital of Uzbekistan."
+ },
+ {
+  "question": "What is the official currency of Uzbekistan?",
+  "options": [
+   "The kip",
+   "The som",
+   "The Kuwaiti dinar",
+   "The UAE dirham"
+  ],
+  "explanation": "The som is the official currency of Uzbekistan."
+ },
+ {
+  "question": "What is the capital of Cambodia?",
+  "options": [
+   "Naypyidaw",
+   "Kabul",
+   "Phnom Penh",
+   "Kathmandu"
+  ],
+  "explanation": "The capital of Cambodia is Phnom Penh."
+ },
+ {
+  "question": "Phnom Penh is the capital of which country?",
+  "options": [
+   "Qatar",
+   "Nepal",
+   "Kazakhstan",
+   "Cambodia"
+  ],
+  "explanation": "Phnom Penh is the capital of Cambodia."
+ },
+ {
+  "question": "What is the official currency of Cambodia?",
+  "options": [
+   "The riel",
+   "The ringgit",
+   "The tugrik",
+   "The Jordanian dinar"
+  ],
+  "explanation": "The riel is the official currency of Cambodia."
+ },
+ {
+  "question": "What is the capital of Laos?",
+  "options": [
+   "Vientiane",
+   "Pyongyang",
+   "Doha",
+   "Ulaanbaatar"
+  ],
+  "explanation": "The capital of Laos is Vientiane."
+ },
+ {
+  "question": "Vientiane is the capital of which country?",
+  "options": [
+   "Afghanistan",
+   "Nepal",
+   "Kazakhstan",
+   "Laos"
+  ],
+  "explanation": "Vientiane is the capital of Laos."
+ },
+ {
+  "question": "What is the official currency of Laos?",
+  "options": [
+   "The kip",
+   "The Singapore dollar",
+   "The som",
+   "The taka"
+  ],
+  "explanation": "The kip is the official currency of Laos."
+ },
+ {
+  "question": "Naypyidaw is the capital of which country?",
+  "options": [
+   "Mongolia",
+   "Cambodia",
+   "Jordan",
+   "Myanmar"
+  ],
+  "explanation": "Naypyidaw is the capital of Myanmar."
+ },
+ {
+  "question": "What is the official currency of Myanmar?",
+  "options": [
+   "The afghani",
+   "The som",
+   "The kyat",
+   "The ringgit"
+  ],
+  "explanation": "The kyat is the official currency of Myanmar."
+ },
+ {
+  "question": "What is the official currency of Singapore?",
+  "options": [
+   "The North Korean won",
+   "The tenge",
+   "The Singapore dollar",
+   "The riel"
+  ],
+  "explanation": "The Singapore dollar is the official currency of Singapore."
+ },
+ {
+  "question": "What is the capital of Oman?",
+  "options": [
+   "Manama",
+   "Yerevan",
+   "Baku",
+   "Muscat"
+  ],
+  "explanation": "The capital of Oman is Muscat."
+ },
+ {
+  "question": "Muscat is the capital of which country?",
+  "options": [
+   "Armenia",
+   "Azerbaijan",
+   "Kyrgyzstan",
+   "Oman"
+  ],
+  "explanation": "Muscat is the capital of Oman."
+ },
+ {
+  "question": "What is the official currency of Oman?",
+  "options": [
+   "The Bahraini dinar",
+   "The lari",
+   "The Omani rial",
+   "The dram"
+  ],
+  "explanation": "The Omani rial is the official currency of Oman."
+ },
+ {
+  "question": "What is the capital of Bahrain?",
+  "options": [
+   "Ashgabat",
+   "Manama",
+   "Muscat",
+   "Yerevan"
+  ],
+  "explanation": "The capital of Bahrain is Manama."
+ },
+ {
+  "question": "Manama is the capital of which country?",
+  "options": [
+   "Bahrain",
+   "Georgia",
+   "Kyrgyzstan",
+   "Tajikistan"
+  ],
+  "explanation": "Manama is the capital of Bahrain."
+ },
+ {
+  "question": "What is the official currency of Bahrain?",
+  "options": [
+   "The dram",
+   "The Omani rial",
+   "The Azerbaijani manat",
+   "The Bahraini dinar"
+  ],
+  "explanation": "The Bahraini dinar is the official currency of Bahrain."
+ },
+ {
+  "question": "What is the capital of Georgia?",
+  "options": [
+   "Muscat",
+   "Yerevan",
+   "Dushanbe",
+   "Tbilisi"
+  ],
+  "explanation": "The capital of Georgia is Tbilisi."
+ },
+ {
+  "question": "Tbilisi is the capital of which country?",
+  "options": [
+   "Georgia",
+   "Bahrain",
+   "Kyrgyzstan",
+   "Tajikistan"
+  ],
+  "explanation": "Tbilisi is the capital of Georgia."
+ },
+ {
+  "question": "What is the official currency of Georgia?",
+  "options": [
+   "The dram",
+   "The lari",
+   "The Omani rial",
+   "The Azerbaijani manat"
+  ],
+  "explanation": "The lari is the official currency of Georgia."
+ },
+ {
+  "question": "What is the capital of Armenia?",
+  "options": [
+   "Yerevan",
+   "Muscat",
+   "Dushanbe",
+   "Baku"
+  ],
+  "explanation": "The capital of Armenia is Yerevan."
+ },
+ {
+  "question": "Yerevan is the capital of which country?",
+  "options": [
+   "Turkmenistan",
+   "Armenia",
+   "Azerbaijan",
+   "Oman"
+  ],
+  "explanation": "Yerevan is the capital of Armenia."
+ },
+ {
+  "question": "What is the official currency of Armenia?",
+  "options": [
+   "The Azerbaijani manat",
+   "The lari",
+   "The Omani rial",
+   "The dram"
+  ],
+  "explanation": "The dram is the official currency of Armenia."
+ },
+ {
+  "question": "What is the capital of Azerbaijan?",
+  "options": [
+   "Ashgabat",
+   "Manama",
+   "Baku",
+   "Yerevan"
+  ],
+  "explanation": "The capital of Azerbaijan is Baku."
+ },
+ {
+  "question": "Baku is the capital of which country?",
+  "options": [
+   "Bahrain",
+   "Oman",
+   "Tajikistan",
+   "Azerbaijan"
+  ],
+  "explanation": "Baku is the capital of Azerbaijan."
+ },
+ {
+  "question": "What is the official currency of Azerbaijan?",
+  "options": [
+   "The Azerbaijani manat",
+   "The dram",
+   "The lari",
+   "The Omani rial"
+  ],
+  "explanation": "The Azerbaijani manat is the official currency of Azerbaijan."
+ },
+ {
+  "question": "What is the capital of Turkmenistan?",
+  "options": [
+   "Tbilisi",
+   "Ashgabat",
+   "Manama",
+   "Bishkek"
+  ],
+  "explanation": "The capital of Turkmenistan is Ashgabat."
+ },
+ {
+  "question": "Ashgabat is the capital of which country?",
+  "options": [
+   "Bahrain",
+   "Georgia",
+   "Oman",
+   "Turkmenistan"
+  ],
+  "explanation": "Ashgabat is the capital of Turkmenistan."
+ },
+ {
+  "question": "What is the capital of Kyrgyzstan?",
+  "options": [
+   "Dushanbe",
+   "Manama",
+   "Bishkek",
+   "Ashgabat"
+  ],
+  "explanation": "The capital of Kyrgyzstan is Bishkek."
+ },
+ {
+  "question": "Bishkek is the capital of which country?",
+  "options": [
+   "Kyrgyzstan",
+   "Oman",
+   "Azerbaijan",
+   "Turkmenistan"
+  ],
+  "explanation": "Bishkek is the capital of Kyrgyzstan."
+ },
+ {
+  "question": "What is the capital of Tajikistan?",
+  "options": [
+   "Yerevan",
+   "Dushanbe",
+   "Ashgabat",
+   "Muscat"
+  ],
+  "explanation": "The capital of Tajikistan is Dushanbe."
+ },
+ {
+  "question": "Dushanbe is the capital of which country?",
+  "options": [
+   "Georgia",
+   "Tajikistan",
+   "Bahrain",
+   "Kyrgyzstan"
+  ],
+  "explanation": "Dushanbe is the capital of Tajikistan."
+ },
+ {
+  "question": "Thimphu is the capital of which country?",
+  "options": [
+   "Bhutan",
+   "Timor-Leste",
+   "Maldives",
+   "Brunei"
+  ],
+  "explanation": "Thimphu is the capital of Bhutan."
+ },
+ {
+  "question": "What is the official currency of Bhutan?",
+  "options": [
+   "The Azerbaijani manat",
+   "The rufiyaa",
+   "The Brunei dollar",
+   "The ngultrum"
+  ],
+  "explanation": "The ngultrum is the official currency of Bhutan."
+ },
+ {
+  "question": "What is the capital of Brunei?",
+  "options": [
+   "Thimphu",
+   "Malé",
+   "Bandar Seri Begawan",
+   "Dili"
+  ],
+  "explanation": "The capital of Brunei is Bandar Seri Begawan."
+ },
+ {
+  "question": "Bandar Seri Begawan is the capital of which country?",
+  "options": [
+   "Bhutan",
+   "Maldives",
+   "Brunei",
+   "Timor-Leste"
+  ],
+  "explanation": "Bandar Seri Begawan is the capital of Brunei."
+ },
+ {
+  "question": "What is the official currency of Brunei?",
+  "options": [
+   "The ngultrum",
+   "The rufiyaa",
+   "The dram",
+   "The Brunei dollar"
+  ],
+  "explanation": "The Brunei dollar is the official currency of Brunei."
+ },
+ {
+  "question": "What is the capital of Maldives?",
+  "options": [
+   "Thimphu",
+   "Dili",
+   "Bandar Seri Begawan",
+   "Malé"
+  ],
+  "explanation": "The capital of Maldives is Malé."
+ },
+ {
+  "question": "Malé is the capital of which country?",
+  "options": [
+   "Timor-Leste",
+   "Maldives",
+   "Bhutan",
+   "Brunei"
+  ],
+  "explanation": "Malé is the capital of Maldives."
+ },
+ {
+  "question": "What is the official currency of Maldives?",
+  "options": [
+   "The ngultrum",
+   "The rufiyaa",
+   "The Bahraini dinar",
+   "The Brunei dollar"
+  ],
+  "explanation": "The rufiyaa is the official currency of Maldives."
+ },
+ {
+  "question": "What is the capital of Timor-Leste?",
+  "options": [
+   "Thimphu",
+   "Bandar Seri Begawan",
+   "Malé",
+   "Dili"
+  ],
+  "explanation": "The capital of Timor-Leste is Dili."
+ },
+ {
+  "question": "Dili is the capital of which country?",
+  "options": [
+   "Timor-Leste",
+   "Bhutan",
+   "Maldives",
+   "Brunei"
+  ],
+  "explanation": "Dili is the capital of Timor-Leste."
+ },
+ {
+  "question": "Washington, D.C. is the capital of which country?",
+  "options": [
+   "The United States",
+   "Cuba",
+   "Canada",
+   "Venezuela"
+  ],
+  "explanation": "Washington, D.C. is the capital of the United States."
+ },
+ {
+  "question": "What is the official currency of the United States?",
+  "options": [
+   "The U.S. dollar",
+   "The metical",
+   "The Canadian dollar",
+   "The dong"
+  ],
+  "explanation": "The U.S. dollar is the official currency of the United States."
+ },
+ {
+  "question": "Ottawa is the capital of which country?",
+  "options": [
+   "Venezuela",
+   "Argentina",
+   "Canada",
+   "Brazil"
+  ],
+  "explanation": "Ottawa is the capital of Canada."
+ },
+ {
+  "question": "What is the official currency of Canada?",
+  "options": [
+   "The Canadian dollar",
+   "The forint",
+   "The ouguiya",
+   "The loti"
+  ],
+  "explanation": "The Canadian dollar is the official currency of Canada."
+ },
+ {
+  "question": "Mexico City is the capital of which country?",
+  "options": [
+   "Mexico",
+   "The United States",
+   "Brazil",
+   "Venezuela"
+  ],
+  "explanation": "Mexico City is the capital of Mexico."
+ },
+ {
+  "question": "What is the official currency of Mexico?",
+  "options": [
+   "The Lebanese pound",
+   "The Australian dollar",
+   "The UAE dirham",
+   "The Mexican peso"
+  ],
+  "explanation": "The Mexican peso is the official currency of Mexico."
+ },
+ {
+  "question": "Brasília is the capital of which country?",
+  "options": [
+   "Cuba",
+   "Chile",
+   "Brazil",
+   "The United States"
+  ],
+  "explanation": "Brasília is the capital of Brazil."
+ },
+ {
+  "question": "What is the official currency of Brazil?",
+  "options": [
+   "The real",
+   "The Saudi riyal",
+   "The CFA franc",
+   "The Egyptian pound"
+  ],
+  "explanation": "The real is the official currency of Brazil."
+ },
+ {
+  "question": "Buenos Aires is the capital of which country?",
+  "options": [
+   "Brazil",
+   "Colombia",
+   "Mexico",
+   "Argentina"
+  ],
+  "explanation": "Buenos Aires is the capital of Argentina."
+ },
+ {
+  "question": "What is the official currency of Argentina?",
+  "options": [
+   "The Argentine peso",
+   "The Iranian rial",
+   "The New Zealand dollar",
+   "The Australian dollar"
+  ],
+  "explanation": "The Argentine peso is the official currency of Argentina."
+ },
+ {
+  "question": "Bogotá is the capital of which country?",
+  "options": [
+   "Canada",
+   "Mexico",
+   "Colombia",
+   "Peru"
+  ],
+  "explanation": "Bogotá is the capital of Colombia."
+ },
+ {
+  "question": "What is the official currency of Colombia?",
+  "options": [
+   "The cedi",
+   "The Colombian peso",
+   "The CFA franc",
+   "The UAE dirham"
+  ],
+  "explanation": "The Colombian peso is the official currency of Colombia."
+ },
+ {
+  "question": "What is the capital of Peru?",
+  "options": [
+   "Mexico City",
+   "Lima",
+   "Brasília",
+   "Buenos Aires"
+  ],
+  "explanation": "The capital of Peru is Lima."
+ },
+ {
+  "question": "Lima is the capital of which country?",
+  "options": [
+   "Peru",
+   "Chile",
+   "Mexico",
+   "Cuba"
+  ],
+  "explanation": "Lima is the capital of Peru."
+ },
+ {
+  "question": "What is the official currency of Peru?",
+  "options": [
+   "The Congolese franc",
+   "The sol",
+   "The riel",
+   "The Azerbaijani manat"
+  ],
+  "explanation": "The sol is the official currency of Peru."
+ },
+ {
+  "question": "Santiago is the capital of which country?",
+  "options": [
+   "Cuba",
+   "Argentina",
+   "Chile",
+   "Mexico"
+  ],
+  "explanation": "Santiago is the capital of Chile."
+ },
+ {
+  "question": "What is the official currency of Chile?",
+  "options": [
+   "The CFA franc",
+   "The taka",
+   "The Ugandan shilling",
+   "The Chilean peso"
+  ],
+  "explanation": "The Chilean peso is the official currency of Chile."
+ },
+ {
+  "question": "Havana is the capital of which country?",
+  "options": [
+   "Argentina",
+   "Cuba",
+   "Venezuela",
+   "Peru"
+  ],
+  "explanation": "Havana is the capital of Cuba."
+ },
+ {
+  "question": "What is the official currency of Cuba?",
+  "options": [
+   "The Kenyan shilling",
+   "The Cuban peso",
+   "The CFA franc",
+   "The Congolese franc"
+  ],
+  "explanation": "The Cuban peso is the official currency of Cuba."
+ },
+ {
+  "question": "What is the capital of Venezuela?",
+  "options": [
+   "Lima",
+   "Ottawa",
+   "Caracas",
+   "Santiago"
+  ],
+  "explanation": "The capital of Venezuela is Caracas."
+ },
+ {
+  "question": "Caracas is the capital of which country?",
+  "options": [
+   "Colombia",
+   "The United States",
+   "Argentina",
+   "Venezuela"
+  ],
+  "explanation": "Caracas is the capital of Venezuela."
+ },
+ {
+  "question": "What is the capital of Ecuador?",
+  "options": [
+   "Port-au-Prince",
+   "Asunción",
+   "Montevideo",
+   "Quito"
+  ],
+  "explanation": "The capital of Ecuador is Quito."
+ },
+ {
+  "question": "Quito is the capital of which country?",
+  "options": [
+   "Haiti",
+   "Honduras",
+   "Ecuador",
+   "Guatemala"
+  ],
+  "explanation": "Quito is the capital of Ecuador."
+ },
+ {
+  "question": "What is the official currency of Ecuador?",
+  "options": [
+   "The U.S. dollar",
+   "The Jamaican dollar",
+   "The guaraní",
+   "The quetzal"
+  ],
+  "explanation": "The U.S. dollar is the official currency of Ecuador."
+ },
+ {
+  "question": "What is the capital of Uruguay?",
+  "options": [
+   "Quito",
+   "Santo Domingo",
+   "Montevideo",
+   "Tegucigalpa"
+  ],
+  "explanation": "The capital of Uruguay is Montevideo."
+ },
+ {
+  "question": "Montevideo is the capital of which country?",
+  "options": [
+   "Jamaica",
+   "Uruguay",
+   "Costa Rica",
+   "El Salvador"
+  ],
+  "explanation": "Montevideo is the capital of Uruguay."
+ },
+ {
+  "question": "What is the official currency of Uruguay?",
+  "options": [
+   "The Dominican peso",
+   "The Uruguayan peso",
+   "The quetzal",
+   "The córdoba"
+  ],
+  "explanation": "The Uruguayan peso is the official currency of Uruguay."
+ },
+ {
+  "question": "What is the capital of Paraguay?",
+  "options": [
+   "Kingston",
+   "Montevideo",
+   "Asunción",
+   "Guatemala City"
+  ],
+  "explanation": "The capital of Paraguay is Asunción."
+ },
+ {
+  "question": "Asunción is the capital of which country?",
+  "options": [
+   "Paraguay",
+   "Nicaragua",
+   "Honduras",
+   "Panama"
+  ],
+  "explanation": "Asunción is the capital of Paraguay."
+ },
+ {
+  "question": "What is the official currency of Paraguay?",
+  "options": [
+   "The guaraní",
+   "The U.S. dollar",
+   "The lempira",
+   "The córdoba"
+  ],
+  "explanation": "The guaraní is the official currency of Paraguay."
+ },
+ {
+  "question": "What is the capital of Costa Rica?",
+  "options": [
+   "Asunción",
+   "Managua",
+   "San José",
+   "Tegucigalpa"
+  ],
+  "explanation": "The capital of Costa Rica is San José."
+ },
+ {
+  "question": "San José is the capital of which country?",
+  "options": [
+   "Paraguay",
+   "El Salvador",
+   "Costa Rica",
+   "Uruguay"
+  ],
+  "explanation": "San José is the capital of Costa Rica."
+ },
+ {
+  "question": "What is the official currency of Costa Rica?",
+  "options": [
+   "The U.S. dollar",
+   "The colón",
+   "The Uruguayan peso",
+   "The gourde"
+  ],
+  "explanation": "The colón is the official currency of Costa Rica."
+ },
+ {
+  "question": "What is the capital of Panama?",
+  "options": [
+   "Panama City",
+   "Tegucigalpa",
+   "Santo Domingo",
+   "San José"
+  ],
+  "explanation": "The capital of Panama is Panama City."
+ },
+ {
+  "question": "What is the official currency of Panama?",
+  "options": [
+   "The U.S. dollar",
+   "The Uruguayan peso",
+   "The balboa",
+   "The córdoba"
+  ],
+  "explanation": "The balboa is the official currency of Panama."
+ },
+ {
+  "question": "What is the capital of Guatemala?",
+  "options": [
+   "Managua",
+   "Tegucigalpa",
+   "Guatemala City",
+   "San Salvador"
+  ],
+  "explanation": "The capital of Guatemala is Guatemala City."
+ },
+ {
+  "question": "What is the official currency of Guatemala?",
+  "options": [
+   "The quetzal",
+   "The Jamaican dollar",
+   "The gourde",
+   "The lempira"
+  ],
+  "explanation": "The quetzal is the official currency of Guatemala."
+ },
+ {
+  "question": "What is the capital of Honduras?",
+  "options": [
+   "Quito",
+   "Tegucigalpa",
+   "Port-au-Prince",
+   "Asunción"
+  ],
+  "explanation": "The capital of Honduras is Tegucigalpa."
+ },
+ {
+  "question": "Tegucigalpa is the capital of which country?",
+  "options": [
+   "El Salvador",
+   "Honduras",
+   "Nicaragua",
+   "Ecuador"
+  ],
+  "explanation": "Tegucigalpa is the capital of Honduras."
+ },
+ {
+  "question": "What is the official currency of Honduras?",
+  "options": [
+   "The U.S. dollar",
+   "The Uruguayan peso",
+   "The balboa",
+   "The lempira"
+  ],
+  "explanation": "The lempira is the official currency of Honduras."
+ },
+ {
+  "question": "What is the capital of Nicaragua?",
+  "options": [
+   "Tegucigalpa",
+   "Managua",
+   "Guatemala City",
+   "Port-au-Prince"
+  ],
+  "explanation": "The capital of Nicaragua is Managua."
+ },
+ {
+  "question": "Managua is the capital of which country?",
+  "options": [
+   "Jamaica",
+   "The Dominican Republic",
+   "Nicaragua",
+   "El Salvador"
+  ],
+  "explanation": "Managua is the capital of Nicaragua."
+ },
+ {
+  "question": "What is the official currency of Nicaragua?",
+  "options": [
+   "The colón",
+   "The Uruguayan peso",
+   "The córdoba",
+   "The Dominican peso"
+  ],
+  "explanation": "The córdoba is the official currency of Nicaragua."
+ },
+ {
+  "question": "What is the capital of El Salvador?",
+  "options": [
+   "San José",
+   "San Salvador",
+   "Panama City",
+   "Guatemala City"
+  ],
+  "explanation": "The capital of El Salvador is San Salvador."
+ },
+ {
+  "question": "San Salvador is the capital of which country?",
+  "options": [
+   "Honduras",
+   "El Salvador",
+   "Panama",
+   "Guatemala"
+  ],
+  "explanation": "San Salvador is the capital of El Salvador."
+ },
+ {
+  "question": "What is the capital of Jamaica?",
+  "options": [
+   "San José",
+   "Santo Domingo",
+   "Kingston",
+   "San Salvador"
+  ],
+  "explanation": "The capital of Jamaica is Kingston."
+ },
+ {
+  "question": "Kingston is the capital of which country?",
+  "options": [
+   "Paraguay",
+   "Uruguay",
+   "Jamaica",
+   "Costa Rica"
+  ],
+  "explanation": "Kingston is the capital of Jamaica."
+ },
+ {
+  "question": "What is the official currency of Jamaica?",
+  "options": [
+   "The lempira",
+   "The Jamaican dollar",
+   "The balboa",
+   "The córdoba"
+  ],
+  "explanation": "The Jamaican dollar is the official currency of Jamaica."
+ },
+ {
+  "question": "What is the capital of Haiti?",
+  "options": [
+   "Santo Domingo",
+   "Port-au-Prince",
+   "Kingston",
+   "Tegucigalpa"
+  ],
+  "explanation": "The capital of Haiti is Port-au-Prince."
+ },
+ {
+  "question": "Port-au-Prince is the capital of which country?",
+  "options": [
+   "Costa Rica",
+   "Haiti",
+   "Ecuador",
+   "Jamaica"
+  ],
+  "explanation": "Port-au-Prince is the capital of Haiti."
+ },
+ {
+  "question": "What is the official currency of Haiti?",
+  "options": [
+   "The quetzal",
+   "The colón",
+   "The gourde",
+   "The córdoba"
+  ],
+  "explanation": "The gourde is the official currency of Haiti."
+ },
+ {
+  "question": "What is the capital of the Dominican Republic?",
+  "options": [
+   "Panama City",
+   "Santo Domingo",
+   "Tegucigalpa",
+   "Montevideo"
+  ],
+  "explanation": "The capital of the Dominican Republic is Santo Domingo."
+ },
+ {
+  "question": "Santo Domingo is the capital of which country?",
+  "options": [
+   "Paraguay",
+   "The Dominican Republic",
+   "Costa Rica",
+   "Panama"
+  ],
+  "explanation": "Santo Domingo is the capital of the Dominican Republic."
+ },
+ {
+  "question": "What is the official currency of the Dominican Republic?",
+  "options": [
+   "The U.S. dollar",
+   "The Dominican peso",
+   "The guaraní",
+   "The balboa"
+  ],
+  "explanation": "The Dominican peso is the official currency of the Dominican Republic."
+ },
+ {
+  "question": "What is the capital of the Bahamas?",
+  "options": [
+   "Nassau",
+   "Paramaribo",
+   "Port of Spain",
+   "Georgetown"
+  ],
+  "explanation": "The capital of the Bahamas is Nassau."
+ },
+ {
+  "question": "Nassau is the capital of which country?",
+  "options": [
+   "Suriname",
+   "Barbados",
+   "The Bahamas",
+   "Belize"
+  ],
+  "explanation": "Nassau is the capital of the Bahamas."
+ },
+ {
+  "question": "What is the official currency of the Bahamas?",
+  "options": [
+   "The Bahamian dollar",
+   "The Surinamese dollar",
+   "The Guyanese dollar",
+   "The Barbadian dollar"
+  ],
+  "explanation": "The Bahamian dollar is the official currency of the Bahamas."
+ },
+ {
+  "question": "What is the capital of Belize?",
+  "options": [
+   "Georgetown",
+   "Belmopan",
+   "Nassau",
+   "Bridgetown"
+  ],
+  "explanation": "The capital of Belize is Belmopan."
+ },
+ {
+  "question": "Belmopan is the capital of which country?",
+  "options": [
+   "Barbados",
+   "Belize",
+   "Suriname",
+   "The Bahamas"
+  ],
+  "explanation": "Belmopan is the capital of Belize."
+ },
+ {
+  "question": "What is the official currency of Belize?",
+  "options": [
+   "The Guyanese dollar",
+   "The Bahamian dollar",
+   "The Trinidad and Tobago dollar",
+   "The Belize dollar"
+  ],
+  "explanation": "The Belize dollar is the official currency of Belize."
+ },
+ {
+  "question": "What is the capital of Guyana?",
+  "options": [
+   "Bridgetown",
+   "Nassau",
+   "Georgetown",
+   "Belmopan"
+  ],
+  "explanation": "The capital of Guyana is Georgetown."
+ },
+ {
+  "question": "Georgetown is the capital of which country?",
+  "options": [
+   "Trinidad and Tobago",
+   "The Bahamas",
+   "Guyana",
+   "Barbados"
+  ],
+  "explanation": "Georgetown is the capital of Guyana."
+ },
+ {
+  "question": "What is the official currency of Guyana?",
+  "options": [
+   "The Guyanese dollar",
+   "The Trinidad and Tobago dollar",
+   "The Bahamian dollar",
+   "The Belize dollar"
+  ],
+  "explanation": "The Guyanese dollar is the official currency of Guyana."
+ },
+ {
+  "question": "What is the capital of Suriname?",
+  "options": [
+   "Paramaribo",
+   "Nassau",
+   "Bridgetown",
+   "Georgetown"
+  ],
+  "explanation": "The capital of Suriname is Paramaribo."
+ },
+ {
+  "question": "Paramaribo is the capital of which country?",
+  "options": [
+   "The Bahamas",
+   "Suriname",
+   "Barbados",
+   "Guyana"
+  ],
+  "explanation": "Paramaribo is the capital of Suriname."
+ },
+ {
+  "question": "What is the official currency of Suriname?",
+  "options": [
+   "The Trinidad and Tobago dollar",
+   "The Surinamese dollar",
+   "The Belize dollar",
+   "The Bahamian dollar"
+  ],
+  "explanation": "The Surinamese dollar is the official currency of Suriname."
+ },
+ {
+  "question": "What is the capital of Trinidad and Tobago?",
+  "options": [
+   "Paramaribo",
+   "Georgetown",
+   "Bridgetown",
+   "Port of Spain"
+  ],
+  "explanation": "The capital of Trinidad and Tobago is Port of Spain."
+ },
+ {
+  "question": "Port of Spain is the capital of which country?",
+  "options": [
+   "Guyana",
+   "Belize",
+   "Suriname",
+   "Trinidad and Tobago"
+  ],
+  "explanation": "Port of Spain is the capital of Trinidad and Tobago."
+ },
+ {
+  "question": "What is the official currency of Trinidad and Tobago?",
+  "options": [
+   "The Bahamian dollar",
+   "The Guyanese dollar",
+   "The Barbadian dollar",
+   "The Trinidad and Tobago dollar"
+  ],
+  "explanation": "The Trinidad and Tobago dollar is the official currency of Trinidad and Tobago."
+ },
+ {
+  "question": "What is the capital of Barbados?",
+  "options": [
+   "Belmopan",
+   "Bridgetown",
+   "Nassau",
+   "Georgetown"
+  ],
+  "explanation": "The capital of Barbados is Bridgetown."
+ },
+ {
+  "question": "Bridgetown is the capital of which country?",
+  "options": [
+   "Belize",
+   "Barbados",
+   "Suriname",
+   "Trinidad and Tobago"
+  ],
+  "explanation": "Bridgetown is the capital of Barbados."
+ },
+ {
+  "question": "What is the official currency of Barbados?",
+  "options": [
+   "The Barbadian dollar",
+   "The Surinamese dollar",
+   "The Guyanese dollar",
+   "The Bahamian dollar"
+  ],
+  "explanation": "The Barbadian dollar is the official currency of Barbados."
+ },
+ {
+  "question": "What is the capital of Saint Lucia?",
+  "options": [
+   "St. George's",
+   "St. John's",
+   "Castries",
+   "Roseau"
+  ],
+  "explanation": "The capital of Saint Lucia is Castries."
+ },
+ {
+  "question": "Castries is the capital of which country?",
+  "options": [
+   "Dominica",
+   "Antigua and Barbuda",
+   "Grenada",
+   "Saint Lucia"
+  ],
+  "explanation": "Castries is the capital of Saint Lucia."
+ },
+ {
+  "question": "What is the official currency of Saint Lucia?",
+  "options": [
+   "The Barbadian dollar",
+   "The Eastern Caribbean dollar",
+   "The Bahamian dollar",
+   "The Belize dollar"
+  ],
+  "explanation": "The Eastern Caribbean dollar is the official currency of Saint Lucia."
+ },
+ {
+  "question": "What is the capital of Grenada?",
+  "options": [
+   "Castries",
+   "Kingstown",
+   "St. George's",
+   "St. John's"
+  ],
+  "explanation": "The capital of Grenada is St. George's."
+ },
+ {
+  "question": "St. George's is the capital of which country?",
+  "options": [
+   "Saint Vincent and the Grenadines",
+   "Dominica",
+   "Antigua and Barbuda",
+   "Grenada"
+  ],
+  "explanation": "St. George's is the capital of Grenada."
+ },
+ {
+  "question": "What is the official currency of Grenada?",
+  "options": [
+   "The Guyanese dollar",
+   "The Barbadian dollar",
+   "The Eastern Caribbean dollar",
+   "The Bahamian dollar"
+  ],
+  "explanation": "The Eastern Caribbean dollar is the official currency of Grenada."
+ },
+ {
+  "question": "What is the capital of Dominica?",
+  "options": [
+   "Basseterre",
+   "Roseau",
+   "St. George's",
+   "Kingstown"
+  ],
+  "explanation": "The capital of Dominica is Roseau."
+ },
+ {
+  "question": "Roseau is the capital of which country?",
+  "options": [
+   "Dominica",
+   "Saint Vincent and the Grenadines",
+   "Saint Kitts and Nevis",
+   "Grenada"
+  ],
+  "explanation": "Roseau is the capital of Dominica."
+ },
+ {
+  "question": "What is the official currency of Dominica?",
+  "options": [
+   "The Trinidad and Tobago dollar",
+   "The Surinamese dollar",
+   "The Eastern Caribbean dollar",
+   "The Guyanese dollar"
+  ],
+  "explanation": "The Eastern Caribbean dollar is the official currency of Dominica."
+ },
+ {
+  "question": "What is the capital of Antigua and Barbuda?",
+  "options": [
+   "St. George's",
+   "Castries",
+   "St. John's",
+   "Basseterre"
+  ],
+  "explanation": "The capital of Antigua and Barbuda is St. John's."
+ },
+ {
+  "question": "St. John's is the capital of which country?",
+  "options": [
+   "Dominica",
+   "Antigua and Barbuda",
+   "Saint Vincent and the Grenadines",
+   "Saint Kitts and Nevis"
+  ],
+  "explanation": "St. John's is the capital of Antigua and Barbuda."
+ },
+ {
+  "question": "What is the official currency of Antigua and Barbuda?",
+  "options": [
+   "The Trinidad and Tobago dollar",
+   "The Belize dollar",
+   "The Barbadian dollar",
+   "The Eastern Caribbean dollar"
+  ],
+  "explanation": "The Eastern Caribbean dollar is the official currency of Antigua and Barbuda."
+ },
+ {
+  "question": "What is the capital of Saint Kitts and Nevis?",
+  "options": [
+   "Basseterre",
+   "St. George's",
+   "Kingstown",
+   "Castries"
+  ],
+  "explanation": "The capital of Saint Kitts and Nevis is Basseterre."
+ },
+ {
+  "question": "Basseterre is the capital of which country?",
+  "options": [
+   "Grenada",
+   "Saint Kitts and Nevis",
+   "Saint Lucia",
+   "Dominica"
+  ],
+  "explanation": "Basseterre is the capital of Saint Kitts and Nevis."
+ },
+ {
+  "question": "What is the official currency of Saint Kitts and Nevis?",
+  "options": [
+   "The Bahamian dollar",
+   "The Barbadian dollar",
+   "The Eastern Caribbean dollar",
+   "The Trinidad and Tobago dollar"
+  ],
+  "explanation": "The Eastern Caribbean dollar is the official currency of Saint Kitts and Nevis."
+ },
+ {
+  "question": "What is the capital of Saint Vincent and the Grenadines?",
+  "options": [
+   "St. John's",
+   "Roseau",
+   "Basseterre",
+   "Kingstown"
+  ],
+  "explanation": "The capital of Saint Vincent and the Grenadines is Kingstown."
+ },
+ {
+  "question": "Kingstown is the capital of which country?",
+  "options": [
+   "Saint Vincent and the Grenadines",
+   "Saint Lucia",
+   "Grenada",
+   "Dominica"
+  ],
+  "explanation": "Kingstown is the capital of Saint Vincent and the Grenadines."
+ },
+ {
+  "question": "What is the official currency of Saint Vincent and the Grenadines?",
+  "options": [
+   "The Belize dollar",
+   "The Guyanese dollar",
+   "The Eastern Caribbean dollar",
+   "The Trinidad and Tobago dollar"
+  ],
+  "explanation": "The Eastern Caribbean dollar is the official currency of Saint Vincent and the Grenadines."
+ },
+ {
+  "question": "Canberra is the capital of which country or territory?",
+  "options": [
+   "Australia",
+   "Papua New Guinea",
+   "Fiji",
+   "New Zealand"
+  ],
+  "explanation": "Canberra is the capital of Australia."
+ },
+ {
+  "question": "What is the official currency of Australia?",
+  "options": [
+   "The Australian dollar",
+   "The guaraní",
+   "The Congolese franc",
+   "The Mauritian rupee"
+  ],
+  "explanation": "The Australian dollar is the official currency of Australia."
+ },
+ {
+  "question": "Wellington is the capital of which country or territory?",
+  "options": [
+   "Fiji",
+   "New Zealand",
+   "Papua New Guinea",
+   "Australia"
+  ],
+  "explanation": "Wellington is the capital of New Zealand."
+ },
+ {
+  "question": "What is the official currency of New Zealand?",
+  "options": [
+   "The CFA franc",
+   "The Rwandan franc",
+   "The New Zealand dollar",
+   "The nakfa"
+  ],
+  "explanation": "The New Zealand dollar is the official currency of New Zealand."
+ },
+ {
+  "question": "Port Moresby is the capital of which country or territory?",
+  "options": [
+   "Fiji",
+   "The Solomon Islands",
+   "Papua New Guinea",
+   "French Polynesia"
+  ],
+  "explanation": "Port Moresby is the capital of Papua New Guinea."
+ },
+ {
+  "question": "What is the official currency of Papua New Guinea?",
+  "options": [
+   "The kina",
+   "The Fijian dollar",
+   "The taka",
+   "The CFA franc"
+  ],
+  "explanation": "The kina is the official currency of Papua New Guinea."
+ },
+ {
+  "question": "Suva is the capital of which country or territory?",
+  "options": [
+   "Papua New Guinea",
+   "Vanuatu",
+   "Samoa",
+   "Fiji"
+  ],
+  "explanation": "Suva is the capital of Fiji."
+ },
+ {
+  "question": "What is the official currency of Fiji?",
+  "options": [
+   "The kina",
+   "The rand",
+   "The Fijian dollar",
+   "The CFA franc"
+  ],
+  "explanation": "The Fijian dollar is the official currency of Fiji."
+ },
+ {
+  "question": "What is the capital of the Solomon Islands?",
+  "options": [
+   "Nouméa",
+   "Nuku'alofa",
+   "Honiara",
+   "Apia"
+  ],
+  "explanation": "The capital of the Solomon Islands is Honiara."
+ },
+ {
+  "question": "Honiara is the capital of which country or territory?",
+  "options": [
+   "Vanuatu",
+   "The Solomon Islands",
+   "New Caledonia",
+   "Tonga"
+  ],
+  "explanation": "Honiara is the capital of the Solomon Islands."
+ },
+ {
+  "question": "What is the official currency of the Solomon Islands?",
+  "options": [
+   "The Solomon Islands dollar",
+   "The tala",
+   "The vatu",
+   "The CFP franc"
+  ],
+  "explanation": "The Solomon Islands dollar is the official currency of the Solomon Islands."
+ },
+ {
+  "question": "Port Vila is the capital of which country or territory?",
+  "options": [
+   "French Polynesia",
+   "Samoa",
+   "New Caledonia",
+   "Vanuatu"
+  ],
+  "explanation": "Port Vila is the capital of Vanuatu."
+ },
+ {
+  "question": "What is the official currency of Vanuatu?",
+  "options": [
+   "The vatu",
+   "The CFP franc",
+   "The Solomon Islands dollar",
+   "The tala"
+  ],
+  "explanation": "The vatu is the official currency of Vanuatu."
+ },
+ {
+  "question": "What is the capital of Samoa?",
+  "options": [
+   "Nuku'alofa",
+   "Nouméa",
+   "Apia",
+   "Honiara"
+  ],
+  "explanation": "The capital of Samoa is Apia."
+ },
+ {
+  "question": "Apia is the capital of which country or territory?",
+  "options": [
+   "The Solomon Islands",
+   "French Polynesia",
+   "Tonga",
+   "Samoa"
+  ],
+  "explanation": "Apia is the capital of Samoa."
+ },
+ {
+  "question": "What is the official currency of Samoa?",
+  "options": [
+   "The vatu",
+   "The Solomon Islands dollar",
+   "The tala",
+   "The CFP franc"
+  ],
+  "explanation": "The tala is the official currency of Samoa."
+ },
+ {
+  "question": "What is the capital of Tonga?",
+  "options": [
+   "Nuku'alofa",
+   "Honiara",
+   "Nouméa",
+   "Apia"
+  ],
+  "explanation": "The capital of Tonga is Nuku'alofa."
+ },
+ {
+  "question": "Nuku'alofa is the capital of which country or territory?",
+  "options": [
+   "French Polynesia",
+   "Tonga",
+   "New Caledonia",
+   "Samoa"
+  ],
+  "explanation": "Nuku'alofa is the capital of Tonga."
+ },
+ {
+  "question": "What is the official currency of Tonga?",
+  "options": [
+   "The CFP franc",
+   "The Solomon Islands dollar",
+   "The paʻanga",
+   "The vatu"
+  ],
+  "explanation": "The paʻanga is the official currency of Tonga."
+ },
+ {
+  "question": "What is the capital of Kiribati?",
+  "options": [
+   "Alofi",
+   "South Tarawa",
+   "Mata-Utu",
+   "Funafuti"
+  ],
+  "explanation": "The capital of Kiribati is South Tarawa."
+ },
+ {
+  "question": "South Tarawa is the capital of which country or territory?",
+  "options": [
+   "The Cook Islands",
+   "Wallis and Futuna",
+   "The Federated States of Micronesia",
+   "Kiribati"
+  ],
+  "explanation": "South Tarawa is the capital of Kiribati."
+ },
+ {
+  "question": "What is the official currency of Kiribati?",
+  "options": [
+   "The U.S. dollar",
+   "The New Zealand dollar",
+   "The CFP franc",
+   "The Australian dollar"
+  ],
+  "explanation": "The Australian dollar is the official currency of Kiribati."
+ },
+ {
+  "question": "What is the capital of Tuvalu?",
+  "options": [
+   "Funafuti",
+   "Mata-Utu",
+   "Avarua",
+   "Palikir"
+  ],
+  "explanation": "The capital of Tuvalu is Funafuti."
+ },
+ {
+  "question": "Funafuti is the capital of which country or territory?",
+  "options": [
+   "The Marshall Islands",
+   "Palau",
+   "The Federated States of Micronesia",
+   "Tuvalu"
+  ],
+  "explanation": "Funafuti is the capital of Tuvalu."
+ },
+ {
+  "question": "What is the official currency of Tuvalu?",
+  "options": [
+   "The New Zealand dollar",
+   "The U.S. dollar",
+   "The Australian dollar",
+   "The CFP franc"
+  ],
+  "explanation": "The Australian dollar is the official currency of Tuvalu."
+ },
+ {
+  "question": "What is the official currency of Nauru?",
+  "options": [
+   "The CFP franc",
+   "The Australian dollar",
+   "The U.S. dollar",
+   "The New Zealand dollar"
+  ],
+  "explanation": "The Australian dollar is the official currency of Nauru."
+ },
+ {
+  "question": "What is the capital of Palau?",
+  "options": [
+   "Alofi",
+   "Funafuti",
+   "Hagåtña",
+   "Ngerulmud"
+  ],
+  "explanation": "The capital of Palau is Ngerulmud."
+ },
+ {
+  "question": "Ngerulmud is the capital of which country or territory?",
+  "options": [
+   "Niue",
+   "Palau",
+   "Wallis and Futuna",
+   "The Cook Islands"
+  ],
+  "explanation": "Ngerulmud is the capital of Palau."
+ },
+ {
+  "question": "What is the official currency of Palau?",
+  "options": [
+   "The Australian dollar",
+   "The U.S. dollar",
+   "The New Zealand dollar",
+   "The CFP franc"
+  ],
+  "explanation": "The U.S. dollar is the official currency of Palau."
+ },
+ {
+  "question": "What is the capital of the Marshall Islands?",
+  "options": [
+   "Majuro",
+   "Mata-Utu",
+   "Hagåtña",
+   "Ngerulmud"
+  ],
+  "explanation": "The capital of the Marshall Islands is Majuro."
+ },
+ {
+  "question": "Majuro is the capital of which country or territory?",
+  "options": [
+   "The Marshall Islands",
+   "Kiribati",
+   "American Samoa",
+   "Palau"
+  ],
+  "explanation": "Majuro is the capital of the Marshall Islands."
+ },
+ {
+  "question": "What is the official currency of the Marshall Islands?",
+  "options": [
+   "The New Zealand dollar",
+   "The U.S. dollar",
+   "The Australian dollar",
+   "The CFP franc"
+  ],
+  "explanation": "The U.S. dollar is the official currency of the Marshall Islands."
+ },
+ {
+  "question": "What is the capital of the Federated States of Micronesia?",
+  "options": [
+   "Palikir",
+   "Majuro",
+   "Ngerulmud",
+   "Mata-Utu"
+  ],
+  "explanation": "The capital of the Federated States of Micronesia is Palikir."
+ },
+ {
+  "question": "Palikir is the capital of which country or territory?",
+  "options": [
+   "Wallis and Futuna",
+   "The Federated States of Micronesia",
+   "Tuvalu",
+   "American Samoa"
+  ],
+  "explanation": "Palikir is the capital of the Federated States of Micronesia."
+ },
+ {
+  "question": "What is the official currency of the Federated States of Micronesia?",
+  "options": [
+   "The U.S. dollar",
+   "The New Zealand dollar",
+   "The Australian dollar",
+   "The CFP franc"
+  ],
+  "explanation": "The U.S. dollar is the official currency of the Federated States of Micronesia."
+ },
+ {
+  "question": "What is the capital of New Caledonia?",
+  "options": [
+   "Nouméa",
+   "Papeete",
+   "Honiara",
+   "Nuku'alofa"
+  ],
+  "explanation": "The capital of New Caledonia is Nouméa."
+ },
+ {
+  "question": "Nouméa is the capital of which country or territory?",
+  "options": [
+   "The Solomon Islands",
+   "French Polynesia",
+   "Tonga",
+   "New Caledonia"
+  ],
+  "explanation": "Nouméa is the capital of New Caledonia."
+ },
+ {
+  "question": "What is the official currency of New Caledonia?",
+  "options": [
+   "The paʻanga",
+   "The CFP franc",
+   "The tala",
+   "The Solomon Islands dollar"
+  ],
+  "explanation": "The CFP franc is the official currency of New Caledonia."
+ },
+ {
+  "question": "Papeete is the capital of which country or territory?",
+  "options": [
+   "The Solomon Islands",
+   "New Caledonia",
+   "Tonga",
+   "French Polynesia"
+  ],
+  "explanation": "Papeete is the capital of French Polynesia."
+ },
+ {
+  "question": "What is the official currency of French Polynesia?",
+  "options": [
+   "The Solomon Islands dollar",
+   "The vatu",
+   "The CFP franc",
+   "The tala"
+  ],
+  "explanation": "The CFP franc is the official currency of French Polynesia."
+ },
+ {
+  "question": "What is the capital of Guam?",
+  "options": [
+   "Funafuti",
+   "Avarua",
+   "Alofi",
+   "Hagåtña"
+  ],
+  "explanation": "The capital of Guam is Hagåtña."
+ },
+ {
+  "question": "Hagåtña is the capital of which country or territory?",
+  "options": [
+   "Guam",
+   "Palau",
+   "American Samoa",
+   "The Cook Islands"
+  ],
+  "explanation": "Hagåtña is the capital of Guam."
+ },
+ {
+  "question": "What is the official currency of Guam?",
+  "options": [
+   "The CFP franc",
+   "The New Zealand dollar",
+   "The Australian dollar",
+   "The U.S. dollar"
+  ],
+  "explanation": "The U.S. dollar is the official currency of Guam."
+ },
+ {
+  "question": "What is the capital of the Cook Islands?",
+  "options": [
+   "Pago Pago",
+   "Avarua",
+   "Mata-Utu",
+   "Majuro"
+  ],
+  "explanation": "The capital of the Cook Islands is Avarua."
+ },
+ {
+  "question": "Avarua is the capital of which country or territory?",
+  "options": [
+   "Kiribati",
+   "The Cook Islands",
+   "Wallis and Futuna",
+   "The Marshall Islands"
+  ],
+  "explanation": "Avarua is the capital of the Cook Islands."
+ },
+ {
+  "question": "What is the official currency of the Cook Islands?",
+  "options": [
+   "The Australian dollar",
+   "The New Zealand dollar",
+   "The CFP franc",
+   "The U.S. dollar"
+  ],
+  "explanation": "The New Zealand dollar is the official currency of the Cook Islands."
+ },
+ {
+  "question": "What is the capital of Niue?",
+  "options": [
+   "Funafuti",
+   "Mata-Utu",
+   "Alofi",
+   "Palikir"
+  ],
+  "explanation": "The capital of Niue is Alofi."
+ },
+ {
+  "question": "Alofi is the capital of which country or territory?",
+  "options": [
+   "Guam",
+   "Niue",
+   "American Samoa",
+   "Kiribati"
+  ],
+  "explanation": "Alofi is the capital of Niue."
+ },
+ {
+  "question": "What is the official currency of Niue?",
+  "options": [
+   "The U.S. dollar",
+   "The CFP franc",
+   "The New Zealand dollar",
+   "The Australian dollar"
+  ],
+  "explanation": "The New Zealand dollar is the official currency of Niue."
+ },
+ {
+  "question": "What is the capital of American Samoa?",
+  "options": [
+   "Avarua",
+   "Ngerulmud",
+   "Pago Pago",
+   "Mata-Utu"
+  ],
+  "explanation": "The capital of American Samoa is Pago Pago."
+ },
+ {
+  "question": "Pago Pago is the capital of which country or territory?",
+  "options": [
+   "Palau",
+   "American Samoa",
+   "The Marshall Islands",
+   "The Cook Islands"
+  ],
+  "explanation": "Pago Pago is the capital of American Samoa."
+ },
+ {
+  "question": "What is the official currency of American Samoa?",
+  "options": [
+   "The U.S. dollar",
+   "The CFP franc",
+   "The Australian dollar",
+   "The New Zealand dollar"
+  ],
+  "explanation": "The U.S. dollar is the official currency of American Samoa."
+ },
+ {
+  "question": "What is the capital of Wallis and Futuna?",
+  "options": [
+   "Mata-Utu",
+   "Palikir",
+   "Funafuti",
+   "Hagåtña"
+  ],
+  "explanation": "The capital of Wallis and Futuna is Mata-Utu."
+ },
+ {
+  "question": "Mata-Utu is the capital of which country or territory?",
+  "options": [
+   "Nauru",
+   "The Cook Islands",
+   "Wallis and Futuna",
+   "American Samoa"
+  ],
+  "explanation": "Mata-Utu is the capital of Wallis and Futuna."
+ },
+ {
+  "question": "What is the official currency of Wallis and Futuna?",
+  "options": [
+   "The New Zealand dollar",
+   "The Australian dollar",
+   "The CFP franc",
+   "The U.S. dollar"
+  ],
+  "explanation": "The CFP franc is the official currency of Wallis and Futuna."
+ }
+]

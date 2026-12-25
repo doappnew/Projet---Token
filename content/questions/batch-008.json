@@ -1,0 +1,1430 @@
+[
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle est la vitesse approximative de la lumière dans le vide ?",
+  "options": [
+   "150 000 km/s",
+   "30 000 km/s",
+   "3 000 000 km/s",
+   "300 000 km/s"
+  ],
+  "correct_index": 3,
+  "explanation": "La lumière parcourt environ 299 792 km chaque seconde.",
+  "source_url": "https://en.wikipedia.org/wiki/Speed_of_light",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le symbole chimique de l’or ?",
+  "options": [
+   "Ag",
+   "Au",
+   "Or",
+   "Go"
+  ],
+  "correct_index": 1,
+  "explanation": "Au vient du latin aurum.",
+  "source_url": "https://en.wikipedia.org/wiki/Gold",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le symbole chimique du sodium ?",
+  "options": [
+   "Sd",
+   "So",
+   "Na",
+   "S"
+  ],
+  "correct_index": 2,
+  "explanation": "Na vient du latin natrium.",
+  "source_url": "https://en.wikipedia.org/wiki/Sodium",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quelle molécule porte l’information génétique des êtres vivants ?",
+  "options": [
+   "L’hémoglobine",
+   "L’ADN",
+   "L’ATP",
+   "La chlorophylle"
+  ],
+  "correct_index": 1,
+  "explanation": "L’ADN est une double hélice composée de quatre bases.",
+  "source_url": "https://en.wikipedia.org/wiki/DNA",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quelle est la planète la plus grande du système solaire ?",
+  "options": [
+   "Neptune",
+   "Uranus",
+   "Saturne",
+   "Jupiter"
+  ],
+  "correct_index": 3,
+  "explanation": "Jupiter est une géante gazeuse plus de 300 fois plus massive que la Terre.",
+  "source_url": "https://en.wikipedia.org/wiki/Jupiter",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quel organe produit l’insuline ?",
+  "options": [
+   "Le foie",
+   "Le rein",
+   "L’estomac",
+   "Le pancréas"
+  ],
+  "correct_index": 3,
+  "explanation": "L’insuline régule le taux de sucre dans le sang.",
+  "source_url": "https://en.wikipedia.org/wiki/Insulin",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle unité mesure la force dans le Système international ?",
+  "options": [
+   "Le joule",
+   "Le pascal",
+   "Le newton",
+   "Le watt"
+  ],
+  "correct_index": 2,
+  "explanation": "Un newton est la force qui donne 1 m/s² à une masse de 1 kg.",
+  "source_url": "https://en.wikipedia.org/wiki/Newton_(unit)",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel gaz représente environ 78 % de l’air ?",
+  "options": [
+   "L’azote",
+   "L’argon",
+   "Le dioxyde de carbone",
+   "L’oxygène"
+  ],
+  "correct_index": 0,
+  "explanation": "L’oxygène ne représente qu’environ 21 %.",
+  "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Combien de chromosomes compte une cellule humaine typique ?",
+  "options": [
+   "44",
+   "48",
+   "23",
+   "46"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle en possède 23 paires.",
+  "source_url": "https://en.wikipedia.org/wiki/Chromosome",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quelle planète est la plus proche du Soleil ?",
+  "options": [
+   "Mars",
+   "La Terre",
+   "Mercure",
+   "Vénus"
+  ],
+  "correct_index": 2,
+  "explanation": "Mercure fait le tour du Soleil en 88 jours.",
+  "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Géologie",
+  "region": "Sciences",
+  "question": "Comment s’appelle la couche terrestre située entre la croûte et le noyau ?",
+  "options": [
+   "L’atmosphère",
+   "La lithosphère",
+   "L’asthénosphère seule",
+   "Le manteau"
+  ],
+  "correct_index": 3,
+  "explanation": "Le manteau représente la majeure partie du volume de la Terre.",
+  "source_url": "https://en.wikipedia.org/wiki/Earth%27s_mantle",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Mathématiques",
+  "region": "Sciences",
+  "question": "Quelle est la valeur approximative de pi ?",
+  "options": [
+   "2,71",
+   "3,41",
+   "1,62",
+   "3,14"
+  ],
+  "correct_index": 3,
+  "explanation": "Pi est le rapport entre la circonférence d’un cercle et son diamètre.",
+  "source_url": "https://en.wikipedia.org/wiki/Pi",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Médecine",
+  "region": "Sciences",
+  "question": "Quel scientifique a découvert la pénicilline en 1928 ?",
+  "options": [
+   "Louis Pasteur",
+   "Alexander Fleming",
+   "Robert Koch",
+   "Edward Jenner"
+  ],
+  "correct_index": 1,
+  "explanation": "Fleming a remarqué qu’une moisissure détruisait des bactéries.",
+  "source_url": "https://en.wikipedia.org/wiki/Alexander_Fleming",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le pH d’une solution neutre à 25 °C ?",
+  "options": [
+   "7",
+   "0",
+   "10",
+   "14"
+  ],
+  "correct_index": 0,
+  "explanation": "En dessous de 7 la solution est acide, au-dessus elle est basique.",
+  "source_url": "https://en.wikipedia.org/wiki/PH",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quel processus permet aux plantes de produire du sucre grâce à la lumière ?",
+  "options": [
+   "La fermentation",
+   "La respiration",
+   "La transpiration",
+   "La photosynthèse"
+  ],
+  "correct_index": 3,
+  "explanation": "La photosynthèse libère aussi de l’oxygène.",
+  "source_url": "https://en.wikipedia.org/wiki/Photosynthesis",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Qui a formulé la théorie de la relativité générale en 1915 ?",
+  "options": [
+   "Isaac Newton",
+   "Max Planck",
+   "Niels Bohr",
+   "Albert Einstein"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle décrit la gravitation comme une courbure de l’espace-temps.",
+  "source_url": "https://en.wikipedia.org/wiki/General_relativity",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quel physicien a découvert la radioactivité en 1896 ?",
+  "options": [
+   "Wilhelm Röntgen",
+   "Ernest Rutherford",
+   "Pierre Curie",
+   "Henri Becquerel"
+  ],
+  "correct_index": 3,
+  "explanation": "Becquerel a partagé le Nobel 1903 avec les Curie.",
+  "source_url": "https://en.wikipedia.org/wiki/Henri_Becquerel",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Combien d’éléments compte le tableau périodique actuel ?",
+  "options": [
+   "92",
+   "103",
+   "118",
+   "126"
+  ],
+  "correct_index": 2,
+  "explanation": "Les éléments vont de l’hydrogène (1) à l’oganesson (118).",
+  "source_url": "https://en.wikipedia.org/wiki/Periodic_table",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Qui a publié la première classification périodique des éléments en 1869 ?",
+  "options": [
+   "Antoine Lavoisier",
+   "John Dalton",
+   "Dmitri Mendeleïev",
+   "Marie Curie"
+  ],
+  "correct_index": 2,
+  "explanation": "Mendeleïev a même prédit des éléments encore inconnus.",
+  "source_url": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quelle organelle produit l’essentiel de l’énergie de la cellule ?",
+  "options": [
+   "L’appareil de Golgi",
+   "La mitochondrie",
+   "Le noyau",
+   "Le ribosome"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle fabrique l’ATP.",
+  "source_url": "https://en.wikipedia.org/wiki/Mitochondrion",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Qui a proposé la théorie de l’évolution par sélection naturelle ?",
+  "options": [
+   "Jean-Baptiste Lamarck",
+   "Charles Darwin",
+   "Louis Pasteur",
+   "Gregor Mendel"
+  ],
+  "correct_index": 1,
+  "explanation": "« De l’origine des espèces » est paru en 1859.",
+  "source_url": "https://en.wikipedia.org/wiki/Charles_Darwin",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Comment s’appelle la galaxie qui contient notre système solaire ?",
+  "options": [
+   "La Voie lactée",
+   "Le Triangle",
+   "Andromède",
+   "Le Tourbillon"
+  ],
+  "correct_index": 0,
+  "explanation": "C’est une galaxie spirale barrée.",
+  "source_url": "https://en.wikipedia.org/wiki/Milky_Way",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quel est le plus grand satellite de Saturne ?",
+  "options": [
+   "Rhéa",
+   "Mimas",
+   "Titan",
+   "Encelade"
+  ],
+  "correct_index": 2,
+  "explanation": "Titan possède une atmosphère épaisse.",
+  "source_url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Combien de temps met la lumière du Soleil pour atteindre la Terre ?",
+  "options": [
+   "Environ 24 heures",
+   "Environ 1 heure",
+   "Environ 8 minutes",
+   "Environ 8 secondes"
+  ],
+  "correct_index": 2,
+  "explanation": "La distance moyenne est d’environ 150 millions de km.",
+  "source_url": "https://en.wikipedia.org/wiki/Sun",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle particule porte une charge électrique négative dans l’atome ?",
+  "options": [
+   "Le proton",
+   "Le photon",
+   "Le neutron",
+   "L’électron"
+  ],
+  "correct_index": 3,
+  "explanation": "Les électrons gravitent autour du noyau.",
+  "source_url": "https://en.wikipedia.org/wiki/Electron",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quel est le zéro absolu en degrés Celsius ?",
+  "options": [
+   "−373,15 °C",
+   "−100 °C",
+   "0 °C",
+   "−273,15 °C"
+  ],
+  "correct_index": 3,
+  "explanation": "C’est 0 kelvin.",
+  "source_url": "https://en.wikipedia.org/wiki/Absolute_zero",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Mathématiques",
+  "region": "Sciences",
+  "question": "Quelle est la somme des angles intérieurs d’un triangle ?",
+  "options": [
+   "360°",
+   "270°",
+   "180°",
+   "90°"
+  ],
+  "correct_index": 2,
+  "explanation": "Cette règle vaut en géométrie plane.",
+  "source_url": "https://en.wikipedia.org/wiki/Triangle",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Médecine",
+  "region": "Sciences",
+  "question": "Quelle maladie a été officiellement éradiquée en 1980 ?",
+  "options": [
+   "Le paludisme",
+   "La variole",
+   "La rougeole",
+   "La poliomyélite"
+  ],
+  "correct_index": 1,
+  "explanation": "La vaccination mondiale a éliminé la variole.",
+  "source_url": "https://en.wikipedia.org/wiki/Smallpox",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Informatique",
+  "region": "Sciences",
+  "question": "Quel mathématicien britannique est considéré comme un père de l’informatique théorique ?",
+  "options": [
+   "John von Neumann",
+   "George Boole",
+   "Charles Babbage",
+   "Alan Turing"
+  ],
+  "correct_index": 3,
+  "explanation": "Turing a imaginé la machine qui porte son nom en 1936.",
+  "source_url": "https://en.wikipedia.org/wiki/Alan_Turing",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Environnement",
+  "region": "Sciences",
+  "question": "Quel gaz est le principal responsable de l’augmentation de l’effet de serre d’origine humaine ?",
+  "options": [
+   "L’azote",
+   "L’oxygène",
+   "L’hélium",
+   "Le dioxyde de carbone"
+  ],
+  "correct_index": 3,
+  "explanation": "Il provient surtout de la combustion des énergies fossiles.",
+  "source_url": "https://en.wikipedia.org/wiki/Carbon_dioxide",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quel est le plus grand organe du corps humain ?",
+  "options": [
+   "Le foie",
+   "Les poumons",
+   "Le cœur",
+   "La peau"
+  ],
+  "correct_index": 3,
+  "explanation": "La peau couvre environ 2 m² chez l’adulte.",
+  "source_url": "https://en.wikipedia.org/wiki/Skin",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Comment s’appelle la particule découverte au CERN en 2012, liée à l’origine de la masse ?",
+  "options": [
+   "Le boson de Higgs",
+   "Le quark top",
+   "Le neutrino",
+   "Le gluon"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle a été observée au Grand collisionneur de hadrons.",
+  "source_url": "https://en.wikipedia.org/wiki/Higgs_boson",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle constante est notée h et liée à la physique quantique ?",
+  "options": [
+   "La constante de Hubble",
+   "La constante de Faraday",
+   "La constante de Boltzmann",
+   "La constante de Planck"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle relie l’énergie d’un photon à sa fréquence.",
+  "source_url": "https://en.wikipedia.org/wiki/Planck_constant",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est l’élément le plus abondant dans l’Univers ?",
+  "options": [
+   "Le carbone",
+   "L’hélium",
+   "L’hydrogène",
+   "L’oxygène"
+  ],
+  "correct_index": 2,
+  "explanation": "L’hydrogène forme environ 75 % de la matière ordinaire.",
+  "source_url": "https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le nombre d’Avogadro, approximativement ?",
+  "options": [
+   "3,00 × 10⁸",
+   "6,02 × 10¹⁹",
+   "9,81 × 10²³",
+   "6,02 × 10²³"
+  ],
+  "correct_index": 3,
+  "explanation": "Il correspond au nombre d’entités dans une mole.",
+  "source_url": "https://en.wikipedia.org/wiki/Avogadro_constant",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quel moine a posé les bases de la génétique avec des pois ?",
+  "options": [
+   "Gregor Mendel",
+   "Louis Pasteur",
+   "Charles Darwin",
+   "Francis Crick"
+  ],
+  "correct_index": 0,
+  "explanation": "Mendel a publié ses résultats en 1866.",
+  "source_url": "https://en.wikipedia.org/wiki/Gregor_Mendel",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quels scientifiques ont proposé la structure en double hélice de l’ADN en 1953 ?",
+  "options": [
+   "Curie et Becquerel",
+   "Pasteur et Koch",
+   "Hooke et Leeuwenhoek",
+   "Watson et Crick"
+  ],
+  "correct_index": 3,
+  "explanation": "Rosalind Franklin avait fourni des images de diffraction clés.",
+  "source_url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quel télescope spatial a été lancé en 1990 ?",
+  "options": [
+   "James Webb",
+   "Hubble",
+   "Kepler",
+   "Spitzer"
+  ],
+  "correct_index": 1,
+  "explanation": "Hubble orbite autour de la Terre à environ 540 km.",
+  "source_url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quelle est l’étoile la plus proche du Soleil ?",
+  "options": [
+   "Alpha Centauri A",
+   "Bételgeuse",
+   "Sirius",
+   "Proxima du Centaure"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle se trouve à environ 4,2 années-lumière.",
+  "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Mathématiques",
+  "region": "Sciences",
+  "question": "Quel mathématicien a démontré le dernier théorème de Fermat en 1994 ?",
+  "options": [
+   "Terence Tao",
+   "Andrew Wiles",
+   "Grigori Perelman",
+   "Évariste Galois"
+  ],
+  "correct_index": 1,
+  "explanation": "La preuve a été achevée avec l’aide de Richard Taylor.",
+  "source_url": "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Géologie",
+  "region": "Sciences",
+  "question": "Quelle échelle mesure l’intensité d’un séisme à partir des dégâts observés ?",
+  "options": [
+   "L’échelle de Kelvin",
+   "L’échelle de Richter",
+   "L’échelle de Mercalli",
+   "L’échelle de Beaufort"
+  ],
+  "correct_index": 2,
+  "explanation": "Richter mesure la magnitude, pas les dégâts.",
+  "source_url": "https://en.wikipedia.org/wiki/Modified_Mercalli_intensity_scale",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Médecine",
+  "region": "Sciences",
+  "question": "Quel médecin hongrois a prôné le lavage des mains pour réduire la fièvre puerpérale ?",
+  "options": [
+   "Joseph Lister",
+   "Robert Koch",
+   "Ignace Semmelweis",
+   "Louis Pasteur"
+  ],
+  "correct_index": 2,
+  "explanation": "Il l’a fait dans les années 1840 à Vienne.",
+  "source_url": "https://en.wikipedia.org/wiki/Ignaz_Semmelweis",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Informatique",
+  "region": "Sciences",
+  "question": "Qu’est-ce que le système binaire ?",
+  "options": [
+   "Un code de chiffrement",
+   "Un système de numération en base 2",
+   "Un système en base 10",
+   "Un système en base 16"
+  ],
+  "correct_index": 1,
+  "explanation": "Les ordinateurs représentent les données par des 0 et des 1.",
+  "source_url": "https://en.wikipedia.org/wiki/Binary_number",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle loi relie tension, intensité et résistance ?",
+  "options": [
+   "La loi de Hooke",
+   "La loi de Boyle",
+   "La loi de Coulomb",
+   "La loi d’Ohm"
+  ],
+  "correct_index": 3,
+  "explanation": "U = R × I.",
+  "source_url": "https://en.wikipedia.org/wiki/Ohm%27s_law",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+  "options": [
+   "9",
+   "12",
+   "10",
+   "11"
+  ],
+  "correct_index": 3,
+  "explanation": "Gardien compris.",
+  "source_url": "https://en.wikipedia.org/wiki/Association_football",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté la Coupe du monde 2018 ?",
+  "options": [
+   "La Croatie",
+   "Le Brésil",
+   "L’Allemagne",
+   "La France"
+  ],
+  "correct_index": 3,
+  "explanation": "La France a battu la Croatie 4-2 en finale.",
+  "source_url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Jeux olympiques",
+  "region": "Sport",
+  "question": "Tous les combien d’années ont lieu les Jeux olympiques d’été ?",
+  "options": [
+   "Tous les 2 ans",
+   "Tous les 3 ans",
+   "Tous les 5 ans",
+   "Tous les 4 ans"
+  ],
+  "correct_index": 3,
+  "explanation": "Ils sont reportés seulement en cas d’exception, comme en 2020.",
+  "source_url": "https://en.wikipedia.org/wiki/Summer_Olympic_Games",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Quel sport se pratique à Roland-Garros ?",
+  "options": [
+   "Le rugby",
+   "Le tennis",
+   "Le golf",
+   "Le cyclisme"
+  ],
+  "correct_index": 1,
+  "explanation": "Le tournoi se joue sur terre battue.",
+  "source_url": "https://en.wikipedia.org/wiki/French_Open",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a organisé la première Coupe du monde de football, en 1930 ?",
+  "options": [
+   "L’Angleterre",
+   "L’Italie",
+   "Le Brésil",
+   "L’Uruguay"
+  ],
+  "correct_index": 3,
+  "explanation": "L’Uruguay a aussi remporté ce premier tournoi.",
+  "source_url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays africain a atteint les demi-finales de la Coupe du monde 2022 ?",
+  "options": [
+   "Le Sénégal",
+   "Le Maroc",
+   "Le Cameroun",
+   "Le Ghana"
+  ],
+  "correct_index": 1,
+  "explanation": "Le Maroc est la première équipe africaine à atteindre ce stade.",
+  "source_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays détient le plus de titres à la Coupe du monde masculine, avec cinq au total ?",
+  "options": [
+   "L’Italie",
+   "L’Allemagne",
+   "L’Argentine",
+   "Le Brésil"
+  ],
+  "correct_index": 3,
+  "explanation": "Le Brésil a gagné en 1958, 1962, 1970, 1994 et 2002.",
+  "source_url": "https://en.wikipedia.org/wiki/Brazil_at_the_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quelle équipe a remporté la CAN 2021, disputée en 2022 ?",
+  "options": [
+   "L’Égypte",
+   "Le Sénégal",
+   "Le Nigeria",
+   "Le Cameroun"
+  ],
+  "correct_index": 1,
+  "explanation": "Le Sénégal a gagné aux tirs au but contre l’Égypte.",
+  "source_url": "https://en.wikipedia.org/wiki/2021_Africa_Cup_of_Nations",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quel sprinteur jamaïcain détient le record du monde du 100 m, en 9,58 s ?",
+  "options": [
+   "Usain Bolt",
+   "Yohan Blake",
+   "Asafa Powell",
+   "Tyson Gay"
+  ],
+  "correct_index": 0,
+  "explanation": "Il l’a établi à Berlin en 2009.",
+  "source_url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quelle est la distance d’un marathon ?",
+  "options": [
+   "45 km",
+   "40 km",
+   "21,097 km",
+   "42,195 km"
+  ],
+  "correct_index": 3,
+  "explanation": "Cette distance est fixée depuis 1921.",
+  "source_url": "https://en.wikipedia.org/wiki/Marathon",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Basket-ball",
+  "region": "Sport",
+  "question": "Combien de points rapporte un panier à trois points au basket ?",
+  "options": [
+   "4",
+   "5",
+   "3",
+   "2"
+  ],
+  "correct_index": 2,
+  "explanation": "Il est marqué derrière la ligne à trois points.",
+  "source_url": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Rugby",
+  "region": "Sport",
+  "question": "Combien de joueurs compte une équipe de rugby à XV sur le terrain ?",
+  "options": [
+   "13",
+   "11",
+   "15",
+   "17"
+  ],
+  "correct_index": 2,
+  "explanation": "Le rugby à XIII en aligne treize.",
+  "source_url": "https://en.wikipedia.org/wiki/Rugby_union",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Quel joueur détient le plus de titres du Grand Chelem masculin, avec 24 ?",
+  "options": [
+   "Rafael Nadal",
+   "Novak Djokovic",
+   "Pete Sampras",
+   "Roger Federer"
+  ],
+  "correct_index": 1,
+  "explanation": "Djokovic a dépassé Nadal (22) et Federer (20).",
+  "source_url": "https://en.wikipedia.org/wiki/Novak_Djokovic",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Cyclisme",
+  "region": "Sport",
+  "question": "Quelle course cycliste est la plus célèbre au monde, avec un maillot jaune ?",
+  "options": [
+   "Le Tour de France",
+   "La Vuelta",
+   "Le Giro",
+   "Paris-Roubaix"
+  ],
+  "correct_index": 0,
+  "explanation": "Le premier Tour date de 1903.",
+  "source_url": "https://en.wikipedia.org/wiki/Tour_de_France",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Jeux olympiques",
+  "region": "Sport",
+  "question": "Dans quelle ville se sont tenus les Jeux olympiques de 2016 ?",
+  "options": [
+   "Pékin",
+   "Londres",
+   "Tokyo",
+   "Rio de Janeiro"
+  ],
+  "correct_index": 3,
+  "explanation": "Ce furent les premiers Jeux en Amérique du Sud.",
+  "source_url": "https://en.wikipedia.org/wiki/2016_Summer_Olympics",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Jeux olympiques",
+  "region": "Sport",
+  "question": "Quelle ville a accueilli les Jeux olympiques de 2024 ?",
+  "options": [
+   "Tokyo",
+   "Los Angeles",
+   "Londres",
+   "Paris"
+  ],
+  "correct_index": 3,
+  "explanation": "Paris les avait déjà organisés en 1900 et 1924.",
+  "source_url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Natation",
+  "region": "Sport",
+  "question": "Quel nageur américain a remporté 23 médailles d’or olympiques ?",
+  "options": [
+   "Michael Phelps",
+   "Ryan Lochte",
+   "Ian Thorpe",
+   "Mark Spitz"
+  ],
+  "correct_index": 0,
+  "explanation": "Phelps est l’athlète le plus médaillé de l’histoire olympique.",
+  "source_url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel joueur argentin a gagné la Coupe du monde 2022 avec son pays ?",
+  "options": [
+   "Gabriel Batistuta",
+   "Diego Maradona",
+   "Sergio Agüero",
+   "Lionel Messi"
+  ],
+  "correct_index": 3,
+  "explanation": "L’Argentine a battu la France aux tirs au but.",
+  "source_url": "https://en.wikipedia.org/wiki/Lionel_Messi",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Boxe",
+  "region": "Sport",
+  "question": "Quel boxeur américain était surnommé « The Greatest » ?",
+  "options": [
+   "Mohamed Ali",
+   "Floyd Mayweather",
+   "Joe Frazier",
+   "Mike Tyson"
+  ],
+  "correct_index": 0,
+  "explanation": "Il est né Cassius Clay.",
+  "source_url": "https://en.wikipedia.org/wiki/Muhammad_Ali",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel joueur détient le record de buts en phase finale de Coupe du monde masculine, avec 16 buts ?",
+  "options": [
+   "Gerd Müller",
+   "Just Fontaine",
+   "Ronaldo",
+   "Miroslav Klose"
+  ],
+  "correct_index": 3,
+  "explanation": "Klose a marqué 16 buts entre 2002 et 2014.",
+  "source_url": "https://en.wikipedia.org/wiki/Miroslav_Klose",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel Camerounais a joué la Coupe du monde 1990 et fut une star de l’équipe des Lions indomptables ?",
+  "options": [
+   "Samuel Eto’o",
+   "Thomas N’Kono",
+   "Rigobert Song",
+   "Roger Milla"
+  ],
+  "correct_index": 3,
+  "explanation": "Roger Milla a marqué quatre buts à 38 ans.",
+  "source_url": "https://en.wikipedia.org/wiki/Roger_Milla",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté le plus de CAN masculines, avec 7 titres ?",
+  "options": [
+   "Le Ghana",
+   "L’Égypte",
+   "Le Cameroun",
+   "Le Nigeria"
+  ],
+  "correct_index": 1,
+  "explanation": "L’Égypte a gagné en 1957, 1959, 1986, 1998, 2006, 2008 et 2010.",
+  "source_url": "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel gardien italien a été champion du monde en 2006 ?",
+  "options": [
+   "Gianluigi Buffon",
+   "Gianluigi Donnarumma",
+   "Dino Zoff",
+   "Walter Zenga"
+  ],
+  "correct_index": 0,
+  "explanation": "L’Italie a battu la France aux tirs au but en finale.",
+  "source_url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quel Kényan a été le premier à courir un marathon en moins de deux heures, lors d’une course non homologuée en 2019 ?",
+  "options": [
+   "Eliud Kipchoge",
+   "Kelvin Kiptum",
+   "Haile Gebrselassie",
+   "David Rudisha"
+  ],
+  "correct_index": 0,
+  "explanation": "Il l’a fait en 1 h 59 min 40 s à Vienne.",
+  "source_url": "https://en.wikipedia.org/wiki/Eliud_Kipchoge",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Quel tournoi du Grand Chelem se joue sur gazon ?",
+  "options": [
+   "L’Open d’Australie",
+   "Wimbledon",
+   "L’US Open",
+   "Roland-Garros"
+  ],
+  "correct_index": 1,
+  "explanation": "Wimbledon se tient à Londres.",
+  "source_url": "https://en.wikipedia.org/wiki/Wimbledon_Championships",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Jeux olympiques",
+  "region": "Sport",
+  "question": "Qui a allumé la vasque olympique à Atlanta en 1996 ?",
+  "options": [
+   "Carl Lewis",
+   "Michael Johnson",
+   "Jesse Owens",
+   "Muhammad Ali"
+  ],
+  "correct_index": 3,
+  "explanation": "Ali, atteint de Parkinson, a ému le monde entier.",
+  "source_url": "https://en.wikipedia.org/wiki/1996_Summer_Olympics",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Jeux olympiques",
+  "region": "Sport",
+  "question": "Quel athlète américain a remporté quatre médailles d’or aux Jeux de Berlin en 1936 ?",
+  "options": [
+   "Ralph Metcalfe",
+   "Carl Lewis",
+   "Eddie Tolan",
+   "Jesse Owens"
+  ],
+  "correct_index": 3,
+  "explanation": "Il a gagné le 100 m, le 200 m, le saut en longueur et le relais.",
+  "source_url": "https://en.wikipedia.org/wiki/Jesse_Owens",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Formule 1",
+  "region": "Sport",
+  "question": "Quel pilote détient sept titres de champion du monde de F1 à égalité avec Michael Schumacher ?",
+  "options": [
+   "Sebastian Vettel",
+   "Ayrton Senna",
+   "Alain Prost",
+   "Lewis Hamilton"
+  ],
+  "correct_index": 3,
+  "explanation": "Hamilton est britannique.",
+  "source_url": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Rugby",
+  "region": "Sport",
+  "question": "Quelle nation a remporté la Coupe du monde de rugby 2023 ?",
+  "options": [
+   "La France",
+   "L’Afrique du Sud",
+   "La Nouvelle-Zélande",
+   "L’Angleterre"
+  ],
+  "correct_index": 1,
+  "explanation": "Les Springboks ont battu les All Blacks 12-11 en finale.",
+  "source_url": "https://en.wikipedia.org/wiki/2023_Rugby_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Basket-ball",
+  "region": "Sport",
+  "question": "Quel joueur a porté le numéro 23 des Chicago Bulls ?",
+  "options": [
+   "Scottie Pippen",
+   "Dennis Rodman",
+   "Michael Jordan",
+   "LeBron James"
+  ],
+  "correct_index": 2,
+  "explanation": "Les Bulls ont gagné six titres dans les années 1990.",
+  "source_url": "https://en.wikipedia.org/wiki/Michael_Jordan",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Cyclisme",
+  "region": "Sport",
+  "question": "Quel coureur a remporté cinq Tours de France de 1991 à 1995 ?",
+  "options": [
+   "Bernard Hinault",
+   "Eddy Merckx",
+   "Chris Froome",
+   "Miguel Indurain"
+  ],
+  "correct_index": 3,
+  "explanation": "Indurain était espagnol.",
+  "source_url": "https://en.wikipedia.org/wiki/Miguel_Indur%C3%A1in",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel club a remporté le plus de Ligues des champions ?",
+  "options": [
+   "Le Bayern Munich",
+   "Liverpool",
+   "Le Real Madrid",
+   "Le Milan AC"
+  ],
+  "correct_index": 2,
+  "explanation": "Le Real compte 15 titres au moins.",
+  "source_url": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a organisé la Coupe du monde 1998, gagnée par la France ?",
+  "options": [
+   "L’Italie",
+   "La France",
+   "Les États-Unis",
+   "Le Japon"
+  ],
+  "correct_index": 1,
+  "explanation": "La France a battu le Brésil 3-0.",
+  "source_url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté l’Euro 2016 ?",
+  "options": [
+   "Le Portugal",
+   "La France",
+   "L’Espagne",
+   "L’Allemagne"
+  ],
+  "correct_index": 0,
+  "explanation": "Le Portugal a battu la France 1-0 après prolongation.",
+  "source_url": "https://en.wikipedia.org/wiki/UEFA_Euro_2016",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quel athlète éthiopien a détenu le record du monde du 10 000 m pendant de longues années ?",
+  "options": [
+   "Tirunesh Dibaba",
+   "Haile Gebrselassie",
+   "Abebe Bikila",
+   "Kenenisa Bekele"
+  ],
+  "correct_index": 3,
+  "explanation": "Bekele a couru en 26 min 17 s en 2005.",
+  "source_url": "https://en.wikipedia.org/wiki/Kenenisa_Bekele",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quel Éthiopien a gagné le marathon des Jeux de Rome en 1960 pieds nus ?",
+  "options": [
+   "Mamo Wolde",
+   "Abebe Bikila",
+   "Haile Gebrselassie",
+   "Kenenisa Bekele"
+  ],
+  "correct_index": 1,
+  "explanation": "Il fut le premier Africain noir champion olympique.",
+  "source_url": "https://en.wikipedia.org/wiki/Abebe_Bikila",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Quel joueur suisse a gagné huit fois Wimbledon ?",
+  "options": [
+   "Stan Wawrinka",
+   "Heinz Günthardt",
+   "Roger Federer",
+   "Marc Rosset"
+  ],
+  "correct_index": 2,
+  "explanation": "Federer a gagné entre 2003 et 2017.",
+  "source_url": "https://en.wikipedia.org/wiki/Roger_Federer",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Échecs",
+  "region": "Sport",
+  "question": "Quel joueur d’échecs est devenu champion du monde à 22 ans en 1985 ?",
+  "options": [
+   "Bobby Fischer",
+   "Anatoly Karpov",
+   "Garry Kasparov",
+   "Magnus Carlsen"
+  ],
+  "correct_index": 2,
+  "explanation": "Kasparov a battu Karpov.",
+  "source_url": "https://en.wikipedia.org/wiki/Garry_Kasparov",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Gymnastique",
+  "region": "Sport",
+  "question": "Quelle gymnaste roumaine a obtenu la première note parfaite de 10 aux Jeux de 1976 ?",
+  "options": [
+   "Larisa Latynina",
+   "Olga Korbut",
+   "Simone Biles",
+   "Nadia Comăneci"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle avait 14 ans.",
+  "source_url": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a organisé la CAN 2019 remportée par l’Algérie ?",
+  "options": [
+   "Le Maroc",
+   "Le Gabon",
+   "Le Cameroun",
+   "L’Égypte"
+  ],
+  "correct_index": 3,
+  "explanation": "L’Algérie a battu le Sénégal en finale.",
+  "source_url": "https://en.wikipedia.org/wiki/2019_Africa_Cup_of_Nations",
+  "verified_at": null
+ }
+]

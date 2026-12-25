@@ -1,0 +1,1311 @@
+[
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté la Coupe du monde de football en 2018 ?",
+  "options": [
+   "Le Brésil",
+   "La Croatie",
+   "La Belgique",
+   "La France"
+  ],
+  "correct_index": 3,
+  "explanation": "La France a battu la Croatie 4 à 2 en finale, à Moscou.",
+  "source_url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté la Coupe du monde de football en 2022 ?",
+  "options": [
+   "L’Argentine",
+   "La France",
+   "Le Maroc",
+   "La Croatie"
+  ],
+  "correct_index": 0,
+  "explanation": "L’Argentine a battu la France aux tirs au but après un match nul 3 à 3, au Qatar.",
+  "source_url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Jeux olympiques",
+  "region": "Sport",
+  "question": "Combien d’anneaux compte le symbole olympique ?",
+  "options": [
+   "Quatre",
+   "Six",
+   "Sept",
+   "Cinq"
+  ],
+  "correct_index": 3,
+  "explanation": "Les cinq anneaux représentent les cinq continents unis par l’olympisme.",
+  "source_url": "https://en.wikipedia.org/wiki/Olympic_symbols",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Sur quelle surface se joue le tournoi de Roland-Garros ?",
+  "options": [
+   "Le parquet",
+   "Le gazon",
+   "Le béton",
+   "La terre battue"
+  ],
+  "correct_index": 3,
+  "explanation": "Roland-Garros est le grand tournoi sur terre battue.",
+  "source_url": "https://en.wikipedia.org/wiki/French_Open",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Sur quelle surface se joue le tournoi de Wimbledon ?",
+  "options": [
+   "Le gazon",
+   "La terre battue",
+   "Le béton",
+   "Le sable"
+  ],
+  "correct_index": 0,
+  "explanation": "Wimbledon se joue sur gazon depuis 1877.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Championships,_Wimbledon",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Cyclisme",
+  "region": "Sport",
+  "question": "De quelle couleur est le maillot du leader du Tour de France ?",
+  "options": [
+   "Rouge",
+   "Jaune",
+   "Vert",
+   "Blanc"
+  ],
+  "correct_index": 1,
+  "explanation": "Le maillot jaune est porté par le leader du classement général.",
+  "source_url": "https://en.wikipedia.org/wiki/Yellow_jersey",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Basket-ball",
+  "region": "Sport",
+  "question": "Combien de joueurs d’une même équipe sont sur le terrain au basket-ball ?",
+  "options": [
+   "Six",
+   "Sept",
+   "Cinq",
+   "Quatre"
+  ],
+  "correct_index": 2,
+  "explanation": "Chaque équipe aligne cinq joueurs à la fois.",
+  "source_url": "https://en.wikipedia.org/wiki/Basketball",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "debutant",
+  "country": "Jeux olympiques",
+  "region": "Sport",
+  "question": "Quelle ville a accueilli les Jeux olympiques d’été de 2024 ?",
+  "options": [
+   "Los Angeles",
+   "Paris",
+   "Londres",
+   "Tokyo"
+  ],
+  "correct_index": 1,
+  "explanation": "Paris a accueilli les Jeux de la XXXIIIe olympiade en 2024.",
+  "source_url": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quelle est la distance officielle d’un marathon ?",
+  "options": [
+   "42 km",
+   "40 km",
+   "45,195 km",
+   "42,195 km"
+  ],
+  "correct_index": 3,
+  "explanation": "Le marathon mesure 42,195 km depuis les Jeux de Londres de 1908.",
+  "source_url": "https://en.wikipedia.org/wiki/Marathon",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Combien de Coupes du monde de football le Brésil a-t-il remportées ?",
+  "options": [
+   "Trois",
+   "Cinq",
+   "Quatre",
+   "Six"
+  ],
+  "correct_index": 1,
+  "explanation": "Le Brésil a gagné en 1958, 1962, 1970, 1994 et 2002.",
+  "source_url": "https://en.wikipedia.org/wiki/Brazil_at_the_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a accueilli la première Coupe du monde de football en Afrique, en 2010 ?",
+  "options": [
+   "Le Nigeria",
+   "L’Égypte",
+   "Le Maroc",
+   "L’Afrique du Sud"
+  ],
+  "correct_index": 3,
+  "explanation": "La Coupe du monde 2010 s’est jouée en Afrique du Sud.",
+  "source_url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays détient le plus de titres en Coupe d’Afrique des nations ?",
+  "options": [
+   "Le Nigeria",
+   "Le Cameroun",
+   "Le Ghana",
+   "L’Égypte"
+  ],
+  "correct_index": 3,
+  "explanation": "L’Égypte compte sept titres, record du tournoi.",
+  "source_url": "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Rugby",
+  "region": "Sport",
+  "question": "Combien de joueurs un équipe de rugby à XV aligne-t-elle sur le terrain ?",
+  "options": [
+   "Quinze",
+   "Sept",
+   "Onze",
+   "Treize"
+  ],
+  "correct_index": 0,
+  "explanation": "Le rugby à XV se joue à quinze contre quinze.",
+  "source_url": "https://en.wikipedia.org/wiki/Rugby_union",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Volley-ball",
+  "region": "Sport",
+  "question": "Combien de joueurs d’une même équipe sont sur le terrain au volley-ball ?",
+  "options": [
+   "Sept",
+   "Huit",
+   "Cinq",
+   "Six"
+  ],
+  "correct_index": 3,
+  "explanation": "Une équipe de volley-ball aligne six joueurs.",
+  "source_url": "https://en.wikipedia.org/wiki/Volleyball",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté la Coupe du monde 2006 en battant la France en finale ?",
+  "options": [
+   "L’Espagne",
+   "L’Italie",
+   "Le Portugal",
+   "L’Allemagne"
+  ],
+  "correct_index": 1,
+  "explanation": "L’Italie l’a emporté aux tirs au but, après un 1 à 1.",
+  "source_url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Que signifie le mot « love » dans le décompte du tennis ?",
+  "options": [
+   "Avantage",
+   "Égalité",
+   "Un point",
+   "Zéro point"
+  ],
+  "correct_index": 3,
+  "explanation": "« Love » désigne zéro dans le décompte des points.",
+  "source_url": "https://en.wikipedia.org/wiki/Tennis_scoring_system",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Olympisme",
+  "region": "Sport",
+  "question": "Dans quelle ville ont eu lieu les premiers Jeux olympiques modernes, en 1896 ?",
+  "options": [
+   "Rome",
+   "Londres",
+   "Athènes",
+   "Paris"
+  ],
+  "correct_index": 2,
+  "explanation": "Les Jeux de 1896 ont eu lieu à Athènes, à l’initiative de Pierre de Coubertin.",
+  "source_url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel joueur a remporté le plus de Ballons d’or ?",
+  "options": [
+   "Cristiano Ronaldo",
+   "Michel Platini",
+   "Lionel Messi",
+   "Johan Cruyff"
+  ],
+  "correct_index": 2,
+  "explanation": "Lionel Messi détient le record de victoires au Ballon d’or.",
+  "source_url": "https://en.wikipedia.org/wiki/Ballon_d%27Or",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quel athlète détient le record du monde du 100 m, en 9 s 58 ?",
+  "options": [
+   "Justin Gatlin",
+   "Carl Lewis",
+   "Tyson Gay",
+   "Usain Bolt"
+  ],
+  "correct_index": 3,
+  "explanation": "Usain Bolt a couru en 9 s 58 aux Mondiaux de Berlin, en 2009.",
+  "source_url": "https://en.wikipedia.org/wiki/Usain_Bolt",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Gymnastique",
+  "region": "Sport",
+  "question": "Quelle gymnaste a obtenu le premier 10 parfait aux Jeux olympiques, en 1976 ?",
+  "options": [
+   "Olga Korbut",
+   "Larisa Latynina",
+   "Simone Biles",
+   "Nadia Comăneci"
+  ],
+  "correct_index": 3,
+  "explanation": "Nadia Comăneci avait 14 ans lors des Jeux de Montréal.",
+  "source_url": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Natation",
+  "region": "Sport",
+  "question": "Quel nageur a remporté 23 médailles d’or olympiques ?",
+  "options": [
+   "Ian Thorpe",
+   "Michael Phelps",
+   "Ryan Lochte",
+   "Mark Spitz"
+  ],
+  "correct_index": 1,
+  "explanation": "Michael Phelps détient le record de médailles d’or olympiques.",
+  "source_url": "https://en.wikipedia.org/wiki/Michael_Phelps",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Combien de fois Rafael Nadal a-t-il remporté Roland-Garros ?",
+  "options": [
+   "Dix",
+   "Seize",
+   "Quatorze",
+   "Douze"
+  ],
+  "correct_index": 2,
+  "explanation": "Rafael Nadal a gagné Roland-Garros quatorze fois.",
+  "source_url": "https://en.wikipedia.org/wiki/Rafael_Nadal",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Boxe",
+  "region": "Sport",
+  "question": "Dans quelle ville africaine Mohamed Ali a-t-il battu George Foreman en 1974 ?",
+  "options": [
+   "Kinshasa",
+   "Nairobi",
+   "Lagos",
+   "Le Caire"
+  ],
+  "correct_index": 0,
+  "explanation": "Le combat « Rumble in the Jungle » a eu lieu à Kinshasa, alors au Zaïre.",
+  "source_url": "https://en.wikipedia.org/wiki/Rumble_in_the_Jungle",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté la Coupe du monde féminine de football en 2023 ?",
+  "options": [
+   "Les États-Unis",
+   "L’Allemagne",
+   "L’Espagne",
+   "L’Angleterre"
+  ],
+  "correct_index": 2,
+  "explanation": "L’Espagne a battu l’Angleterre 1 à 0 en finale.",
+  "source_url": "https://en.wikipedia.org/wiki/2023_FIFA_Women%27s_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Rugby",
+  "region": "Sport",
+  "question": "Quel pays a remporté la Coupe du monde de rugby 2023 ?",
+  "options": [
+   "L’Afrique du Sud",
+   "La France",
+   "La Nouvelle-Zélande",
+   "L’Angleterre"
+  ],
+  "correct_index": 0,
+  "explanation": "Les Springboks ont gagné leur quatrième titre mondial.",
+  "source_url": "https://en.wikipedia.org/wiki/2023_Rugby_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Basket-ball",
+  "region": "Sport",
+  "question": "Qui a inventé le basket-ball, en 1891 ?",
+  "options": [
+   "Walter Camp",
+   "William Morgan",
+   "Abner Doubleday",
+   "James Naismith"
+  ],
+  "correct_index": 3,
+  "explanation": "James Naismith a imaginé le jeu à Springfield, dans le Massachusetts.",
+  "source_url": "https://en.wikipedia.org/wiki/James_Naismith",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Combien de titres du Grand Chelem en simple Serena Williams a-t-elle remportés ?",
+  "options": [
+   "18",
+   "21",
+   "23",
+   "25"
+  ],
+  "correct_index": 2,
+  "explanation": "Serena Williams compte 23 titres du Grand Chelem en simple.",
+  "source_url": "https://en.wikipedia.org/wiki/Serena_Williams",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays a remporté la Coupe d’Afrique des nations disputée en 2024 ?",
+  "options": [
+   "Le Sénégal",
+   "La Côte d’Ivoire",
+   "Le Nigeria",
+   "L’Égypte"
+  ],
+  "correct_index": 1,
+  "explanation": "La Côte d’Ivoire, pays hôte, a battu le Nigeria en finale.",
+  "source_url": "https://en.wikipedia.org/wiki/2023_Africa_Cup_of_Nations",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel club a remporté le plus de Ligues des champions ?",
+  "options": [
+   "Liverpool",
+   "Le Bayern Munich",
+   "Le Real Madrid",
+   "Le Milan AC"
+  ],
+  "correct_index": 2,
+  "explanation": "Le Real Madrid détient le record de victoires en Coupe d’Europe des clubs champions.",
+  "source_url": "https://en.wikipedia.org/wiki/UEFA_Champions_League",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "avance",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel pays africain a atteint les demi-finales de la Coupe du monde 2022 ?",
+  "options": [
+   "Le Sénégal",
+   "Le Maroc",
+   "Le Cameroun",
+   "Le Ghana"
+  ],
+  "correct_index": 1,
+  "explanation": "Le Maroc est devenu la première équipe africaine en demi-finales d’une Coupe du monde.",
+  "source_url": "https://en.wikipedia.org/wiki/Morocco_at_the_2022_FIFA_World_Cup",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quel coureur éthiopien a remporté le marathon des Jeux de Rome en 1960, pieds nus ?",
+  "options": [
+   "Kenenisa Bekele",
+   "Abebe Bikila",
+   "Haile Gebrselassie",
+   "Mamo Wolde"
+  ],
+  "correct_index": 1,
+  "explanation": "Abebe Bikila fut le premier Africain noir champion olympique du marathon.",
+  "source_url": "https://en.wikipedia.org/wiki/Abebe_Bikila",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel attaquant camerounais, âgé de 38 ans, a marqué à la Coupe du monde 1990 ?",
+  "options": [
+   "Samuel Eto’o",
+   "Patrick M’Boma",
+   "Thomas N’Kono",
+   "Roger Milla"
+  ],
+  "correct_index": 3,
+  "explanation": "Roger Milla a marqué quatre buts et lancé sa danse près du drapeau de corner.",
+  "source_url": "https://en.wikipedia.org/wiki/Roger_Milla",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Cyclisme",
+  "region": "Sport",
+  "question": "Combien de Tours de France Eddy Merckx a-t-il remportés ?",
+  "options": [
+   "Cinq",
+   "Quatre",
+   "Trois",
+   "Sept"
+  ],
+  "correct_index": 0,
+  "explanation": "Eddy Merckx a gagné cinq Tours, entre 1969 et 1974.",
+  "source_url": "https://en.wikipedia.org/wiki/Eddy_Merckx",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Football américain",
+  "region": "Sport",
+  "question": "Quelle équipe a remporté le tout premier Super Bowl, en 1967 ?",
+  "options": [
+   "Les Giants de New York",
+   "Les Packers de Green Bay",
+   "Les Cowboys de Dallas",
+   "Les Chiefs de Kansas City"
+  ],
+  "correct_index": 1,
+  "explanation": "Green Bay a battu Kansas City 35 à 10.",
+  "source_url": "https://en.wikipedia.org/wiki/Super_Bowl_I",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quel joueur argentin a marqué la « main de Dieu » contre l’Angleterre en 1986 ?",
+  "options": [
+   "Diego Maradona",
+   "Jorge Valdano",
+   "Gabriel Batistuta",
+   "Mario Kempes"
+  ],
+  "correct_index": 0,
+  "explanation": "Diego Maradona a marqué ce but puis un second, resté célèbre.",
+  "source_url": "https://en.wikipedia.org/wiki/Hand_of_God_(football)",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Cricket",
+  "region": "Sport",
+  "question": "Quelle compétition oppose l’Angleterre et l’Australie au cricket depuis 1882 ?",
+  "options": [
+   "La Ryder Cup",
+   "La Coupe du Commonwealth",
+   "La Tri-Series",
+   "Les Ashes"
+  ],
+  "correct_index": 3,
+  "explanation": "Les Ashes sont l’une des plus anciennes rivalités du sport.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Ashes",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Golf",
+  "region": "Sport",
+  "question": "Quelle couleur de veste reçoit le vainqueur du tournoi du Masters d’Augusta ?",
+  "options": [
+   "Jaune",
+   "Verte",
+   "Bleue",
+   "Rouge"
+  ],
+  "correct_index": 1,
+  "explanation": "Le vainqueur du Masters enfile la célèbre veste verte.",
+  "source_url": "https://en.wikipedia.org/wiki/Green_jacket_(golf)",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Formule 1",
+  "region": "Sport",
+  "question": "Combien de titres mondiaux de Formule 1 Lewis Hamilton a-t-il remportés ?",
+  "options": [
+   "Huit",
+   "Six",
+   "Sept",
+   "Cinq"
+  ],
+  "correct_index": 2,
+  "explanation": "Lewis Hamilton a égalé Michael Schumacher avec sept titres.",
+  "source_url": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quel marathonien kényan a couru un marathon en moins de deux heures, en 2019, lors d’un événement non homologué ?",
+  "options": [
+   "Eliud Kipchoge",
+   "David Rudisha",
+   "Kelvin Kiptum",
+   "Geoffrey Mutai"
+  ],
+  "correct_index": 0,
+  "explanation": "Eliud Kipchoge a couru en 1 h 59 min 40 s à Vienne.",
+  "source_url": "https://en.wikipedia.org/wiki/Eliud_Kipchoge",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "expert",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Combien de Coupes du monde Pelé a-t-il remportées ?",
+  "options": [
+   "Quatre",
+   "Une",
+   "Trois",
+   "Deux"
+  ],
+  "correct_index": 2,
+  "explanation": "Pelé a gagné en 1958, 1962 et 1970.",
+  "source_url": "https://en.wikipedia.org/wiki/Pel%C3%A9",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "debutant",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quelle planète est la plus proche du Soleil ?",
+  "options": [
+   "Mars",
+   "La Terre",
+   "Mercure",
+   "Vénus"
+  ],
+  "correct_index": 2,
+  "explanation": "Mercure orbite à environ 58 millions de km du Soleil.",
+  "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "debutant",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quelle est la formule chimique de l’eau ?",
+  "options": [
+   "NaCl",
+   "CO₂",
+   "H₂O",
+   "O₂"
+  ],
+  "correct_index": 2,
+  "explanation": "Une molécule d’eau contient deux atomes d’hydrogène et un d’oxygène.",
+  "source_url": "https://en.wikipedia.org/wiki/Water",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "debutant",
+  "country": "Corps humain",
+  "region": "Sciences",
+  "question": "Quel est l’os le plus long du corps humain ?",
+  "options": [
+   "Le radius",
+   "Le fémur",
+   "Le tibia",
+   "L’humérus"
+  ],
+  "correct_index": 1,
+  "explanation": "Le fémur, dans la cuisse, mesure environ un quart de la taille d’un adulte.",
+  "source_url": "https://en.wikipedia.org/wiki/Femur",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "debutant",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Combien de planètes compte le système solaire ?",
+  "options": [
+   "Dix",
+   "Sept",
+   "Huit",
+   "Neuf"
+  ],
+  "correct_index": 2,
+  "explanation": "Pluton n’est plus une planète depuis 2006 : il en reste huit.",
+  "source_url": "https://en.wikipedia.org/wiki/Solar_System",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "debutant",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+  "options": [
+   "L’oxygène",
+   "L’hydrogène",
+   "Le dioxyde de carbone",
+   "L’azote"
+  ],
+  "correct_index": 2,
+  "explanation": "Les plantes transforment le CO₂ et l’eau en sucres grâce à la lumière.",
+  "source_url": "https://en.wikipedia.org/wiki/Photosynthesis",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "debutant",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quelle planète est surnommée la planète rouge ?",
+  "options": [
+   "Mercure",
+   "Saturne",
+   "Jupiter",
+   "Mars"
+  ],
+  "correct_index": 3,
+  "explanation": "Mars doit sa couleur à l’oxyde de fer de son sol.",
+  "source_url": "https://en.wikipedia.org/wiki/Mars",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le symbole chimique de l’or ?",
+  "options": [
+   "Ag",
+   "Au",
+   "Or",
+   "Gd"
+  ],
+  "correct_index": 1,
+  "explanation": "Au vient du latin « aurum ».",
+  "source_url": "https://en.wikipedia.org/wiki/Gold",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le symbole chimique du fer ?",
+  "options": [
+   "Ir",
+   "Fr",
+   "Fe",
+   "F"
+  ],
+  "correct_index": 2,
+  "explanation": "Fe vient du latin « ferrum ».",
+  "source_url": "https://en.wikipedia.org/wiki/Iron",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle est la vitesse approximative de la lumière dans le vide ?",
+  "options": [
+   "30 000 km/s",
+   "150 000 km/s",
+   "3 000 000 km/s",
+   "300 000 km/s"
+  ],
+  "correct_index": 3,
+  "explanation": "La lumière parcourt environ 300 000 km chaque seconde.",
+  "source_url": "https://en.wikipedia.org/wiki/Speed_of_light",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Corps humain",
+  "region": "Sciences",
+  "question": "Quel est le plus grand organe du corps humain ?",
+  "options": [
+   "Le foie",
+   "L’intestin",
+   "Les poumons",
+   "La peau"
+  ],
+  "correct_index": 3,
+  "explanation": "La peau couvre environ 2 m² chez un adulte.",
+  "source_url": "https://en.wikipedia.org/wiki/Skin",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le pH d’une solution neutre à 25 °C ?",
+  "options": [
+   "7",
+   "0",
+   "10",
+   "14"
+  ],
+  "correct_index": 0,
+  "explanation": "Une solution de pH 7 n’est ni acide ni basique.",
+  "source_url": "https://en.wikipedia.org/wiki/PH",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quel est l’élément le plus abondant dans l’univers ?",
+  "options": [
+   "Le carbone",
+   "L’hydrogène",
+   "L’oxygène",
+   "L’hélium"
+  ],
+  "correct_index": 1,
+  "explanation": "L’hydrogène représente environ 75 % de la matière ordinaire.",
+  "source_url": "https://en.wikipedia.org/wiki/Hydrogen",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Médecine",
+  "region": "Sciences",
+  "question": "Qui a découvert la pénicilline, en 1928 ?",
+  "options": [
+   "Marie Curie",
+   "Robert Koch",
+   "Louis Pasteur",
+   "Alexander Fleming"
+  ],
+  "correct_index": 3,
+  "explanation": "Alexander Fleming a observé qu’une moisissure détruisait des bactéries.",
+  "source_url": "https://en.wikipedia.org/wiki/Penicillin",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Corps humain",
+  "region": "Sciences",
+  "question": "Combien de chromosomes compte une cellule humaine ordinaire ?",
+  "options": [
+   "23",
+   "48",
+   "46",
+   "44"
+  ],
+  "correct_index": 2,
+  "explanation": "Les cellules humaines contiennent 23 paires de chromosomes.",
+  "source_url": "https://en.wikipedia.org/wiki/Chromosome",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle unité mesure la force dans le Système international ?",
+  "options": [
+   "Le joule",
+   "Le pascal",
+   "Le newton",
+   "Le watt"
+  ],
+  "correct_index": 2,
+  "explanation": "Le newton porte le nom d’Isaac Newton.",
+  "source_url": "https://en.wikipedia.org/wiki/Newton_(unit)",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Qui a formulé la théorie de la relativité ?",
+  "options": [
+   "Albert Einstein",
+   "Galilée",
+   "Isaac Newton",
+   "Niels Bohr"
+  ],
+  "correct_index": 0,
+  "explanation": "Einstein a publié la relativité restreinte en 1905 et la générale en 1915.",
+  "source_url": "https://en.wikipedia.org/wiki/Theory_of_relativity",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Astronautique",
+  "region": "Sciences",
+  "question": "Qui fut le premier homme dans l’espace, en 1961 ?",
+  "options": [
+   "Alan Shepard",
+   "Neil Armstrong",
+   "Buzz Aldrin",
+   "Youri Gagarine"
+  ],
+  "correct_index": 3,
+  "explanation": "Youri Gagarine a effectué un tour de la Terre à bord de Vostok 1.",
+  "source_url": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Astronautique",
+  "region": "Sciences",
+  "question": "Quelle mission a posé les premiers hommes sur la Lune, en 1969 ?",
+  "options": [
+   "Apollo 8",
+   "Apollo 11",
+   "Apollo 13",
+   "Gemini 4"
+  ],
+  "correct_index": 1,
+  "explanation": "Neil Armstrong et Buzz Aldrin ont marché sur la Lune le 20 juillet 1969.",
+  "source_url": "https://en.wikipedia.org/wiki/Apollo_11",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Qui a créé la première version du tableau périodique des éléments ?",
+  "options": [
+   "Dmitri Mendeleïev",
+   "Marie Curie",
+   "John Dalton",
+   "Antoine Lavoisier"
+  ],
+  "correct_index": 0,
+  "explanation": "Mendeleïev a publié son tableau en 1869 et laissé des cases pour des éléments inconnus.",
+  "source_url": "https://en.wikipedia.org/wiki/Periodic_table",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel est le numéro atomique du carbone ?",
+  "options": [
+   "8",
+   "4",
+   "12",
+   "6"
+  ],
+  "correct_index": 3,
+  "explanation": "Le carbone possède six protons.",
+  "source_url": "https://en.wikipedia.org/wiki/Carbon",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quel organite produit l’essentiel de l’énergie de la cellule ?",
+  "options": [
+   "Le ribosome",
+   "La mitochondrie",
+   "Le noyau",
+   "L’appareil de Golgi"
+  ],
+  "correct_index": 1,
+  "explanation": "Les mitochondries fabriquent l’ATP, la monnaie énergétique de la cellule.",
+  "source_url": "https://en.wikipedia.org/wiki/Mitochondrion",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Atmosphère",
+  "region": "Sciences",
+  "question": "Quel gaz forme environ 78 % de l’atmosphère terrestre ?",
+  "options": [
+   "L’argon",
+   "L’oxygène",
+   "Le dioxyde de carbone",
+   "L’azote"
+  ],
+  "correct_index": 3,
+  "explanation": "L’azote domine l’air, devant l’oxygène (environ 21 %).",
+  "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Qui a découvert la radioactivité, en 1896 ?",
+  "options": [
+   "Ernest Rutherford",
+   "Wilhelm Röntgen",
+   "Pierre Curie",
+   "Henri Becquerel"
+  ],
+  "correct_index": 3,
+  "explanation": "Becquerel a observé le rayonnement de l’uranium ; les Curie l’ont ensuite étudié.",
+  "source_url": "https://en.wikipedia.org/wiki/Henri_Becquerel",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Astronautique",
+  "region": "Sciences",
+  "question": "Quel est le premier satellite artificiel de la Terre, lancé en 1957 ?",
+  "options": [
+   "Explorer 1",
+   "Vostok 1",
+   "Spoutnik 1",
+   "Telstar 1"
+  ],
+  "correct_index": 2,
+  "explanation": "L’Union soviétique a lancé Spoutnik 1 le 4 octobre 1957.",
+  "source_url": "https://en.wikipedia.org/wiki/Sputnik_1",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle est l’unité de fréquence dans le Système international ?",
+  "options": [
+   "Le hertz",
+   "L’ohm",
+   "Le watt",
+   "Le volt"
+  ],
+  "correct_index": 0,
+  "explanation": "Un hertz correspond à un cycle par seconde.",
+  "source_url": "https://en.wikipedia.org/wiki/Hertz",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Informatique",
+  "region": "Sciences",
+  "question": "Qui a inventé le World Wide Web, en 1989, au CERN ?",
+  "options": [
+   "Bill Gates",
+   "Vint Cerf",
+   "Tim Berners-Lee",
+   "Steve Jobs"
+  ],
+  "correct_index": 2,
+  "explanation": "Tim Berners-Lee a proposé le Web pour partager des documents entre chercheurs.",
+  "source_url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Médecine",
+  "region": "Sciences",
+  "question": "Qui a mis au point le vaccin contre la rage, en 1885 ?",
+  "options": [
+   "Louis Pasteur",
+   "Robert Koch",
+   "Alexander Fleming",
+   "Edward Jenner"
+  ],
+  "correct_index": 0,
+  "explanation": "Louis Pasteur a vacciné pour la première fois un garçon mordu par un chien enragé.",
+  "source_url": "https://en.wikipedia.org/wiki/Louis_Pasteur",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "avance",
+  "country": "Informatique",
+  "region": "Sciences",
+  "question": "Quel mathématicien britannique a contribué à décrypter la machine Enigma ?",
+  "options": [
+   "Alan Turing",
+   "John von Neumann",
+   "Charles Babbage",
+   "Ada Lovelace"
+  ],
+  "correct_index": 0,
+  "explanation": "Alan Turing a travaillé à Bletchley Park pendant la Seconde Guerre mondiale.",
+  "source_url": "https://en.wikipedia.org/wiki/Alan_Turing",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle est la valeur approximative de la gravité à la surface de la Terre ?",
+  "options": [
+   "24,8 m/s²",
+   "9,81 m/s²",
+   "3,71 m/s²",
+   "1,62 m/s²"
+  ],
+  "correct_index": 1,
+  "explanation": "Sur la Terre, un objet en chute libre accélère d’environ 9,81 m/s².",
+  "source_url": "https://en.wikipedia.org/wiki/Standard_gravity",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "En quelle année a-t-on annoncé la découverte du boson de Higgs au CERN ?",
+  "options": [
+   "2000",
+   "2015",
+   "2012",
+   "2008"
+  ],
+  "correct_index": 2,
+  "explanation": "L’annonce a été faite le 4 juillet 2012.",
+  "source_url": "https://en.wikipedia.org/wiki/Higgs_boson",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quel savant a découvert les lois de l’hérédité en croisant des pois ?",
+  "options": [
+   "Charles Darwin",
+   "Louis Pasteur",
+   "Gregor Mendel",
+   "Thomas Morgan"
+  ],
+  "correct_index": 2,
+  "explanation": "Gregor Mendel, moine tchèque, a publié ses résultats en 1866.",
+  "source_url": "https://en.wikipedia.org/wiki/Gregor_Mendel",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Corps humain",
+  "region": "Sciences",
+  "question": "Quel est le plus petit os du corps humain ?",
+  "options": [
+   "L’enclume",
+   "Le marteau",
+   "Le coccyx",
+   "L’étrier"
+  ],
+  "correct_index": 3,
+  "explanation": "L’étrier, dans l’oreille moyenne, mesure environ 3 mm.",
+  "source_url": "https://en.wikipedia.org/wiki/Stapes",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quelle est l’étoile la plus proche du Soleil ?",
+  "options": [
+   "Bételgeuse",
+   "Alpha du Taureau",
+   "Sirius",
+   "Proxima du Centaure"
+  ],
+  "correct_index": 3,
+  "explanation": "Proxima du Centaure se trouve à environ 4,2 années-lumière.",
+  "source_url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Histoire des sciences",
+  "region": "Sciences",
+  "question": "Quelle scientifique a reçu un prix Nobel de physique puis un prix Nobel de chimie ?",
+  "options": [
+   "Rosalind Franklin",
+   "Marie Curie",
+   "Lise Meitner",
+   "Dorothy Hodgkin"
+  ],
+  "correct_index": 1,
+  "explanation": "Marie Curie a été récompensée en 1903 (physique) et en 1911 (chimie).",
+  "source_url": "https://en.wikipedia.org/wiki/Marie_Curie",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Chimie",
+  "region": "Sciences",
+  "question": "Quel métal est liquide à température ambiante ?",
+  "options": [
+   "Le mercure",
+   "Le plomb",
+   "Le zinc",
+   "L’étain"
+  ],
+  "correct_index": 0,
+  "explanation": "Le mercure fond à environ −39 °C.",
+  "source_url": "https://en.wikipedia.org/wiki/Mercury_(element)",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Génétique",
+  "region": "Sciences",
+  "question": "Quels chercheurs ont décrit la structure en double hélice de l’ADN en 1953 ?",
+  "options": [
+   "Pasteur et Koch",
+   "Hershey et Chase",
+   "Watson et Crick",
+   "Meselson et Stahl"
+  ],
+  "correct_index": 2,
+  "explanation": "Watson et Crick s’appuyaient notamment sur les images de Rosalind Franklin.",
+  "source_url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "expert",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "En combien de temps la lumière du Soleil atteint-elle la Terre ?",
+  "options": [
+   "Environ 8 minutes",
+   "Environ 8 secondes",
+   "Environ 1 heure",
+   "Environ 8 jours"
+  ],
+  "correct_index": 0,
+  "explanation": "Le Soleil est à environ 150 millions de km : la lumière met un peu plus de huit minutes.",
+  "source_url": "https://en.wikipedia.org/wiki/Sunlight",
+  "verified_at": null
+ }
+]

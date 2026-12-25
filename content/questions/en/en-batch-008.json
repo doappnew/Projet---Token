@@ -1,0 +1,842 @@
+[
+ {
+  "question": "What is the approximate speed of light in a vacuum?",
+  "options": [
+   "150,000 km/s",
+   "30,000 km/s",
+   "3,000,000 km/s",
+   "300,000 km/s"
+  ],
+  "explanation": "Light travels about 299,792 km every second."
+ },
+ {
+  "question": "What is the chemical symbol for gold?",
+  "options": [
+   "Ag",
+   "Au",
+   "Or",
+   "Go"
+  ],
+  "explanation": "Au comes from the Latin aurum."
+ },
+ {
+  "question": "What is the chemical symbol for sodium?",
+  "options": [
+   "Sd",
+   "So",
+   "Na",
+   "S"
+  ],
+  "explanation": "Na comes from the Latin natrium."
+ },
+ {
+  "question": "Which molecule carries the genetic information of living things?",
+  "options": [
+   "Haemoglobin",
+   "DNA",
+   "ATP",
+   "Chlorophyll"
+  ],
+  "explanation": "DNA is a double helix made of four bases."
+ },
+ {
+  "question": "What is the largest planet in the solar system?",
+  "options": [
+   "Neptune",
+   "Uranus",
+   "Saturn",
+   "Jupiter"
+  ],
+  "explanation": "Jupiter is a gas giant over 300 times more massive than Earth."
+ },
+ {
+  "question": "Which organ produces insulin?",
+  "options": [
+   "The liver",
+   "The kidney",
+   "The stomach",
+   "The pancreas"
+  ],
+  "explanation": "Insulin regulates blood sugar levels."
+ },
+ {
+  "question": "Which unit measures force in the International System?",
+  "options": [
+   "The joule",
+   "The pascal",
+   "The newton",
+   "The watt"
+  ],
+  "explanation": "One newton gives a 1 kg mass an acceleration of 1 m/s²."
+ },
+ {
+  "question": "Which gas makes up about 78% of air?",
+  "options": [
+   "Nitrogen",
+   "Argon",
+   "Carbon dioxide",
+   "Oxygen"
+  ],
+  "explanation": "Oxygen makes up only about 21%."
+ },
+ {
+  "question": "How many chromosomes does a typical human cell have?",
+  "options": [
+   "44",
+   "48",
+   "23",
+   "46"
+  ],
+  "explanation": "It has 23 pairs."
+ },
+ {
+  "question": "Which planet is closest to the Sun?",
+  "options": [
+   "Mars",
+   "Earth",
+   "Mercury",
+   "Venus"
+  ],
+  "explanation": "Mercury orbits the Sun in 88 days."
+ },
+ {
+  "question": "What is the Earth layer between the crust and the core called?",
+  "options": [
+   "The atmosphere",
+   "The lithosphere",
+   "The asthenosphere alone",
+   "The mantle"
+  ],
+  "explanation": "The mantle makes up most of the Earth’s volume."
+ },
+ {
+  "question": "What is the approximate value of pi?",
+  "options": [
+   "2.71",
+   "3.41",
+   "1.62",
+   "3.14"
+  ],
+  "explanation": "Pi is the ratio of a circle’s circumference to its diameter."
+ },
+ {
+  "question": "Which scientist discovered penicillin in 1928?",
+  "options": [
+   "Louis Pasteur",
+   "Alexander Fleming",
+   "Robert Koch",
+   "Edward Jenner"
+  ],
+  "explanation": "Fleming noticed a mould destroying bacteria."
+ },
+ {
+  "question": "What is the pH of a neutral solution at 25 °C?",
+  "options": [
+   "7",
+   "0",
+   "10",
+   "14"
+  ],
+  "explanation": "Below 7 a solution is acidic, above it is basic."
+ },
+ {
+  "question": "Which process lets plants make sugar using light?",
+  "options": [
+   "Fermentation",
+   "Respiration",
+   "Transpiration",
+   "Photosynthesis"
+  ],
+  "explanation": "Photosynthesis also releases oxygen."
+ },
+ {
+  "question": "Who formulated the general theory of relativity in 1915?",
+  "options": [
+   "Isaac Newton",
+   "Max Planck",
+   "Niels Bohr",
+   "Albert Einstein"
+  ],
+  "explanation": "It describes gravity as a curvature of spacetime."
+ },
+ {
+  "question": "Which physicist discovered radioactivity in 1896?",
+  "options": [
+   "Wilhelm Röntgen",
+   "Ernest Rutherford",
+   "Pierre Curie",
+   "Henri Becquerel"
+  ],
+  "explanation": "Becquerel shared the 1903 Nobel with the Curies."
+ },
+ {
+  "question": "How many elements does the current periodic table have?",
+  "options": [
+   "92",
+   "103",
+   "118",
+   "126"
+  ],
+  "explanation": "Elements run from hydrogen (1) to oganesson (118)."
+ },
+ {
+  "question": "Who published the first periodic classification of the elements in 1869?",
+  "options": [
+   "Antoine Lavoisier",
+   "John Dalton",
+   "Dmitri Mendeleev",
+   "Marie Curie"
+  ],
+  "explanation": "Mendeleev even predicted elements still unknown."
+ },
+ {
+  "question": "Which organelle produces most of the cell’s energy?",
+  "options": [
+   "The Golgi apparatus",
+   "The mitochondrion",
+   "The nucleus",
+   "The ribosome"
+  ],
+  "explanation": "It makes ATP."
+ },
+ {
+  "question": "Who proposed the theory of evolution by natural selection?",
+  "options": [
+   "Jean-Baptiste Lamarck",
+   "Charles Darwin",
+   "Louis Pasteur",
+   "Gregor Mendel"
+  ],
+  "explanation": "“On the Origin of Species” appeared in 1859."
+ },
+ {
+  "question": "What is the galaxy containing our solar system called?",
+  "options": [
+   "The Milky Way",
+   "Triangulum",
+   "Andromeda",
+   "The Whirlpool"
+  ],
+  "explanation": "It is a barred spiral galaxy."
+ },
+ {
+  "question": "What is Saturn’s largest moon?",
+  "options": [
+   "Rhea",
+   "Mimas",
+   "Titan",
+   "Enceladus"
+  ],
+  "explanation": "Titan has a thick atmosphere."
+ },
+ {
+  "question": "How long does sunlight take to reach Earth?",
+  "options": [
+   "About 24 hours",
+   "About 1 hour",
+   "About 8 minutes",
+   "About 8 seconds"
+  ],
+  "explanation": "The average distance is about 150 million km."
+ },
+ {
+  "question": "Which particle carries a negative charge in the atom?",
+  "options": [
+   "The proton",
+   "The photon",
+   "The neutron",
+   "The electron"
+  ],
+  "explanation": "Electrons surround the nucleus."
+ },
+ {
+  "question": "What is absolute zero in degrees Celsius?",
+  "options": [
+   "−373.15 °C",
+   "−100 °C",
+   "0 °C",
+   "−273.15 °C"
+  ],
+  "explanation": "It is 0 kelvin."
+ },
+ {
+  "question": "What is the sum of the interior angles of a triangle?",
+  "options": [
+   "360°",
+   "270°",
+   "180°",
+   "90°"
+  ],
+  "explanation": "This holds in plane geometry."
+ },
+ {
+  "question": "Which disease was officially eradicated in 1980?",
+  "options": [
+   "Malaria",
+   "Smallpox",
+   "Measles",
+   "Polio"
+  ],
+  "explanation": "Worldwide vaccination eliminated smallpox."
+ },
+ {
+  "question": "Which British mathematician is considered a father of theoretical computer science?",
+  "options": [
+   "John von Neumann",
+   "George Boole",
+   "Charles Babbage",
+   "Alan Turing"
+  ],
+  "explanation": "Turing conceived the machine named after him in 1936."
+ },
+ {
+  "question": "Which gas is chiefly responsible for human-driven greenhouse warming?",
+  "options": [
+   "Nitrogen",
+   "Oxygen",
+   "Helium",
+   "Carbon dioxide"
+  ],
+  "explanation": "It comes mainly from burning fossil fuels."
+ },
+ {
+  "question": "What is the largest organ of the human body?",
+  "options": [
+   "The liver",
+   "The lungs",
+   "The heart",
+   "The skin"
+  ],
+  "explanation": "Skin covers about 2 m² in an adult."
+ },
+ {
+  "question": "What is the particle discovered at CERN in 2012, linked to the origin of mass?",
+  "options": [
+   "The Higgs boson",
+   "The top quark",
+   "The neutrino",
+   "The gluon"
+  ],
+  "explanation": "It was observed at the Large Hadron Collider."
+ },
+ {
+  "question": "Which constant, noted h, is tied to quantum physics?",
+  "options": [
+   "Hubble’s constant",
+   "Faraday’s constant",
+   "Boltzmann’s constant",
+   "Planck’s constant"
+  ],
+  "explanation": "It links a photon’s energy to its frequency."
+ },
+ {
+  "question": "What is the most abundant element in the Universe?",
+  "options": [
+   "Carbon",
+   "Helium",
+   "Hydrogen",
+   "Oxygen"
+  ],
+  "explanation": "Hydrogen makes up about 75% of ordinary matter."
+ },
+ {
+  "question": "What is Avogadro’s number, approximately?",
+  "options": [
+   "3.00 × 10⁸",
+   "6.02 × 10¹⁹",
+   "9.81 × 10²³",
+   "6.02 × 10²³"
+  ],
+  "explanation": "It is the number of entities in one mole."
+ },
+ {
+  "question": "Which monk laid the foundations of genetics with peas?",
+  "options": [
+   "Gregor Mendel",
+   "Louis Pasteur",
+   "Charles Darwin",
+   "Francis Crick"
+  ],
+  "explanation": "Mendel published his results in 1866."
+ },
+ {
+  "question": "Which scientists proposed the double-helix structure of DNA in 1953?",
+  "options": [
+   "Curie and Becquerel",
+   "Pasteur and Koch",
+   "Hooke and Leeuwenhoek",
+   "Watson and Crick"
+  ],
+  "explanation": "Rosalind Franklin had supplied key diffraction images."
+ },
+ {
+  "question": "Which space telescope was launched in 1990?",
+  "options": [
+   "James Webb",
+   "Hubble",
+   "Kepler",
+   "Spitzer"
+  ],
+  "explanation": "Hubble orbits Earth at about 540 km."
+ },
+ {
+  "question": "What is the star closest to the Sun?",
+  "options": [
+   "Alpha Centauri A",
+   "Betelgeuse",
+   "Sirius",
+   "Proxima Centauri"
+  ],
+  "explanation": "It lies about 4.2 light-years away."
+ },
+ {
+  "question": "Which mathematician proved Fermat’s Last Theorem in 1994?",
+  "options": [
+   "Terence Tao",
+   "Andrew Wiles",
+   "Grigori Perelman",
+   "Évariste Galois"
+  ],
+  "explanation": "The proof was completed with Richard Taylor’s help."
+ },
+ {
+  "question": "Which scale measures an earthquake’s intensity from observed damage?",
+  "options": [
+   "The Kelvin scale",
+   "The Richter scale",
+   "The Mercalli scale",
+   "The Beaufort scale"
+  ],
+  "explanation": "Richter measures magnitude, not damage."
+ },
+ {
+  "question": "Which Hungarian physician promoted handwashing to reduce puerperal fever?",
+  "options": [
+   "Joseph Lister",
+   "Robert Koch",
+   "Ignaz Semmelweis",
+   "Louis Pasteur"
+  ],
+  "explanation": "He did so in the 1840s in Vienna."
+ },
+ {
+  "question": "What is the binary system?",
+  "options": [
+   "An encryption code",
+   "A base-2 numeral system",
+   "A base-10 system",
+   "A base-16 system"
+  ],
+  "explanation": "Computers represent data with 0s and 1s."
+ },
+ {
+  "question": "Which law links voltage, current and resistance?",
+  "options": [
+   "Hooke’s law",
+   "Boyle’s law",
+   "Coulomb’s law",
+   "Ohm’s law"
+  ],
+  "explanation": "V = R × I."
+ },
+ {
+  "question": "How many players does a football team field?",
+  "options": [
+   "9",
+   "12",
+   "10",
+   "11"
+  ],
+  "explanation": "Goalkeeper included."
+ },
+ {
+  "question": "Which country won the 2018 World Cup?",
+  "options": [
+   "Croatia",
+   "Brazil",
+   "Germany",
+   "France"
+  ],
+  "explanation": "France beat Croatia 4–2 in the final."
+ },
+ {
+  "question": "How often are the Summer Olympics held?",
+  "options": [
+   "Every 2 years",
+   "Every 3 years",
+   "Every 5 years",
+   "Every 4 years"
+  ],
+  "explanation": "They are postponed only exceptionally, as in 2020."
+ },
+ {
+  "question": "Which sport is played at Roland-Garros?",
+  "options": [
+   "Rugby",
+   "Tennis",
+   "Golf",
+   "Cycling"
+  ],
+  "explanation": "The tournament is played on clay."
+ },
+ {
+  "question": "Which country hosted the first football World Cup, in 1930?",
+  "options": [
+   "England",
+   "Italy",
+   "Brazil",
+   "Uruguay"
+  ],
+  "explanation": "Uruguay also won that first tournament."
+ },
+ {
+  "question": "Which African country reached the semi-finals of the 2022 World Cup?",
+  "options": [
+   "Senegal",
+   "Morocco",
+   "Cameroon",
+   "Ghana"
+  ],
+  "explanation": "Morocco is the first African team to reach that stage."
+ },
+ {
+  "question": "Which country holds the most men’s World Cup titles, with five?",
+  "options": [
+   "Italy",
+   "Germany",
+   "Argentina",
+   "Brazil"
+  ],
+  "explanation": "Brazil won in 1958, 1962, 1970, 1994 and 2002."
+ },
+ {
+  "question": "Which team won the 2021 Africa Cup of Nations, held in 2022?",
+  "options": [
+   "Egypt",
+   "Senegal",
+   "Nigeria",
+   "Cameroon"
+  ],
+  "explanation": "Senegal won on penalties against Egypt."
+ },
+ {
+  "question": "Which Jamaican sprinter holds the 100 m world record of 9.58 s?",
+  "options": [
+   "Usain Bolt",
+   "Yohan Blake",
+   "Asafa Powell",
+   "Tyson Gay"
+  ],
+  "explanation": "He set it in Berlin in 2009."
+ },
+ {
+  "question": "What is the distance of a marathon?",
+  "options": [
+   "45 km",
+   "40 km",
+   "21.097 km",
+   "42.195 km"
+  ],
+  "explanation": "This distance has been fixed since 1921."
+ },
+ {
+  "question": "How many points is a three-point basket worth in basketball?",
+  "options": [
+   "4",
+   "5",
+   "3",
+   "2"
+  ],
+  "explanation": "It is scored from behind the three-point line."
+ },
+ {
+  "question": "How many players are on the field for a rugby union team?",
+  "options": [
+   "13",
+   "11",
+   "15",
+   "17"
+  ],
+  "explanation": "Rugby league fields thirteen."
+ },
+ {
+  "question": "Which player holds the most men’s Grand Slam titles, with 24?",
+  "options": [
+   "Rafael Nadal",
+   "Novak Djokovic",
+   "Pete Sampras",
+   "Roger Federer"
+  ],
+  "explanation": "Djokovic surpassed Nadal (22) and Federer (20)."
+ },
+ {
+  "question": "Which cycling race, with a yellow jersey, is the most famous in the world?",
+  "options": [
+   "The Tour de France",
+   "The Vuelta",
+   "The Giro",
+   "Paris-Roubaix"
+  ],
+  "explanation": "The first Tour dates from 1903."
+ },
+ {
+  "question": "In which city were the 2016 Olympic Games held?",
+  "options": [
+   "Beijing",
+   "London",
+   "Tokyo",
+   "Rio de Janeiro"
+  ],
+  "explanation": "These were the first Games in South America."
+ },
+ {
+  "question": "Which city hosted the 2024 Olympic Games?",
+  "options": [
+   "Tokyo",
+   "Los Angeles",
+   "London",
+   "Paris"
+  ],
+  "explanation": "Paris had already hosted in 1900 and 1924."
+ },
+ {
+  "question": "Which American swimmer won 23 Olympic gold medals?",
+  "options": [
+   "Michael Phelps",
+   "Ryan Lochte",
+   "Ian Thorpe",
+   "Mark Spitz"
+  ],
+  "explanation": "Phelps is the most decorated athlete in Olympic history."
+ },
+ {
+  "question": "Which Argentine player won the 2022 World Cup with his country?",
+  "options": [
+   "Gabriel Batistuta",
+   "Diego Maradona",
+   "Sergio Agüero",
+   "Lionel Messi"
+  ],
+  "explanation": "Argentina beat France on penalties."
+ },
+ {
+  "question": "Which American boxer was nicknamed “The Greatest”?",
+  "options": [
+   "Muhammad Ali",
+   "Floyd Mayweather",
+   "Joe Frazier",
+   "Mike Tyson"
+  ],
+  "explanation": "He was born Cassius Clay."
+ },
+ {
+  "question": "Which player holds the men’s World Cup finals goal record with 16?",
+  "options": [
+   "Gerd Müller",
+   "Just Fontaine",
+   "Ronaldo",
+   "Miroslav Klose"
+  ],
+  "explanation": "Klose scored 16 goals between 2002 and 2014."
+ },
+ {
+  "question": "Which Cameroonian star played at the 1990 World Cup for the Indomitable Lions?",
+  "options": [
+   "Samuel Eto’o",
+   "Thomas N’Kono",
+   "Rigobert Song",
+   "Roger Milla"
+  ],
+  "explanation": "Roger Milla scored four goals at age 38."
+ },
+ {
+  "question": "Which country has won the most men’s Africa Cups of Nations, with 7 titles?",
+  "options": [
+   "Ghana",
+   "Egypt",
+   "Cameroon",
+   "Nigeria"
+  ],
+  "explanation": "Egypt won in 1957, 1959, 1986, 1998, 2006, 2008 and 2010."
+ },
+ {
+  "question": "Which Italian goalkeeper was world champion in 2006?",
+  "options": [
+   "Gianluigi Buffon",
+   "Gianluigi Donnarumma",
+   "Dino Zoff",
+   "Walter Zenga"
+  ],
+  "explanation": "Italy beat France on penalties in the final."
+ },
+ {
+  "question": "Which Kenyan was first to run a marathon under two hours, in an unofficial 2019 race?",
+  "options": [
+   "Eliud Kipchoge",
+   "Kelvin Kiptum",
+   "Haile Gebrselassie",
+   "David Rudisha"
+  ],
+  "explanation": "He did it in 1:59:40 in Vienna."
+ },
+ {
+  "question": "Which Grand Slam tournament is played on grass?",
+  "options": [
+   "The Australian Open",
+   "Wimbledon",
+   "The US Open",
+   "Roland-Garros"
+  ],
+  "explanation": "Wimbledon is held in London."
+ },
+ {
+  "question": "Who lit the Olympic cauldron in Atlanta in 1996?",
+  "options": [
+   "Carl Lewis",
+   "Michael Johnson",
+   "Jesse Owens",
+   "Muhammad Ali"
+  ],
+  "explanation": "Ali, with Parkinson’s, moved the whole world."
+ },
+ {
+  "question": "Which American athlete won four gold medals at the 1936 Berlin Games?",
+  "options": [
+   "Ralph Metcalfe",
+   "Carl Lewis",
+   "Eddie Tolan",
+   "Jesse Owens"
+  ],
+  "explanation": "He won the 100 m, 200 m, long jump and relay."
+ },
+ {
+  "question": "Which driver holds seven F1 world titles, tied with Michael Schumacher?",
+  "options": [
+   "Sebastian Vettel",
+   "Ayrton Senna",
+   "Alain Prost",
+   "Lewis Hamilton"
+  ],
+  "explanation": "Hamilton is British."
+ },
+ {
+  "question": "Which nation won the 2023 Rugby World Cup?",
+  "options": [
+   "France",
+   "South Africa",
+   "New Zealand",
+   "England"
+  ],
+  "explanation": "The Springboks beat the All Blacks 12–11 in the final."
+ },
+ {
+  "question": "Which player wore number 23 for the Chicago Bulls?",
+  "options": [
+   "Scottie Pippen",
+   "Dennis Rodman",
+   "Michael Jordan",
+   "LeBron James"
+  ],
+  "explanation": "The Bulls won six titles in the 1990s."
+ },
+ {
+  "question": "Which rider won five Tours de France from 1991 to 1995?",
+  "options": [
+   "Bernard Hinault",
+   "Eddy Merckx",
+   "Chris Froome",
+   "Miguel Indurain"
+  ],
+  "explanation": "Indurain was Spanish."
+ },
+ {
+  "question": "Which club has won the most Champions Leagues?",
+  "options": [
+   "Bayern Munich",
+   "Liverpool",
+   "Real Madrid",
+   "AC Milan"
+  ],
+  "explanation": "Real has at least 15 titles."
+ },
+ {
+  "question": "Which country hosted the 1998 World Cup, won by France?",
+  "options": [
+   "Italy",
+   "France",
+   "The United States",
+   "Japan"
+  ],
+  "explanation": "France beat Brazil 3–0."
+ },
+ {
+  "question": "Which country won Euro 2016?",
+  "options": [
+   "Portugal",
+   "France",
+   "Spain",
+   "Germany"
+  ],
+  "explanation": "Portugal beat France 1–0 after extra time."
+ },
+ {
+  "question": "Which Ethiopian athlete held the 10,000 m world record for many years?",
+  "options": [
+   "Tirunesh Dibaba",
+   "Haile Gebrselassie",
+   "Abebe Bikila",
+   "Kenenisa Bekele"
+  ],
+  "explanation": "Bekele ran 26:17 in 2005."
+ },
+ {
+  "question": "Which Ethiopian won the 1960 Rome Games marathon barefoot?",
+  "options": [
+   "Mamo Wolde",
+   "Abebe Bikila",
+   "Haile Gebrselassie",
+   "Kenenisa Bekele"
+  ],
+  "explanation": "He was the first Black African Olympic champion."
+ },
+ {
+  "question": "Which Swiss player won Wimbledon eight times?",
+  "options": [
+   "Stan Wawrinka",
+   "Heinz Günthardt",
+   "Roger Federer",
+   "Marc Rosset"
+  ],
+  "explanation": "Federer won between 2003 and 2017."
+ },
+ {
+  "question": "Which chess player became world champion at 22 in 1985?",
+  "options": [
+   "Bobby Fischer",
+   "Anatoly Karpov",
+   "Garry Kasparov",
+   "Magnus Carlsen"
+  ],
+  "explanation": "Kasparov beat Karpov."
+ },
+ {
+  "question": "Which Romanian gymnast scored the first perfect 10 at the 1976 Games?",
+  "options": [
+   "Larisa Latynina",
+   "Olga Korbut",
+   "Simone Biles",
+   "Nadia Comăneci"
+  ],
+  "explanation": "She was 14."
+ },
+ {
+  "question": "Which country hosted the 2019 AFCON won by Algeria?",
+  "options": [
+   "Morocco",
+   "Gabon",
+   "Cameroon",
+   "Egypt"
+  ],
+  "explanation": "Algeria beat Senegal in the final."
+ }
+]

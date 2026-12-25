@@ -91,6 +91,7 @@ export async function api(path, { method = 'GET', body, token } = {}) {
   const res = await fetch(path, {
     method,
     headers: {
+      'x-lang': getLang(),
       ...(body ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },

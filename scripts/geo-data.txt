@@ -1,0 +1,194 @@
+# continent|tier(+o = capitale officielle)|pays FR|pays EN|capitale FR|capitale EN|monnaie FR|monnaie EN
+afrique|1|l'Égypte|Egypt|Le Caire|Cairo|la livre égyptienne|the Egyptian pound
+afrique|1|le Nigeria|Nigeria|Abuja|Abuja|le naira|the naira
+afrique|1|l'Afrique du Sud|South Africa||| le rand|the rand
+afrique|1|le Maroc|Morocco|Rabat|Rabat|le dirham marocain|the Moroccan dirham
+afrique|1|l'Algérie|Algeria|Alger|Algiers|le dinar algérien|the Algerian dinar
+afrique|1|le Kenya|Kenya|Nairobi|Nairobi|le shilling kényan|the Kenyan shilling
+afrique|1|l'Éthiopie|Ethiopia|Addis-Abeba|Addis Ababa|le birr|the birr
+afrique|1|le Ghana|Ghana|Accra|Accra|le cedi|the cedi
+afrique|1|le Sénégal|Senegal|Dakar|Dakar|le franc CFA|the CFA franc
+afrique|1|la Côte d'Ivoire|Ivory Coast|||le franc CFA|the CFA franc
+afrique|1|la Tunisie|Tunisia|Tunis|Tunis|le dinar tunisien|the Tunisian dinar
+afrique|2|la République démocratique du Congo|the Democratic Republic of the Congo|Kinshasa|Kinshasa|le franc congolais|the Congolese franc
+afrique|1|le Cameroun|Cameroon|Yaoundé|Yaoundé|le franc CFA|the CFA franc
+afrique|1o|le Bénin|Benin|Porto-Novo|Porto-Novo|le franc CFA|the CFA franc
+afrique|2|le Togo|Togo|Lomé|Lomé|le franc CFA|the CFA franc
+afrique|2|le Mali|Mali|Bamako|Bamako|le franc CFA|the CFA franc
+afrique|2|le Burkina Faso|Burkina Faso|Ouagadougou|Ouagadougou|le franc CFA|the CFA franc
+afrique|2|le Niger|Niger|Niamey|Niamey|le franc CFA|the CFA franc
+afrique|2|le Tchad|Chad|N'Djamena|N'Djamena|le franc CFA|the CFA franc
+afrique|2|la Guinée|Guinea|Conakry|Conakry|le franc guinéen|the Guinean franc
+afrique|2|la Libye|Libya|Tripoli|Tripoli|le dinar libyen|the Libyan dinar
+afrique|2|le Soudan|Sudan|Khartoum|Khartoum|la livre soudanaise|the Sudanese pound
+afrique|2o|la Tanzanie|Tanzania|Dodoma|Dodoma|le shilling tanzanien|the Tanzanian shilling
+afrique|2|l'Ouganda|Uganda|Kampala|Kampala|le shilling ougandais|the Ugandan shilling
+afrique|2|la Zambie|Zambia|Lusaka|Lusaka|le kwacha zambien|the Zambian kwacha
+afrique|2|le Zimbabwe|Zimbabwe|Harare|Harare||
+afrique|2|l'Angola|Angola|Luanda|Luanda|le kwanza|the kwanza
+afrique|2|le Mozambique|Mozambique|Maputo|Maputo|le metical|the metical
+afrique|2|la Namibie|Namibia|Windhoek|Windhoek|le dollar namibien|the Namibian dollar
+afrique|2|le Botswana|Botswana|Gaborone|Gaborone|le pula|the pula
+afrique|2|Madagascar|Madagascar|Antananarivo|Antananarivo|l'ariary|the ariary
+afrique|3|Maurice|Mauritius|Port-Louis|Port Louis|la roupie mauricienne|the Mauritian rupee
+afrique|2|le Congo|the Republic of the Congo|Brazzaville|Brazzaville|le franc CFA|the CFA franc
+afrique|2|le Gabon|Gabon|Libreville|Libreville|le franc CFA|the CFA franc
+afrique|2|le Rwanda|Rwanda|Kigali|Kigali|le franc rwandais|the Rwandan franc
+afrique|3o|le Burundi|Burundi|Gitega|Gitega|le franc burundais|the Burundian franc
+afrique|3|la Somalie|Somalia|Mogadiscio|Mogadishu|le shilling somalien|the Somali shilling
+afrique|3|l'Érythrée|Eritrea|Asmara|Asmara|le nakfa|the nakfa
+afrique|3|Djibouti|Djibouti|Djibouti|Djibouti|le franc djiboutien|the Djiboutian franc
+afrique|3|la Mauritanie|Mauritania|Nouakchott|Nouakchott|l'ouguiya|the ouguiya
+afrique|3|la Gambie|Gambia|Banjul|Banjul|le dalasi|the dalasi
+afrique|3|la Guinée-Bissau|Guinea-Bissau|Bissau|Bissau|le franc CFA|the CFA franc
+afrique|3|la Sierra Leone|Sierra Leone|Freetown|Freetown|le leone|the leone
+afrique|3|le Liberia|Liberia|Monrovia|Monrovia|le dollar libérien|the Liberian dollar
+afrique|4|le Cap-Vert|Cape Verde|Praia|Praia|l'escudo cap-verdien|the Cape Verdean escudo
+afrique|4|Sao Tomé-et-Principe|São Tomé and Príncipe|São Tomé|São Tomé|la dobra|the dobra
+afrique|3|la Guinée équatoriale|Equatorial Guinea|Malabo|Malabo|le franc CFA|the CFA franc
+afrique|3|la République centrafricaine|the Central African Republic|Bangui|Bangui|le franc CFA|the CFA franc
+afrique|3|le Soudan du Sud|South Sudan|Djouba|Juba|la livre sud-soudanaise|the South Sudanese pound
+afrique|3|le Malawi|Malawi|Lilongwe|Lilongwe|le kwacha malawien|the Malawian kwacha
+afrique|3|le Lesotho|Lesotho|Maseru|Maseru|le loti|the loti
+afrique|4|les Comores|Comoros|Moroni|Moroni|le franc comorien|the Comorian franc
+afrique|4|les Seychelles|Seychelles|Victoria|Victoria|la roupie seychelloise|the Seychellois rupee
+europe|1|la France|France|Paris|Paris||
+europe|1|l'Allemagne|Germany|Berlin|Berlin||
+europe|1|l'Italie|Italy|Rome|Rome||
+europe|1|l'Espagne|Spain|Madrid|Madrid||
+europe|1|le Royaume-Uni|the United Kingdom|Londres|London|la livre sterling|the pound sterling
+europe|1|le Portugal|Portugal|Lisbonne|Lisbon||
+europe|1|les Pays-Bas|the Netherlands|Amsterdam|Amsterdam||
+europe|1|la Belgique|Belgium|Bruxelles|Brussels||
+europe|1|la Suisse|Switzerland|Berne|Bern|le franc suisse|the Swiss franc
+europe|1|l'Autriche|Austria|Vienne|Vienna||
+europe|1|la Grèce|Greece|Athènes|Athens||
+europe|1|la Suède|Sweden|Stockholm|Stockholm|la couronne suédoise|the Swedish krona
+europe|1|la Norvège|Norway|Oslo|Oslo|la couronne norvégienne|the Norwegian krone
+europe|1|la Russie|Russia|Moscou|Moscow|le rouble|the ruble
+europe|1|la Pologne|Poland|Varsovie|Warsaw|le zloty|the zloty
+europe|2|l'Irlande|Ireland|Dublin|Dublin||
+europe|2|le Danemark|Denmark|Copenhague|Copenhagen|la couronne danoise|the Danish krone
+europe|2|la Finlande|Finland|Helsinki|Helsinki||
+europe|2|la Hongrie|Hungary|Budapest|Budapest|le forint|the forint
+europe|2|la Tchéquie|Czechia|Prague|Prague|la couronne tchèque|the Czech koruna
+europe|2|la Roumanie|Romania|Bucarest|Bucharest|le leu roumain|the Romanian leu
+europe|2|l'Ukraine|Ukraine|Kiev|Kyiv|la hryvnia|the hryvnia
+europe|2|l'Islande|Iceland|Reykjavik|Reykjavik|la couronne islandaise|the Icelandic króna
+europe|2|la Croatie|Croatia|Zagreb|Zagreb||
+europe|2|la Serbie|Serbia|Belgrade|Belgrade|le dinar serbe|the Serbian dinar
+europe|2|la Bulgarie|Bulgaria|Sofia|Sofia||
+europe|3|la Slovaquie|Slovakia|Bratislava|Bratislava||
+europe|3|la Slovénie|Slovenia|Ljubljana|Ljubljana||
+europe|3|la Lituanie|Lithuania|Vilnius|Vilnius||
+europe|3|la Lettonie|Latvia|Riga|Riga||
+europe|3|l'Estonie|Estonia|Tallinn|Tallinn||
+europe|3|la Biélorussie|Belarus|Minsk|Minsk|le rouble biélorusse|the Belarusian ruble
+europe|3|le Luxembourg|Luxembourg|Luxembourg|Luxembourg||
+europe|3|l'Albanie|Albania|Tirana|Tirana|le lek|the lek
+europe|3|la Macédoine du Nord|North Macedonia|Skopje|Skopje|le denar|the denar
+europe|3|la Bosnie-Herzégovine|Bosnia and Herzegovina|Sarajevo|Sarajevo|le mark convertible|the convertible mark
+europe|3|la Moldavie|Moldova|Chisinau|Chișinău|le leu moldave|the Moldovan leu
+europe|3|Malte|Malta|La Valette|Valletta||
+europe|3|Chypre|Cyprus|Nicosie|Nicosia||
+europe|4|le Monténégro|Montenegro|Podgorica|Podgorica||
+europe|4|Andorre|Andorra|Andorre-la-Vieille|Andorra la Vella||
+europe|4|le Liechtenstein|Liechtenstein|Vaduz|Vaduz|le franc suisse|the Swiss franc
+asie|1|la Chine|China|Pékin|Beijing|le yuan|the yuan
+asie|1|le Japon|Japan|Tokyo|Tokyo|le yen|the yen
+asie|1|l'Inde|India|New Delhi|New Delhi|la roupie indienne|the Indian rupee
+asie|1|la Corée du Sud|South Korea|Séoul|Seoul|le won sud-coréen|the South Korean won
+asie|1|la Thaïlande|Thailand|Bangkok|Bangkok|le baht|the baht
+asie|1|le Vietnam|Vietnam|Hanoï|Hanoi|le dong|the dong
+asie|1|l'Indonésie|Indonesia|Jakarta|Jakarta|la roupie indonésienne|the Indonesian rupiah
+asie|1|les Philippines|the Philippines|Manille|Manila|le peso philippin|the Philippine peso
+asie|1|l'Arabie saoudite|Saudi Arabia|Riyad|Riyadh|le riyal saoudien|the Saudi riyal
+asie|1|l'Iran|Iran|Téhéran|Tehran|le rial iranien|the Iranian rial
+asie|1|la Turquie|Turkey|Ankara|Ankara|la livre turque|the Turkish lira
+asie|1|le Pakistan|Pakistan|Islamabad|Islamabad|la roupie pakistanaise|the Pakistani rupee
+asie|1|l'Irak|Iraq|Bagdad|Baghdad|le dinar irakien|the Iraqi dinar
+asie|2|la Malaisie|Malaysia|Kuala Lumpur|Kuala Lumpur|le ringgit|the ringgit
+asie|2|le Bangladesh|Bangladesh|Dacca|Dhaka|le taka|the taka
+asie|2|le Népal|Nepal|Katmandou|Kathmandu|la roupie népalaise|the Nepalese rupee
+asie|2|les Émirats arabes unis|the United Arab Emirates|Abou Dabi|Abu Dhabi|le dirham des Émirats|the UAE dirham
+asie|2|le Qatar|Qatar|Doha|Doha|le riyal qatari|the Qatari riyal
+asie|2|le Koweït|Kuwait|Koweït|Kuwait City|le dinar koweïtien|the Kuwaiti dinar
+asie|2|la Jordanie|Jordan|Amman|Amman|le dinar jordanien|the Jordanian dinar
+asie|2|le Liban|Lebanon|Beyrouth|Beirut|la livre libanaise|the Lebanese pound
+asie|2|la Syrie|Syria|Damas|Damascus||
+asie|2|l'Afghanistan|Afghanistan|Kaboul|Kabul|l'afghani|the afghani
+asie|2|la Mongolie|Mongolia|Oulan-Bator|Ulaanbaatar|le tugrik|the tugrik
+asie|2|la Corée du Nord|North Korea|Pyongyang|Pyongyang|le won nord-coréen|the North Korean won
+asie|2|le Kazakhstan|Kazakhstan|Astana|Astana|le tenge|the tenge
+asie|2|l'Ouzbékistan|Uzbekistan|Tachkent|Tashkent|le sum|the som
+asie|2|le Cambodge|Cambodia|Phnom Penh|Phnom Penh|le riel|the riel
+asie|2|le Laos|Laos|Vientiane|Vientiane|le kip|the kip
+asie|2|le Myanmar|Myanmar|Naypyidaw|Naypyidaw|le kyat|the kyat
+asie|2|Singapour|Singapore|||le dollar de Singapour|the Singapore dollar
+asie|3|Oman|Oman|Mascate|Muscat|le rial omanais|the Omani rial
+asie|3|Bahreïn|Bahrain|Manama|Manama|le dinar bahreïni|the Bahraini dinar
+asie|3|la Géorgie|Georgia|Tbilissi|Tbilisi|le lari|the lari
+asie|3|l'Arménie|Armenia|Erevan|Yerevan|le dram|the dram
+asie|3|l'Azerbaïdjan|Azerbaijan|Bakou|Baku|le manat azerbaïdjanais|the Azerbaijani manat
+asie|3|le Turkménistan|Turkmenistan|Achgabat|Ashgabat||
+asie|3|le Kirghizistan|Kyrgyzstan|Bichkek|Bishkek||
+asie|3|le Tadjikistan|Tajikistan|Douchanbé|Dushanbe||
+asie|4|le Bhoutan|Bhutan|Thimphou|Thimphu|le ngultrum|the ngultrum
+asie|4|le Brunei|Brunei|Bandar Seri Begawan|Bandar Seri Begawan|le dollar de Brunei|the Brunei dollar
+asie|4|les Maldives|Maldives|Malé|Malé|la rufiyaa|the rufiyaa
+asie|4|le Timor oriental|Timor-Leste|Dili|Dili||
+ameriques|1|les États-Unis|the United States|Washington|Washington, D.C.|le dollar américain|the U.S. dollar
+ameriques|1|le Canada|Canada|Ottawa|Ottawa|le dollar canadien|the Canadian dollar
+ameriques|1|le Mexique|Mexico|Mexico|Mexico City|le peso mexicain|the Mexican peso
+ameriques|1|le Brésil|Brazil|Brasília|Brasília|le réal|the real
+ameriques|1|l'Argentine|Argentina|Buenos Aires|Buenos Aires|le peso argentin|the Argentine peso
+ameriques|1|la Colombie|Colombia|Bogota|Bogotá|le peso colombien|the Colombian peso
+ameriques|1|le Pérou|Peru|Lima|Lima|le sol|the sol
+ameriques|1|le Chili|Chile|Santiago|Santiago|le peso chilien|the Chilean peso
+ameriques|1|Cuba|Cuba|La Havane|Havana|le peso cubain|the Cuban peso
+ameriques|1|le Venezuela|Venezuela|Caracas|Caracas||
+ameriques|2|l'Équateur|Ecuador|Quito|Quito|le dollar américain|the U.S. dollar
+ameriques|2|l'Uruguay|Uruguay|Montevideo|Montevideo|le peso uruguayen|the Uruguayan peso
+ameriques|2|le Paraguay|Paraguay|Asunción|Asunción|le guaraní|the guaraní
+ameriques|2|le Costa Rica|Costa Rica|San José|San José|le colón|the colón
+ameriques|2|le Panama|Panama|Panama|Panama City|le balboa|the balboa
+ameriques|2|le Guatemala|Guatemala|Guatemala|Guatemala City|le quetzal|the quetzal
+ameriques|2|le Honduras|Honduras|Tegucigalpa|Tegucigalpa|le lempira|the lempira
+ameriques|2|le Nicaragua|Nicaragua|Managua|Managua|le córdoba|the córdoba
+ameriques|2|le Salvador|El Salvador|San Salvador|San Salvador||
+ameriques|2|la Jamaïque|Jamaica|Kingston|Kingston|le dollar jamaïcain|the Jamaican dollar
+ameriques|2|Haïti|Haiti|Port-au-Prince|Port-au-Prince|la gourde|the gourde
+ameriques|2|la République dominicaine|the Dominican Republic|Saint-Domingue|Santo Domingo|le peso dominicain|the Dominican peso
+ameriques|3|les Bahamas|the Bahamas|Nassau|Nassau|le dollar bahaméen|the Bahamian dollar
+ameriques|3|le Belize|Belize|Belmopan|Belmopan|le dollar bélizien|the Belize dollar
+ameriques|3|le Guyana|Guyana|Georgetown|Georgetown|le dollar guyanien|the Guyanese dollar
+ameriques|3|le Suriname|Suriname|Paramaribo|Paramaribo|le dollar surinamien|the Surinamese dollar
+ameriques|3|Trinité-et-Tobago|Trinidad and Tobago|Port-d'Espagne|Port of Spain|le dollar de Trinité-et-Tobago|the Trinidad and Tobago dollar
+ameriques|3|la Barbade|Barbados|Bridgetown|Bridgetown|le dollar barbadien|the Barbadian dollar
+ameriques|4|Sainte-Lucie|Saint Lucia|Castries|Castries|le dollar des Caraïbes orientales|the Eastern Caribbean dollar
+ameriques|4|la Grenade|Grenada|Saint-Georges|St. George's|le dollar des Caraïbes orientales|the Eastern Caribbean dollar
+ameriques|4|la Dominique|Dominica|Roseau|Roseau|le dollar des Caraïbes orientales|the Eastern Caribbean dollar
+ameriques|4|Antigua-et-Barbuda|Antigua and Barbuda|Saint John's|St. John's|le dollar des Caraïbes orientales|the Eastern Caribbean dollar
+ameriques|4|Saint-Christophe-et-Niévès|Saint Kitts and Nevis|Basseterre|Basseterre|le dollar des Caraïbes orientales|the Eastern Caribbean dollar
+ameriques|4|Saint-Vincent-et-les-Grenadines|Saint Vincent and the Grenadines|Kingstown|Kingstown|le dollar des Caraïbes orientales|the Eastern Caribbean dollar
+oceanie|1|l'Australie|Australia|Canberra|Canberra|le dollar australien|the Australian dollar
+oceanie|1|la Nouvelle-Zélande|New Zealand|Wellington|Wellington|le dollar néo-zélandais|the New Zealand dollar
+oceanie|2|la Papouasie-Nouvelle-Guinée|Papua New Guinea|Port Moresby|Port Moresby|le kina|the kina
+oceanie|2|les Fidji|Fiji|Suva|Suva|le dollar fidjien|the Fijian dollar
+oceanie|3|les Îles Salomon|the Solomon Islands|Honiara|Honiara|le dollar des îles Salomon|the Solomon Islands dollar
+oceanie|3|le Vanuatu|Vanuatu|Port-Vila|Port Vila|le vatu|the vatu
+oceanie|3|les Samoa|Samoa|Apia|Apia|le tala|the tala
+oceanie|3|les Tonga|Tonga|Nuku'alofa|Nuku'alofa|le pa'anga|the paʻanga
+oceanie|4|Kiribati|Kiribati|Tarawa-Sud|South Tarawa|le dollar australien|the Australian dollar
+oceanie|4|Tuvalu|Tuvalu|Funafuti|Funafuti|le dollar australien|the Australian dollar
+oceanie|4|Nauru|Nauru|||le dollar australien|the Australian dollar
+oceanie|4|les Palaos|Palau|Ngerulmud|Ngerulmud|le dollar américain|the U.S. dollar
+oceanie|4|les Îles Marshall|the Marshall Islands|Majuro|Majuro|le dollar américain|the U.S. dollar
+oceanie|4|les États fédérés de Micronésie|the Federated States of Micronesia|Palikir|Palikir|le dollar américain|the U.S. dollar
+oceanie|3|la Nouvelle-Calédonie|New Caledonia|Nouméa|Nouméa|le franc Pacifique (CFP)|the CFP franc
+oceanie|3|la Polynésie française|French Polynesia|Papeete|Papeete|le franc Pacifique (CFP)|the CFP franc
+oceanie|4|Guam|Guam|Hagåtña|Hagåtña|le dollar américain|the U.S. dollar
+oceanie|4|les Îles Cook|the Cook Islands|Avarua|Avarua|le dollar néo-zélandais|the New Zealand dollar
+oceanie|4|Niue|Niue|Alofi|Alofi|le dollar néo-zélandais|the New Zealand dollar
+oceanie|4|les Samoa américaines|American Samoa|Pago Pago|Pago Pago|le dollar américain|the U.S. dollar
+oceanie|4|Wallis-et-Futuna|Wallis and Futuna|Mata-Utu|Mata-Utu|le franc Pacifique (CFP)|the CFP franc

@@ -1,0 +1,1923 @@
+[
+ {
+  "category": "histoire",
+  "level": "debutant",
+  "country": "Égypte antique",
+  "region": "Histoire",
+  "question": "Quelle civilisation a construit les pyramides de Gizeh ?",
+  "options": [
+   "La Grèce antique",
+   "Les Mayas",
+   "La Mésopotamie",
+   "L’Égypte antique"
+  ],
+  "correct_index": 3,
+  "explanation": "Les pyramides de Gizeh datent de l’Ancien Empire, il y a environ 4 500 ans.",
+  "source_url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "debutant",
+  "country": "Seconde Guerre mondiale",
+  "region": "Histoire",
+  "question": "Entre quelles années s’est déroulée la Seconde Guerre mondiale ?",
+  "options": [
+   "1941 et 1950",
+   "1936 et 1942",
+   "1939 et 1945",
+   "1914 et 1918"
+  ],
+  "correct_index": 2,
+  "explanation": "La guerre a commencé en septembre 1939 et s’est achevée en 1945.",
+  "source_url": "https://en.wikipedia.org/wiki/World_War_II",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "debutant",
+  "country": "Afrique du Sud",
+  "region": "Histoire",
+  "question": "Quel homme politique a été emprisonné 27 ans avant de devenir président de l’Afrique du Sud en 1994 ?",
+  "options": [
+   "Desmond Tutu",
+   "Nelson Mandela",
+   "Thabo Mbeki",
+   "Steve Biko"
+  ],
+  "correct_index": 1,
+  "explanation": "Nelson Mandela a été libéré en 1990 et élu président en 1994.",
+  "source_url": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "debutant",
+  "country": "Rome antique",
+  "region": "Histoire",
+  "question": "Qui fut le premier empereur romain ?",
+  "options": [
+   "Trajan",
+   "Auguste",
+   "Néron",
+   "Jules César"
+  ],
+  "correct_index": 1,
+  "explanation": "Auguste a pris le pouvoir en 27 av. J.-C. après des guerres civiles.",
+  "source_url": "https://en.wikipedia.org/wiki/Augustus",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "debutant",
+  "country": "France",
+  "region": "Histoire",
+  "question": "Quel pays a offert la statue de la Liberté aux États-Unis ?",
+  "options": [
+   "La France",
+   "L’Espagne",
+   "L’Italie",
+   "L’Angleterre"
+  ],
+  "correct_index": 0,
+  "explanation": "La statue, œuvre de Bartholdi, a été offerte en 1886.",
+  "source_url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "debutant",
+  "country": "Égypte antique",
+  "region": "Histoire",
+  "question": "Quelle reine d’Égypte fut l’alliée de Marc Antoine ?",
+  "options": [
+   "Hatchepsout",
+   "Isis",
+   "Néfertiti",
+   "Cléopâtre VII"
+  ],
+  "correct_index": 3,
+  "explanation": "Cléopâtre VII fut la dernière souveraine de l’Égypte ptolémaïque.",
+  "source_url": "https://en.wikipedia.org/wiki/Cleopatra",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Rome antique",
+  "region": "Histoire",
+  "question": "En quelle année l’Empire romain d’Occident est-il tombé ?",
+  "options": [
+   "410",
+   "395",
+   "800",
+   "476"
+  ],
+  "correct_index": 3,
+  "explanation": "Le dernier empereur d’Occident, Romulus Augustule, a été déposé en 476.",
+  "source_url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Grèce antique",
+  "region": "Histoire",
+  "question": "De quel royaume Alexandre le Grand était-il roi ?",
+  "options": [
+   "La Perse",
+   "Athènes",
+   "La Macédoine",
+   "Sparte"
+  ],
+  "correct_index": 2,
+  "explanation": "Alexandre a bâti un empire s’étendant de la Grèce à l’Inde.",
+  "source_url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Rome antique",
+  "region": "Histoire",
+  "question": "Quel général romain a conquis la Gaule au Ier siècle av. J.-C. ?",
+  "options": [
+   "Pompée",
+   "Marc Antoine",
+   "Jules César",
+   "Scipion"
+  ],
+  "correct_index": 2,
+  "explanation": "César a mené la guerre des Gaules entre 58 et 50 av. J.-C.",
+  "source_url": "https://en.wikipedia.org/wiki/Gallic_Wars",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "Quels pays s’opposent pendant la guerre de Cent Ans ?",
+  "options": [
+   "L’Italie et l’Autriche",
+   "La France et l’Angleterre",
+   "La Prusse et la Russie",
+   "L’Espagne et le Portugal"
+  ],
+  "correct_index": 1,
+  "explanation": "Le conflit s’étend de 1337 à 1453.",
+  "source_url": "https://en.wikipedia.org/wiki/Hundred_Years%27_War",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "Dans quelle ville Jeanne d’Arc a-t-elle été brûlée, en 1431 ?",
+  "options": [
+   "Paris",
+   "Rouen",
+   "Orléans",
+   "Reims"
+  ],
+  "correct_index": 1,
+  "explanation": "Jeanne d’Arc a été condamnée puis brûlée vive à Rouen.",
+  "source_url": "https://en.wikipedia.org/wiki/Joan_of_Arc",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Moyen Âge",
+  "region": "Histoire",
+  "question": "En quelle année Charlemagne a-t-il été couronné empereur ?",
+  "options": [
+   "800",
+   "962",
+   "1066",
+   "476"
+  ],
+  "correct_index": 0,
+  "explanation": "Le pape Léon III l’a couronné à Rome, le jour de Noël 800.",
+  "source_url": "https://en.wikipedia.org/wiki/Charlemagne",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Renaissance",
+  "region": "Histoire",
+  "question": "Quel moine allemand a lancé la Réforme protestante en 1517 ?",
+  "options": [
+   "Érasme",
+   "Jan Hus",
+   "Jean Calvin",
+   "Martin Luther"
+  ],
+  "correct_index": 3,
+  "explanation": "Luther a publié ses 95 thèses contre la vente des indulgences.",
+  "source_url": "https://en.wikipedia.org/wiki/Martin_Luther",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Empire ottoman",
+  "region": "Histoire",
+  "question": "En quelle année les Ottomans ont-ils pris Constantinople ?",
+  "options": [
+   "1204",
+   "1492",
+   "1453",
+   "1517"
+  ],
+  "correct_index": 2,
+  "explanation": "Mehmed II a pris la ville le 29 mai 1453, mettant fin à l’Empire byzantin.",
+  "source_url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Antiquité",
+  "region": "Histoire",
+  "question": "Quel général carthaginois a franchi les Alpes avec des éléphants ?",
+  "options": [
+   "Hasdrubal",
+   "Hamilcar",
+   "Hannibal",
+   "Jugurtha"
+  ],
+  "correct_index": 2,
+  "explanation": "Hannibal a envahi l’Italie en 218 av. J.-C. pendant la deuxième guerre punique.",
+  "source_url": "https://en.wikipedia.org/wiki/Hannibal",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Égypte antique",
+  "region": "Histoire",
+  "question": "Quel savant français a déchiffré les hiéroglyphes en 1822 grâce à la pierre de Rosette ?",
+  "options": [
+   "Howard Carter",
+   "Jean-François Champollion",
+   "Auguste Mariette",
+   "Gaston Maspero"
+  ],
+  "correct_index": 1,
+  "explanation": "Champollion a compris que les hiéroglyphes notaient des sons et des idées.",
+  "source_url": "https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Champollion",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "États-Unis",
+  "region": "Histoire",
+  "question": "Quelle guerre a opposé le Nord et le Sud des États-Unis de 1861 à 1865 ?",
+  "options": [
+   "La guerre d’indépendance",
+   "La guerre de 1812",
+   "La guerre hispano-américaine",
+   "La guerre de Sécession"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle s’est conclue par la victoire de l’Union et l’abolition de l’esclavage.",
+  "source_url": "https://en.wikipedia.org/wiki/American_Civil_War",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Mali médiéval",
+  "region": "Histoire",
+  "question": "Quel empereur du Mali a fait un pèlerinage resté célèbre à La Mecque, en 1324 ?",
+  "options": [
+   "Mansa Moussa",
+   "Askia Mohammed",
+   "Soundiata Keïta",
+   "Sonni Ali Ber"
+  ],
+  "correct_index": 0,
+  "explanation": "Mansa Moussa a distribué tant d’or au Caire que le cours du métal a chuté.",
+  "source_url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Dahomey",
+  "region": "Histoire",
+  "question": "Quel roi du Dahomey a résisté à la conquête française entre 1892 et 1894 ?",
+  "options": [
+   "Glèlè",
+   "Béhanzin",
+   "Ghézo",
+   "Agadja"
+  ],
+  "correct_index": 1,
+  "explanation": "Le roi Béhanzin a été vaincu puis exilé en Martinique, puis en Algérie.",
+  "source_url": "https://en.wikipedia.org/wiki/Behanzin",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Colonisation",
+  "region": "Histoire",
+  "question": "Quelle conférence de 1884-1885 a organisé le partage de l’Afrique entre puissances européennes ?",
+  "options": [
+   "La conférence de Bandung",
+   "La conférence de Vienne",
+   "La conférence de Berlin",
+   "La conférence de Yalta"
+  ],
+  "correct_index": 2,
+  "explanation": "Aucun dirigeant africain n’avait été invité à la conférence de Berlin.",
+  "source_url": "https://en.wikipedia.org/wiki/Berlin_Conference",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "France",
+  "region": "Histoire",
+  "question": "Quel homme politique est associé au décret d’abolition de l’esclavage de 1848 ?",
+  "options": [
+   "Léon Gambetta",
+   "Victor Schœlcher",
+   "Alphonse de Lamartine",
+   "Jules Ferry"
+  ],
+  "correct_index": 1,
+  "explanation": "Victor Schœlcher a présidé la commission chargée de préparer l’abolition.",
+  "source_url": "https://en.wikipedia.org/wiki/Victor_Sch%C5%93lcher",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Première Guerre mondiale",
+  "region": "Histoire",
+  "question": "Quel événement a déclenché la Première Guerre mondiale, en juin 1914 ?",
+  "options": [
+   "L’assassinat de François-Ferdinand à Sarajevo",
+   "L’invasion de la Pologne",
+   "Le naufrage du Lusitania",
+   "La révolution russe"
+  ],
+  "correct_index": 0,
+  "explanation": "L’archiduc héritier d’Autriche-Hongrie a été tué le 28 juin 1914.",
+  "source_url": "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Première Guerre mondiale",
+  "region": "Histoire",
+  "question": "Quel traité de 1919 a imposé de lourdes conditions à l’Allemagne après la Première Guerre mondiale ?",
+  "options": [
+   "Le traité de Maastricht",
+   "Le traité de Westphalie",
+   "Le traité de Versailles",
+   "Le traité de Rome"
+  ],
+  "correct_index": 2,
+  "explanation": "Le traité a été signé le 28 juin 1919 dans la galerie des Glaces.",
+  "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Seconde Guerre mondiale",
+  "region": "Histoire",
+  "question": "Quel événement marque le début de la Seconde Guerre mondiale en Europe, en septembre 1939 ?",
+  "options": [
+   "L’invasion de la France",
+   "L’annexion de l’Autriche",
+   "L’invasion de la Pologne",
+   "L’attaque de Pearl Harbor"
+  ],
+  "correct_index": 2,
+  "explanation": "L’Allemagne a envahi la Pologne le 1er septembre 1939.",
+  "source_url": "https://en.wikipedia.org/wiki/Invasion_of_Poland",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Guerre froide",
+  "region": "Histoire",
+  "question": "En quelle année a eu lieu la crise des missiles de Cuba ?",
+  "options": [
+   "1968",
+   "1962",
+   "1973",
+   "1956"
+  ],
+  "correct_index": 1,
+  "explanation": "Les États-Unis et l’URSS ont frôlé la guerre nucléaire en octobre 1962.",
+  "source_url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Indépendances africaines",
+  "region": "Histoire",
+  "question": "Quel pays d’Afrique subsaharienne est devenu indépendant le premier, en 1957 ?",
+  "options": [
+   "Le Sénégal",
+   "Le Nigeria",
+   "La Guinée",
+   "Le Ghana"
+  ],
+  "correct_index": 3,
+  "explanation": "Kwame Nkrumah a proclamé l’indépendance du Ghana le 6 mars 1957.",
+  "source_url": "https://en.wikipedia.org/wiki/Ghana",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Antiquité",
+  "region": "Histoire",
+  "question": "Quel peuple a fondé la cité de Carthage ?",
+  "options": [
+   "Les Phéniciens",
+   "Les Étrusques",
+   "Les Grecs",
+   "Les Égyptiens"
+  ],
+  "correct_index": 0,
+  "explanation": "Carthage a été fondée par des colons venus de Tyr vers 814 av. J.-C.",
+  "source_url": "https://en.wikipedia.org/wiki/Carthage",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Mongols",
+  "region": "Histoire",
+  "question": "Qui a fondé l’Empire mongol en 1206 ?",
+  "options": [
+   "Attila",
+   "Gengis Khan",
+   "Kubilai Khan",
+   "Tamerlan"
+  ],
+  "correct_index": 1,
+  "explanation": "Temüjin fut proclamé Gengis Khan lors d’une assemblée de chefs.",
+  "source_url": "https://en.wikipedia.org/wiki/Genghis_Khan",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Empire ottoman",
+  "region": "Histoire",
+  "question": "Quel sultan ottoman est surnommé « le Magnifique » ?",
+  "options": [
+   "Selim Ier",
+   "Bajazet",
+   "Soliman Ier",
+   "Mehmed II"
+  ],
+  "correct_index": 2,
+  "explanation": "Soliman a régné de 1520 à 1566, à l’apogée de l’Empire ottoman.",
+  "source_url": "https://en.wikipedia.org/wiki/Suleiman_the_Magnificent",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Égypte antique",
+  "region": "Histoire",
+  "question": "Quel archéologue a découvert la tombe de Toutânkhamon, en 1922 ?",
+  "options": [
+   "Howard Carter",
+   "Jean-François Champollion",
+   "Auguste Mariette",
+   "Flinders Petrie"
+  ],
+  "correct_index": 0,
+  "explanation": "La tombe presque intacte se trouvait dans la Vallée des Rois.",
+  "source_url": "https://en.wikipedia.org/wiki/Howard_Carter",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "avance",
+  "country": "Haïti",
+  "region": "Histoire",
+  "question": "Quel chef de la révolution haïtienne est surnommé « le Premier des Noirs » ?",
+  "options": [
+   "Jean-Jacques Dessalines",
+   "Alexandre Pétion",
+   "Henri Christophe",
+   "Toussaint Louverture"
+  ],
+  "correct_index": 3,
+  "explanation": "Toussaint Louverture a dirigé la révolte des esclaves de Saint-Domingue.",
+  "source_url": "https://en.wikipedia.org/wiki/Toussaint_Louverture",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Grèce antique",
+  "region": "Histoire",
+  "question": "En quelle année la bataille de Marathon a-t-elle opposé Grecs et Perses ?",
+  "options": [
+   "490 av. J.-C.",
+   "431 av. J.-C.",
+   "480 av. J.-C.",
+   "323 av. J.-C."
+  ],
+  "correct_index": 0,
+  "explanation": "Les Athéniens ont repoussé l’armée de Darius Ier en 490 av. J.-C.",
+  "source_url": "https://en.wikipedia.org/wiki/Battle_of_Marathon",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "France",
+  "region": "Histoire",
+  "question": "Quel roi a signé l’édit de Nantes en 1598 ?",
+  "options": [
+   "François Ier",
+   "Louis XIII",
+   "Charles IX",
+   "Henri IV"
+  ],
+  "correct_index": 3,
+  "explanation": "L’édit accordait une liberté de culte limitée aux protestants.",
+  "source_url": "https://en.wikipedia.org/wiki/Edict_of_Nantes",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Colonisation",
+  "region": "Histoire",
+  "question": "Quel traité de 1494 a partagé le monde entre l’Espagne et le Portugal ?",
+  "options": [
+   "Le traité de Verdun",
+   "Le traité de Tordesillas",
+   "Le traité de Paris",
+   "Le traité d’Utrecht"
+  ],
+  "correct_index": 1,
+  "explanation": "Le traité fixait une ligne de partage à l’ouest du Cap-Vert.",
+  "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Tordesillas",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Songhaï",
+  "region": "Histoire",
+  "question": "Quel empire ouest-africain avait pour capitale Gao et Tombouctou pour grand centre savant ?",
+  "options": [
+   "L’Empire du Kanem",
+   "L’Empire songhaï",
+   "L’Empire du Ghana",
+   "Le royaume d’Aksoum"
+  ],
+  "correct_index": 1,
+  "explanation": "L’Empire songhaï a dominé le Niger au XVe et XVIe siècle.",
+  "source_url": "https://en.wikipedia.org/wiki/Songhai_Empire",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Chine",
+  "region": "Histoire",
+  "question": "Qui fut le dernier empereur de Chine, qui abdiqua en 1912 ?",
+  "options": [
+   "Guangxu",
+   "Yongle",
+   "Kangxi",
+   "Puyi"
+  ],
+  "correct_index": 3,
+  "explanation": "Puyi avait six ans lorsqu’il a abdiqué, mettant fin à la dynastie Qing.",
+  "source_url": "https://en.wikipedia.org/wiki/Puyi",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Guinée",
+  "region": "Histoire",
+  "question": "Quel dirigeant guinéen a dit « non » à de Gaulle en 1958, menant son pays à l’indépendance ?",
+  "options": [
+   "Léopold Sédar Senghor",
+   "Félix Houphouët-Boigny",
+   "Modibo Keïta",
+   "Ahmed Sékou Touré"
+  ],
+  "correct_index": 3,
+  "explanation": "La Guinée a refusé la Communauté française par référendum le 28 septembre 1958.",
+  "source_url": "https://en.wikipedia.org/wiki/Ahmed_S%C3%A9kou_Tour%C3%A9",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "expert",
+  "country": "Sénégal",
+  "region": "Histoire",
+  "question": "Qui fut le premier président du Sénégal indépendant ?",
+  "options": [
+   "Léopold Sédar Senghor",
+   "Abdou Diouf",
+   "Mamadou Dia",
+   "Abdoulaye Wade"
+  ],
+  "correct_index": 0,
+  "explanation": "Poète et homme d’État, Senghor a dirigé le Sénégal de 1960 à 1980.",
+  "source_url": "https://en.wikipedia.org/wiki/L%C3%A9opold_S%C3%A9dar_Senghor",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Première Guerre mondiale",
+  "region": "Histoire",
+  "question": "À quelle date l’armistice a-t-il mis fin aux combats de la Première Guerre mondiale ?",
+  "options": [
+   "Le 11 novembre 1918",
+   "Le 8 mai 1945",
+   "Le 14 juillet 1918",
+   "Le 28 juin 1919"
+  ],
+  "correct_index": 0,
+  "explanation": "L’armistice a été signé à Rethondes et appliqué à 11 heures.",
+  "source_url": "https://en.wikipedia.org/wiki/Armistice_of_11_November_1918",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Rome antique",
+  "region": "Histoire",
+  "question": "Quelle ville fut détruite par l’éruption du Vésuve en l’an 79, avec Herculanum ?",
+  "options": [
+   "Syracuse",
+   "Pompéi",
+   "Ostie",
+   "Capoue"
+  ],
+  "correct_index": 1,
+  "explanation": "Pompéi a été ensevelie sous les cendres et conservée pendant des siècles.",
+  "source_url": "https://en.wikipedia.org/wiki/Pompeii",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "debutant",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Qui a peint « La Nuit étoilée » ?",
+  "options": [
+   "Pablo Picasso",
+   "Claude Monet",
+   "Paul Cézanne",
+   "Vincent van Gogh"
+  ],
+  "correct_index": 3,
+  "explanation": "Van Gogh a peint ce tableau en 1889, à Saint-Rémy-de-Provence.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "debutant",
+  "country": "Musées",
+  "region": "Culture",
+  "question": "Dans quelle ville se trouve le musée du Louvre ?",
+  "options": [
+   "Lyon",
+   "Londres",
+   "Bruxelles",
+   "Paris"
+  ],
+  "correct_index": 3,
+  "explanation": "Le Louvre est l’un des musées les plus visités du monde.",
+  "source_url": "https://en.wikipedia.org/wiki/Louvre",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "debutant",
+  "country": "Gastronomie",
+  "region": "Culture",
+  "question": "De quel pays la pizza est-elle originaire ?",
+  "options": [
+   "L’Espagne",
+   "L’Italie",
+   "La France",
+   "La Grèce"
+  ],
+  "correct_index": 1,
+  "explanation": "La pizza moderne est née à Naples.",
+  "source_url": "https://en.wikipedia.org/wiki/Pizza",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "debutant",
+  "country": "Nature",
+  "region": "Culture",
+  "question": "Combien de couleurs compte l’arc-en-ciel traditionnel ?",
+  "options": [
+   "Sept",
+   "Huit",
+   "Cinq",
+   "Six"
+  ],
+  "correct_index": 0,
+  "explanation": "On compte rouge, orange, jaune, vert, bleu, indigo et violet.",
+  "source_url": "https://en.wikipedia.org/wiki/Rainbow",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « Les Misérables » ?",
+  "options": [
+   "Alexandre Dumas",
+   "Victor Hugo",
+   "Émile Zola",
+   "Gustave Flaubert"
+  ],
+  "correct_index": 1,
+  "explanation": "Victor Hugo a publié ce roman en 1862.",
+  "source_url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « Roméo et Juliette » ?",
+  "options": [
+   "Molière",
+   "William Shakespeare",
+   "Christopher Marlowe",
+   "Charles Dickens"
+  ],
+  "correct_index": 1,
+  "explanation": "Shakespeare a écrit cette tragédie vers 1595.",
+  "source_url": "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel compositeur, devenu sourd, a écrit la Neuvième Symphonie ?",
+  "options": [
+   "Wolfgang Amadeus Mozart",
+   "Frédéric Chopin",
+   "Ludwig van Beethoven",
+   "Johann Sebastian Bach"
+  ],
+  "correct_index": 2,
+  "explanation": "La Neuvième Symphonie, créée en 1824, contient l’« Ode à la joie ».",
+  "source_url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « Le Petit Prince » ?",
+  "options": [
+   "Albert Camus",
+   "Antoine de Saint-Exupéry",
+   "Jean de La Fontaine",
+   "Jules Verne"
+  ],
+  "correct_index": 1,
+  "explanation": "Saint-Exupéry a publié le conte en 1943.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Little_Prince",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel peintre a réalisé « Guernica » ?",
+  "options": [
+   "Pablo Picasso",
+   "Joan Miró",
+   "Salvador Dalí",
+   "Henri Matisse"
+  ],
+  "correct_index": 0,
+  "explanation": "Picasso a peint Guernica en 1937 après le bombardement de la ville.",
+  "source_url": "https://en.wikipedia.org/wiki/Guernica_(Picasso)",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Cinéma",
+  "region": "Culture",
+  "question": "Quelle récompense suprême est remise au Festival de Cannes ?",
+  "options": [
+   "La Palme d’or",
+   "L’Ours d’or",
+   "Le Lion d’or",
+   "Le César"
+  ],
+  "correct_index": 0,
+  "explanation": "La Palme d’or couronne le meilleur film de la compétition officielle.",
+  "source_url": "https://en.wikipedia.org/wiki/Palme_d%27Or",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Afrique de l’Ouest",
+  "region": "Culture",
+  "question": "Comment appelle-t-on les gardiens de la tradition orale en Afrique de l’Ouest ?",
+  "options": [
+   "Les marabouts",
+   "Les tirailleurs",
+   "Les griots",
+   "Les cauris"
+  ],
+  "correct_index": 2,
+  "explanation": "Les griots transmettent l’histoire et les généalogies par la parole et la musique.",
+  "source_url": "https://en.wikipedia.org/wiki/Griot",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « Le Cid » ?",
+  "options": [
+   "Molière",
+   "Pierre Corneille",
+   "Voltaire",
+   "Jean Racine"
+  ],
+  "correct_index": 1,
+  "explanation": "Le Cid, tragi-comédie de 1637, a fait de Corneille un auteur majeur.",
+  "source_url": "https://en.wikipedia.org/wiki/Le_Cid",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Fêtes",
+  "region": "Culture",
+  "question": "Quel pays célèbre le « Día de los Muertos » ?",
+  "options": [
+   "Le Brésil",
+   "Cuba",
+   "Le Mexique",
+   "L’Espagne"
+  ],
+  "correct_index": 2,
+  "explanation": "Cette fête des morts honore les défunts avec des offrandes colorées.",
+  "source_url": "https://en.wikipedia.org/wiki/Day_of_the_Dead",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature africaine",
+  "region": "Culture",
+  "question": "Qui a écrit « Le Monde s’effondre » (Things Fall Apart) ?",
+  "options": [
+   "Cheikh Hamidou Kane",
+   "Ngũgĩ wa Thiong’o",
+   "Chinua Achebe",
+   "Wole Soyinka"
+  ],
+  "correct_index": 2,
+  "explanation": "Chinua Achebe, écrivain nigérian, a publié ce roman en 1958.",
+  "source_url": "https://en.wikipedia.org/wiki/Things_Fall_Apart",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature africaine",
+  "region": "Culture",
+  "question": "Qui a écrit « Une si longue lettre » ?",
+  "options": [
+   "Aminata Sow Fall",
+   "Calixthe Beyala",
+   "Maryse Condé",
+   "Mariama Bâ"
+  ],
+  "correct_index": 3,
+  "explanation": "Mariama Bâ, écrivaine sénégalaise, a publié ce roman épistolaire en 1979.",
+  "source_url": "https://en.wikipedia.org/wiki/So_Long_a_Letter",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature africaine",
+  "region": "Culture",
+  "question": "Quel écrivain nigérian a reçu le prix Nobel de littérature en 1986, premier Africain à l’obtenir ?",
+  "options": [
+   "Ken Saro-Wiwa",
+   "Wole Soyinka",
+   "Ben Okri",
+   "Chinua Achebe"
+  ],
+  "correct_index": 1,
+  "explanation": "Wole Soyinka a reçu le Nobel en 1986.",
+  "source_url": "https://en.wikipedia.org/wiki/Wole_Soyinka",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « Don Quichotte » ?",
+  "options": [
+   "Lope de Vega",
+   "Miguel de Cervantes",
+   "Federico García Lorca",
+   "Gabriel García Márquez"
+  ],
+  "correct_index": 1,
+  "explanation": "La première partie du roman a paru en 1605.",
+  "source_url": "https://en.wikipedia.org/wiki/Don_Quixote",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Quel poète italien est l’auteur de « La Divine Comédie » ?",
+  "options": [
+   "Dante Alighieri",
+   "Boccace",
+   "Virgile",
+   "Pétrarque"
+  ],
+  "correct_index": 0,
+  "explanation": "Dante a écrit ce poème au début du XIVe siècle.",
+  "source_url": "https://en.wikipedia.org/wiki/Divine_Comedy",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel compositeur a écrit « Les Quatre Saisons » ?",
+  "options": [
+   "Georg Friedrich Haendel",
+   "Arcangelo Corelli",
+   "Claudio Monteverdi",
+   "Antonio Vivaldi"
+  ],
+  "correct_index": 3,
+  "explanation": "Vivaldi a composé ces quatre concertos pour violon vers 1720.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Peinture",
+  "region": "Culture",
+  "question": "Quel mouvement artistique doit son nom à « Impression, soleil levant » de Monet ?",
+  "options": [
+   "L’impressionnisme",
+   "Le surréalisme",
+   "Le fauvisme",
+   "Le cubisme"
+  ],
+  "correct_index": 0,
+  "explanation": "Un critique a employé le mot par moquerie en 1874.",
+  "source_url": "https://en.wikipedia.org/wiki/Impression,_Sunrise",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Sculpture",
+  "region": "Culture",
+  "question": "Quel sculpteur a réalisé « Le Penseur » ?",
+  "options": [
+   "Michel-Ange",
+   "Camille Claudel",
+   "Auguste Rodin",
+   "Donatello"
+  ],
+  "correct_index": 2,
+  "explanation": "Rodin a conçu Le Penseur pour « La Porte de l’Enfer ».",
+  "source_url": "https://en.wikipedia.org/wiki/The_Thinker",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « Crime et Châtiment » ?",
+  "options": [
+   "Léon Tolstoï",
+   "Anton Tchekhov",
+   "Nicolas Gogol",
+   "Fiodor Dostoïevski"
+  ],
+  "correct_index": 3,
+  "explanation": "Le roman a paru en 1866.",
+  "source_url": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui est l’auteur de « Cent ans de solitude » ?",
+  "options": [
+   "Jorge Luis Borges",
+   "Gabriel García Márquez",
+   "Pablo Neruda",
+   "Mario Vargas Llosa"
+  ],
+  "correct_index": 1,
+  "explanation": "Le roman colombien a paru en 1967.",
+  "source_url": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Musique",
+  "region": "Culture",
+  "question": "Quel genre musical est popularisé au Nigeria par Fela Kuti ?",
+  "options": [
+   "L’afrobeat",
+   "Le highlife",
+   "Le zouk",
+   "Le mbalax"
+  ],
+  "correct_index": 0,
+  "explanation": "Fela Kuti a mêlé jazz, funk et rythmes yorouba pour créer l’afrobeat.",
+  "source_url": "https://en.wikipedia.org/wiki/Fela_Kuti",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Cinéma",
+  "region": "Culture",
+  "question": "Quels frères ont organisé la première projection publique payante de cinéma en 1895 ?",
+  "options": [
+   "Les frères Lumière",
+   "Les frères Marx",
+   "Les frères Pathé",
+   "Les frères Warner"
+  ],
+  "correct_index": 0,
+  "explanation": "La projection a eu lieu le 28 décembre 1895 à Paris.",
+  "source_url": "https://en.wikipedia.org/wiki/Lumi%C3%A8re_brothers",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Cinéma africain",
+  "region": "Culture",
+  "question": "Quel cinéaste sénégalais est considéré comme le père du cinéma africain ?",
+  "options": [
+   "Djibril Diop Mambéty",
+   "Ousmane Sembène",
+   "Souleymane Cissé",
+   "Idrissa Ouedraogo"
+  ],
+  "correct_index": 1,
+  "explanation": "Ousmane Sembène a réalisé « La Noire de… » en 1966.",
+  "source_url": "https://en.wikipedia.org/wiki/Ousmane_Semb%C3%A8ne",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Cinéma africain",
+  "region": "Culture",
+  "question": "Dans quelle ville se tient le FESPACO, grand festival du cinéma africain ?",
+  "options": [
+   "Abidjan",
+   "Carthage",
+   "Ouagadougou",
+   "Dakar"
+  ],
+  "correct_index": 2,
+  "explanation": "Le FESPACO a lieu tous les deux ans au Burkina Faso.",
+  "source_url": "https://en.wikipedia.org/wiki/FESPACO",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "avance",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « À la recherche du temps perdu » ?",
+  "options": [
+   "Marcel Proust",
+   "Gustave Flaubert",
+   "Stendhal",
+   "Marcel Pagnol"
+  ],
+  "correct_index": 0,
+  "explanation": "Proust y travaille de 1909 jusqu’à sa mort en 1922.",
+  "source_url": "https://en.wikipedia.org/wiki/In_Search_of_Lost_Time",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Littérature africaine",
+  "region": "Culture",
+  "question": "Quel écrivain ivoirien est l’auteur de « Les Soleils des indépendances » ?",
+  "options": [
+   "Bernard Dadié",
+   "Tierno Monénembo",
+   "Amadou Hampâté Bâ",
+   "Ahmadou Kourouma"
+  ],
+  "correct_index": 3,
+  "explanation": "Ahmadou Kourouma a publié ce roman en 1968.",
+  "source_url": "https://en.wikipedia.org/wiki/Ahmadou_Kourouma",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Instruments",
+  "region": "Culture",
+  "question": "Quel instrument à cordes est emblématique de la tradition mandingue d’Afrique de l’Ouest ?",
+  "options": [
+   "Le banjo",
+   "Le sitar",
+   "Le oud",
+   "La kora"
+  ],
+  "correct_index": 3,
+  "explanation": "La kora possède 21 cordes et accompagne les griots.",
+  "source_url": "https://en.wikipedia.org/wiki/Kora",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Littérature",
+  "region": "Culture",
+  "question": "Qui a écrit « Le Vieil Homme et la mer » ?",
+  "options": [
+   "John Steinbeck",
+   "Ernest Hemingway",
+   "Francis Scott Fitzgerald",
+   "William Faulkner"
+  ],
+  "correct_index": 1,
+  "explanation": "Hemingway a publié ce récit en 1952 et reçu le Nobel en 1954.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Old_Man_and_the_Sea",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Langue",
+  "region": "Culture",
+  "question": "D’où vient le mot « algorithme » ?",
+  "options": [
+   "Du mot grec « algos »",
+   "D’un mot chinois",
+   "D’un terme latin pour « calcul »",
+   "Du nom du savant al-Khwarizmi"
+  ],
+  "correct_index": 3,
+  "explanation": "Le mathématicien perse al-Khwarizmi a vécu au IXe siècle à Bagdad.",
+  "source_url": "https://en.wikipedia.org/wiki/Algorithm",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Alphabets",
+  "region": "Culture",
+  "question": "Combien de lettres compte l’alphabet grec ?",
+  "options": [
+   "24",
+   "28",
+   "22",
+   "26"
+  ],
+  "correct_index": 0,
+  "explanation": "L’alphabet grec va d’alpha à oméga.",
+  "source_url": "https://en.wikipedia.org/wiki/Greek_alphabet",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Épopées",
+  "region": "Culture",
+  "question": "Quel poète grec est l’auteur supposé de « L’Odyssée » ?",
+  "options": [
+   "Hésiode",
+   "Sophocle",
+   "Virgile",
+   "Homère"
+  ],
+  "correct_index": 3,
+  "explanation": "L’Odyssée raconte le long retour d’Ulysse après la guerre de Troie.",
+  "source_url": "https://en.wikipedia.org/wiki/Odyssey",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "expert",
+  "country": "Imprimerie",
+  "region": "Culture",
+  "question": "Qui a inventé l’imprimerie à caractères mobiles en Europe, vers 1450 ?",
+  "options": [
+   "Aldo Manuce",
+   "Martin Luther",
+   "Johannes Gutenberg",
+   "William Caxton"
+  ],
+  "correct_index": 2,
+  "explanation": "La Bible de Gutenberg est le premier grand livre imprimé en Europe.",
+  "source_url": "https://en.wikipedia.org/wiki/Johannes_Gutenberg",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "debutant",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Qui est le créateur présumé du Bitcoin ?",
+  "options": [
+   "Vitalik Buterin",
+   "Elon Musk",
+   "Satoshi Nakamoto",
+   "Charlie Lee"
+  ],
+  "correct_index": 2,
+  "explanation": "Satoshi Nakamoto est un pseudonyme dont l’identité reste inconnue.",
+  "source_url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "debutant",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "En quelle année le réseau Bitcoin a-t-il démarré ?",
+  "options": [
+   "2012",
+   "2015",
+   "2009",
+   "1999"
+  ],
+  "correct_index": 2,
+  "explanation": "Le premier bloc, dit « genesis », a été créé le 3 janvier 2009.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "debutant",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Quel est le nombre maximum de bitcoins qui pourront exister ?",
+  "options": [
+   "100 millions",
+   "10 millions",
+   "21 millions",
+   "Un nombre illimité"
+  ],
+  "correct_index": 2,
+  "explanation": "Le protocole limite l’offre à 21 millions d’unités.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "debutant",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Que désigne le mot « blockchain » ?",
+  "options": [
+   "Un logiciel de messagerie",
+   "Un fournisseur d’accès à Internet",
+   "Une chaîne de blocs de données liés entre eux",
+   "Un type de carte bancaire"
+  ],
+  "correct_index": 2,
+  "explanation": "Chaque bloc contient l’empreinte du précédent, ce qui rend l’historique difficile à modifier.",
+  "source_url": "https://en.wikipedia.org/wiki/Blockchain",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "debutant",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Peut-on garantir qu’une cryptomonnaie prendra de la valeur ?",
+  "options": [
+   "Oui, si beaucoup de gens en parlent",
+   "Oui, si elle est récente",
+   "Oui, si elle est gratuite",
+   "Non, les prix sont très volatils"
+  ],
+  "correct_index": 3,
+  "explanation": "Aucun gain n’est garanti : les prix peuvent fortement baisser comme monter.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "À qui peut-on communiquer sa clé privée ou sa phrase de récupération ?",
+  "options": [
+   "Au support d’une application",
+   "À personne",
+   "À un ami de confiance",
+   "À un administrateur du réseau"
+  ],
+  "correct_index": 1,
+  "explanation": "Qui possède la clé privée contrôle les fonds : ne la donnez jamais.",
+  "source_url": "https://en.wikipedia.org/wiki/Public-key_cryptography",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "À quoi sert un portefeuille (wallet) de cryptomonnaie ?",
+  "options": [
+   "À garantir le prix d’un actif",
+   "À gérer ses clés et à envoyer ou recevoir des actifs",
+   "À stocker physiquement des pièces",
+   "À miner automatiquement"
+  ],
+  "correct_index": 1,
+  "explanation": "Le portefeuille détient les clés qui prouvent la propriété des actifs.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency_wallet",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Qu’appelle-t-on « halving » sur Bitcoin ?",
+  "options": [
+   "La fermeture du réseau",
+   "La fusion de deux blocs",
+   "La division du prix par deux",
+   "La division par deux de la récompense des mineurs"
+  ],
+  "correct_index": 3,
+  "explanation": "Le halving a lieu environ tous les quatre ans, tous les 210 000 blocs.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Ethereum",
+  "region": "Crypto & Web3",
+  "question": "Quelle innovation majeure Ethereum a-t-il apportée ?",
+  "options": [
+   "Les contrats intelligents",
+   "Les cartes bancaires virtuelles",
+   "Le paiement sans Internet",
+   "Le minage gratuit"
+  ],
+  "correct_index": 0,
+  "explanation": "Ethereum permet d’exécuter des programmes directement sur la blockchain.",
+  "source_url": "https://en.wikipedia.org/wiki/Ethereum",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Ethereum",
+  "region": "Crypto & Web3",
+  "question": "Qui a cofondé Ethereum ?",
+  "options": [
+   "Gavin Wood",
+   "Changpeng Zhao",
+   "Satoshi Nakamoto",
+   "Vitalik Buterin"
+  ],
+  "correct_index": 3,
+  "explanation": "Vitalik Buterin a présenté Ethereum dans un livre blanc en 2013.",
+  "source_url": "https://en.wikipedia.org/wiki/Vitalik_Buterin",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Consensus",
+  "region": "Crypto & Web3",
+  "question": "Que désigne la « preuve de travail » (proof of work) ?",
+  "options": [
+   "Une preuve de paiement",
+   "Un justificatif d’identité",
+   "Un mécanisme où des mineurs résolvent des calculs pour valider des blocs",
+   "Un contrat de travail numérique"
+  ],
+  "correct_index": 2,
+  "explanation": "Bitcoin utilise la preuve de travail pour sécuriser son réseau.",
+  "source_url": "https://en.wikipedia.org/wiki/Proof_of_work",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Consensus",
+  "region": "Crypto & Web3",
+  "question": "Que désigne la « preuve d’enjeu » (proof of stake) ?",
+  "options": [
+   "Un partage de minage à domicile",
+   "Une assurance contre le vol",
+   "Un système de vote par SMS",
+   "Un mécanisme où les validateurs mettent des actifs en garantie"
+  ],
+  "correct_index": 3,
+  "explanation": "Ethereum utilise la preuve d’enjeu depuis 2022.",
+  "source_url": "https://en.wikipedia.org/wiki/Proof_of_stake",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Que signifie « KYC » ?",
+  "options": [
+   "Know Your Customer (connaître son client)",
+   "Keep Your Coins",
+   "Kilo Yield Capital",
+   "Key Your Contract"
+  ],
+  "correct_index": 0,
+  "explanation": "Le KYC est une vérification d’identité exigée par de nombreux services financiers.",
+  "source_url": "https://en.wikipedia.org/wiki/Know_your_customer",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Réseaux",
+  "region": "Crypto & Web3",
+  "question": "Quelle est la différence entre Testnet et Mainnet ?",
+  "options": [
+   "Le Mainnet est plus lent",
+   "Le Testnet sert aux essais sans valeur réelle, le Mainnet est le réseau réel",
+   "Le Testnet est réservé aux mineurs",
+   "Il n’y a aucune différence"
+  ],
+  "correct_index": 1,
+  "explanation": "Les développeurs testent d’abord sur un Testnet avant de passer au Mainnet.",
+  "source_url": "https://en.wikipedia.org/wiki/Testnet",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que le minage ?",
+  "options": [
+   "L’extraction de métaux précieux",
+   "La création d’un portefeuille",
+   "La vente de cryptomonnaies",
+   "Le processus qui valide des transactions et crée des blocs"
+  ],
+  "correct_index": 3,
+  "explanation": "Dans une preuve de travail, les mineurs sont récompensés pour sécuriser le réseau.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une plateforme d’échange (exchange) ?",
+  "options": [
+   "Un langage de programmation",
+   "Un logiciel de minage",
+   "Un type de portefeuille matériel",
+   "Un service pour acheter, vendre ou échanger des cryptomonnaies"
+  ],
+  "correct_index": 3,
+  "explanation": "Un exchange met en relation acheteurs et vendeurs d’actifs numériques.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency_exchange",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Pi Network",
+  "region": "Crypto & Web3",
+  "question": "Quel protocole de consensus la blockchain de Pi Network utilise-t-elle ?",
+  "options": [
+   "Le Stellar Consensus Protocol",
+   "La preuve d’enjeu d’Ethereum",
+   "La preuve de travail de Bitcoin",
+   "Le Tendermint"
+  ],
+  "correct_index": 0,
+  "explanation": "Pi s’appuie sur une version du protocole de consensus de Stellar.",
+  "source_url": "https://en.wikipedia.org/wiki/Stellar_(payment_network)",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Que signifie « NFT » ?",
+  "options": [
+   "National Fund Treasury",
+   "Network File Transfer",
+   "New Financial Tool",
+   "Non-Fungible Token (jeton non fongible)"
+  ],
+  "correct_index": 3,
+  "explanation": "Un NFT représente un objet numérique unique, comme une œuvre.",
+  "source_url": "https://en.wikipedia.org/wiki/Non-fungible_token",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’un stablecoin ?",
+  "options": [
+   "Un portefeuille sans clé",
+   "Une cryptomonnaie conçue pour garder une valeur stable, souvent adossée à une monnaie",
+   "Un jeton réservé aux mineurs",
+   "Une pièce qui double de valeur chaque année"
+  ],
+  "correct_index": 1,
+  "explanation": "Les stablecoins visent à limiter la volatilité des prix.",
+  "source_url": "https://en.wikipedia.org/wiki/Stablecoin",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Que désigne la DeFi ?",
+  "options": [
+   "Une banque centrale numérique",
+   "Des services financiers décentralisés fonctionnant sur blockchain",
+   "Un type de carte bancaire",
+   "Une taxe sur les cryptos"
+  ],
+  "correct_index": 1,
+  "explanation": "La finance décentralisée remplace des intermédiaires par des contrats intelligents.",
+  "source_url": "https://en.wikipedia.org/wiki/Decentralized_finance",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Ethereum",
+  "region": "Crypto & Web3",
+  "question": "À quoi servent les frais de « gas » sur Ethereum ?",
+  "options": [
+   "À acheter un abonnement mensuel",
+   "À financer un impôt national",
+   "À payer le calcul nécessaire pour traiter une transaction",
+   "À acheter de l’énergie à domicile"
+  ],
+  "correct_index": 2,
+  "explanation": "Les frais de gas rémunèrent les validateurs du réseau.",
+  "source_url": "https://en.wikipedia.org/wiki/Ethereum",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Cryptographie",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une fonction de hachage ?",
+  "options": [
+   "Un langage de programmation",
+   "Un type de portefeuille",
+   "Un protocole de messagerie",
+   "Un algorithme qui transforme des données en une empreinte de taille fixe"
+  ],
+  "correct_index": 3,
+  "explanation": "Une modification infime des données change complètement l’empreinte.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce que l’hameçonnage (phishing) ?",
+  "options": [
+   "Une mise à jour du réseau",
+   "Un jeton gratuit officiel",
+   "Une arnaque qui imite un service légitime pour voler des informations",
+   "Un type de minage"
+  ],
+  "correct_index": 2,
+  "explanation": "Ne cliquez jamais sur un lien reçu par message pour saisir vos clés.",
+  "source_url": "https://en.wikipedia.org/wiki/Phishing",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Quelle est la plus petite unité de Bitcoin, nommée en hommage à son créateur ?",
+  "options": [
+   "Le bit",
+   "Le wei",
+   "Le gwei",
+   "Le satoshi"
+  ],
+  "correct_index": 3,
+  "explanation": "Un satoshi vaut 0,00000001 bitcoin.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’un portefeuille « froid » (cold wallet) ?",
+  "options": [
+   "Un portefeuille gratuit",
+   "Un portefeuille d’échange",
+   "Un portefeuille sans clé",
+   "Un portefeuille gardé hors ligne"
+  ],
+  "correct_index": 3,
+  "explanation": "Garder les clés hors ligne réduit le risque de piratage.",
+  "source_url": "https://en.wikipedia.org/wiki/Cryptocurrency_wallet",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’un « airdrop » ?",
+  "options": [
+   "Une distribution gratuite de jetons à des utilisateurs",
+   "Un type de minage",
+   "Un envoi de fonds par avion",
+   "Un échange de portefeuilles"
+  ],
+  "correct_index": 0,
+  "explanation": "Attention : de faux airdrops servent souvent à voler des clés.",
+  "source_url": "https://en.wikipedia.org/wiki/Airdrop_(cryptocurrency)",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Bases",
+  "region": "Crypto & Web3",
+  "question": "Que signifie le terme « HODL » ?",
+  "options": [
+   "Un protocole de paiement",
+   "Garder ses actifs sur le long terme, né d’une faute de frappe sur « hold »",
+   "Hold On for Dear Life, sigle officiel du réseau",
+   "Un type de contrat intelligent"
+  ],
+  "correct_index": 1,
+  "explanation": "Le mot est né en 2013 sur un forum Bitcoin.",
+  "source_url": "https://en.wikipedia.org/wiki/Hodl",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "avance",
+  "country": "Ethereum",
+  "region": "Crypto & Web3",
+  "question": "Quel standard définit la plupart des jetons fongibles sur Ethereum ?",
+  "options": [
+   "ERC-20",
+   "ERC-721",
+   "SHA-256",
+   "BIP-39"
+  ],
+  "correct_index": 0,
+  "explanation": "ERC-20 est le standard des jetons interchangeables sur Ethereum.",
+  "source_url": "https://en.wikipedia.org/wiki/Ethereum",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "Quel est le temps moyen visé entre deux blocs Bitcoin ?",
+  "options": [
+   "Dix secondes",
+   "Dix minutes",
+   "Une minute",
+   "Une heure"
+  ],
+  "correct_index": 1,
+  "explanation": "La difficulté du minage s’ajuste pour maintenir environ dix minutes.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "En quelle année le livre blanc de Bitcoin a-t-il été publié ?",
+  "options": [
+   "2005",
+   "2010",
+   "2008",
+   "2013"
+  ],
+  "correct_index": 2,
+  "explanation": "Il a été publié le 31 octobre 2008 sous le titre « Bitcoin: A Peer-to-Peer Electronic Cash System ».",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Gouvernance",
+  "region": "Crypto & Web3",
+  "question": "Qu’est-ce qu’une DAO ?",
+  "options": [
+   "Une organisation autonome décentralisée gouvernée par des règles et des votes sur blockchain",
+   "Un échange réglementé",
+   "Une banque centrale",
+   "Un type de portefeuille"
+  ],
+  "correct_index": 0,
+  "explanation": "Les membres d’une DAO votent souvent avec des jetons de gouvernance.",
+  "source_url": "https://en.wikipedia.org/wiki/Decentralized_autonomous_organization",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Scalabilité",
+  "region": "Crypto & Web3",
+  "question": "À quoi sert une solution de « couche 2 » (layer 2) ?",
+  "options": [
+   "À miner plus de pièces",
+   "À remplacer la blockchain principale",
+   "À traiter des transactions hors de la chaîne principale pour la rendre plus rapide et moins chère",
+   "À masquer l’identité des joueurs"
+  ],
+  "correct_index": 2,
+  "explanation": "Lightning (Bitcoin) et les rollups (Ethereum) en sont des exemples.",
+  "source_url": "https://en.wikipedia.org/wiki/Layer_2",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Qu’appelle-t-on « attaque des 51 % » ?",
+  "options": [
+   "Une baisse de 51 % du prix",
+   "Une prise de contrôle de la majorité de la puissance de validation d’un réseau",
+   "Une taxe de 51 % sur les transactions",
+   "Une erreur dans un portefeuille"
+  ],
+  "correct_index": 1,
+  "explanation": "Un attaquant majoritaire pourrait annuler ses propres transactions récentes.",
+  "source_url": "https://en.wikipedia.org/wiki/Double-spending",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Cryptographie",
+  "region": "Crypto & Web3",
+  "question": "Quel problème la « double dépense » désigne-t-elle ?",
+  "options": [
+   "Dépenser deux fois la même unité numérique",
+   "Doubler son solde par minage",
+   "Posséder deux portefeuilles",
+   "Payer deux fois des frais"
+  ],
+  "correct_index": 0,
+  "explanation": "La blockchain a été conçue pour empêcher la double dépense sans intermédiaire.",
+  "source_url": "https://en.wikipedia.org/wiki/Double-spending",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Histoire",
+  "region": "Crypto & Web3",
+  "question": "Quelle plateforme d’échange, qui gérait une grande part des transactions Bitcoin, s’est effondrée en 2014 ?",
+  "options": [
+   "Mt. Gox",
+   "Binance",
+   "Kraken",
+   "Coinbase"
+  ],
+  "correct_index": 0,
+  "explanation": "Mt. Gox a annoncé la perte de centaines de milliers de bitcoins.",
+  "source_url": "https://en.wikipedia.org/wiki/Mt._Gox",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Cryptographie",
+  "region": "Crypto & Web3",
+  "question": "Quelle structure de données regroupe les transactions d’un bloc sous forme d’arbre d’empreintes ?",
+  "options": [
+   "L’arbre binaire de recherche",
+   "La liste chaînée",
+   "La table de hachage",
+   "L’arbre de Merkle"
+  ],
+  "correct_index": 3,
+  "explanation": "La racine de Merkle résume toutes les transactions du bloc.",
+  "source_url": "https://en.wikipedia.org/wiki/Merkle_tree",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Web3",
+  "region": "Crypto & Web3",
+  "question": "À quoi sert un « oracle » en blockchain ?",
+  "options": [
+   "À chiffrer les portefeuilles",
+   "À valider les identités",
+   "À fournir aux contrats intelligents des données venues de l’extérieur",
+   "À prédire le prix des jetons"
+  ],
+  "correct_index": 2,
+  "explanation": "Les blockchains ne peuvent pas lire le monde extérieur sans oracle.",
+  "source_url": "https://en.wikipedia.org/wiki/Blockchain_oracle",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "expert",
+  "country": "Bitcoin",
+  "region": "Crypto & Web3",
+  "question": "En 2010, combien de bitcoins ont servi à acheter deux pizzas, premier achat connu en Bitcoin ?",
+  "options": [
+   "100",
+   "1 000",
+   "10 000",
+   "10"
+  ],
+  "correct_index": 2,
+  "explanation": "Le « Bitcoin Pizza Day » commémore l’achat de Laszlo Hanyecz, le 22 mai 2010.",
+  "source_url": "https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day",
+  "verified_at": null
+ }
+]

@@ -1,0 +1,1132 @@
+[
+ {
+  "question": "Which civilization built the pyramids of Giza?",
+  "options": [
+   "Ancient Greece",
+   "The Maya",
+   "Mesopotamia",
+   "Ancient Egypt"
+  ],
+  "explanation": "The Giza pyramids date from the Old Kingdom, about 4,500 years ago."
+ },
+ {
+  "question": "Between which years did the Second World War take place?",
+  "options": [
+   "1941 and 1950",
+   "1936 and 1942",
+   "1939 and 1945",
+   "1914 and 1918"
+  ],
+  "explanation": "The war began in September 1939 and ended in 1945."
+ },
+ {
+  "question": "Which politician was jailed for 27 years before becoming South Africa’s president in 1994?",
+  "options": [
+   "Desmond Tutu",
+   "Nelson Mandela",
+   "Thabo Mbeki",
+   "Steve Biko"
+  ],
+  "explanation": "Nelson Mandela was released in 1990 and elected president in 1994."
+ },
+ {
+  "question": "Who was the first Roman emperor?",
+  "options": [
+   "Trajan",
+   "Augustus",
+   "Nero",
+   "Julius Caesar"
+  ],
+  "explanation": "Augustus took power in 27 BC after civil wars."
+ },
+ {
+  "question": "Which country gave the Statue of Liberty to the United States?",
+  "options": [
+   "France",
+   "Spain",
+   "Italy",
+   "England"
+  ],
+  "explanation": "The statue, designed by Bartholdi, was given in 1886."
+ },
+ {
+  "question": "Which queen of Egypt was Mark Antony’s ally?",
+  "options": [
+   "Hatshepsut",
+   "Isis",
+   "Nefertiti",
+   "Cleopatra VII"
+  ],
+  "explanation": "Cleopatra VII was the last ruler of Ptolemaic Egypt."
+ },
+ {
+  "question": "In which year did the Western Roman Empire fall?",
+  "options": [
+   "410",
+   "395",
+   "800",
+   "476"
+  ],
+  "explanation": "The last Western emperor, Romulus Augustulus, was deposed in 476."
+ },
+ {
+  "question": "Of which kingdom was Alexander the Great king?",
+  "options": [
+   "Persia",
+   "Athens",
+   "Macedon",
+   "Sparta"
+  ],
+  "explanation": "Alexander built an empire from Greece to India."
+ },
+ {
+  "question": "Which Roman general conquered Gaul in the 1st century BC?",
+  "options": [
+   "Pompey",
+   "Mark Antony",
+   "Julius Caesar",
+   "Scipio"
+  ],
+  "explanation": "Caesar led the Gallic Wars between 58 and 50 BC."
+ },
+ {
+  "question": "Which countries fought each other in the Hundred Years’ War?",
+  "options": [
+   "Italy and Austria",
+   "France and England",
+   "Prussia and Russia",
+   "Spain and Portugal"
+  ],
+  "explanation": "The conflict ran from 1337 to 1453."
+ },
+ {
+  "question": "In which city was Joan of Arc burned, in 1431?",
+  "options": [
+   "Paris",
+   "Rouen",
+   "Orléans",
+   "Reims"
+  ],
+  "explanation": "Joan of Arc was condemned and burned at the stake in Rouen."
+ },
+ {
+  "question": "In which year was Charlemagne crowned emperor?",
+  "options": [
+   "800",
+   "962",
+   "1066",
+   "476"
+  ],
+  "explanation": "Pope Leo III crowned him in Rome on Christmas Day 800."
+ },
+ {
+  "question": "Which German monk launched the Protestant Reformation in 1517?",
+  "options": [
+   "Erasmus",
+   "Jan Hus",
+   "John Calvin",
+   "Martin Luther"
+  ],
+  "explanation": "Luther published his 95 theses against the sale of indulgences."
+ },
+ {
+  "question": "In which year did the Ottomans capture Constantinople?",
+  "options": [
+   "1204",
+   "1492",
+   "1453",
+   "1517"
+  ],
+  "explanation": "Mehmed II took the city on 29 May 1453, ending the Byzantine Empire."
+ },
+ {
+  "question": "Which Carthaginian general crossed the Alps with elephants?",
+  "options": [
+   "Hasdrubal",
+   "Hamilcar",
+   "Hannibal",
+   "Jugurtha"
+  ],
+  "explanation": "Hannibal invaded Italy in 218 BC during the Second Punic War."
+ },
+ {
+  "question": "Which French scholar deciphered hieroglyphs in 1822 thanks to the Rosetta Stone?",
+  "options": [
+   "Howard Carter",
+   "Jean-François Champollion",
+   "Auguste Mariette",
+   "Gaston Maspero"
+  ],
+  "explanation": "Champollion understood that hieroglyphs recorded sounds and ideas."
+ },
+ {
+  "question": "Which war pitted the North against the South in the United States from 1861 to 1865?",
+  "options": [
+   "The War of Independence",
+   "The War of 1812",
+   "The Spanish–American War",
+   "The American Civil War"
+  ],
+  "explanation": "It ended with a Union victory and the abolition of slavery."
+ },
+ {
+  "question": "Which emperor of Mali made a famous pilgrimage to Mecca in 1324?",
+  "options": [
+   "Mansa Musa",
+   "Askia Mohammed",
+   "Sundiata Keita",
+   "Sonni Ali Ber"
+  ],
+  "explanation": "Mansa Musa gave away so much gold in Cairo that its value fell."
+ },
+ {
+  "question": "Which king of Dahomey resisted the French conquest between 1892 and 1894?",
+  "options": [
+   "Glele",
+   "Behanzin",
+   "Ghezo",
+   "Agadja"
+  ],
+  "explanation": "King Behanzin was defeated, then exiled to Martinique and later Algeria."
+ },
+ {
+  "question": "Which 1884–1885 conference organized the partition of Africa among European powers?",
+  "options": [
+   "The Bandung Conference",
+   "The Congress of Vienna",
+   "The Berlin Conference",
+   "The Yalta Conference"
+  ],
+  "explanation": "No African leader had been invited to the Berlin Conference."
+ },
+ {
+  "question": "Which politician is associated with the 1848 decree abolishing slavery in France?",
+  "options": [
+   "Léon Gambetta",
+   "Victor Schoelcher",
+   "Alphonse de Lamartine",
+   "Jules Ferry"
+  ],
+  "explanation": "Victor Schoelcher chaired the commission preparing the abolition."
+ },
+ {
+  "question": "Which event triggered the First World War, in June 1914?",
+  "options": [
+   "The assassination of Franz Ferdinand in Sarajevo",
+   "The invasion of Poland",
+   "The sinking of the Lusitania",
+   "The Russian Revolution"
+  ],
+  "explanation": "The heir to Austria-Hungary was killed on 28 June 1914."
+ },
+ {
+  "question": "Which 1919 treaty imposed heavy terms on Germany after the First World War?",
+  "options": [
+   "The Maastricht Treaty",
+   "The Peace of Westphalia",
+   "The Treaty of Versailles",
+   "The Treaty of Rome"
+  ],
+  "explanation": "The treaty was signed on 28 June 1919 in the Hall of Mirrors."
+ },
+ {
+  "question": "Which event marks the start of the Second World War in Europe, in September 1939?",
+  "options": [
+   "The invasion of France",
+   "The annexation of Austria",
+   "The invasion of Poland",
+   "The attack on Pearl Harbor"
+  ],
+  "explanation": "Germany invaded Poland on 1 September 1939."
+ },
+ {
+  "question": "In which year did the Cuban Missile Crisis take place?",
+  "options": [
+   "1968",
+   "1962",
+   "1973",
+   "1956"
+  ],
+  "explanation": "The United States and the USSR came close to nuclear war in October 1962."
+ },
+ {
+  "question": "Which sub-Saharan African country became independent first, in 1957?",
+  "options": [
+   "Senegal",
+   "Nigeria",
+   "Guinea",
+   "Ghana"
+  ],
+  "explanation": "Kwame Nkrumah declared Ghana’s independence on 6 March 1957."
+ },
+ {
+  "question": "Which people founded the city of Carthage?",
+  "options": [
+   "The Phoenicians",
+   "The Etruscans",
+   "The Greeks",
+   "The Egyptians"
+  ],
+  "explanation": "Carthage was founded by settlers from Tyre around 814 BC."
+ },
+ {
+  "question": "Who founded the Mongol Empire in 1206?",
+  "options": [
+   "Attila",
+   "Genghis Khan",
+   "Kublai Khan",
+   "Tamerlane"
+  ],
+  "explanation": "Temüjin was proclaimed Genghis Khan at an assembly of chiefs."
+ },
+ {
+  "question": "Which Ottoman sultan is nicknamed “the Magnificent”?",
+  "options": [
+   "Selim I",
+   "Bayezid",
+   "Suleiman I",
+   "Mehmed II"
+  ],
+  "explanation": "Suleiman reigned from 1520 to 1566, at the height of the Ottoman Empire."
+ },
+ {
+  "question": "Which archaeologist discovered Tutankhamun’s tomb, in 1922?",
+  "options": [
+   "Howard Carter",
+   "Jean-François Champollion",
+   "Auguste Mariette",
+   "Flinders Petrie"
+  ],
+  "explanation": "The almost intact tomb lay in the Valley of the Kings."
+ },
+ {
+  "question": "Which leader of the Haitian Revolution was nicknamed “the First of the Blacks”?",
+  "options": [
+   "Jean-Jacques Dessalines",
+   "Alexandre Pétion",
+   "Henri Christophe",
+   "Toussaint Louverture"
+  ],
+  "explanation": "Toussaint Louverture led the slave revolt in Saint-Domingue."
+ },
+ {
+  "question": "In which year was the Battle of Marathon fought between Greeks and Persians?",
+  "options": [
+   "490 BC",
+   "431 BC",
+   "480 BC",
+   "323 BC"
+  ],
+  "explanation": "The Athenians repelled Darius I’s army in 490 BC."
+ },
+ {
+  "question": "Which king signed the Edict of Nantes in 1598?",
+  "options": [
+   "Francis I",
+   "Louis XIII",
+   "Charles IX",
+   "Henry IV"
+  ],
+  "explanation": "The edict granted limited religious freedom to Protestants."
+ },
+ {
+  "question": "Which 1494 treaty divided the world between Spain and Portugal?",
+  "options": [
+   "The Treaty of Verdun",
+   "The Treaty of Tordesillas",
+   "The Treaty of Paris",
+   "The Treaty of Utrecht"
+  ],
+  "explanation": "The treaty set a dividing line west of Cape Verde."
+ },
+ {
+  "question": "Which West African empire had Gao as its capital and Timbuktu as a great centre of learning?",
+  "options": [
+   "The Kanem Empire",
+   "The Songhai Empire",
+   "The Ghana Empire",
+   "The Kingdom of Aksum"
+  ],
+  "explanation": "The Songhai Empire dominated the Niger region in the 15th and 16th centuries."
+ },
+ {
+  "question": "Who was China’s last emperor, who abdicated in 1912?",
+  "options": [
+   "Guangxu",
+   "Yongle",
+   "Kangxi",
+   "Puyi"
+  ],
+  "explanation": "Puyi was six when he abdicated, ending the Qing dynasty."
+ },
+ {
+  "question": "Which Guinean leader said “no” to de Gaulle in 1958, leading his country to independence?",
+  "options": [
+   "Léopold Sédar Senghor",
+   "Félix Houphouët-Boigny",
+   "Modibo Keïta",
+   "Ahmed Sékou Touré"
+  ],
+  "explanation": "Guinea rejected the French Community by referendum on 28 September 1958."
+ },
+ {
+  "question": "Who was the first president of independent Senegal?",
+  "options": [
+   "Léopold Sédar Senghor",
+   "Abdou Diouf",
+   "Mamadou Dia",
+   "Abdoulaye Wade"
+  ],
+  "explanation": "A poet and statesman, Senghor led Senegal from 1960 to 1980."
+ },
+ {
+  "question": "On what date did the armistice end the fighting of the First World War?",
+  "options": [
+   "11 November 1918",
+   "8 May 1945",
+   "14 July 1918",
+   "28 June 1919"
+  ],
+  "explanation": "The armistice was signed at Rethondes and took effect at 11 a.m."
+ },
+ {
+  "question": "Which city was destroyed by Vesuvius’s eruption in AD 79, along with Herculaneum?",
+  "options": [
+   "Syracuse",
+   "Pompeii",
+   "Ostia",
+   "Capua"
+  ],
+  "explanation": "Pompeii was buried under ash and preserved for centuries."
+ },
+ {
+  "question": "Who painted “The Starry Night”?",
+  "options": [
+   "Pablo Picasso",
+   "Claude Monet",
+   "Paul Cézanne",
+   "Vincent van Gogh"
+  ],
+  "explanation": "Van Gogh painted it in 1889, in Saint-Rémy-de-Provence."
+ },
+ {
+  "question": "In which city is the Louvre Museum?",
+  "options": [
+   "Lyon",
+   "London",
+   "Brussels",
+   "Paris"
+  ],
+  "explanation": "The Louvre is one of the most visited museums in the world."
+ },
+ {
+  "question": "Which country is pizza from?",
+  "options": [
+   "Spain",
+   "Italy",
+   "France",
+   "Greece"
+  ],
+  "explanation": "Modern pizza was born in Naples."
+ },
+ {
+  "question": "How many colours are in the traditional rainbow?",
+  "options": [
+   "Seven",
+   "Eight",
+   "Five",
+   "Six"
+  ],
+  "explanation": "Red, orange, yellow, green, blue, indigo and violet."
+ },
+ {
+  "question": "Who wrote “Les Misérables”?",
+  "options": [
+   "Alexandre Dumas",
+   "Victor Hugo",
+   "Émile Zola",
+   "Gustave Flaubert"
+  ],
+  "explanation": "Victor Hugo published the novel in 1862."
+ },
+ {
+  "question": "Who wrote “Romeo and Juliet”?",
+  "options": [
+   "Molière",
+   "William Shakespeare",
+   "Christopher Marlowe",
+   "Charles Dickens"
+  ],
+  "explanation": "Shakespeare wrote this tragedy around 1595."
+ },
+ {
+  "question": "Which composer, who had become deaf, wrote the Ninth Symphony?",
+  "options": [
+   "Wolfgang Amadeus Mozart",
+   "Frédéric Chopin",
+   "Ludwig van Beethoven",
+   "Johann Sebastian Bach"
+  ],
+  "explanation": "The Ninth Symphony, premiered in 1824, contains the “Ode to Joy”."
+ },
+ {
+  "question": "Who wrote “The Little Prince”?",
+  "options": [
+   "Albert Camus",
+   "Antoine de Saint-Exupéry",
+   "Jean de La Fontaine",
+   "Jules Verne"
+  ],
+  "explanation": "Saint-Exupéry published the tale in 1943."
+ },
+ {
+  "question": "Which painter created “Guernica”?",
+  "options": [
+   "Pablo Picasso",
+   "Joan Miró",
+   "Salvador Dalí",
+   "Henri Matisse"
+  ],
+  "explanation": "Picasso painted Guernica in 1937 after the bombing of the town."
+ },
+ {
+  "question": "What is the top prize awarded at the Cannes Film Festival?",
+  "options": [
+   "The Palme d’Or",
+   "The Golden Bear",
+   "The Golden Lion",
+   "The César"
+  ],
+  "explanation": "The Palme d’Or rewards the best film of the official competition."
+ },
+ {
+  "question": "What are the keepers of oral tradition in West Africa called?",
+  "options": [
+   "Marabouts",
+   "Tirailleurs",
+   "Griots",
+   "Cowries"
+  ],
+  "explanation": "Griots pass on history and genealogies through speech and music."
+ },
+ {
+  "question": "Who wrote “Le Cid”?",
+  "options": [
+   "Molière",
+   "Pierre Corneille",
+   "Voltaire",
+   "Jean Racine"
+  ],
+  "explanation": "Le Cid, a 1637 tragicomedy, made Corneille a major author."
+ },
+ {
+  "question": "Which country celebrates the “Día de los Muertos”?",
+  "options": [
+   "Brazil",
+   "Cuba",
+   "Mexico",
+   "Spain"
+  ],
+  "explanation": "This festival honours the dead with colourful offerings."
+ },
+ {
+  "question": "Who wrote “Things Fall Apart”?",
+  "options": [
+   "Cheikh Hamidou Kane",
+   "Ngũgĩ wa Thiong’o",
+   "Chinua Achebe",
+   "Wole Soyinka"
+  ],
+  "explanation": "Nigerian writer Chinua Achebe published the novel in 1958."
+ },
+ {
+  "question": "Who wrote “So Long a Letter”?",
+  "options": [
+   "Aminata Sow Fall",
+   "Calixthe Beyala",
+   "Maryse Condé",
+   "Mariama Bâ"
+  ],
+  "explanation": "Senegalese writer Mariama Bâ published this epistolary novel in 1979."
+ },
+ {
+  "question": "Which Nigerian writer won the 1986 Nobel Prize in Literature, the first African to do so?",
+  "options": [
+   "Ken Saro-Wiwa",
+   "Wole Soyinka",
+   "Ben Okri",
+   "Chinua Achebe"
+  ],
+  "explanation": "Wole Soyinka received the Nobel in 1986."
+ },
+ {
+  "question": "Who wrote “Don Quixote”?",
+  "options": [
+   "Lope de Vega",
+   "Miguel de Cervantes",
+   "Federico García Lorca",
+   "Gabriel García Márquez"
+  ],
+  "explanation": "The first part of the novel appeared in 1605."
+ },
+ {
+  "question": "Which Italian poet wrote “The Divine Comedy”?",
+  "options": [
+   "Dante Alighieri",
+   "Boccaccio",
+   "Virgil",
+   "Petrarch"
+  ],
+  "explanation": "Dante wrote this poem in the early 14th century."
+ },
+ {
+  "question": "Which composer wrote “The Four Seasons”?",
+  "options": [
+   "George Frideric Handel",
+   "Arcangelo Corelli",
+   "Claudio Monteverdi",
+   "Antonio Vivaldi"
+  ],
+  "explanation": "Vivaldi composed these four violin concertos around 1720."
+ },
+ {
+  "question": "Which art movement owes its name to Monet’s “Impression, Sunrise”?",
+  "options": [
+   "Impressionism",
+   "Surrealism",
+   "Fauvism",
+   "Cubism"
+  ],
+  "explanation": "A critic used the word mockingly in 1874."
+ },
+ {
+  "question": "Which sculptor created “The Thinker”?",
+  "options": [
+   "Michelangelo",
+   "Camille Claudel",
+   "Auguste Rodin",
+   "Donatello"
+  ],
+  "explanation": "Rodin designed The Thinker for “The Gates of Hell”."
+ },
+ {
+  "question": "Who wrote “Crime and Punishment”?",
+  "options": [
+   "Leo Tolstoy",
+   "Anton Chekhov",
+   "Nikolai Gogol",
+   "Fyodor Dostoevsky"
+  ],
+  "explanation": "The novel appeared in 1866."
+ },
+ {
+  "question": "Who wrote “One Hundred Years of Solitude”?",
+  "options": [
+   "Jorge Luis Borges",
+   "Gabriel García Márquez",
+   "Pablo Neruda",
+   "Mario Vargas Llosa"
+  ],
+  "explanation": "The Colombian novel appeared in 1967."
+ },
+ {
+  "question": "Which music genre was popularized in Nigeria by Fela Kuti?",
+  "options": [
+   "Afrobeat",
+   "Highlife",
+   "Zouk",
+   "Mbalax"
+  ],
+  "explanation": "Fela Kuti blended jazz, funk and Yoruba rhythms to create Afrobeat."
+ },
+ {
+  "question": "Which brothers held the first paid public film screening in 1895?",
+  "options": [
+   "The Lumière brothers",
+   "The Marx Brothers",
+   "The Pathé brothers",
+   "The Warner brothers"
+  ],
+  "explanation": "The screening took place on 28 December 1895 in Paris."
+ },
+ {
+  "question": "Which Senegalese filmmaker is considered the father of African cinema?",
+  "options": [
+   "Djibril Diop Mambéty",
+   "Ousmane Sembène",
+   "Souleymane Cissé",
+   "Idrissa Ouedraogo"
+  ],
+  "explanation": "Ousmane Sembène directed “Black Girl” in 1966."
+ },
+ {
+  "question": "In which city is FESPACO, the great African film festival, held?",
+  "options": [
+   "Abidjan",
+   "Carthage",
+   "Ouagadougou",
+   "Dakar"
+  ],
+  "explanation": "FESPACO takes place every two years in Burkina Faso."
+ },
+ {
+  "question": "Who wrote “In Search of Lost Time”?",
+  "options": [
+   "Marcel Proust",
+   "Gustave Flaubert",
+   "Stendhal",
+   "Marcel Pagnol"
+  ],
+  "explanation": "Proust worked on it from 1909 until his death in 1922."
+ },
+ {
+  "question": "Which Ivorian writer wrote “The Suns of Independence”?",
+  "options": [
+   "Bernard Dadié",
+   "Tierno Monénembo",
+   "Amadou Hampâté Bâ",
+   "Ahmadou Kourouma"
+  ],
+  "explanation": "Ahmadou Kourouma published this novel in 1968."
+ },
+ {
+  "question": "Which stringed instrument is emblematic of the West African Mandinka tradition?",
+  "options": [
+   "The banjo",
+   "The sitar",
+   "The oud",
+   "The kora"
+  ],
+  "explanation": "The kora has 21 strings and accompanies griots."
+ },
+ {
+  "question": "Who wrote “The Old Man and the Sea”?",
+  "options": [
+   "John Steinbeck",
+   "Ernest Hemingway",
+   "Francis Scott Fitzgerald",
+   "William Faulkner"
+  ],
+  "explanation": "Hemingway published it in 1952 and received the Nobel in 1954."
+ },
+ {
+  "question": "Where does the word “algorithm” come from?",
+  "options": [
+   "From the Greek word “algos”",
+   "From a Chinese word",
+   "From a Latin term for “calculation”",
+   "From the name of the scholar al-Khwarizmi"
+  ],
+  "explanation": "The Persian mathematician al-Khwarizmi lived in 9th-century Baghdad."
+ },
+ {
+  "question": "How many letters does the Greek alphabet have?",
+  "options": [
+   "24",
+   "28",
+   "22",
+   "26"
+  ],
+  "explanation": "The Greek alphabet runs from alpha to omega."
+ },
+ {
+  "question": "Which Greek poet is the traditional author of “The Odyssey”?",
+  "options": [
+   "Hesiod",
+   "Sophocles",
+   "Virgil",
+   "Homer"
+  ],
+  "explanation": "The Odyssey tells of Odysseus’s long journey home after the Trojan War."
+ },
+ {
+  "question": "Who invented movable-type printing in Europe, around 1450?",
+  "options": [
+   "Aldus Manutius",
+   "Martin Luther",
+   "Johannes Gutenberg",
+   "William Caxton"
+  ],
+  "explanation": "The Gutenberg Bible is the first major book printed in Europe."
+ },
+ {
+  "question": "Who is the presumed creator of Bitcoin?",
+  "options": [
+   "Vitalik Buterin",
+   "Elon Musk",
+   "Satoshi Nakamoto",
+   "Charlie Lee"
+  ],
+  "explanation": "Satoshi Nakamoto is a pseudonym whose identity remains unknown."
+ },
+ {
+  "question": "In which year did the Bitcoin network start?",
+  "options": [
+   "2012",
+   "2015",
+   "2009",
+   "1999"
+  ],
+  "explanation": "The first block, called “genesis”, was created on 3 January 2009."
+ },
+ {
+  "question": "What is the maximum number of bitcoins that can ever exist?",
+  "options": [
+   "100 million",
+   "10 million",
+   "21 million",
+   "Unlimited"
+  ],
+  "explanation": "The protocol caps supply at 21 million units."
+ },
+ {
+  "question": "What does the word “blockchain” refer to?",
+  "options": [
+   "A messaging software",
+   "An internet provider",
+   "A chain of linked data blocks",
+   "A type of bank card"
+  ],
+  "explanation": "Each block contains the previous block’s fingerprint, making history hard to alter."
+ },
+ {
+  "question": "Can anyone guarantee that a cryptocurrency will gain value?",
+  "options": [
+   "Yes, if many people talk about it",
+   "Yes, if it is recent",
+   "Yes, if it is free",
+   "No, prices are highly volatile"
+  ],
+  "explanation": "No gain is guaranteed: prices can fall sharply as well as rise."
+ },
+ {
+  "question": "Who can you share your private key or recovery phrase with?",
+  "options": [
+   "App support staff",
+   "No one",
+   "A trusted friend",
+   "A network administrator"
+  ],
+  "explanation": "Whoever holds the private key controls the funds: never give it away."
+ },
+ {
+  "question": "What is a cryptocurrency wallet used for?",
+  "options": [
+   "To guarantee an asset’s price",
+   "To manage keys and send or receive assets",
+   "To physically store coins",
+   "To mine automatically"
+  ],
+  "explanation": "The wallet holds the keys that prove ownership of assets."
+ },
+ {
+  "question": "What is called the “halving” on Bitcoin?",
+  "options": [
+   "Shutting down the network",
+   "Merging two blocks",
+   "Halving the price",
+   "The halving of the miners’ reward"
+  ],
+  "explanation": "The halving happens about every four years, every 210,000 blocks."
+ },
+ {
+  "question": "What major innovation did Ethereum bring?",
+  "options": [
+   "Smart contracts",
+   "Virtual bank cards",
+   "Payments without internet",
+   "Free mining"
+  ],
+  "explanation": "Ethereum lets programs run directly on the blockchain."
+ },
+ {
+  "question": "Who co-founded Ethereum?",
+  "options": [
+   "Gavin Wood",
+   "Changpeng Zhao",
+   "Satoshi Nakamoto",
+   "Vitalik Buterin"
+  ],
+  "explanation": "Vitalik Buterin presented Ethereum in a white paper in 2013."
+ },
+ {
+  "question": "What does “proof of work” refer to?",
+  "options": [
+   "A proof of payment",
+   "An identity document",
+   "A mechanism where miners solve computations to validate blocks",
+   "A digital employment contract"
+  ],
+  "explanation": "Bitcoin uses proof of work to secure its network."
+ },
+ {
+  "question": "What does “proof of stake” refer to?",
+  "options": [
+   "Home mining sharing",
+   "Theft insurance",
+   "An SMS voting system",
+   "A mechanism where validators lock up assets as a guarantee"
+  ],
+  "explanation": "Ethereum has used proof of stake since 2022."
+ },
+ {
+  "question": "What does “KYC” stand for?",
+  "options": [
+   "Know Your Customer",
+   "Keep Your Coins",
+   "Kilo Yield Capital",
+   "Key Your Contract"
+  ],
+  "explanation": "KYC is an identity check required by many financial services."
+ },
+ {
+  "question": "What is the difference between Testnet and Mainnet?",
+  "options": [
+   "The Mainnet is slower",
+   "The Testnet is for trials without real value, the Mainnet is the real network",
+   "The Testnet is reserved for miners",
+   "There is no difference"
+  ],
+  "explanation": "Developers test on a Testnet first before moving to the Mainnet."
+ },
+ {
+  "question": "What is mining?",
+  "options": [
+   "Extracting precious metals",
+   "Creating a wallet",
+   "Selling cryptocurrencies",
+   "The process that validates transactions and creates blocks"
+  ],
+  "explanation": "In proof of work, miners are rewarded for securing the network."
+ },
+ {
+  "question": "What is a cryptocurrency exchange?",
+  "options": [
+   "A programming language",
+   "Mining software",
+   "A kind of hardware wallet",
+   "A service to buy, sell or swap cryptocurrencies"
+  ],
+  "explanation": "An exchange connects buyers and sellers of digital assets."
+ },
+ {
+  "question": "Which consensus protocol does the Pi Network blockchain use?",
+  "options": [
+   "The Stellar Consensus Protocol",
+   "Ethereum’s proof of stake",
+   "Bitcoin’s proof of work",
+   "Tendermint"
+  ],
+  "explanation": "Pi builds on a version of Stellar’s consensus protocol."
+ },
+ {
+  "question": "What does “NFT” stand for?",
+  "options": [
+   "National Fund Treasury",
+   "Network File Transfer",
+   "New Financial Tool",
+   "Non-Fungible Token"
+  ],
+  "explanation": "An NFT represents a unique digital item, such as an artwork."
+ },
+ {
+  "question": "What is a stablecoin?",
+  "options": [
+   "A wallet with no key",
+   "A cryptocurrency designed to keep a stable value, often backed by a currency",
+   "A token reserved for miners",
+   "A coin that doubles in value every year"
+  ],
+  "explanation": "Stablecoins aim to limit price volatility."
+ },
+ {
+  "question": "What does DeFi refer to?",
+  "options": [
+   "A central bank digital currency",
+   "Decentralized financial services running on a blockchain",
+   "A type of bank card",
+   "A tax on crypto"
+  ],
+  "explanation": "Decentralized finance replaces intermediaries with smart contracts."
+ },
+ {
+  "question": "What are “gas” fees used for on Ethereum?",
+  "options": [
+   "To buy a monthly subscription",
+   "To fund a national tax",
+   "To pay for the computation needed to process a transaction",
+   "To buy household energy"
+  ],
+  "explanation": "Gas fees pay the network’s validators."
+ },
+ {
+  "question": "What is a hash function?",
+  "options": [
+   "A programming language",
+   "A type of wallet",
+   "A messaging protocol",
+   "An algorithm that turns data into a fixed-size fingerprint"
+  ],
+  "explanation": "A tiny change in the data completely changes the fingerprint."
+ },
+ {
+  "question": "What is phishing?",
+  "options": [
+   "A network update",
+   "An official free token",
+   "A scam imitating a legitimate service to steal information",
+   "A type of mining"
+  ],
+  "explanation": "Never click a link in a message to enter your keys."
+ },
+ {
+  "question": "What is the smallest unit of Bitcoin, named after its creator?",
+  "options": [
+   "The bit",
+   "The wei",
+   "The gwei",
+   "The satoshi"
+  ],
+  "explanation": "One satoshi equals 0.00000001 bitcoin."
+ },
+ {
+  "question": "What is a “cold wallet”?",
+  "options": [
+   "A free wallet",
+   "An exchange wallet",
+   "A wallet without a key",
+   "A wallet kept offline"
+  ],
+  "explanation": "Keeping keys offline reduces the risk of hacking."
+ },
+ {
+  "question": "What is an “airdrop”?",
+  "options": [
+   "A free distribution of tokens to users",
+   "A kind of mining",
+   "Sending money by plane",
+   "A wallet swap"
+  ],
+  "explanation": "Beware: fake airdrops are often used to steal keys."
+ },
+ {
+  "question": "What does the term “HODL” mean?",
+  "options": [
+   "A payment protocol",
+   "Holding assets long term, born from a typo of “hold”",
+   "An official network acronym",
+   "A type of smart contract"
+  ],
+  "explanation": "The word was born in 2013 on a Bitcoin forum."
+ },
+ {
+  "question": "Which standard defines most fungible tokens on Ethereum?",
+  "options": [
+   "ERC-20",
+   "ERC-721",
+   "SHA-256",
+   "BIP-39"
+  ],
+  "explanation": "ERC-20 is the standard for interchangeable tokens on Ethereum."
+ },
+ {
+  "question": "What is the target average time between two Bitcoin blocks?",
+  "options": [
+   "Ten seconds",
+   "Ten minutes",
+   "One minute",
+   "One hour"
+  ],
+  "explanation": "Mining difficulty adjusts to keep about ten minutes."
+ },
+ {
+  "question": "In which year was the Bitcoin white paper published?",
+  "options": [
+   "2005",
+   "2010",
+   "2008",
+   "2013"
+  ],
+  "explanation": "It was published on 31 October 2008 as “Bitcoin: A Peer-to-Peer Electronic Cash System”."
+ },
+ {
+  "question": "What is a DAO?",
+  "options": [
+   "A decentralized autonomous organization governed by rules and votes on a blockchain",
+   "A regulated exchange",
+   "A central bank",
+   "A type of wallet"
+  ],
+  "explanation": "DAO members often vote with governance tokens."
+ },
+ {
+  "question": "What is a “layer 2” solution for?",
+  "options": [
+   "To mine more coins",
+   "To replace the main blockchain",
+   "To process transactions outside the main chain to make it faster and cheaper",
+   "To hide players’ identity"
+  ],
+  "explanation": "Lightning (Bitcoin) and rollups (Ethereum) are examples."
+ },
+ {
+  "question": "What is a “51% attack”?",
+  "options": [
+   "A 51% price drop",
+   "Gaining control of the majority of a network’s validation power",
+   "A 51% tax on transactions",
+   "A wallet error"
+  ],
+  "explanation": "A majority attacker could reverse their own recent transactions."
+ },
+ {
+  "question": "What problem does “double spending” refer to?",
+  "options": [
+   "Spending the same digital unit twice",
+   "Doubling a balance by mining",
+   "Owning two wallets",
+   "Paying fees twice"
+  ],
+  "explanation": "The blockchain was designed to prevent double spending without an intermediary."
+ },
+ {
+  "question": "Which exchange, handling a large share of Bitcoin trades, collapsed in 2014?",
+  "options": [
+   "Mt. Gox",
+   "Binance",
+   "Kraken",
+   "Coinbase"
+  ],
+  "explanation": "Mt. Gox announced the loss of hundreds of thousands of bitcoins."
+ },
+ {
+  "question": "Which data structure groups a block’s transactions into a tree of hashes?",
+  "options": [
+   "The binary search tree",
+   "The linked list",
+   "The hash table",
+   "The Merkle tree"
+  ],
+  "explanation": "The Merkle root summarizes all the transactions in the block."
+ },
+ {
+  "question": "What is an “oracle” used for in blockchain?",
+  "options": [
+   "To encrypt wallets",
+   "To validate identities",
+   "To feed smart contracts with data from outside the chain",
+   "To predict token prices"
+  ],
+  "explanation": "Blockchains cannot read the outside world without an oracle."
+ },
+ {
+  "question": "In 2010, how many bitcoins were used to buy two pizzas, the first known Bitcoin purchase?",
+  "options": [
+   "100",
+   "1,000",
+   "10,000",
+   "10"
+  ],
+  "explanation": "“Bitcoin Pizza Day” commemorates Laszlo Hanyecz’s purchase on 22 May 2010."
+ }
+]

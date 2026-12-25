@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { api } from '../api.js';
 import { APP_NAME, APP_TAGLINE } from '../brand.js';
 import { Img, LangToggle } from './ui.jsx';
-import { useLang } from '../i18n.js';
+import { useLang, getLang } from '../i18n.js';
+const T = (fr, en) => (getLang() === 'en' ? en : fr);
 
 export async function piAccessToken() {
-  if (!window.Pi) throw new Error('Ouvrez cette app dans le Pi Browser pour utiliser Pi.');
+  if (!window.Pi) throw new Error(T('Ouvrez cette app dans le Pi Browser pour utiliser Pi.', 'Open this app in Pi Browser to use Pi.'));
   const auth = await window.Pi.authenticate(['username', 'payments'], (p) => {
     // Achat interrompu : l'identifiant est gardé, la boutique le termine côté serveur après la connexion.
     if (p?.identifier) { try { sessionStorage.setItem('orq_incomplete_payment', p.identifier); } catch { /* ignoré */ } }
@@ -16,7 +17,7 @@ export async function piAccessToken() {
 // Test de réception (A2U) : Pi exige que le pionnier accorde « payments » ET « wallet_address » dans la session en cours.
 // Fonction séparée : piAccessToken() et la connexion normale ne changent pas.
 export async function piReceiveAccessToken() {
-  if (!window.Pi) throw new Error('Ouvrez cette app dans le Pi Browser pour utiliser Pi.');
+  if (!window.Pi) throw new Error(T('Ouvrez cette app dans le Pi Browser pour utiliser Pi.', 'Open this app in Pi Browser to use Pi.'));
   const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], (p) => {
     if (p?.identifier) { try { sessionStorage.setItem('orq_incomplete_payment', p.identifier); } catch { /* ignoré */ } }
   });
@@ -26,15 +27,15 @@ export async function piReceiveAccessToken() {
 // Lance un paiement Pi. Le SDK exige une authentification (portée « payments ») dans la page en cours : sinon createPayment ne fait rien.
 // onStatus reçoit des messages d'étape visibles ; un délai prévient si le portefeuille Pi ne s'ouvre pas.
 export async function startPiPayment(payment, callbacks, onStatus = () => {}) {
-  if (!window.Pi) throw new Error('Les achats en Pi fonctionnent uniquement dans le Pi Browser.');
-  onStatus('Connexion à Pi…');
+  if (!window.Pi) throw new Error(T('Les achats en Pi fonctionnent uniquement dans le Pi Browser.', 'Pi purchases only work inside Pi Browser.'));
+  onStatus(T('Connexion à Pi…', 'Connecting to Pi…'));
   await window.Pi.authenticate(['username', 'payments'], (p) => {
-    if (p?.identifier) { try { sessionStorage.setItem('orq_incomplete_payment', p.identifier); } catch { /* ignoré */ } onStatus('Un paiement précédent est en suspens : il sera terminé à la prochaine ouverture.'); }
+    if (p?.identifier) { try { sessionStorage.setItem('orq_incomplete_payment', p.identifier); } catch { /* ignoré */ } onStatus(T('Un paiement précédent est en suspens : il sera terminé à la prochaine ouverture.', 'A previous payment is pending: it will be completed the next time you open the app.')); }
   });
-  onStatus('Ouverture du paiement Pi…');
+  onStatus(T('Ouverture du paiement Pi…', 'Opening the Pi payment…'));
   let opened = false;
   const mark = (fn) => (...a) => { opened = true; return fn?.(...a); };
-  const timer = setTimeout(() => { if (!opened) onStatus('Le paiement Pi ne s’ouvre pas. Ferme puis rouvre l’app dans le Pi Browser et réessaie.'); }, 20000);
+  const timer = setTimeout(() => { if (!opened) onStatus(T('Le paiement Pi ne s’ouvre pas. Ferme puis rouvre l’app dans le Pi Browser et réessaie.', 'The Pi payment will not open. Close and reopen the app in Pi Browser, then try again.')); }, 20000);
   const done = (fn) => (...a) => { clearTimeout(timer); return fn?.(...a); };
   window.Pi.createPayment(payment, {
     onReadyForServerApproval: mark(callbacks.onReadyForServerApproval),
@@ -78,7 +79,7 @@ export default function Auth({ onOpen, server }) {
         {!inPi && <p className="muted-text center">{tr('Ouvre ORQIVANA dans le Pi Browser pour te connecter.', 'Open ORQIVANA in Pi Browser to sign in.')}</p>}
         {error && <p className="err" role="alert">{error}</p>}
         <p className="muted-text center"><a href="/privacy">{tr('Confidentialité', 'Privacy')}</a> · <a href="/terms">{tr('Conditions', 'Terms')}</a></p>
-        <p className="muted-text center">{tr('Serveur', 'Server')} : {server}</p>
+        <p className="muted-text center">{tr('Serveur', 'Server')} : {{ actif: tr('actif', 'online'), 'problème': tr('problème', 'problem'), injoignable: tr('injoignable', 'unreachable'), 'vérification…': tr('vérification…', 'checking…') }[server] || server}</p>
       </div>
     </div>
   );

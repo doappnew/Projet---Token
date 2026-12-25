@@ -1,0 +1,1124 @@
+[
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Révolution française",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la prise de la Bastille ?",
+  "options": [
+   "Le 18 Brumaire",
+   "Le coup d'État du 2 décembre 1851",
+   "14 juillet 1789",
+   "La fuite à Varennes"
+  ],
+  "correct_index": 2,
+  "explanation": "Cet événement est devenu un symbole majeur de la Révolution française.",
+  "source_url": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Diplomatie européenne",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément le congrès de Vienne ?",
+  "options": [
+   "La fin de la guerre de Crimée",
+   "La création de l'Union européenne",
+   "L'unification allemande",
+   "La réorganisation de l'Europe après les guerres napoléoniennes"
+  ],
+  "correct_index": 3,
+  "explanation": "Les puissances victorieuses ont cherché à rétablir un équilibre européen et à contenir la France.",
+  "source_url": "https://en.wikipedia.org/wiki/Congress_of_Vienna",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Relations internationales",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la paix de Westphalie (1648) ?",
+  "options": [
+   "Le renforcement de la souveraineté des États dans l'ordre européen",
+   "La création de l'ONU",
+   "La fin des guerres napoléoniennes",
+   "La naissance de l'OTAN"
+  ],
+  "correct_index": 0,
+  "explanation": "Les traités de 1648 mettent fin à la guerre de Trente Ans et deviennent une référence dans l'histoire de la souveraineté étatique.",
+  "source_url": "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Révolutions atlantiques",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la révolution haïtienne ?",
+  "options": [
+   "La première colonie britannique d'Amérique",
+   "La création du canal de Panama",
+   "La première république noire indépendante, proclamée en 1804",
+   "L'abolition immédiate de l'esclavage dans le monde"
+  ],
+  "correct_index": 2,
+  "explanation": "La révolution menée par des esclaves et affranchis aboutit à l'indépendance d'Haïti.",
+  "source_url": "https://en.wikipedia.org/wiki/Haitian_Revolution",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Colonisation",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la conférence de Berlin (1884-1885) ?",
+  "options": [
+   "La création de l'Union africaine",
+   "La fixation de règles entre puissances européennes pour leurs revendications en Afrique",
+   "L'indépendance du Ghana",
+   "La fin de l'apartheid"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle contribue au partage colonial de l'Afrique, sans que les Africains y soient représentés.",
+  "source_url": "https://en.wikipedia.org/wiki/Berlin_Conference",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Histoire économique",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la révolution industrielle britannique ?",
+  "options": [
+   "La disparition du commerce maritime",
+   "La combinaison du charbon, des capitaux, des innovations et des marchés",
+   "La découverte de l'électricité uniquement",
+   "L'abolition de la propriété privée"
+  ],
+  "correct_index": 1,
+  "explanation": "Ces facteurs ont favorisé la mécanisation et la croissance de la production industrielle.",
+  "source_url": "https://en.wikipedia.org/wiki/Industrial_Revolution",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Japon",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la restauration de Meiji (1868) ?",
+  "options": [
+   "La capitulation de 1945",
+   "La proclamation de la république japonaise",
+   "La centralisation du pouvoir impérial et la modernisation du Japon",
+   "La création de l'empire mongol"
+  ],
+  "correct_index": 2,
+  "explanation": "Elle met fin au régime politique du shogunat Tokugawa et accélère les transformations de l'État japonais.",
+  "source_url": "https://en.wikipedia.org/wiki/Meiji_Restoration",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Empires",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la chute de Constantinople (1453) ?",
+  "options": [
+   "La signature du traité de Rome",
+   "La naissance de l'Empire perse",
+   "La prise de la ville par les Ottomans",
+   "La conquête romaine de la Gaule"
+  ],
+  "correct_index": 2,
+  "explanation": "Cet événement met fin à l'Empire byzantin et transforme les équilibres régionaux.",
+  "source_url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Institutions",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la Magna Carta (1215) ?",
+  "options": [
+   "Un traité de paix entre la France et l'Espagne",
+   "Un texte limitant certains pouvoirs du roi d'Angleterre",
+   "Une déclaration d'indépendance américaine",
+   "Un code commercial ottoman"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle devient une référence historique dans l'évolution du constitutionnalisme, même si sa portée initiale est limitée.",
+  "source_url": "https://en.wikipedia.org/wiki/Magna_Carta",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Décolonisation",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la décolonisation de l'Inde britannique ?",
+  "options": [
+   "La création de l'ASEAN",
+   "L'annexion de l'Inde par le Japon",
+   "L'indépendance de l'Inde et la partition de 1947",
+   "La réunification immédiate du sous-continent"
+  ],
+  "correct_index": 2,
+  "explanation": "La fin de la domination britannique s'accompagne de la création de l'Inde et du Pakistan.",
+  "source_url": "https://en.wikipedia.org/wiki/Partition_of_India",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Guerre froide",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la conférence de Bandung (1955) ?",
+  "options": [
+   "La fondation de l'OTAN",
+   "La dissolution de l'Empire ottoman",
+   "La création de l'Union européenne",
+   "La mise en avant de la coopération afro-asiatique et du non-alignement"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle rassemble des États d'Asie et d'Afrique dans le contexte de la guerre froide.",
+  "source_url": "https://en.wikipedia.org/wiki/Bandung_Conference",
+  "verified_at": null
+ },
+ {
+  "category": "histoire",
+  "level": "intermediaire",
+  "country": "Révolutions",
+  "region": "Histoire",
+  "question": "Quelle proposition décrit le plus précisément la révolution russe de 1917 ?",
+  "options": [
+   "La restauration de la monarchie absolue",
+   "La création de la Société des Nations",
+   "L'indépendance de la Finlande en 1809",
+   "La chute du régime tsariste puis la prise du pouvoir par les bolcheviks"
+  ],
+  "correct_index": 3,
+  "explanation": "Les deux séquences de 1917 bouleversent le régime politique russe et influencent le XXe siècle.",
+  "source_url": "https://en.wikipedia.org/wiki/Russian_Revolution",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Institutions",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément l'Organisation des Nations unies ?",
+  "options": [
+   "Fixer les taux d'intérêt mondiaux",
+   "Diriger toutes les banques centrales",
+   "Maintenir la paix et la sécurité internationales et favoriser la coopération",
+   "Organiser les Jeux olympiques"
+  ],
+  "correct_index": 2,
+  "explanation": "L'ONU est une organisation intergouvernementale fondée en 1945.",
+  "source_url": "https://en.wikipedia.org/wiki/United_Nations",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Économie",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément le PIB en parité de pouvoir d'achat ?",
+  "options": [
+   "Mesurer les réserves d'or",
+   "Corriger les différences de niveaux de prix entre pays",
+   "Calculer le taux de chômage",
+   "Mesurer uniquement les exportations"
+  ],
+  "correct_index": 1,
+  "explanation": "La PPA permet de comparer plus justement les volumes de biens et services accessibles.",
+  "source_url": "https://en.wikipedia.org/wiki/Purchasing_power_parity",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Développement",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément l'indice de développement humain ?",
+  "options": [
+   "Classer les pays par superficie",
+   "Combiner notamment santé, éducation et niveau de vie",
+   "Mesurer uniquement les inégalités de revenus",
+   "Mesurer uniquement la production industrielle"
+  ],
+  "correct_index": 1,
+  "explanation": "L'IDH est multidimensionnel, mais ne résume pas toutes les dimensions du bien-être.",
+  "source_url": "https://en.wikipedia.org/wiki/Human_Development_Index",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Institutions",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément la séparation des pouvoirs ?",
+  "options": [
+   "Fusionner les trois pouvoirs",
+   "Répartir les fonctions législative, exécutive et judiciaire",
+   "Confier toutes les décisions à l'armée",
+   "Supprimer le contrôle juridictionnel"
+  ],
+  "correct_index": 1,
+  "explanation": "Cette organisation vise à limiter la concentration du pouvoir politique.",
+  "source_url": "https://en.wikipedia.org/wiki/Separation_of_powers",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Économie",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément l'inflation ?",
+  "options": [
+   "Une hausse de la production uniquement",
+   "Une baisse générale des prix",
+   "Une hausse générale et durable du niveau des prix",
+   "Une baisse du chômage à zéro"
+  ],
+  "correct_index": 2,
+  "explanation": "Elle réduit le pouvoir d'achat d'une somme d'argent lorsque les revenus ne progressent pas autant.",
+  "source_url": "https://en.wikipedia.org/wiki/Inflation",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Environnement",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément la biodiversité ?",
+  "options": [
+   "Le nombre d'espèces domestiques uniquement",
+   "La diversité des êtres vivants, de leurs gènes et de leurs écosystèmes",
+   "La quantité de pluie annuelle",
+   "La seule variété des paysages"
+  ],
+  "correct_index": 1,
+  "explanation": "Elle comprend plusieurs niveaux d'organisation du vivant.",
+  "source_url": "https://en.wikipedia.org/wiki/Biodiversity",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Géopolitique",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément le soft power ?",
+  "options": [
+   "La fermeture des frontières",
+   "La capacité d'influencer par l'attraction et la persuasion",
+   "La domination par la seule force militaire",
+   "Le contrôle exclusif des matières premières"
+  ],
+  "correct_index": 1,
+  "explanation": "La culture, les valeurs et la diplomatie peuvent contribuer au pouvoir d'attraction d'un État.",
+  "source_url": "https://en.wikipedia.org/wiki/Soft_power",
+  "verified_at": null
+ },
+ {
+  "category": "culture",
+  "level": "intermediaire",
+  "country": "Médias",
+  "region": "Culture",
+  "question": "Quelle proposition décrit le plus précisément la désinformation ?",
+  "options": [
+   "La diffusion délibérée d'informations trompeuses",
+   "Toute erreur journalistique",
+   "Une opinion argumentée",
+   "La satire clairement identifiée"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle se distingue d'une erreur involontaire par l'intention de tromper.",
+  "source_url": "https://en.wikipedia.org/wiki/Disinformation",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Blockchain",
+  "region": "Crypto & Web3",
+  "question": "Quelle proposition décrit le plus précisément un mécanisme de consensus ?",
+  "options": [
+   "Supprimer les clés cryptographiques",
+   "Permettre aux participants de s'accorder sur l'état du registre",
+   "Rendre toutes les transactions privées",
+   "Convertir automatiquement les jetons en monnaie fiduciaire"
+  ],
+  "correct_index": 1,
+  "explanation": "Il aide un réseau distribué à converger vers un historique commun des transactions.",
+  "source_url": "https://en.wikipedia.org/wiki/Consensus_(computer_science)",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Quelle proposition décrit le plus précisément une attaque Sybil ?",
+  "options": [
+   "Une hausse du prix d'un jeton",
+   "Le vol physique d'un serveur",
+   "Une panne de câble sous-marin",
+   "La création de nombreuses identités pour influencer un réseau"
+  ],
+  "correct_index": 3,
+  "explanation": "Les défenses reposent notamment sur le coût d'identité, les ressources ou les mécanismes de réputation.",
+  "source_url": "https://en.wikipedia.org/wiki/Sybil_attack",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Marchés et protocoles",
+  "region": "Crypto & Web3",
+  "question": "Quelle proposition décrit le plus précisément le MEV ?",
+  "options": [
+   "La valeur totale des jetons émis",
+   "Un type de consensus sans bloc",
+   "La valeur extraite en influençant l'inclusion ou l'ordre des transactions",
+   "Un standard de portefeuille matériel"
+  ],
+  "correct_index": 2,
+  "explanation": "Des producteurs de blocs ou acteurs spécialisés peuvent tirer parti de leur capacité à ordonner les transactions.",
+  "source_url": "https://en.wikipedia.org/wiki/Maximal_extractable_value",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Sécurité",
+  "region": "Crypto & Web3",
+  "question": "Quelle proposition décrit le plus précisément une clé privée ?",
+  "options": [
+   "Un secret cryptographique permettant notamment de signer des transactions",
+   "Une adresse publique à partager",
+   "Un mot de passe fourni par un explorateur",
+   "Un identifiant de transaction"
+  ],
+  "correct_index": 0,
+  "explanation": "La personne qui contrôle la clé peut généralement contrôler les actifs associés.",
+  "source_url": "https://en.wikipedia.org/wiki/Public-key_cryptography",
+  "verified_at": null
+ },
+ {
+  "category": "crypto",
+  "level": "intermediaire",
+  "country": "Applications",
+  "region": "Crypto & Web3",
+  "question": "Quelle proposition décrit le plus précisément un smart contract ?",
+  "options": [
+   "Un contrat papier stocké dans un coffre",
+   "Un programme exécuté selon les règles d'une blockchain",
+   "Un portefeuille bancaire traditionnel",
+   "Un réseau social décentralisé par définition"
+  ],
+  "correct_index": 1,
+  "explanation": "Il automatise des opérations, mais peut contenir des erreurs de conception ou de code.",
+  "source_url": "https://en.wikipedia.org/wiki/Smart_contract",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément la photosynthèse ?",
+  "options": [
+   "La fusion nucléaire",
+   "La conversion de l'énergie lumineuse en énergie chimique",
+   "La fermentation alcoolique",
+   "La décomposition des roches par le vent"
+  ],
+  "correct_index": 1,
+  "explanation": "Les organismes photosynthétiques utilisent notamment la lumière pour produire des composés organiques.",
+  "source_url": "https://en.wikipedia.org/wiki/Photosynthesis",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Astronomie",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément l'orbite géostationnaire ?",
+  "options": [
+   "Une trajectoire qui quitte le système solaire",
+   "Une orbite circulaire équatoriale dont la période correspond à la rotation terrestre",
+   "Une orbite polaire basse",
+   "Une orbite autour de la Lune"
+  ],
+  "correct_index": 1,
+  "explanation": "Un satellite y paraît fixe par rapport à un observateur au sol, dans les conditions orbitales appropriées.",
+  "source_url": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément le boson de Higgs ?",
+  "options": [
+   "Un constituant des protons au même titre que les quarks",
+   "La particule responsable de toute gravité",
+   "Une particule associée au champ de Higgs",
+   "Une preuve directe de la matière noire"
+  ],
+  "correct_index": 2,
+  "explanation": "La découverte expérimentale de 2012 a confirmé une pièce importante du modèle standard.",
+  "source_url": "https://en.wikipedia.org/wiki/Higgs_boson",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Évolution",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément la sélection naturelle ?",
+  "options": [
+   "Une théorie limitée aux organismes fossiles",
+   "Une transformation volontaire des individus",
+   "Un mécanisme où les caractères héréditaires influencent le succès reproductif",
+   "Un processus qui crée toujours la perfection"
+  ],
+  "correct_index": 2,
+  "explanation": "Les fréquences des caractères peuvent évoluer au fil des générations selon les pressions du milieu.",
+  "source_url": "https://en.wikipedia.org/wiki/Natural_selection",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Géosciences",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément la tectonique des plaques ?",
+  "options": [
+   "La formation des nuages",
+   "La variation des marées uniquement",
+   "Le déplacement de grandes plaques lithosphériques",
+   "La rotation quotidienne des continents"
+  ],
+  "correct_index": 2,
+  "explanation": "Leurs interactions expliquent notamment séismes, volcanisme et formation de chaînes de montagnes.",
+  "source_url": "https://en.wikipedia.org/wiki/Plate_tectonics",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Physique",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément la relativité générale ?",
+  "options": [
+   "Une théorie décrivant la gravitation comme une courbure de l'espace-temps",
+   "Une théorie de la combustion",
+   "Une loi de l'électricité domestique",
+   "Une théorie de la sélection naturelle"
+  ],
+  "correct_index": 0,
+  "explanation": "La matière et l'énergie influencent la géométrie de l'espace-temps.",
+  "source_url": "https://en.wikipedia.org/wiki/General_relativity",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Biologie",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément l'ADN ?",
+  "options": [
+   "Une protéine de transport sanguin",
+   "Une molécule qui porte l'information génétique chez la plupart des organismes",
+   "Un sucre simple",
+   "Un minéral osseux"
+  ],
+  "correct_index": 1,
+  "explanation": "Sa structure en double hélice est composée de nucléotides.",
+  "source_url": "https://en.wikipedia.org/wiki/DNA",
+  "verified_at": null
+ },
+ {
+  "category": "sciences",
+  "level": "intermediaire",
+  "country": "Méthodes scientifiques",
+  "region": "Sciences",
+  "question": "Quelle proposition décrit le plus précisément la datation au carbone 14 ?",
+  "options": [
+   "Une méthode utilisée pour estimer l'âge de matières organiques relativement récentes",
+   "Une mesure directe de la longitude",
+   "Une méthode réservée aux roches magmatiques très anciennes",
+   "Une analyse de la température des fossiles"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle exploite la décroissance radioactive du carbone 14 et nécessite des calibrations.",
+  "source_url": "https://en.wikipedia.org/wiki/Radiocarbon_dating",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Tennis",
+  "region": "Sport",
+  "question": "Quelle proposition décrit le plus précisément le Grand Chelem en tennis ?",
+  "options": [
+   "Gagner les Jeux olympiques et trois ligues",
+   "Remporter uniquement Wimbledon",
+   "Gagner quatre matchs consécutifs",
+   "Remporter les quatre tournois majeurs au cours d'une même année"
+  ],
+  "correct_index": 3,
+  "explanation": "Les quatre tournois sont l'Open d'Australie, Roland-Garros, Wimbledon et l'US Open.",
+  "source_url": "https://en.wikipedia.org/wiki/Grand_Slam_(tennis)",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Basketball",
+  "region": "Sport",
+  "question": "Quelle proposition décrit le plus précisément la défense en zone au basketball ?",
+  "options": [
+   "Laisser volontairement la raquette libre",
+   "Marquer uniquement le porteur du ballon",
+   "Protéger des espaces du terrain plutôt que suivre exclusivement un adversaire",
+   "Défendre sans jamais changer de position"
+  ],
+  "correct_index": 2,
+  "explanation": "Les joueurs se répartissent des zones et ajustent leurs déplacements au ballon et aux attaquants.",
+  "source_url": "https://en.wikipedia.org/wiki/Zone_defense",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Cyclisme",
+  "region": "Sport",
+  "question": "Quelle proposition décrit le plus précisément l'aspiration en cyclisme ?",
+  "options": [
+   "Une méthode de nutrition",
+   "Une augmentation de la gravité",
+   "Une technique de freinage en descente",
+   "La réduction de la résistance aérodynamique derrière un autre coureur"
+  ],
+  "correct_index": 3,
+  "explanation": "Le coureur placé dans le sillage dépense généralement moins d'énergie à vitesse comparable.",
+  "source_url": "https://en.wikipedia.org/wiki/Drafting_(cycling)",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Football",
+  "region": "Sport",
+  "question": "Quelle proposition décrit le plus précisément le hors-jeu au football ?",
+  "options": [
+   "Un tir effectué depuis le rond central",
+   "Le fait de toucher le ballon de la main",
+   "Une infraction liée à la position et à l'implication d'un joueur au moment où un partenaire joue le ballon",
+   "Une faute commise dans la surface"
+  ],
+  "correct_index": 2,
+  "explanation": "La position seule ne suffit pas : il faut aussi une implication active selon les Lois du jeu.",
+  "source_url": "https://en.wikipedia.org/wiki/Offside_(association_football)",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Athlétisme",
+  "region": "Sport",
+  "question": "Quelle proposition décrit le plus précisément le relais 4 × 100 mètres ?",
+  "options": [
+   "Une épreuve de saut",
+   "Une course individuelle de 400 mètres",
+   "Une course de quatre kilomètres",
+   "Une course d'athlétisme où quatre athlètes parcourent chacun 100 mètres"
+  ],
+  "correct_index": 3,
+  "explanation": "La transmission du témoin dans une zone réglementaire est déterminante.",
+  "source_url": "https://en.wikipedia.org/wiki/4_%C3%97_100_metres_relay",
+  "verified_at": null
+ },
+ {
+  "category": "sport",
+  "level": "intermediaire",
+  "country": "Physiologie",
+  "region": "Sport",
+  "question": "Quelle proposition décrit le plus précisément la VO₂ max ?",
+  "options": [
+   "La quantité maximale d'oxygène que l'organisme peut utiliser par unité de temps",
+   "La force maximale des bras",
+   "La quantité de lactate au repos",
+   "La fréquence cardiaque au repos uniquement"
+  ],
+  "correct_index": 0,
+  "explanation": "C'est un indicateur important de la capacité aérobie, influencé par plusieurs facteurs.",
+  "source_url": "https://en.wikipedia.org/wiki/VO2_max",
+  "verified_at": null
+ },
+ {
+  "category": "afrique",
+  "level": "intermediaire",
+  "country": "Histoire",
+  "region": "Afrique",
+  "question": "Quelle proposition décrit le plus précisément l'Empire du Mali ?",
+  "options": [
+   "L'empire du Ghana moderne",
+   "Le royaume du Dahomey au XXe siècle",
+   "L'empire associé au règne de Mansa Moussa au XIVe siècle",
+   "L'empire du Monomotapa uniquement"
+  ],
+  "correct_index": 2,
+  "explanation": "Mansa Moussa est notamment connu pour son pèlerinage à La Mecque et la richesse de l'empire.",
+  "source_url": "https://en.wikipedia.org/wiki/Mali_Empire",
+  "verified_at": null
+ },
+ {
+  "category": "afrique",
+  "level": "intermediaire",
+  "country": "Patrimoine",
+  "region": "Afrique",
+  "question": "Quelle proposition décrit le plus précisément Tombouctou ?",
+  "options": [
+   "Une capitale de l'empire du Kongo",
+   "Un centre historique de commerce, d'enseignement et de manuscrits",
+   "Une ancienne capitale romaine",
+   "Un port de l'océan Indien"
+  ],
+  "correct_index": 1,
+  "explanation": "La ville a joué un rôle majeur dans les réseaux intellectuels et commerciaux sahéliens.",
+  "source_url": "https://en.wikipedia.org/wiki/Timbuktu",
+  "verified_at": null
+ },
+ {
+  "category": "afrique",
+  "level": "intermediaire",
+  "country": "Histoire béninoise",
+  "region": "Afrique",
+  "question": "Quelle proposition décrit le plus précisément le royaume du Dahomey ?",
+  "options": [
+   "Un empire d'Afrique australe",
+   "Un royaume de la vallée du Nil",
+   "Un ancien royaume situé dans l'actuel Bénin",
+   "Une cité-État d'Afrique du Nord"
+  ],
+  "correct_index": 2,
+  "explanation": "Il a développé une organisation politique et militaire importante dans la région du golfe de Guinée.",
+  "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
+  "verified_at": null
+ },
+ {
+  "category": "afrique",
+  "level": "intermediaire",
+  "country": "Institutions",
+  "region": "Afrique",
+  "question": "Quelle proposition décrit le plus précisément l'Organisation de l'unité africaine ?",
+  "options": [
+   "Une alliance militaire européenne",
+   "Une banque centrale continentale",
+   "Une organisation créée en 2002 pour remplacer l'ONU",
+   "Une organisation fondée en 1963 et remplacée par l'Union africaine"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle visait notamment à soutenir la décolonisation et l'unité du continent.",
+  "source_url": "https://en.wikipedia.org/wiki/Organisation_of_African_Unity",
+  "verified_at": null
+ },
+ {
+  "category": "afrique",
+  "level": "intermediaire",
+  "country": "Histoire contemporaine",
+  "region": "Afrique",
+  "question": "Quelle proposition décrit le plus précisément l'apartheid ?",
+  "options": [
+   "Un système de fédéralisme économique",
+   "Un mouvement panafricain culturel uniquement",
+   "Un système institutionnalisé de ségrégation raciale en Afrique du Sud",
+   "Une politique de non-alignement"
+  ],
+  "correct_index": 2,
+  "explanation": "Il a organisé légalement la domination politique et sociale de la minorité blanche.",
+  "source_url": "https://en.wikipedia.org/wiki/Apartheid",
+  "verified_at": null
+ },
+ {
+  "category": "afrique",
+  "level": "intermediaire",
+  "country": "Économie",
+  "region": "Afrique",
+  "question": "Quelle proposition décrit le plus précisément la zone de libre-échange continentale africaine ?",
+  "options": [
+   "Un programme de colonisation agricole",
+   "Une monnaie unique déjà adoptée par tous les pays",
+   "Un projet visant à réduire les obstacles au commerce intra-africain",
+   "Une alliance militaire"
+  ],
+  "correct_index": 2,
+  "explanation": "La ZLECAf ambitionne de renforcer les échanges et l'intégration économique du continent.",
+  "source_url": "https://en.wikipedia.org/wiki/African_Continental_Free_Trade_Area",
+  "verified_at": null
+ },
+ {
+  "category": "afrique",
+  "level": "intermediaire",
+  "country": "Patrimoine intellectuel",
+  "region": "Afrique",
+  "question": "Quelle proposition décrit le plus précisément les manuscrits de Tombouctou ?",
+  "options": [
+   "Des textes gravés par les Romains",
+   "Des archives exclusivement coloniales",
+   "Des cartes marines portugaises uniquement",
+   "Des sources écrites témoignant de traditions savantes ouest-africaines"
+  ],
+  "correct_index": 3,
+  "explanation": "Ils couvrent notamment le droit, la théologie, les sciences et la littérature.",
+  "source_url": "https://en.wikipedia.org/wiki/Timbuktu_Manuscripts",
+  "verified_at": null
+ },
+ {
+  "category": "asie",
+  "level": "intermediaire",
+  "country": "Chine",
+  "region": "Asie",
+  "question": "Quelle proposition décrit le plus précisément la Grande Muraille de Chine ?",
+  "options": [
+   "Un canal commercial construit par les Mongols",
+   "Une frontière naturelle sans construction",
+   "Un ensemble de fortifications construites et remaniées par différentes dynasties",
+   "Un palais impérial"
+  ],
+  "correct_index": 2,
+  "explanation": "Elle ne correspond pas à un ouvrage unique bâti en une seule période.",
+  "source_url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+  "verified_at": null
+ },
+ {
+  "category": "asie",
+  "level": "intermediaire",
+  "country": "Économie",
+  "region": "Asie",
+  "question": "Quelle proposition décrit le plus précisément la politique chinoise de réforme et d'ouverture ?",
+  "options": [
+   "L'adoption immédiate d'un système multipartite",
+   "La fermeture au commerce mondial",
+   "L'introduction progressive de mécanismes de marché et l'ouverture aux investissements étrangers",
+   "La privatisation totale de l'État"
+  ],
+  "correct_index": 2,
+  "explanation": "Lancée à partir de 1978, elle transforme l'économie chinoise sans supprimer le rôle politique central du Parti communiste.",
+  "source_url": "https://en.wikipedia.org/wiki/Chinese_economic_reform",
+  "verified_at": null
+ },
+ {
+  "category": "asie",
+  "level": "intermediaire",
+  "country": "Institutions",
+  "region": "Asie",
+  "question": "Quelle proposition décrit le plus précisément l'ASEAN ?",
+  "options": [
+   "Une institution spécialisée de l'ONU créée en 1945",
+   "Une alliance monétaire d'Asie centrale",
+   "Une organisation européenne",
+   "Une organisation régionale de coopération en Asie du Sud-Est"
+  ],
+  "correct_index": 3,
+  "explanation": "Elle a été fondée en 1967 pour promouvoir la coopération régionale.",
+  "source_url": "https://en.wikipedia.org/wiki/ASEAN",
+  "verified_at": null
+ },
+ {
+  "category": "asie",
+  "level": "intermediaire",
+  "country": "Échanges",
+  "region": "Asie",
+  "question": "Quelle proposition décrit le plus précisément la route de la soie ?",
+  "options": [
+   "Une seule route pavée entre Rome et Pékin",
+   "Une ligne ferroviaire du XXe siècle",
+   "Un canal maritime moderne",
+   "Un ensemble de réseaux commerciaux reliant différentes régions d'Asie, d'Europe et d'Afrique"
+  ],
+  "correct_index": 3,
+  "explanation": "Ces réseaux ont aussi favorisé les échanges culturels, religieux et techniques.",
+  "source_url": "https://en.wikipedia.org/wiki/Silk_Road",
+  "verified_at": null
+ },
+ {
+  "category": "asie",
+  "level": "intermediaire",
+  "country": "Société",
+  "region": "Asie",
+  "question": "Quelle proposition décrit le plus précisément le système des castes en Inde ?",
+  "options": [
+   "Une hiérarchisation sociale historiquement complexe, liée notamment aux catégories de varna et de jati",
+   "Un système électoral",
+   "Une institution militaire britannique",
+   "Une division linguistique officielle unique"
+  ],
+  "correct_index": 0,
+  "explanation": "Les réalités sociales varient selon les régions et les périodes; le système ne se réduit pas à quatre groupes simples.",
+  "source_url": "https://en.wikipedia.org/wiki/Caste_system_in_India",
+  "verified_at": null
+ },
+ {
+  "category": "europe",
+  "level": "intermediaire",
+  "country": "Union européenne",
+  "region": "Europe",
+  "question": "Quelle proposition décrit le plus précisément le traité de Maastricht ?",
+  "options": [
+   "Le traité de Versailles",
+   "Le traité de Tordesillas",
+   "Le traité signé en 1992 qui fonde l'Union européenne",
+   "Le traité de Westphalie"
+  ],
+  "correct_index": 2,
+  "explanation": "Il approfondit l'intégration européenne et prépare notamment l'Union économique et monétaire.",
+  "source_url": "https://en.wikipedia.org/wiki/Maastricht_Treaty",
+  "verified_at": null
+ },
+ {
+  "category": "europe",
+  "level": "intermediaire",
+  "country": "Culture",
+  "region": "Europe",
+  "question": "Quelle proposition décrit le plus précisément la Renaissance ?",
+  "options": [
+   "Une révolution industrielle du XVIIIe siècle",
+   "Une alliance militaire",
+   "Un mouvement de renouvellement artistique, intellectuel et scientifique amorcé en Italie puis diffusé en Europe",
+   "Un mouvement exclusivement religieux"
+  ],
+  "correct_index": 2,
+  "explanation": "Elle s'inspire notamment des héritages antiques et de nouvelles pratiques humanistes.",
+  "source_url": "https://en.wikipedia.org/wiki/Renaissance",
+  "verified_at": null
+ },
+ {
+  "category": "europe",
+  "level": "intermediaire",
+  "country": "Religion et société",
+  "region": "Europe",
+  "question": "Quelle proposition décrit le plus précisément la Réforme protestante ?",
+  "options": [
+   "La chute de Constantinople",
+   "La naissance de l'Union européenne",
+   "La création de l'islam",
+   "Un mouvement religieux du XVIe siècle qui transforme profondément le christianisme occidental"
+  ],
+  "correct_index": 3,
+  "explanation": "Les critiques de pratiques ecclésiastiques et les débats théologiques contribuent à la fragmentation confessionnelle.",
+  "source_url": "https://en.wikipedia.org/wiki/Reformation",
+  "verified_at": null
+ },
+ {
+  "category": "europe",
+  "level": "intermediaire",
+  "country": "Institutions",
+  "region": "Europe",
+  "question": "Quelle proposition décrit le plus précisément la construction européenne ?",
+  "options": [
+   "Un traité de paix médiéval",
+   "Une alliance exclusivement militaire",
+   "Un processus d'intégration économique et politique engagé après la Seconde Guerre mondiale",
+   "Un projet d'empire unique"
+  ],
+  "correct_index": 2,
+  "explanation": "Il s'appuie d'abord sur des communautés sectorielles et économiques avant des approfondissements institutionnels.",
+  "source_url": "https://en.wikipedia.org/wiki/History_of_the_European_Union",
+  "verified_at": null
+ },
+ {
+  "category": "ameriques",
+  "level": "intermediaire",
+  "country": "Civilisations précolombiennes",
+  "region": "Amériques",
+  "question": "Quelle proposition décrit le plus précisément Machu Picchu ?",
+  "options": [
+   "Une capitale aztèque",
+   "Un port colonial brésilien",
+   "Un site majeur de la civilisation inca situé dans les Andes péruviennes",
+   "Une cité maya du Mexique"
+  ],
+  "correct_index": 2,
+  "explanation": "Le site est associé à l'expansion et à l'organisation de l'Empire inca.",
+  "source_url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+  "verified_at": null
+ },
+ {
+  "category": "ameriques",
+  "level": "intermediaire",
+  "country": "Institutions",
+  "region": "Amériques",
+  "question": "Quelle proposition décrit le plus précisément la séparation des pouvoirs aux États-Unis ?",
+  "options": [
+   "La répartition des fonctions législative, exécutive et judiciaire",
+   "La suppression du pouvoir exécutif",
+   "La fusion des pouvoirs",
+   "La subordination des tribunaux au Congrès"
+  ],
+  "correct_index": 0,
+  "explanation": "Le système de freins et contrepoids vise à limiter la concentration du pouvoir.",
+  "source_url": "https://en.wikipedia.org/wiki/Separation_of_powers_under_the_United_States_Constitution",
+  "verified_at": null
+ },
+ {
+  "category": "ameriques",
+  "level": "intermediaire",
+  "country": "Géopolitique",
+  "region": "Amériques",
+  "question": "Quelle proposition décrit le plus précisément la doctrine Monroe (1823) ?",
+  "options": [
+   "L'opposition déclarée à de nouvelles interventions coloniales européennes dans les Amériques",
+   "La fin de la guerre de Sécession",
+   "La création de l'ALENA",
+   "La proclamation de l'indépendance du Brésil"
+  ],
+  "correct_index": 0,
+  "explanation": "Elle devient un repère majeur de la politique étrangère américaine, dont l'interprétation évolue ensuite.",
+  "source_url": "https://en.wikipedia.org/wiki/Monroe_Doctrine",
+  "verified_at": null
+ },
+ {
+  "category": "ameriques",
+  "level": "intermediaire",
+  "country": "Civilisations",
+  "region": "Amériques",
+  "question": "Quelle proposition décrit le plus précisément la civilisation maya ?",
+  "options": [
+   "Une civilisation mésoaméricaine connue notamment pour ses cités, son écriture et ses connaissances astronomiques",
+   "Un empire de l'Amazonie",
+   "Une civilisation des Andes australes",
+   "Une colonie phénicienne"
+  ],
+  "correct_index": 0,
+  "explanation": "Les sociétés mayas ont connu des périodes et des organisations politiques diverses.",
+  "source_url": "https://en.wikipedia.org/wiki/Maya_civilization",
+  "verified_at": null
+ },
+ {
+  "category": "ameriques",
+  "level": "intermediaire",
+  "country": "Économie",
+  "region": "Amériques",
+  "question": "Quelle proposition décrit le plus précisément l'ALENA ?",
+  "options": [
+   "Un accord de libre-échange entre le Canada, les États-Unis et le Mexique entré en vigueur en 1994",
+   "Une alliance militaire sud-américaine",
+   "Une monnaie commune des Amériques",
+   "Un traité fondateur de l'ONU"
+  ],
+  "correct_index": 0,
+  "explanation": "Il a été remplacé en 2020 par l'ACEUM/USMCA.",
+  "source_url": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement",
+  "verified_at": null
+ },
+ {
+  "category": "oceanie",
+  "level": "intermediaire",
+  "country": "Environnement",
+  "region": "Océanie",
+  "question": "Quelle proposition décrit le plus précisément la Grande Barrière de corail ?",
+  "options": [
+   "Un récif situé en Nouvelle-Zélande",
+   "Un vaste ensemble récifal situé au large du Queensland, en Australie",
+   "Un volcan sous-marin près de Samoa",
+   "Un archipel des Fidji"
+  ],
+  "correct_index": 1,
+  "explanation": "C'est l'un des systèmes coralliens les plus connus au monde et un écosystème vulnérable.",
+  "source_url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+  "verified_at": null
+ },
+ {
+  "category": "oceanie",
+  "level": "intermediaire",
+  "country": "Cultures du Pacifique",
+  "region": "Océanie",
+  "question": "Quelle proposition décrit le plus précisément la navigation traditionnelle polynésienne ?",
+  "options": [
+   "L'observation des étoiles, des vagues, des vents, des oiseaux et des courants",
+   "La navigation uniquement côtière",
+   "L'emploi de moteurs à vapeur",
+   "L'usage exclusif du GPS"
+  ],
+  "correct_index": 0,
+  "explanation": "Ces savoirs ont permis des voyages au long cours dans le Pacifique.",
+  "source_url": "https://en.wikipedia.org/wiki/Polynesian_navigation",
+  "verified_at": null
+ },
+ {
+  "category": "oceanie",
+  "level": "intermediaire",
+  "country": "Changement climatique",
+  "region": "Océanie",
+  "question": "Quelle proposition décrit le plus précisément la vulnérabilité des États insulaires du Pacifique ?",
+  "options": [
+   "L'exposition à la montée du niveau marin, à l'érosion, à la salinisation et aux événements extrêmes",
+   "La proximité systématique des pôles",
+   "La disparition de toute activité maritime",
+   "L'absence totale de biodiversité"
+  ],
+  "correct_index": 0,
+  "explanation": "La faible altitude de nombreuses îles renforce les risques climatiques et humains.",
+  "source_url": "https://en.wikipedia.org/wiki/Climate_change_in_Oceania",
+  "verified_at": null
+ },
+ {
+  "category": "oceanie",
+  "level": "intermediaire",
+  "country": "Nouvelle-Zélande",
+  "region": "Océanie",
+  "question": "Quelle proposition décrit le plus précisément le traité de Waitangi ?",
+  "options": [
+   "Un accord signé en 1840 entre des représentants britanniques et de nombreux chefs Māori",
+   "Un accord de décolonisation des Fidji",
+   "Une constitution de Papouasie-Nouvelle-Guinée",
+   "Un traité entre l'Australie et l'Indonésie"
+  ],
+  "correct_index": 0,
+  "explanation": "Il occupe une place centrale dans l'histoire politique et juridique de la Nouvelle-Zélande.",
+  "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Waitangi",
+  "verified_at": null
+ },
+ {
+  "category": "oceanie",
+  "level": "intermediaire",
+  "country": "Peuples autochtones",
+  "region": "Océanie",
+  "question": "Quelle proposition décrit le plus précisément les Aborigènes d'Australie ?",
+  "options": [
+   "Un peuple arrivé avec les colons britanniques",
+   "Les peuples autochtones d'Australie, aux cultures et langues diverses",
+   "Une population exclusivement insulaire de Polynésie",
+   "Un groupe d'origine européenne"
+  ],
+  "correct_index": 1,
+  "explanation": "Leurs sociétés possèdent des histoires, des savoirs et des liens au territoire très anciens.",
+  "source_url": "https://en.wikipedia.org/wiki/Indigenous_Australians",
+  "verified_at": null
+ },
+ {
+  "category": "oceanie",
+  "level": "intermediaire",
+  "country": "Géographie régionale",
+  "region": "Océanie",
+  "question": "Quelle proposition décrit le plus précisément la mélanésie ?",
+  "options": [
+   "Une grande région du Pacifique comprenant notamment la Papouasie-Nouvelle-Guinée, les Fidji, le Vanuatu et les Îles Salomon",
+   "Une région de l'océan Atlantique",
+   "Une partie de l'Asie centrale",
+   "Un archipel de l'Arctique"
+  ],
+  "correct_index": 0,
+  "explanation": "Les classifications régionales du Pacifique distinguent habituellement Mélanésie, Micronésie et Polynésie.",
+  "source_url": "https://en.wikipedia.org/wiki/Melanesia",
+  "verified_at": null
+ }
+]

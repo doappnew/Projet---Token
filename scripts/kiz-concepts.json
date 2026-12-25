@@ -1,0 +1,964 @@
+[
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la prise de la Bastille",
+  "correct": "14 juillet 1789",
+  "wrong": [
+   "le 18 Brumaire",
+   "la fuite à Varennes",
+   "le coup d'État du 2 décembre 1851"
+  ],
+  "expl": "Cet événement est devenu un symbole majeur de la Révolution française.",
+  "sub": "Révolution française"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "le congrès de Vienne",
+  "correct": "la réorganisation de l'Europe après les guerres napoléoniennes",
+  "wrong": [
+   "l'unification allemande",
+   "la création de l'Union européenne",
+   "la fin de la guerre de Crimée"
+  ],
+  "expl": "Les puissances victorieuses ont cherché à rétablir un équilibre européen et à contenir la France.",
+  "sub": "Diplomatie européenne"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la paix de Westphalie (1648)",
+  "correct": "le renforcement de la souveraineté des États dans l'ordre européen",
+  "wrong": [
+   "la fin des guerres napoléoniennes",
+   "la naissance de l'OTAN",
+   "la création de l'ONU"
+  ],
+  "expl": "Les traités de 1648 mettent fin à la guerre de Trente Ans et deviennent une référence dans l'histoire de la souveraineté étatique.",
+  "sub": "Relations internationales"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la révolution haïtienne",
+  "correct": "la première république noire indépendante, proclamée en 1804",
+  "wrong": [
+   "la première colonie britannique d'Amérique",
+   "la création du canal de Panama",
+   "l'abolition immédiate de l'esclavage dans le monde"
+  ],
+  "expl": "La révolution menée par des esclaves et affranchis aboutit à l'indépendance d'Haïti.",
+  "sub": "Révolutions atlantiques"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la conférence de Berlin (1884-1885)",
+  "correct": "la fixation de règles entre puissances européennes pour leurs revendications en Afrique",
+  "wrong": [
+   "la création de l'Union africaine",
+   "l'indépendance du Ghana",
+   "la fin de l'apartheid"
+  ],
+  "expl": "Elle contribue au partage colonial de l'Afrique, sans que les Africains y soient représentés.",
+  "sub": "Colonisation"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la révolution industrielle britannique",
+  "correct": "la combinaison du charbon, des capitaux, des innovations et des marchés",
+  "wrong": [
+   "l'abolition de la propriété privée",
+   "la découverte de l'électricité uniquement",
+   "la disparition du commerce maritime"
+  ],
+  "expl": "Ces facteurs ont favorisé la mécanisation et la croissance de la production industrielle.",
+  "sub": "Histoire économique"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la restauration de Meiji (1868)",
+  "correct": "la centralisation du pouvoir impérial et la modernisation du Japon",
+  "wrong": [
+   "la capitulation de 1945",
+   "la création de l'empire mongol",
+   "la proclamation de la république japonaise"
+  ],
+  "expl": "Elle met fin au régime politique du shogunat Tokugawa et accélère les transformations de l'État japonais.",
+  "sub": "Japon"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la chute de Constantinople (1453)",
+  "correct": "la prise de la ville par les Ottomans",
+  "wrong": [
+   "la conquête romaine de la Gaule",
+   "la naissance de l'Empire perse",
+   "la signature du traité de Rome"
+  ],
+  "expl": "Cet événement met fin à l'Empire byzantin et transforme les équilibres régionaux.",
+  "sub": "Empires"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la Magna Carta (1215)",
+  "correct": "un texte limitant certains pouvoirs du roi d'Angleterre",
+  "wrong": [
+   "une déclaration d'indépendance américaine",
+   "un traité de paix entre la France et l'Espagne",
+   "un code commercial ottoman"
+  ],
+  "expl": "Elle devient une référence historique dans l'évolution du constitutionnalisme, même si sa portée initiale est limitée.",
+  "sub": "Institutions"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la décolonisation de l'Inde britannique",
+  "correct": "l'indépendance de l'Inde et la partition de 1947",
+  "wrong": [
+   "l'annexion de l'Inde par le Japon",
+   "la réunification immédiate du sous-continent",
+   "la création de l'ASEAN"
+  ],
+  "expl": "La fin de la domination britannique s'accompagne de la création de l'Inde et du Pakistan.",
+  "sub": "Décolonisation"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la conférence de Bandung (1955)",
+  "correct": "la mise en avant de la coopération afro-asiatique et du non-alignement",
+  "wrong": [
+   "la dissolution de l'Empire ottoman",
+   "la fondation de l'OTAN",
+   "la création de l'Union européenne"
+  ],
+  "expl": "Elle rassemble des États d'Asie et d'Afrique dans le contexte de la guerre froide.",
+  "sub": "Guerre froide"
+ },
+ {
+  "cat": "Histoire",
+  "lvl": "Intermédiaire",
+  "subj": "la révolution russe de 1917",
+  "correct": "la chute du régime tsariste puis la prise du pouvoir par les bolcheviks",
+  "wrong": [
+   "la restauration de la monarchie absolue",
+   "la création de la Société des Nations",
+   "l'indépendance de la Finlande en 1809"
+  ],
+  "expl": "Les deux séquences de 1917 bouleversent le régime politique russe et influencent le XXe siècle.",
+  "sub": "Révolutions"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "l'Organisation des Nations unies",
+  "correct": "maintenir la paix et la sécurité internationales et favoriser la coopération",
+  "wrong": [
+   "fixer les taux d'intérêt mondiaux",
+   "diriger toutes les banques centrales",
+   "organiser les Jeux olympiques"
+  ],
+  "expl": "L'ONU est une organisation intergouvernementale fondée en 1945.",
+  "sub": "Institutions"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "le PIB en parité de pouvoir d'achat",
+  "correct": "corriger les différences de niveaux de prix entre pays",
+  "wrong": [
+   "mesurer les réserves d'or",
+   "mesurer uniquement les exportations",
+   "calculer le taux de chômage"
+  ],
+  "expl": "La PPA permet de comparer plus justement les volumes de biens et services accessibles.",
+  "sub": "Économie"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "l'indice de développement humain",
+  "correct": "combiner notamment santé, éducation et niveau de vie",
+  "wrong": [
+   "classer les pays par superficie",
+   "mesurer uniquement les inégalités de revenus",
+   "mesurer uniquement la production industrielle"
+  ],
+  "expl": "L'IDH est multidimensionnel, mais ne résume pas toutes les dimensions du bien-être.",
+  "sub": "Développement"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "la séparation des pouvoirs",
+  "correct": "répartir les fonctions législative, exécutive et judiciaire",
+  "wrong": [
+   "fusionner les trois pouvoirs",
+   "supprimer le contrôle juridictionnel",
+   "confier toutes les décisions à l'armée"
+  ],
+  "expl": "Cette organisation vise à limiter la concentration du pouvoir politique.",
+  "sub": "Institutions"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "l'inflation",
+  "correct": "une hausse générale et durable du niveau des prix",
+  "wrong": [
+   "une baisse générale des prix",
+   "une hausse de la production uniquement",
+   "une baisse du chômage à zéro"
+  ],
+  "expl": "Elle réduit le pouvoir d'achat d'une somme d'argent lorsque les revenus ne progressent pas autant.",
+  "sub": "Économie"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "la biodiversité",
+  "correct": "la diversité des êtres vivants, de leurs gènes et de leurs écosystèmes",
+  "wrong": [
+   "le nombre d'espèces domestiques uniquement",
+   "la seule variété des paysages",
+   "la quantité de pluie annuelle"
+  ],
+  "expl": "Elle comprend plusieurs niveaux d'organisation du vivant.",
+  "sub": "Environnement"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "le soft power",
+  "correct": "la capacité d'influencer par l'attraction et la persuasion",
+  "wrong": [
+   "le contrôle exclusif des matières premières",
+   "la fermeture des frontières",
+   "la domination par la seule force militaire"
+  ],
+  "expl": "La culture, les valeurs et la diplomatie peuvent contribuer au pouvoir d'attraction d'un État.",
+  "sub": "Géopolitique"
+ },
+ {
+  "cat": "Culture générale",
+  "lvl": "Intermédiaire",
+  "subj": "la désinformation",
+  "correct": "la diffusion délibérée d'informations trompeuses",
+  "wrong": [
+   "toute erreur journalistique",
+   "la satire clairement identifiée",
+   "une opinion argumentée"
+  ],
+  "expl": "Elle se distingue d'une erreur involontaire par l'intention de tromper.",
+  "sub": "Médias"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "un mécanisme de consensus",
+  "correct": "permettre aux participants de s'accorder sur l'état du registre",
+  "wrong": [
+   "rendre toutes les transactions privées",
+   "supprimer les clés cryptographiques",
+   "convertir automatiquement les jetons en monnaie fiduciaire"
+  ],
+  "expl": "Il aide un réseau distribué à converger vers un historique commun des transactions.",
+  "sub": "Blockchain"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "Proof of Work",
+  "correct": "un mécanisme reposant sur une compétition de calcul cryptographique",
+  "wrong": [
+   "un mécanisme fondé uniquement sur le vote des détenteurs",
+   "un système de stockage hors ligne",
+   "un portefeuille matériel"
+  ],
+  "expl": "Les mineurs dépensent des ressources de calcul pour proposer et sécuriser des blocs.",
+  "sub": "Consensus"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "Proof of Stake",
+  "correct": "un mécanisme où la participation à la validation dépend notamment d'actifs mis en jeu",
+  "wrong": [
+   "un mécanisme nécessitant toujours du minage par ASIC",
+   "un registre centralisé sans validateurs",
+   "un protocole de compression d'image"
+  ],
+  "expl": "Les validateurs immobilisent des jetons et sont soumis à des règles d'incitation et de pénalité.",
+  "sub": "Consensus"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "une attaque Sybil",
+  "correct": "la création de nombreuses identités pour influencer un réseau",
+  "wrong": [
+   "une hausse du prix d'un jeton",
+   "le vol physique d'un serveur",
+   "une panne de câble sous-marin"
+  ],
+  "expl": "Les défenses reposent notamment sur le coût d'identité, les ressources ou les mécanismes de réputation.",
+  "sub": "Sécurité"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "le MEV",
+  "correct": "la valeur extraite en influençant l'inclusion ou l'ordre des transactions",
+  "wrong": [
+   "un standard de portefeuille matériel",
+   "un type de consensus sans bloc",
+   "la valeur totale des jetons émis"
+  ],
+  "expl": "Des producteurs de blocs ou acteurs spécialisés peuvent tirer parti de leur capacité à ordonner les transactions.",
+  "sub": "Marchés et protocoles"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "une clé privée",
+  "correct": "un secret cryptographique permettant notamment de signer des transactions",
+  "wrong": [
+   "une adresse publique à partager",
+   "un identifiant de transaction",
+   "un mot de passe fourni par un explorateur"
+  ],
+  "expl": "La personne qui contrôle la clé peut généralement contrôler les actifs associés.",
+  "sub": "Sécurité"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "un smart contract",
+  "correct": "un programme exécuté selon les règles d'une blockchain",
+  "wrong": [
+   "un contrat papier stocké dans un coffre",
+   "un portefeuille bancaire traditionnel",
+   "un réseau social décentralisé par définition"
+  ],
+  "expl": "Il automatise des opérations, mais peut contenir des erreurs de conception ou de code.",
+  "sub": "Applications"
+ },
+ {
+  "cat": "Crypto",
+  "lvl": "Intermédiaire",
+  "subj": "un oracle blockchain",
+  "correct": "un mécanisme qui fournit à un contrat des données provenant de l'extérieur de la chaîne",
+  "wrong": [
+   "un type de NFT",
+   "un validateur qui remplace tous les nœuds",
+   "une clé de chiffrement universelle"
+  ],
+  "expl": "Les oracles créent un pont entre les données off-chain et les applications on-chain.",
+  "sub": "Infrastructure"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "la photosynthèse",
+  "correct": "la conversion de l'énergie lumineuse en énergie chimique",
+  "wrong": [
+   "la fusion nucléaire",
+   "la décomposition des roches par le vent",
+   "la fermentation alcoolique"
+  ],
+  "expl": "Les organismes photosynthétiques utilisent notamment la lumière pour produire des composés organiques.",
+  "sub": "Biologie"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "l'orbite géostationnaire",
+  "correct": "une orbite circulaire équatoriale dont la période correspond à la rotation terrestre",
+  "wrong": [
+   "une trajectoire qui quitte le système solaire",
+   "une orbite autour de la Lune",
+   "une orbite polaire basse"
+  ],
+  "expl": "Un satellite y paraît fixe par rapport à un observateur au sol, dans les conditions orbitales appropriées.",
+  "sub": "Astronomie"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "le boson de Higgs",
+  "correct": "une particule associée au champ de Higgs",
+  "wrong": [
+   "la particule responsable de toute gravité",
+   "une preuve directe de la matière noire",
+   "un constituant des protons au même titre que les quarks"
+  ],
+  "expl": "La découverte expérimentale de 2012 a confirmé une pièce importante du modèle standard.",
+  "sub": "Physique"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "la sélection naturelle",
+  "correct": "un mécanisme où les caractères héréditaires influencent le succès reproductif",
+  "wrong": [
+   "une transformation volontaire des individus",
+   "un processus qui crée toujours la perfection",
+   "une théorie limitée aux organismes fossiles"
+  ],
+  "expl": "Les fréquences des caractères peuvent évoluer au fil des générations selon les pressions du milieu.",
+  "sub": "Évolution"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "la tectonique des plaques",
+  "correct": "le déplacement de grandes plaques lithosphériques",
+  "wrong": [
+   "la formation des nuages",
+   "la rotation quotidienne des continents",
+   "la variation des marées uniquement"
+  ],
+  "expl": "Leurs interactions expliquent notamment séismes, volcanisme et formation de chaînes de montagnes.",
+  "sub": "Géosciences"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "la relativité générale",
+  "correct": "une théorie décrivant la gravitation comme une courbure de l'espace-temps",
+  "wrong": [
+   "une loi de l'électricité domestique",
+   "une théorie de la sélection naturelle",
+   "une théorie de la combustion"
+  ],
+  "expl": "La matière et l'énergie influencent la géométrie de l'espace-temps.",
+  "sub": "Physique"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "l'ADN",
+  "correct": "une molécule qui porte l'information génétique chez la plupart des organismes",
+  "wrong": [
+   "une protéine de transport sanguin",
+   "un sucre simple",
+   "un minéral osseux"
+  ],
+  "expl": "Sa structure en double hélice est composée de nucléotides.",
+  "sub": "Biologie"
+ },
+ {
+  "cat": "Sciences et découvertes",
+  "lvl": "Intermédiaire",
+  "subj": "la datation au carbone 14",
+  "correct": "une méthode utilisée pour estimer l'âge de matières organiques relativement récentes",
+  "wrong": [
+   "une méthode réservée aux roches magmatiques très anciennes",
+   "une mesure directe de la longitude",
+   "une analyse de la température des fossiles"
+  ],
+  "expl": "Elle exploite la décroissance radioactive du carbone 14 et nécessite des calibrations.",
+  "sub": "Méthodes scientifiques"
+ },
+ {
+  "cat": "Sport",
+  "lvl": "Intermédiaire",
+  "subj": "le Grand Chelem en tennis",
+  "correct": "remporter les quatre tournois majeurs au cours d'une même année",
+  "wrong": [
+   "gagner quatre matchs consécutifs",
+   "remporter uniquement Wimbledon",
+   "gagner les Jeux olympiques et trois ligues"
+  ],
+  "expl": "Les quatre tournois sont l'Open d'Australie, Roland-Garros, Wimbledon et l'US Open.",
+  "sub": "Tennis"
+ },
+ {
+  "cat": "Sport",
+  "lvl": "Intermédiaire",
+  "subj": "la défense en zone au basketball",
+  "correct": "protéger des espaces du terrain plutôt que suivre exclusivement un adversaire",
+  "wrong": [
+   "marquer uniquement le porteur du ballon",
+   "défendre sans jamais changer de position",
+   "laisser volontairement la raquette libre"
+  ],
+  "expl": "Les joueurs se répartissent des zones et ajustent leurs déplacements au ballon et aux attaquants.",
+  "sub": "Basketball"
+ },
+ {
+  "cat": "Sport",
+  "lvl": "Intermédiaire",
+  "subj": "l'aspiration en cyclisme",
+  "correct": "la réduction de la résistance aérodynamique derrière un autre coureur",
+  "wrong": [
+   "une méthode de nutrition",
+   "une augmentation de la gravité",
+   "une technique de freinage en descente"
+  ],
+  "expl": "Le coureur placé dans le sillage dépense généralement moins d'énergie à vitesse comparable.",
+  "sub": "Cyclisme"
+ },
+ {
+  "cat": "Sport",
+  "lvl": "Intermédiaire",
+  "subj": "le hors-jeu au football",
+  "correct": "une infraction liée à la position et à l'implication d'un joueur au moment où un partenaire joue le ballon",
+  "wrong": [
+   "une faute commise dans la surface",
+   "un tir effectué depuis le rond central",
+   "le fait de toucher le ballon de la main"
+  ],
+  "expl": "La position seule ne suffit pas : il faut aussi une implication active selon les Lois du jeu.",
+  "sub": "Football"
+ },
+ {
+  "cat": "Sport",
+  "lvl": "Intermédiaire",
+  "subj": "le relais 4 × 100 mètres",
+  "correct": "une course d'athlétisme où quatre athlètes parcourent chacun 100 mètres",
+  "wrong": [
+   "une course individuelle de 400 mètres",
+   "une épreuve de saut",
+   "une course de quatre kilomètres"
+  ],
+  "expl": "La transmission du témoin dans une zone réglementaire est déterminante.",
+  "sub": "Athlétisme"
+ },
+ {
+  "cat": "Sport",
+  "lvl": "Intermédiaire",
+  "subj": "la VO₂ max",
+  "correct": "la quantité maximale d'oxygène que l'organisme peut utiliser par unité de temps",
+  "wrong": [
+   "la fréquence cardiaque au repos uniquement",
+   "la force maximale des bras",
+   "la quantité de lactate au repos"
+  ],
+  "expl": "C'est un indicateur important de la capacité aérobie, influencé par plusieurs facteurs.",
+  "sub": "Physiologie"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "l'Empire du Mali",
+  "correct": "l'empire associé au règne de Mansa Moussa au XIVe siècle",
+  "wrong": [
+   "le royaume du Dahomey au XXe siècle",
+   "l'empire du Ghana moderne",
+   "l'empire du Monomotapa uniquement"
+  ],
+  "expl": "Mansa Moussa est notamment connu pour son pèlerinage à La Mecque et la richesse de l'empire.",
+  "sub": "Histoire"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "Tombouctou",
+  "correct": "un centre historique de commerce, d'enseignement et de manuscrits",
+  "wrong": [
+   "un port de l'océan Indien",
+   "une capitale de l'empire du Kongo",
+   "une ancienne capitale romaine"
+  ],
+  "expl": "La ville a joué un rôle majeur dans les réseaux intellectuels et commerciaux sahéliens.",
+  "sub": "Patrimoine"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "la conférence de Berlin",
+  "correct": "un cadre de négociation entre puissances européennes sur leurs revendications en Afrique",
+  "wrong": [
+   "une conférence africaine d'indépendance",
+   "la création de l'OUA",
+   "un sommet de l'Union africaine"
+  ],
+  "expl": "Les sociétés et autorités africaines n'y sont pas représentées comme parties prenantes.",
+  "sub": "Colonisation"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "le royaume du Dahomey",
+  "correct": "un ancien royaume situé dans l'actuel Bénin",
+  "wrong": [
+   "un empire d'Afrique australe",
+   "un royaume de la vallée du Nil",
+   "une cité-État d'Afrique du Nord"
+  ],
+  "expl": "Il a développé une organisation politique et militaire importante dans la région du golfe de Guinée.",
+  "sub": "Histoire béninoise"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "l'Organisation de l'unité africaine",
+  "correct": "une organisation fondée en 1963 et remplacée par l'Union africaine",
+  "wrong": [
+   "une alliance militaire européenne",
+   "une organisation créée en 2002 pour remplacer l'ONU",
+   "une banque centrale continentale"
+  ],
+  "expl": "Elle visait notamment à soutenir la décolonisation et l'unité du continent.",
+  "sub": "Institutions"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "l'apartheid",
+  "correct": "un système institutionnalisé de ségrégation raciale en Afrique du Sud",
+  "wrong": [
+   "une politique de non-alignement",
+   "un mouvement panafricain culturel uniquement",
+   "un système de fédéralisme économique"
+  ],
+  "expl": "Il a organisé légalement la domination politique et sociale de la minorité blanche.",
+  "sub": "Histoire contemporaine"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "la zone de libre-échange continentale africaine",
+  "correct": "un projet visant à réduire les obstacles au commerce intra-africain",
+  "wrong": [
+   "une monnaie unique déjà adoptée par tous les pays",
+   "une alliance militaire",
+   "un programme de colonisation agricole"
+  ],
+  "expl": "La ZLECAf ambitionne de renforcer les échanges et l'intégration économique du continent.",
+  "sub": "Économie"
+ },
+ {
+  "cat": "Afrique",
+  "lvl": "Intermédiaire",
+  "subj": "les manuscrits de Tombouctou",
+  "correct": "des sources écrites témoignant de traditions savantes ouest-africaines",
+  "wrong": [
+   "des archives exclusivement coloniales",
+   "des textes gravés par les Romains",
+   "des cartes marines portugaises uniquement"
+  ],
+  "expl": "Ils couvrent notamment le droit, la théologie, les sciences et la littérature.",
+  "sub": "Patrimoine intellectuel"
+ },
+ {
+  "cat": "Asie",
+  "lvl": "Intermédiaire",
+  "subj": "la Grande Muraille de Chine",
+  "correct": "un ensemble de fortifications construites et remaniées par différentes dynasties",
+  "wrong": [
+   "un canal commercial construit par les Mongols",
+   "un palais impérial",
+   "une frontière naturelle sans construction"
+  ],
+  "expl": "Elle ne correspond pas à un ouvrage unique bâti en une seule période.",
+  "sub": "Chine"
+ },
+ {
+  "cat": "Asie",
+  "lvl": "Intermédiaire",
+  "subj": "la restauration de Meiji",
+  "correct": "la restauration de l'autorité impériale et la modernisation de l'État japonais à partir de 1868",
+  "wrong": [
+   "la fondation de l'ASEAN",
+   "la création de la république japonaise",
+   "la capitulation de 1945"
+  ],
+  "expl": "Elle transforme profondément les institutions, l'économie et l'armée du Japon.",
+  "sub": "Japon"
+ },
+ {
+  "cat": "Asie",
+  "lvl": "Intermédiaire",
+  "subj": "la politique chinoise de réforme et d'ouverture",
+  "correct": "l'introduction progressive de mécanismes de marché et l'ouverture aux investissements étrangers",
+  "wrong": [
+   "la fermeture au commerce mondial",
+   "l'adoption immédiate d'un système multipartite",
+   "la privatisation totale de l'État"
+  ],
+  "expl": "Lancée à partir de 1978, elle transforme l'économie chinoise sans supprimer le rôle politique central du Parti communiste.",
+  "sub": "Économie"
+ },
+ {
+  "cat": "Asie",
+  "lvl": "Intermédiaire",
+  "subj": "l'ASEAN",
+  "correct": "une organisation régionale de coopération en Asie du Sud-Est",
+  "wrong": [
+   "une alliance monétaire d'Asie centrale",
+   "une organisation européenne",
+   "une institution spécialisée de l'ONU créée en 1945"
+  ],
+  "expl": "Elle a été fondée en 1967 pour promouvoir la coopération régionale.",
+  "sub": "Institutions"
+ },
+ {
+  "cat": "Asie",
+  "lvl": "Intermédiaire",
+  "subj": "la route de la soie",
+  "correct": "un ensemble de réseaux commerciaux reliant différentes régions d'Asie, d'Europe et d'Afrique",
+  "wrong": [
+   "une seule route pavée entre Rome et Pékin",
+   "un canal maritime moderne",
+   "une ligne ferroviaire du XXe siècle"
+  ],
+  "expl": "Ces réseaux ont aussi favorisé les échanges culturels, religieux et techniques.",
+  "sub": "Échanges"
+ },
+ {
+  "cat": "Asie",
+  "lvl": "Intermédiaire",
+  "subj": "le système des castes en Inde",
+  "correct": "une hiérarchisation sociale historiquement complexe, liée notamment aux catégories de varna et de jati",
+  "wrong": [
+   "une institution militaire britannique",
+   "un système électoral",
+   "une division linguistique officielle unique"
+  ],
+  "expl": "Les réalités sociales varient selon les régions et les périodes; le système ne se réduit pas à quatre groupes simples.",
+  "sub": "Société"
+ },
+ {
+  "cat": "Europe",
+  "lvl": "Intermédiaire",
+  "subj": "le traité de Maastricht",
+  "correct": "le traité signé en 1992 qui fonde l'Union européenne",
+  "wrong": [
+   "le traité de Westphalie",
+   "le traité de Tordesillas",
+   "le traité de Versailles"
+  ],
+  "expl": "Il approfondit l'intégration européenne et prépare notamment l'Union économique et monétaire.",
+  "sub": "Union européenne"
+ },
+ {
+  "cat": "Europe",
+  "lvl": "Intermédiaire",
+  "subj": "la révolution industrielle britannique",
+  "correct": "un processus favorisé par les ressources, les capitaux, les innovations et les marchés",
+  "wrong": [
+   "l'absence de charbon",
+   "la disparition des villes",
+   "l'interdiction des machines"
+  ],
+  "expl": "Ces facteurs se combinent dans un contexte institutionnel et commercial particulier.",
+  "sub": "Histoire économique"
+ },
+ {
+  "cat": "Europe",
+  "lvl": "Intermédiaire",
+  "subj": "le système de Westphalie",
+  "correct": "un ensemble de traités de 1648 associés à la souveraineté étatique",
+  "wrong": [
+   "la création de l'euro",
+   "la naissance de l'OTAN",
+   "la fin de la guerre froide"
+  ],
+  "expl": "Il est souvent présenté comme une étape importante dans l'évolution de l'ordre international européen.",
+  "sub": "Diplomatie"
+ },
+ {
+  "cat": "Europe",
+  "lvl": "Intermédiaire",
+  "subj": "la Renaissance",
+  "correct": "un mouvement de renouvellement artistique, intellectuel et scientifique amorcé en Italie puis diffusé en Europe",
+  "wrong": [
+   "une alliance militaire",
+   "une révolution industrielle du XVIIIe siècle",
+   "un mouvement exclusivement religieux"
+  ],
+  "expl": "Elle s'inspire notamment des héritages antiques et de nouvelles pratiques humanistes.",
+  "sub": "Culture"
+ },
+ {
+  "cat": "Europe",
+  "lvl": "Intermédiaire",
+  "subj": "la Réforme protestante",
+  "correct": "un mouvement religieux du XVIe siècle qui transforme profondément le christianisme occidental",
+  "wrong": [
+   "la chute de Constantinople",
+   "la naissance de l'Union européenne",
+   "la création de l'islam"
+  ],
+  "expl": "Les critiques de pratiques ecclésiastiques et les débats théologiques contribuent à la fragmentation confessionnelle.",
+  "sub": "Religion et société"
+ },
+ {
+  "cat": "Europe",
+  "lvl": "Intermédiaire",
+  "subj": "la construction européenne",
+  "correct": "un processus d'intégration économique et politique engagé après la Seconde Guerre mondiale",
+  "wrong": [
+   "un projet d'empire unique",
+   "une alliance exclusivement militaire",
+   "un traité de paix médiéval"
+  ],
+  "expl": "Il s'appuie d'abord sur des communautés sectorielles et économiques avant des approfondissements institutionnels.",
+  "sub": "Institutions"
+ },
+ {
+  "cat": "Amériques",
+  "lvl": "Intermédiaire",
+  "subj": "Machu Picchu",
+  "correct": "un site majeur de la civilisation inca situé dans les Andes péruviennes",
+  "wrong": [
+   "une cité maya du Mexique",
+   "une capitale aztèque",
+   "un port colonial brésilien"
+  ],
+  "expl": "Le site est associé à l'expansion et à l'organisation de l'Empire inca.",
+  "sub": "Civilisations précolombiennes"
+ },
+ {
+  "cat": "Amériques",
+  "lvl": "Intermédiaire",
+  "subj": "la séparation des pouvoirs aux États-Unis",
+  "correct": "la répartition des fonctions législative, exécutive et judiciaire",
+  "wrong": [
+   "la fusion des pouvoirs",
+   "la subordination des tribunaux au Congrès",
+   "la suppression du pouvoir exécutif"
+  ],
+  "expl": "Le système de freins et contrepoids vise à limiter la concentration du pouvoir.",
+  "sub": "Institutions"
+ },
+ {
+  "cat": "Amériques",
+  "lvl": "Intermédiaire",
+  "subj": "la doctrine Monroe (1823)",
+  "correct": "l'opposition déclarée à de nouvelles interventions coloniales européennes dans les Amériques",
+  "wrong": [
+   "la fin de la guerre de Sécession",
+   "la création de l'ALENA",
+   "la proclamation de l'indépendance du Brésil"
+  ],
+  "expl": "Elle devient un repère majeur de la politique étrangère américaine, dont l'interprétation évolue ensuite.",
+  "sub": "Géopolitique"
+ },
+ {
+  "cat": "Amériques",
+  "lvl": "Intermédiaire",
+  "subj": "la civilisation maya",
+  "correct": "une civilisation mésoaméricaine connue notamment pour ses cités, son écriture et ses connaissances astronomiques",
+  "wrong": [
+   "un empire de l'Amazonie",
+   "une colonie phénicienne",
+   "une civilisation des Andes australes"
+  ],
+  "expl": "Les sociétés mayas ont connu des périodes et des organisations politiques diverses.",
+  "sub": "Civilisations"
+ },
+ {
+  "cat": "Amériques",
+  "lvl": "Intermédiaire",
+  "subj": "la révolution haïtienne",
+  "correct": "un processus révolutionnaire qui aboutit à l'indépendance d'Haïti en 1804",
+  "wrong": [
+   "une guerre d'indépendance contre l'Espagne au Mexique",
+   "la création du canal de Panama",
+   "la vente de la Louisiane"
+  ],
+  "expl": "Elle renverse l'ordre esclavagiste colonial à Saint-Domingue.",
+  "sub": "Histoire"
+ },
+ {
+  "cat": "Amériques",
+  "lvl": "Intermédiaire",
+  "subj": "l'ALENA",
+  "correct": "un accord de libre-échange entre le Canada, les États-Unis et le Mexique entré en vigueur en 1994",
+  "wrong": [
+   "une monnaie commune des Amériques",
+   "une alliance militaire sud-américaine",
+   "un traité fondateur de l'ONU"
+  ],
+  "expl": "Il a été remplacé en 2020 par l'ACEUM/USMCA.",
+  "sub": "Économie"
+ },
+ {
+  "cat": "Océanie",
+  "lvl": "Intermédiaire",
+  "subj": "la Grande Barrière de corail",
+  "correct": "un vaste ensemble récifal situé au large du Queensland, en Australie",
+  "wrong": [
+   "un volcan sous-marin près de Samoa",
+   "un récif situé en Nouvelle-Zélande",
+   "un archipel des Fidji"
+  ],
+  "expl": "C'est l'un des systèmes coralliens les plus connus au monde et un écosystème vulnérable.",
+  "sub": "Environnement"
+ },
+ {
+  "cat": "Océanie",
+  "lvl": "Intermédiaire",
+  "subj": "la navigation traditionnelle polynésienne",
+  "correct": "l'observation des étoiles, des vagues, des vents, des oiseaux et des courants",
+  "wrong": [
+   "la navigation uniquement côtière",
+   "l'emploi de moteurs à vapeur",
+   "l'usage exclusif du GPS"
+  ],
+  "expl": "Ces savoirs ont permis des voyages au long cours dans le Pacifique.",
+  "sub": "Cultures du Pacifique"
+ },
+ {
+  "cat": "Océanie",
+  "lvl": "Intermédiaire",
+  "subj": "la vulnérabilité des États insulaires du Pacifique",
+  "correct": "l'exposition à la montée du niveau marin, à l'érosion, à la salinisation et aux événements extrêmes",
+  "wrong": [
+   "l'absence totale de biodiversité",
+   "la proximité systématique des pôles",
+   "la disparition de toute activité maritime"
+  ],
+  "expl": "La faible altitude de nombreuses îles renforce les risques climatiques et humains.",
+  "sub": "Changement climatique"
+ },
+ {
+  "cat": "Océanie",
+  "lvl": "Intermédiaire",
+  "subj": "le traité de Waitangi",
+  "correct": "un accord signé en 1840 entre des représentants britanniques et de nombreux chefs Māori",
+  "wrong": [
+   "un traité entre l'Australie et l'Indonésie",
+   "un accord de décolonisation des Fidji",
+   "une constitution de Papouasie-Nouvelle-Guinée"
+  ],
+  "expl": "Il occupe une place centrale dans l'histoire politique et juridique de la Nouvelle-Zélande.",
+  "sub": "Nouvelle-Zélande"
+ },
+ {
+  "cat": "Océanie",
+  "lvl": "Intermédiaire",
+  "subj": "les Aborigènes d'Australie",
+  "correct": "les peuples autochtones d'Australie, aux cultures et langues diverses",
+  "wrong": [
+   "un groupe d'origine européenne",
+   "un peuple arrivé avec les colons britanniques",
+   "une population exclusivement insulaire de Polynésie"
+  ],
+  "expl": "Leurs sociétés possèdent des histoires, des savoirs et des liens au territoire très anciens.",
+  "sub": "Peuples autochtones"
+ },
+ {
+  "cat": "Océanie",
+  "lvl": "Intermédiaire",
+  "subj": "la mélanésie",
+  "correct": "une grande région du Pacifique comprenant notamment la Papouasie-Nouvelle-Guinée, les Fidji, le Vanuatu et les Îles Salomon",
+  "wrong": [
+   "une partie de l'Asie centrale",
+   "un archipel de l'Arctique",
+   "une région de l'océan Atlantique"
+  ],
+  "expl": "Les classifications régionales du Pacifique distinguent habituellement Mélanésie, Micronésie et Polynésie.",
+  "sub": "Géographie régionale"
+ }
+]
