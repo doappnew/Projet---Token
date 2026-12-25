@@ -179,7 +179,7 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
         <HeroCarousel onChoose={onChoose} />
         <div className="esp-hero-shade" aria-hidden="true" />
         <div className="esp-hero-text">
-          <span className="esp-badge">🏆 {tr('LE QUIZ QUI T’APPREND L’AFRIQUE ET LE MONDE', 'THE QUIZ THAT TEACHES YOU AFRICA AND THE WORLD')}</span>
+          <span className="esp-badge">🏆 {tr('LE QUIZ QUI T’EMMÈNE AUTOUR DU MONDE', 'THE QUIZ THAT TAKES YOU AROUND THE WORLD')}</span>
           <h1>{tr(<>Es-tu <span>plus fort</span> que le monde ?</>, <>Are you <span>smarter</span> than the world?</>)}</h1>
           <p>{tr('Un défi gratuit chaque jour. 10 univers dont les 5 continents, un classement du jour.', 'One free challenge every day. 10 universes including the 5 continents, a daily leaderboard.')}</p>
           <div className="esp-cta">
@@ -253,7 +253,7 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
         <h2>{tr('Pourquoi tu vas aimer', 'Why you will love it')}</h2>
         <div className="esp-why-grid">
           <div className="panel"><span aria-hidden="true">🎁</span><h3>{tr('Gratuit chaque jour', 'Free every day')}</h3><p>{tr('Un défi de 10 questions offert, les mêmes pour tous les joueurs.', 'A free 10-question challenge, the same for every player.')}</p></div>
-          <div className="panel"><span aria-hidden="true">🌍</span><h3>{tr('Afrique et monde', 'Africa and the world')}</h3><p>{tr('Histoire africaine, sciences, sport, culture et blockchain : on apprend en jouant.', 'African history, science, sport, culture and blockchain: learn while you play.')}</p></div>
+          <div className="panel"><span aria-hidden="true">🌍</span><h3>{tr('Le monde entier', 'The whole world')}</h3><p>{tr('Cinq continents, sciences, sport, histoire, culture et blockchain : on apprend en jouant.', 'Five continents, science, sport, history, culture and blockchain: learn while you play.')}</p></div>
           <div className="panel"><span aria-hidden="true">🏆</span><h3>{tr('Classement du jour', 'Daily leaderboard')}</h3><p>{tr('Les 3 meilleurs gagnent des bonus de QIVA et des badges. Le savoir, pas la chance.', 'The top 3 win QIVA bonuses and badges. Knowledge, not luck.')}</p></div>
           <div className="panel"><span aria-hidden="true">⚡</span><h3>{tr('Recharge avec Pi', 'Top up with Pi')}</h3><p>{tr('Le QIVA est l’essence du jeu : 1 question = 1 QIVA. Dès 0,1 π pour une partie.', 'QIVA is the game’s fuel: 1 question = 1 QIVA. From 0.1 π for a game.')}</p></div>
         </div>
