@@ -1,3 +1,4 @@
+import { rankLabel } from '../brand.js';
 import React, { useEffect, useRef } from 'react';
 import { GAMES } from '../games.js';
 import { Logo, XpBar, LangToggle } from '../components/ui.jsx';
@@ -145,7 +146,7 @@ function CatVideo({ name, label }) {
   return <video ref={ref} className="esp-cat-video" poster={`/assets/cats/${name}.poster.webp`} muted loop playsInline preload="none" aria-label={label} />;
 }
 
-export default function GameSelect({ player, progress, onChoose, onLogout, onWallet, onAdmin, guest = false, onStart }) {
+export default function GameSelect({ player, progress, onChoose, onProfile, onWallet, onAdmin, guest = false, onStart }) {
   const { lang, tr } = useLang();
   const G = (g, k) => (lang === 'en' && g.en?.[k]) || g[k];
   const games = useRef(null);
@@ -158,7 +159,7 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
         <div className="esp-me">
           <LangToggle />
           {guest && <button className="gold-btn esp-login" onClick={onStart}>{tr('Se connecter', 'Log in')}</button>}
-          {!guest && <span className="esp-avatar" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>}
+          {!guest && <button className="esp-avatar" onClick={() => first && onProfile?.(first.id)} aria-label={tr('Mon profil', 'My profile')} title={tr('Mon profil', 'My profile')}><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></button>}
           {!guest && <b>{player.username}</b>}
           {onAdmin && <button className="esp-out" onClick={onAdmin} aria-label="Espace administrateur" title="Administrateur">🛡</button>}
           {!guest && onWallet && (
@@ -171,7 +172,6 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
               <span>{tr('Portefeuille', 'Wallet')}</span>
             </button>
           )}
-          {!guest && <button className="esp-out" onClick={onLogout} aria-label="Déconnexion" title="Déconnexion">⏻</button>}
         </div>
       </header>
 
@@ -193,7 +193,7 @@ export default function GameSelect({ player, progress, onChoose, onLogout, onWal
       {!guest && <section className="esp-card panel">
         <div className="esp-card-id">
           <span className="esp-avatar big" aria-hidden="true"><img src="/assets/mascotte-orqivana.webp" alt="" draggable="false" /></span>
-          <div><small>{tr('BIENVENUE', 'WELCOME')}</small><b>{player.username}</b>{progress && <em>{tr('Niveau', 'Level')} {progress.level} · {progress.rank}</em>}</div>
+          <div><small>{tr('BIENVENUE', 'WELCOME')}</small><b>{player.username}</b>{progress && <em>{tr('Niveau', 'Level')} {progress.level} · {rankLabel(progress.rank, lang)}</em>}</div>
         </div>
         {progress && <XpBar p={progress} />}
         <div className="esp-quick" role="group" aria-label="Accès rapide">

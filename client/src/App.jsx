@@ -86,7 +86,7 @@ export default function App() {
   const help = <HelpChat token={token} inGame={!!playing} />;
   if (!game && view === 'admin' && isAdmin) return <Admin token={token} onExit={() => setView(null)} />;
   if (!game && view === 'wallet') return <><Wallet token={token} onExit={() => setView(null)} />{help}</>;
-  if (!game) return <><GameSelect player={player} progress={progress} onChoose={(id, ch) => { setOpenDaily(id === 'moto' && !!ch); setGame(id); setPage('home'); }} onWallet={() => setView('wallet')} onAdmin={isAdmin ? () => setView('admin') : undefined} onLogout={logout} />{help}</>;
+  if (!game) return <><GameSelect player={player} progress={progress} onChoose={(id, ch) => { setOpenDaily(id === 'moto' && !!ch); setGame(id); setPage('home'); }} onWallet={() => setView('wallet')} onAdmin={isAdmin ? () => setView('admin') : undefined} onProfile={(id) => { setGame(id); setPage('profile'); }} />{help}</>;
 
   if (game === 'moto' || game === 'aqua') {
     if (inGame) {
@@ -97,7 +97,7 @@ export default function App() {
       home: <GameHome game={game} token={token} view="home" onPlay={() => { setOpenDaily(false); setInGame(true); }} onDaily={() => { setOpenDaily(game === 'moto'); setInGame(true); }} />,
       missions: <GameHome game={game} token={token} view="missions" onPlay={() => setInGame(true)} onDaily={() => { setOpenDaily(game === 'moto'); setInGame(true); }} />,
       rewards: <Wallet token={token} embedded onExit={() => {}} />,
-      profile: <Profile token={token} player={player} progress={progress} />,
+      profile: <Profile token={token} player={player} progress={progress} onLogout={logout} />,
       friends: <Friends />, help: <Help />, rankings: <Rankings token={token} />,
       settings: <Settings token={token} player={player} setPlayer={setPlayer} onLogout={logout} onSwitchGame={() => go('games')} onHelp={() => go('help')} />,
     };
@@ -129,7 +129,7 @@ export default function App() {
     rankings: <Rankings token={token} />,
     rewards: <Rewards token={token} />,
     missions: <Missions token={token} />,
-    profile: <Profile token={token} player={player} progress={progress} />,
+    profile: <Profile token={token} player={player} progress={progress} onLogout={logout} />,
     friends: <Friends />,
     help: <Help />,
     settings: <Settings token={token} player={player} setPlayer={setPlayer} onLogout={logout} onSwitchGame={() => go('games')} onHelp={() => go('help')} />,

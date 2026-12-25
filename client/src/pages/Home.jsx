@@ -1,6 +1,6 @@
 import ChestShop from '../components/ChestShop.jsx';
 import React, { useRef, useState } from 'react';
-import { CATEGORY_IDS, CATEGORIES, MODES, catLabel, catDesc, modeLabel, modeHint, countdownLang } from '../brand.js';
+import { CATEGORY_IDS, CATEGORIES, MODES, catLabel, catDesc, modeLabel, modeHint, countdownLang, rankLabel } from '../brand.js';
 import { useLang } from '../i18n.js';
 import { Board, Img, State, XpBar, useApi } from '../components/ui.jsx';
 
@@ -132,7 +132,7 @@ export default function Home({ token, progress, go, onPlay, onDaily, scrollToCat
         </div>
 
         <div className="panel progress-panel">
-          <div className="section-head"><h3>📊 {tr('Ma progression', 'My progress')}</h3><span className="muted">{tr('Niveau', 'Level')} {progress?.level ?? 1} · {progress?.rank ?? tr('Débutant', 'Beginner')}</span></div>
+          <div className="section-head"><h3>📊 {tr('Ma progression', 'My progress')}</h3><span className="muted">{tr('Niveau', 'Level')} {progress?.level ?? 1} · {rankLabel(progress?.rank ?? 'Débutant', lang)}</span></div>
           <div className="progress-row">
             <div className="grow"><XpBar p={progress} label={false} /></div>
             <b>{pct}%</b>

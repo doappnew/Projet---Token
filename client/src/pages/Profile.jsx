@@ -1,9 +1,9 @@
 import React from 'react';
-import { catLabel, modeLabel } from '../brand.js';
+import { catLabel, modeLabel, rankLabel } from '../brand.js';
 import { useLang } from '../i18n.js';
 import { Img, State, XpBar, useApi } from '../components/ui.jsx';
 
-export default function Profile({ token, player, progress }) {
+export default function Profile({ token, player, progress, onLogout }) {
   const { tr, lang, loc } = useLang();
   const stats = useApi('/api/game/stats', token);
   const s = stats.data;
@@ -13,7 +13,7 @@ export default function Profile({ token, player, progress }) {
         <Img name="mascotte-orqivana" alt="" width={110} height={110} />
         <div className="grow">
           <h1>{player.username}</h1>
-          <p className="muted-text">{tr('Niveau', 'Level')} {progress?.level ?? 1} · {progress?.rank ?? tr('Débutant', 'Beginner')} · {(progress?.xp ?? 0).toLocaleString(loc)} XP</p>
+          <p className="muted-text">{tr('Niveau', 'Level')} {progress?.level ?? 1} · {rankLabel(progress?.rank ?? 'Débutant', lang)} · {(progress?.xp ?? 0).toLocaleString(loc)} XP</p>
           <XpBar p={progress} />
         </div>
       </div>
@@ -56,6 +56,7 @@ export default function Profile({ token, player, progress }) {
           ) : <p className="muted-text">{tr('Aucune partie terminée pour l’instant.', 'No finished game yet.')}</p>}
         </div>
       </State>
+      {onLogout && <button className="ghost-btn wide" onClick={onLogout}>{tr('Se déconnecter', 'Sign out')}</button>}
     </section>
   );
 }
