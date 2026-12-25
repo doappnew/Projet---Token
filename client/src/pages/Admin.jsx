@@ -4,48 +4,7 @@ import { api } from '../api.js';
 const iso = (d) => d.toISOString().slice(0, 10);
 const ago = (n) => iso(new Date(Date.now() - n * 86400000));
 const fdate = (s) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits'], ['res', 'Réserves'], ['tools', 'Outils']];
-
-function Reserves({ token }) {
-  const [r, setR] = useState(null); const [err, setErr] = useState(''); const [n, setN] = useState('50'); const [out, setOut] = useState(''); const [busy, setBusy] = useState(false); const [dp, setDp] = useState('40');
-  const load = useCallback(() => { api('/api/admin/reserves', { token }).then(setR).catch((e) => setErr(e.message)); }, [token]);
-  useEffect(load, [load]);
-  const refill = async () => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/refill', { method: 'POST', token, body: { qiva: Number(n) } }); setOut(`Rachat fait : ${j.qiva} QIVA (${String(j.txHash).slice(0, 10)}…)`); } catch (e) { setOut(e.message); } setBusy(false); load(); };
-  const rb = async (confirm) => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/rebalance', { method: 'POST', token, body: { confirm } }); setOut(j.done ? `Fait. ${j.sell} QIVA vendus au pool, environ ${j.expectedPi.toFixed(1)} Test-Pi récupérés. Prix après : ${j.priceAfter.toFixed(4)}.` : j.nothing ? 'Rien à faire : le pool est déjà proche du prix de référence.' : `Aperçu : vendre ${j.sell} QIVA au pool pour récupérer environ ${j.expectedPi.toFixed(1)} Test-Pi. Prix après : ${j.priceAfter.toFixed(4)} (cible ${j.target}). Appuie sur « Exécuter » pour confirmer.`); } catch (e) { setOut(e.message); } setBusy(false); if (confirm) load(); };
-  const dep = async (confirm) => { setBusy(true); setOut('En cours…'); try { const j = await api('/api/admin/reserves/deposit', { method: 'POST', token, body: { testpi: Number(dp), confirm } }); setOut(j.done ? `Fait. ${j.testpi} Test-Pi + ${j.qiva} QIVA ajoutés au pool.` : `Aperçu : ajouter ${j.testpi} Test-Pi + ${j.qiva} QIVA au prix du pool (${j.poolPrice.toFixed(4)}). Le prix ne change pas. Appuie sur « Ajouter au pool ».`); } catch (e) { setOut(e.message); } setBusy(false); if (confirm) load(); };
-  if (err) return <div className="wl-card"><small>{err}</small></div>;
-  if (!r) return <div className="wl-card"><small>Chargement…</small></div>;
-  if (!r.configured) return <div className="wl-card"><small>Clé du Distributor non configurée.</small></div>;
-  const ok = r.available > 0;
-  return (
-    <>
-      <div className="wl-card">
-        <b>Réserve QIVA</b>
-        <div className="ad-grid"><Stat label="En réserve (chaîne)" value={r.qiva.toLocaleString('fr-FR')} /><Stat label="Dû aux joueurs" value={r.liabilities.toLocaleString('fr-FR')} /><Stat label="Commandes en cours" value={r.pending} /><Stat label="Vendable" value={r.available.toLocaleString('fr-FR')} /></div>
-        <small>{ok ? 'La réserve couvre les soldes des joueurs.' : 'Attention : plus de QIVA vendable. Les ventes sont refusées, les lots du jour sont reportés.'} Prix utilisé : {r.price.piPerQiva.toFixed(4)} π/QIVA ({r.price.source === 'pool' ? 'pool' : r.price.source === 'fixed_abnormal' ? 'référence : le pool est aberrant' : 'référence'}).{r.price.reserves ? ` Pool : ${r.price.reserves.testPi.toLocaleString('fr-FR')} Test-Pi pour ${r.price.reserves.qiva.toLocaleString('fr-FR')} QIVA${r.price.poolPrice ? ` (soit ${r.price.poolPrice.toFixed(4)} π/QIVA)` : ''}.` : ' Pool introuvable.'} Test-Pi du Distributor : {r.native.toFixed(2)} (une partie est bloquée par les réserves du compte).</small>
-        <small>Adresse publique du Distributor (pour lui envoyer des Test-Pi depuis ton Pi Wallet) :</small>
-        <span className="wl-addr" style={{ wordBreak: 'break-all' }}>{r.distributor}</span>
-        <small>Aujourd’hui : {r.soldToday.orders} vente(s), {r.soldToday.qiva} QIVA pour {r.soldToday.pi} π. Rachats : {r.refilledToday}/{r.refillDailyMax}.</small>
-      </div>
-      <div className="wl-card">
-        <b>Recharger la réserve</b>
-        <small>Rachète du QIVA dans le pool avec les Test-Pi du Distributor (plafond par jour).</small>
-        <input type="number" inputMode="numeric" min="1" value={n} onChange={(e) => setN(e.target.value)} />
-        <button className="gold-btn" disabled={busy || !n} onClick={refill}>Racheter dans le pool</button>
-        <b>Rééquilibrer le pool (testnet)</b>
-        <small>Si le prix du pool est aberrant : le Distributor vend du QIVA au pool pour le ramener près du prix de référence, et récupère des Test-Pi.</small>
-        <button className="ghost-btn" disabled={busy} onClick={() => rb(false)}>Voir l’aperçu</button>
-        <button className="gold-btn" disabled={busy} onClick={() => rb(true)}>Exécuter le rééquilibrage</button>
-        <b>Ajouter de la liquidité au pool</b>
-        <small>Dépose des Test-Pi + le QIVA correspondant (calculé) au prix actuel du pool. Plus le pool est gros, moins le prix bouge.</small>
-        <input type="number" inputMode="numeric" min="1" value={dp} onChange={(e) => setDp(e.target.value)} />
-        <button className="ghost-btn" disabled={busy || !dp} onClick={() => dep(false)}>Voir l’aperçu</button>
-        <button className="gold-btn" disabled={busy || !dp} onClick={() => dep(true)}>Ajouter au pool</button>
-        {out && <pre className="wl-addr" style={{ whiteSpace: 'pre-wrap' }}>{out}</pre>}
-      </div>
-    </>
-  );
-}
+const TABS = [['stats', 'Statistiques'], ['players', 'Joueurs'], ['buys', 'Achats'], ['winners', 'Gagnants'], ['wd', 'Retraits']];
 
 function Bars({ data, unit = '' }) {
   const keys = Object.keys(data).sort(); if (!keys.length) return <small>Aucune donnée sur la période.</small>;
@@ -53,34 +12,6 @@ function Bars({ data, unit = '' }) {
   return <div className="ad-bars">{keys.slice(-31).map((k) => <div key={k} title={`${k} : ${data[k]}${unit}`}><i style={{ height: `${Math.max(4, (data[k] / max) * 100)}%` }} /><small>{k.slice(8)}</small></div>)}</div>;
 }
 const Stat = ({ label, value }) => <div className="ad-stat"><b>{value}</b><small>{label}</small></div>;
-
-// Outils testnet : création du pool QIVA / Test-Pi sans ouvrir de page externe.
-function Tools({ token }) {
-  const [q, setQ] = useState('500');
-  const [t, setT] = useState('50');
-  const [out, setOut] = useState('');
-  const [busy, setBusy] = useState(false);
-  const post = async (url, body) => {
-    setBusy(true); setOut('En cours…');
-    try {
-      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined });
-      const j = await r.json().catch(() => ({}));
-      setOut(j.ok ? (j.already ? 'Déjà fait.' : `Terminé !${j.price ? `\nPrix de départ : ${j.price} Test-Pi par QIVA` : ''}`) : `Échec : ${j.error || r.status}\n${JSON.stringify(j.detail || '', null, 1)}`);
-    } catch { setOut('Erreur réseau'); }
-    setBusy(false);
-  };
-  return (
-    <div className="wl-card">
-      <b>Pool QIVA / Test-Pi (testnet)</b>
-      <small>Prix de départ = Test-Pi ÷ QIVA. 500 QIVA + 50 Test-Pi = 1 Test-Pi pour 10 QIVA.</small>
-      <input inputMode="decimal" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Montant QIVA" />
-      <input inputMode="decimal" value={t} onChange={(e) => setT(e.target.value)} aria-label="Montant Test-Pi" />
-      <button className="gold-btn" disabled={busy} onClick={() => post('/api/dev/token/pool', { qiva: Number(q.replace(',', '.')), testpi: Number(t.replace(',', '.')) })}>Créer le pool</button>
-      <button className="ghost-btn" disabled={busy} onClick={() => post('/api/dev/token/create')}>Vérifier le token QIVA</button>
-      {out && <pre className="wl-addr" style={{ whiteSpace: 'pre-wrap' }}>{out}</pre>}
-    </div>
-  );
-}
 
 // Espace administrateur : lecture seule.
 export default function Admin({ token, onExit }) {
@@ -101,7 +32,6 @@ export default function Admin({ token, onExit }) {
   const load = useCallback(() => {
     setErr(''); setD(null);
     const qs = `from=${from}&to=${to}`;
-    if (tab === 'tools' || tab === 'res') { setD({}); return; }
     const url = { stats: `/api/admin/summary?${qs}`, players: `/api/admin/players?q=${encodeURIComponent(q)}`, buys: `/api/admin/purchases?${qs}`, winners: `/api/admin/winners?day=${day}`, wd: '/api/admin/withdrawals' }[tab];
     api(url, { token }).then(setD).catch((e) => setErr(e.status === 403 ? 'Accès réservé à l’administrateur.' : e.message));
   }, [tab, from, to, day, q, token]);
@@ -123,8 +53,6 @@ export default function Admin({ token, onExit }) {
       {err && <div className="wl-msg" role="alert">{err}</div>}
       {!d && !err && <p className="state" role="status">Chargement…</p>}
 
-      {tab === 'tools' && <Tools token={token} />}
-      {tab === 'res' && <Reserves token={token} />}
       {d && tab === 'stats' && (<>
         <div className="ad-grid">
           <Stat label="Comptes (total)" value={d.players.total} /><Stat label="Comptes Pi" value={d.players.withPi} />

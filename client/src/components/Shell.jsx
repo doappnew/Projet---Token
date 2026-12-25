@@ -1,6 +1,7 @@
 import React from 'react';
 import { Img, Logo, XpBar, LangToggle } from './ui.jsx';
 import { useLang } from '../i18n.js';
+import { rankLabel } from '../brand.js';
 
 const EN = { 'Changer de jeu': 'Switch game', Accueil: 'Home', Classements: 'Rankings', Récompenses: 'Rewards', Missions: 'Missions', Amis: 'Friends', Portefeuille: 'Wallet', Aide: 'Help', Jouer: 'Play', Profil: 'Profile', Plus: 'More' };
 const NAV = [
@@ -19,18 +20,18 @@ export default function Shell({ page, go, player, progress, children }) {
     <div className="app-shell">
       <header className="topbar">
         <Logo onClick={() => go('home')} />
-        <button className="player-mini" onClick={() => go('profile')} aria-label="Mon profil">
+        <button className="player-mini" onClick={() => go('profile')} aria-label={tr('Mon profil', 'My profile')}>
           <Img name="mascotte-orqivana" alt="" width={56} height={56} />
           <span>
             <b>{player.username}</b>
-            <small>{tr('Niveau', 'Level')} {progress?.level ?? 1} · {progress?.rank ?? tr('Débutant', 'Beginner')}</small>
+            <small>{tr('Niveau', 'Level')} {progress?.level ?? 1} · {rankLabel(progress?.rank ?? 'Débutant', lang)}</small>
             <XpBar p={progress} label={false} />
           </span>
         </button>
         <div className="top-stat"><b>★ {(progress?.xp ?? 0).toLocaleString('fr-FR')}</b><small>XP</small></div>
         <div className="top-stat"><b>◔ {progress?.xpToday ?? 0}/{progress?.dailyCap ?? 600}</b><small>{tr('XP aujourd’hui', 'XP today')}</small></div>
         <LangToggle />
-        <button className="round" onClick={() => go('settings')} aria-label="Paramètres">⚙</button>
+        <button className="round" onClick={() => go('settings')} aria-label={tr('Paramètres', 'Settings')}>⚙</button>
       </header>
 
       <aside className="sidebar">

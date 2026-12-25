@@ -1,11 +1,11 @@
 // Espace administrateur : lecture seule (statistiques, joueurs, achats, gagnants, retraits).
-// Admin = pseudo Pi vérifié listé dans ADMIN_USERNAMES (à défaut DEV_USERNAMES). Aucune clé ni donnée secrète n'est renvoyée.
-const names = () => (process.env.ADMIN_USERNAMES || process.env.DEV_USERNAMES || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+// Admin = pseudo Pi vérifié listé dans ADMIN_USERNAMES. Aucune clé ni donnée secrète n'est renvoyée.
+const names = () => (process.env.ADMIN_USERNAMES || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
 const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
 const dayOf = (iso) => String(iso).slice(0, 10);
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : null);
 
-// Garde administrateur réutilisable par d'autres modules (même liste ADMIN_USERNAMES / DEV_USERNAMES).
+// Garde administrateur réutilisable par d'autres modules (même liste ADMIN_USERNAMES).
 export function makeAdminGuard(supabase) {
   return async (req, res, next) => {
     const list = names();

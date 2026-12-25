@@ -73,7 +73,7 @@ test('mélange : permutation de 0..3', () => {
 });
 
 test('modes : réglages', () => {
-  assert.equal(MODES.solo.seconds, 15);
+  assert.equal(MODES.solo.seconds, 12);
   assert.equal(MODES.chrono.totalSeconds, 60);
   assert.equal(MODES.survie.lives, 3);
   assert.equal(judgeAnswer({ chosenIndex: 1, correctIndex: 1, elapsedMs: 14_000, seconds: 10 }).timedOut, true);

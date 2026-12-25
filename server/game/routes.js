@@ -1,6 +1,6 @@
 import {
   CATEGORIES, MODES, PLAY_MODES, DAILY_XP_CAP,
-  judgeAnswer, cheatFlag, scoreForAnswer, xpForAnswer, shuffledOrder, progress, quizTrophies, quizQiva,
+  judgeAnswer, cheatFlag, scoreForAnswer, xpForAnswer, shuffledOrder, progress, quizTrophies, quizQiva, READY_WINDOW_MS, secondsFor,
 } from './rules.js';
 
 const isUuid = (s) => typeof s === 'string' && /^[0-9a-f-]{36}$/i.test(s);
@@ -20,16 +20,27 @@ setInterval(() => {
 }, 5 * 60_000).unref();
 
 // Temps réellement accordé pour une question (en secondes), selon le mode et l'horloge globale
-function allowedSeconds(game, cfg, servedAtMs) {
-  if (!cfg.totalSeconds) return cfg.seconds;
+function allowedSeconds(game, cfg, servedAtMs, level) {
+  if (!cfg.totalSeconds) return secondsFor(cfg, level);
   const deadline = new Date(game.started_at).getTime() + cfg.totalSeconds * 1000;
   return Math.max(0, Math.min(cfg.seconds, (deadline - servedAtMs) / 1000));
 }
 
+// Langue demandée par le site (en-tête x-lang). Les questions ont une version anglaise facultative (colonnes *_en) ;
+// si elle manque, ou si la migration n'est pas encore appliquée, on sert le français.
+const langOf = (req) => (String(req?.get?.('x-lang') || '').toLowerCase() === 'en' ? 'en' : 'fr');
 export function registerGameRoutes(app, { supabase, requireAuth }) {
+  async function loadQuestion(id, cols, lang, enCols) {
+    if (lang === 'en') {
+      const r = await supabase.from('questions').select(`${cols}, ${enCols}`).eq('id', id).single();
+      if (!r.error && r.data) return r.data;
+    }
+    const r = await supabase.from('questions').select(cols).eq('id', id).single();
+    return r.data || null;
+  }
   // La question envoyée au joueur ne contient JAMAIS la bonne réponse.
   const NOFUNDS = 'nofunds';
-  async function serve(game, cfg, position, questionId) {
+  async function serve(game, cfg, position, questionId, lang = 'fr') {
     // Chaque question d'une partie normale coûte du QIVA (débit idempotent : une même question n'est jamais payée deux fois)
     if (quizQiva() > 0 && PLAY_MODES.includes(game.mode)) {
       const { data: sp, error: se } = await supabase.rpc('qiva_spend', { p_player: game.player_id, p_amount: quizQiva(), p_ref: `qz:${game.id}:${position}` });
@@ -37,9 +48,10 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       if (se || !r) return null;
       if (!r.ok) return NOFUNDS;
     }
-    const { data: q } = await supabase
-      .from('questions').select('id, category, level, question, options').eq('id', questionId).single();
+    const q = await loadQuestion(questionId, 'id, category, level, question, options', lang, 'question_en, options_en');
     if (!q) return null;
+    const qText = lang === 'en' && q.question_en ? q.question_en : q.question;
+    const qOpts = lang === 'en' && Array.isArray(q.options_en) && q.options_en.length === 4 ? q.options_en : q.options;
     const order = shuffledOrder();
     const now = Date.now();
     const { error } = await supabase
@@ -51,9 +63,9 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       total: cfg.totalSeconds || cfg.lives ? null : game.question_ids.length,
       level: q.level,
       category: q.category,
-      question: q.question,
-      options: order.map((i) => q.options[i]),
-      seconds: Math.ceil(allowedSeconds(game, cfg, now)),
+      question: qText,
+      options: order.map((i) => qOpts[i]),
+      seconds: Math.ceil(allowedSeconds(game, cfg, now, q.level)),
       clockLeft: cfg.totalSeconds
         ? Math.max(0, Math.round((new Date(game.started_at).getTime() + cfg.totalSeconds * 1000 - now) / 1000))
         : null,
@@ -61,10 +73,15 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
   }
 
   app.get('/api/game/categories', requireAuth, async (req, res) => {
-    const { data, error } = await supabase.rpc('category_counts');
+    const [{ data, error }, unseenRes] = await Promise.all([
+      supabase.rpc('category_counts'),
+      supabase.rpc('unseen_counts', { p_player: req.playerId }),
+    ]);
     if (error) return res.status(500).json({ error: 'database_error' });
     const counts = Object.fromEntries((data || []).map((r) => [r.category, Number(r.total)]));
-    res.json({ categories: CATEGORIES.map((id) => ({ id, questions: counts[id] || 0 })) });
+    // `questions` = celles que CE joueur n'a jamais vues (si la migration 017 n'est pas appliquée, on retombe sur le total)
+    const unseen = unseenRes.error ? counts : Object.fromEntries((unseenRes.data || []).map((r) => [r.category, Number(r.total)]));
+    res.json({ categories: CATEGORIES.map((id) => ({ id, questions: unseen[id] || 0, total: counts[id] || 0 })) });
   });
 
   app.get('/api/game/progress', requireAuth, async (req, res) => {
@@ -120,10 +137,41 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       console.log(`game: création ${error.code || ''} ${error.message}`);
       return res.status(500).json({ error: 'database_error' });
     }
-    const first = await serve(game, cfg, 1, ids[0]);
+    const first = await serve(game, cfg, 1, ids[0], langOf(req));
     if (first === NOFUNDS) return res.status(409).json({ error: 'not_enough_coins' });
     if (!first) return res.status(500).json({ error: 'database_error' });
     res.status(201).json({ gameId: game.id, mode, lives: cfg.lives, question: first, qivaPerQuestion: quizQiva() });
+  });
+
+  // Le joueur lit l'explication, puis appuie sur « Question suivante » : c'est là que son temps commence.
+  // L'horloge reste celle du serveur. Le redémarrage n'est accepté qu'une fois par question, dans un délai borné,
+  // et seulement tant que la question n'a pas reçu de réponse.
+  app.post('/api/game/:id/ready', requireAuth, async (req, res) => {
+    const gameId = req.params.id;
+    const position = Number(req.body?.position);
+    if (!isUuid(gameId) || !Number.isInteger(position)) return res.status(400).json({ error: 'bad_request' });
+    const { data: game } = await supabase.from('games').select('*').eq('id', gameId).single();
+    if (!game || game.player_id !== req.playerId) return res.status(404).json({ error: 'game_not_found' });
+    if (game.status !== 'en_cours') return res.status(409).json({ error: 'game_finished' });
+    const cfg = MODES[game.mode] || MODES.solo;
+    const { data: row } = await supabase.from('game_answers').select('*').eq('game_id', gameId).eq('position', position).single();
+    if (!row) return res.status(404).json({ error: 'question_not_served' });
+    if (row.answered_at) return res.status(409).json({ error: 'already_answered' });
+    const lq = await supabase.from('questions').select('level').eq('id', row.question_id).single();
+    const level = lq.data?.level;
+    const now = Date.now();
+    let servedMs = new Date(row.served_at).getTime();
+    // Pas de redémarrage en mode chrono (horloge globale), ni deux fois, ni après le délai de lecture
+    if (!cfg.totalSeconds && !row.ready_at && now - servedMs <= READY_WINDOW_MS) {
+      const iso = new Date(now).toISOString();
+      const { data: upd, error: ue } = await supabase.from('game_answers')
+        .update({ served_at: iso, ready_at: iso }).eq('id', row.id).is('answered_at', null).is('ready_at', null).select('id');
+      if (!ue && upd?.length) servedMs = now;
+    }
+    res.json({
+      seconds: Math.max(0, Math.ceil(allowedSeconds(game, cfg, servedMs, level) - (now - servedMs) / 1000)),
+      clockLeft: cfg.totalSeconds ? Math.max(0, Math.round((new Date(game.started_at).getTime() + cfg.totalSeconds * 1000 - now) / 1000)) : null,
+    });
   });
 
   app.post('/api/game/:id/answer', requireAuth, async (req, res) => {
@@ -145,15 +193,14 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     if (!row) return res.status(404).json({ error: 'question_not_served' });
     if (row.answered_at) return res.status(409).json({ error: 'already_answered' });
 
-    const { data: q } = await supabase
-      .from('questions').select('level, options, correct_index, explanation, source_url').eq('id', row.question_id).single();
+    const q = await loadQuestion(row.question_id, 'level, options, correct_index, explanation, source_url', langOf(req), 'explanation_en');
     if (!q) return res.status(500).json({ error: 'database_error' });
 
     // Horloge du serveur : le client ne fournit jamais le temps écoulé.
     const now = new Date();
     const servedMs = new Date(row.served_at).getTime();
     const elapsedMs = now.getTime() - servedMs;
-    const seconds = allowedSeconds(game, cfg, servedMs);
+    const seconds = allowedSeconds(game, cfg, servedMs, q.level);
     const chosenOriginal = choice >= 0 ? row.option_order[choice] : -1;
     const { correct, timedOut } = judgeAnswer({ chosenIndex: chosenOriginal, correctIndex: q.correct_index, elapsedMs, seconds });
     const flag = cheatFlag(correct, elapsedMs, awayMs);
@@ -180,7 +227,7 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       correct,
       timedOut,
       correctIndex: row.option_order.indexOf(q.correct_index), // index affiché de la bonne réponse
-      explanation: q.explanation,
+      explanation: langOf(req) === 'en' && q.explanation_en ? q.explanation_en : q.explanation,
       source: q.source_url,
       gainedScore: flag ? 0 : scoreForAnswer(correct, elapsedMs, cfg.seconds),
       gainedXp: flag ? 0 : xpForAnswer(correct, q.level) * (cfg.xpMultiplier || 1),
@@ -193,7 +240,7 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     body.score = runScore; body.trophies = quizTrophies(runScore); body.newTrophy = quizTrophies(runScore) > quizTrophies(runScore - body.gainedScore);
 
     if (!finished) {
-      const next = await serve(game, cfg, position + 1, game.question_ids[position]);
+      const next = await serve(game, cfg, position + 1, game.question_ids[position], langOf(req));
       if (next === NOFUNDS) { finished = true; noFunds = true; }
       else if (!next) return res.status(500).json({ error: 'database_error' });
       else return res.json({ ...body, finished: false, next });
@@ -240,31 +287,36 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     const n = new Date();
     return Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime()) / 1000);
   };
-  async function todaysDailyAttempt(playerId) {
+  // Défis du jour : « mixte » (celui du classement) et un défi par niveau de difficulté.
+  const DAILY_LEVELS = ['debutant', 'intermediaire', 'avance', 'expert'];
+  const dailyLevel = (v) => (DAILY_LEVELS.includes(v) ? v : 'mixte');
+  async function todaysDailyAttempt(playerId, level = 'mixte') {
     const { data } = await supabase
       .from('games').select('id, status, score')
-      .eq('player_id', playerId).eq('mode', 'defi_jour').gte('started_at', `${utcDay()}T00:00:00Z`).maybeSingle();
+      .eq('player_id', playerId).eq('mode', 'defi_jour').eq('level', level).gte('started_at', `${utcDay()}T00:00:00Z`).maybeSingle();
     return data || null;
   }
-  async function dailyQuestionIds() {
+  async function dailyQuestionIds(level = 'mixte') {
     const date = utcDay();
-    const read = () => supabase.from('daily_challenges').select('question_ids').eq('challenge_date', date).maybeSingle();
+    const read = () => supabase.from('daily_challenges').select('question_ids').eq('challenge_date', date).eq('level', level).maybeSingle();
     let { data } = await read();
     if (data) return data.question_ids;
-    const { data: pool } = await supabase.from('questions').select('id').eq('status', 'publiee');
+    let q = supabase.from('questions').select('id').eq('status', 'publiee');
+    if (level !== 'mixte') q = q.eq('level', level);
+    const { data: pool } = await q;
     const ids = (pool || []).map((x) => x.id);
-    if (ids.length < 5) return null;
+    if (ids.length < (level === 'mixte' ? 5 : MODES.defi_jour.count)) return null;
     for (let i = ids.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [ids[i], ids[j]] = [ids[j], ids[i]];
     }
-    await supabase.from('daily_challenges').insert({ challenge_date: date, question_ids: ids.slice(0, MODES.defi_jour.count) });
+    await supabase.from('daily_challenges').insert({ challenge_date: date, level, question_ids: ids.slice(0, MODES.defi_jour.count) });
     ({ data } = await read()); // si deux joueurs créent le défi en même temps, une seule version est gardée
     return data?.question_ids || null;
   }
 
   app.get('/api/game/daily', requireAuth, async (req, res) => {
-    const attempt = await todaysDailyAttempt(req.playerId);
+    const attempt = await todaysDailyAttempt(req.playerId, dailyLevel(req.query.level));
     res.json({
       questions: MODES.defi_jour.count,
       xpMultiplier: MODES.defi_jour.xpMultiplier,
@@ -275,15 +327,27 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
     });
   });
 
+  // État des défis par niveau : disponible (assez de questions), déjà joué, score.
+  app.get('/api/game/daily/levels', requireAuth, async (req, res) => {
+    const out = {};
+    for (const lv of DAILY_LEVELS) {
+      const attempt = await todaysDailyAttempt(req.playerId, lv);
+      const { count } = await supabase.from('questions').select('id', { count: 'exact', head: true }).eq('status', 'publiee').eq('level', lv);
+      out[lv] = { available: (count ?? 0) >= MODES.defi_jour.count, played: Boolean(attempt), finished: attempt?.status === 'terminee', score: attempt?.status === 'terminee' ? attempt.score : null };
+    }
+    res.json({ levels: out, resetsInSeconds: secondsToMidnight() });
+  });
+
   app.post('/api/game/daily/start', requireAuth, async (req, res) => {
     if (tooManyStarts(req.playerId)) return res.status(429).json({ error: 'too_many_requests' });
-    if (await todaysDailyAttempt(req.playerId)) return res.status(409).json({ error: 'daily_already_played' });
-    const ids = await dailyQuestionIds();
+    const level = dailyLevel(req.body?.level);
+    if (await todaysDailyAttempt(req.playerId, level)) return res.status(409).json({ error: 'daily_already_played' });
+    const ids = await dailyQuestionIds(level);
     if (!ids) return res.status(409).json({ error: 'not_enough_questions' });
     const cfg = MODES.defi_jour;
     const { data: game, error } = await supabase
       .from('games')
-      .insert({ player_id: req.playerId, category: 'mixte', level: 'mixte', mode: 'defi_jour', question_ids: ids })
+      .insert({ player_id: req.playerId, category: 'mixte', level, mode: 'defi_jour', question_ids: ids })
       .select('id, started_at, question_ids')
       .single();
     if (error) {
@@ -292,7 +356,7 @@ export function registerGameRoutes(app, { supabase, requireAuth }) {
       console.log(`game: défi ${error.code || ''} ${error.message}`);
       return res.status(500).json({ error: 'database_error' });
     }
-    const first = await serve(game, cfg, 1, ids[0]);
+    const first = await serve(game, cfg, 1, ids[0], langOf(req));
     if (!first) return res.status(500).json({ error: 'database_error' });
     res.status(201).json({ gameId: game.id, mode: 'defi_jour', lives: null, question: first });
   });

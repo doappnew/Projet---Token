@@ -1,7 +1,7 @@
 // Boutique de pièces payée en Pi. RÈGLES : le serveur décide du pack, du montant et du crédit ; le navigateur n'envoie
 // que des identifiants. Chaque paiement est vérifié auprès de l'API Pi avant d'être approuvé puis complété, et la commande
 // n'est créditée qu'une seule fois (RPC atomique). Les pièces restent virtuelles : pas de retrait, pas de conversion.
-// 10 coffres d'approvisionnement. Prix en Pi de TEST (estimation : la valeur du Pi n'est pas connue). Le serveur seul fixe prix et pièces.
+// 10 coffres d'approvisionnement. Anciens coffres de pièces (Aqua Hunt / Moto Rush, jeux en pause). Le serveur seul fixe prix et pièces.
 export const PACKS = [
   { id: 'c1', label: 'Coffre 1000', coins: 1000, pi: 0.5 },
   { id: 'c2', label: 'Coffre 1500', coins: 1500, pi: 0.7 },

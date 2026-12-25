@@ -42,9 +42,23 @@ export function cleanInputs(raw) {
 export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSdk = () => import('@stellar/stellar-sdk') }) {
   // --- Règlement des jours passés (paresseux, idempotent : un jour n'est réglé qu'une fois) ---
   let settledUpTo = '';
+  // Bonus du classement du Quiz (30/20/10 QIVA, jamais en Pi) : réglé pour les 3 jours passés, une seule fois par jour (idempotent côté SQL).
+  let quizSettledOn = '';
+  async function settleQuiz() {
+    const today = utcDay();
+    if (quizSettledOn === today) return;
+    for (let i = 1; i <= 3; i += 1) {
+      const day = utcDay(new Date(Date.now() - i * 86400000));
+      const r = await supabase.rpc('quiz_settle_day', { p_day: day });
+      if (r.error) { if (!/quiz_settle_day/.test(r.error.message || '')) console.log('qiva: bonus Quiz', day, r.error.message); return; }
+      if (r.data >= 0) console.log(`qiva: bonus Quiz du jour ${day} versé à ${r.data} joueur(s)`);
+    }
+    quizSettledOn = today;
+  }
   async function settlePast() {
     const today = utcDay();
     if (settledUpTo === today) return;
+    await settleQuiz().catch(() => {});
     const c = cfg(); const sp = splitPool(c.pool, c.maxWinners);
     // Règle de trésorerie : un lot n'est distribué que s'il est couvert par la réserve (réserve − soldes dus ≥ lot).
     if (reserve?.configured?.()) {
@@ -176,7 +190,7 @@ export function registerQivaRoutes(app, { supabase, requireAuth, reserve, loadSd
       const c = cfg();
       const { data: w } = await supabase.from('qiva_wallets').select('address').eq('player_id', req.playerId).maybeSingle();
       const { data: wd } = await supabase.from('qiva_withdrawals').select('id, amount, status, tx_hash, created_at').eq('player_id', req.playerId).order('created_at', { ascending: false }).limit(10);
-      const { data: led } = await supabase.from('qiva_ledger').select('delta, kind, created_at').eq('player_id', req.playerId).order('created_at', { ascending: false }).limit(10);
+      const { data: led } = await supabase.from('qiva_ledger').select('delta, kind, created_at').eq('player_id', req.playerId).order('created_at', { ascending: false }).limit(20);
       let issuer = null;
       if (process.env.PI_TESTNET_DISTRIBUTOR_SECRET) { try { issuer = (await loadTokenKeys(loadSdk)).issuer.publicKey(); } catch { /* ignoré */ } }
       res.json({ code: tokenCode(), network: process.env.QIVA_MODE === 'internal' ? 'internal' : 'testnet', issuer, balance: await balanceOf(req.playerId), address: w?.address || null, minWithdraw: c.minWithdraw, dailyWithdraw: c.dailyWithdraw, withdrawals: wd || [], earnings: led || [] });

@@ -1,4 +1,4 @@
-// Boutique de QIVA payée en Pi (testnet) : prix lu dans le pool, commande verrouillée, livraison dans le solde interne du joueur.
+// Boutique de QIVA payée en Pi : prix lu dans le pool, commande verrouillée, livraison dans le solde interne du joueur.
 // Le paiement lui-même (approbation, vérification auprès de Pi, finalisation) passe par shopRoutes ; ici : devis, commande, réserves, paliers.
 import { randomUUID } from 'node:crypto';
 import { HORIZON, PASSPHRASE, tokenCode, loadTokenKeys } from './devTokenRoutes.js';

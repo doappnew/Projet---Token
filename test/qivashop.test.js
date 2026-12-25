@@ -9,9 +9,10 @@ test('devis : arrondi vers le haut, marge incluse', () => {
   assert.ok(quotePi(10, 0.1, 0.05) > 1);
   assert.ok(quotePi(1, 0.00001, 0) >= 0.0001);
 });
-test('10 coffres QIVA croissants', () => {
-  assert.equal(CHESTS.length, 5);
-  assert.equal(CHESTS[0].qiva, 500);
+test('coffres QIVA croissants, avec deux petits paquets d’essai', () => {
+  assert.equal(CHESTS.length, 7);
+  assert.equal(CHESTS[0].qiva, 100);
+  assert.deepEqual(CHESTS.slice(2).map((c) => c.id), ['q1', 'q2', 'q3', 'q4', 'q5']);
   for (let i = 1; i < CHESTS.length; i++) assert.ok(CHESTS[i].qiva > CHESTS[i - 1].qiva);
 });
 test('paliers de détention', () => {
@@ -50,7 +51,7 @@ test('boutique : commande refusée si réserve insuffisante, spend refusé si co
   const sp = await call(routes['POST /api/qiva/spend-coins'], { playerId: 'p1', body: { qiva: 5 } });
   assert.equal(sp.code, 403);
   const shop = await call(routes['GET /api/qiva/shop'], { playerId: 'p1' });
-  assert.equal(shop.body.chests[0].soldOut, true);
+  assert.equal(shop.body.chests[0].soldOut, true);   // la réserve (3) ne couvre pas même le plus petit paquet (100)
 });
 
 test('prix : un pool aberrant est ignoré, un pool normal est suivi', async () => {

@@ -1,4 +1,6 @@
 import ChestScene from './ChestScene.jsx';
+import { T } from '../gameText.js';
+import { useLang } from '../i18n.js';
 import DailyBoard from './DailyBoard.jsx';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TICK, LEVELS, START_LIVES, createSim, step, summary } from '../../../shared/motoSim.js';
@@ -15,9 +17,11 @@ const loadPrefs = () => { try { return { sens: 1, mute: false, ...(JSON.parse(lo
 const writePrefs = (p) => { try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch { /* ignoré */ } };
 const newSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch { return (Date.now() ^ 0x5bd1e995) >>> 0; } };
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const LV_EN = { 'Corniche du matin': 'Morning coast road', 'Route des palmiers': 'Palm road', 'Crépuscule sur la côte': 'Coastal dusk', 'Autoroute du soir': 'Evening highway', 'Défi de la nuit': 'Night challenge' };
 const MOOD_ICON = { morning: '☀️', sunset: '🌇', night: '🌙' };
 
 export default function MotoRush({ onExit, token, openDaily }) {
+  useLang();
   const canvasRef = useRef(null), world = useRef(null), audio = useRef(null);
   const g = useRef({ sim: null, demo: null, inputs: [], pending: null, cmd: { s: 0, g: false, b: false, k: false }, btn: { L: false, R: false, G: false, B: false, K: false }, keys: {}, gamma: 0, base: 0, tilt: false, acc: 0, last: 0, hit: 0, done: false, endT: 0, coast: 0, screen: 'menu', level: 1, sens: 1, shown: false });
   const hud = useRef({});
@@ -33,7 +37,7 @@ export default function MotoRush({ onExit, token, openDaily }) {
   const [dailyErr, setDailyErr] = useState('');
   const [isDaily, setIsDaily] = useState(false);
   const [gl, setGl] = useState('loading'); // loading | ok | none
-  const [sensorMsg, setSensorMsg] = useState('Si le capteur n’est pas autorisé, les boutons ◀ ▶ restent actifs.');
+  const [sensorMsg, setSensorMsg] = useState(() => T('Si le capteur n’est pas autorisé, les boutons ◀ ▶ restent actifs.', 'If the sensor is not allowed, the ◀ ▶ buttons stay active.'));
   const setScreen = useCallback((s) => { const v = typeof s === 'function' ? s(g.current.screen) : s; g.current.screen = v; setScreenState(v); }, []);
   useEffect(() => { g.current.sens = prefs.sens; writePrefs(prefs); if (audio.current) audio.current.setMuted(prefs.mute); }, [prefs]);
 
@@ -58,13 +62,13 @@ export default function MotoRush({ onExit, token, openDaily }) {
   useEffect(() => { g.current.token = token; }, [token]);
   const loadDaily = useCallback(() => {
     if (!token) return;
-    setDailyErr(''); api('/api/challenges/moto/today', { token }).then(setDailyInfo).catch((e) => setDailyErr(e.message || 'Défi indisponible'));
+    setDailyErr(''); api('/api/challenges/moto/today', { token }).then(setDailyInfo).catch((e) => setDailyErr(e.message || T('Défi indisponible', 'Challenge unavailable')));
   }, [token]);
   useEffect(() => { if (screen === 'menu') loadDaily(); }, [screen, loadDaily]);
   const startDaily = useCallback(async (lv) => {
     setDailyErr('');
     try { const r = await api('/api/challenges/moto/start', { method: 'POST', token, body: typeof lv === 'number' ? { level: lv } : {} }); start(r.level, { seed: r.seed, runId: r.runId }); }
-    catch (e) { setDailyErr(e.message || 'Impossible de lancer la course du jour'); loadDaily(); }
+    catch (e) { setDailyErr(e.message || T('Impossible de lancer la course du jour', 'Could not start today’s race')); loadDaily(); }
   }, [token, start, loadDaily]);
   const autoRef = useRef(false);
   useEffect(() => { if (openDaily && !autoRef.current && gl === 'ok' && token) { autoRef.current = true; startDaily(); } }, [openDaily, gl, token, startDaily]);
@@ -75,8 +79,8 @@ export default function MotoRush({ onExit, token, openDaily }) {
       if (typeof DeviceOrientationEvent.requestPermission === 'function') { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') throw new Error('refusé'); }
       if (!g.current.listening) { window.addEventListener('deviceorientation', (e) => { if (e.gamma !== null && e.gamma !== undefined) g.current.gamma = e.gamma; }, { passive: true }); g.current.listening = true; }
       g.current.tilt = true; g.current.base = g.current.gamma; setTiltOn(true);
-      setSensorMsg('Capteur activé : incline le téléphone doucement. Règle la sensibilité ci-dessous.');
-    } catch { g.current.tilt = false; setTiltOn(false); setSensorMsg('Capteur non disponible ou refusé. Les boutons ◀ ▶ restent actifs.'); }
+      setSensorMsg(T('Capteur activé : incline le téléphone doucement. Règle la sensibilité ci-dessous.', 'Sensor on: tilt the phone gently. Adjust the sensitivity below.'));
+    } catch { g.current.tilt = false; setTiltOn(false); setSensorMsg(T('Capteur non disponible ou refusé. Les boutons ◀ ▶ restent actifs.', 'Sensor unavailable or refused. The ◀ ▶ buttons stay active.')); }
   }, []);
 
   // clavier + pause automatique si l'application passe en arrière-plan
@@ -130,7 +134,7 @@ export default function MotoRush({ onExit, token, openDaily }) {
             const el = (ts - s.endT) / 1000; extra = sim.status === 'won' ? Math.min(el, 1.6) * (sim.kmh / 3.6) * (1 - Math.min(el, 1.6) / 3.2) : 0;
             if (!s.done && el > (sim.status === 'won' ? 1.5 : 0.9)) {
               s.done = true; const r = summary(sim); setResult(r); setScreen(r.won ? 'chest' : 'result');
-              if (s.runId) { const id = s.runId; s.runId = null; api(`/api/challenges/moto/${id}/finish`, { method: 'POST', token: s.token, body: { inputs: s.inputs } }).then(setDailyRes).catch((e) => setDailyRes({ error: e.message || 'erreur' })); }
+              if (s.runId) { const id = s.runId; s.runId = null; api(`/api/challenges/moto/${id}/finish`, { method: 'POST', token: s.token, body: { inputs: s.inputs } }).then(setDailyRes).catch((e) => setDailyRes({ error: e.message || T('erreur', 'error') })); }
               setSave((old) => { const best = { ...old.best }; const lv = s.level, bb = best[lv] || { dist: 0, stars: 0 }; best[lv] = { dist: Math.max(bb.dist, r.distance), stars: Math.max(bb.stars, r.stars) }; const unlocked = r.won ? Math.max(old.unlocked, Math.min(LEVELS.length, lv + 1)) : old.unlocked; const ns = { unlocked, best }; writeSave(ns); return ns; });
             }
           }
@@ -165,9 +169,9 @@ export default function MotoRush({ onExit, token, openDaily }) {
     <div className="mr-wrap">
       <div className="mr-stage">
         <canvas ref={canvasRef} className="mr-canvas" aria-label="Zone de jeu Moto Rush" />
-        {gl === 'loading' && <div className="mr-overlay small"><h2>Chargement de la route…</h2></div>}
+        {gl === 'loading' && <div className="mr-overlay small"><h2>{T('Chargement de la route…', 'Loading the road…')}</h2></div>}
         {gl === 'none' && (
-          <div className="mr-overlay small"><h2>3D indisponible</h2><p>Ton appareil ou ton navigateur ne peut pas afficher la 3D (WebGL). Mets à jour ton navigateur ou essaie sur un autre appareil.</p><button className="ghost-btn wide" onClick={onExit}>← Retour aux jeux</button></div>
+          <div className="mr-overlay small"><h2>{T('3D indisponible', '3D unavailable')}</h2><p>{T('Ton appareil ou ton navigateur ne peut pas afficher la 3D (WebGL). Mets à jour ton navigateur ou essaie sur un autre appareil.', 'Your device or browser cannot display 3D (WebGL). Update your browser or try another device.')}</p><button className="ghost-btn wide" onClick={onExit}>{T('← Retour aux jeux', '← Back to the games')}</button></div>
         )}
         <div className="mr-flash" ref={(el) => { hud.current.flash = el; }} />
         <div className="mr-boostfx" ref={(el) => { hud.current.fx = el; }} />
@@ -181,8 +185,8 @@ export default function MotoRush({ onExit, token, openDaily }) {
               <div className="mr-bar boost"><i ref={(el) => { hud.current.energy = el; }} /><em>BOOST</em></div>
             </div>
             <div className="mr-side">
-              <button className="mr-icon" onClick={() => setScreen(screen === 'paused' ? 'playing' : 'paused')} aria-label={screen === 'paused' ? 'Reprendre' : 'Pause'}>{screen === 'paused' ? '▶' : 'Ⅱ'}</button>
-              <button className="mr-icon" onClick={toggleMute} aria-label={prefs.mute ? 'Activer le son' : 'Couper le son'}>{prefs.mute ? '🔇' : '🔊'}</button>
+              <button className="mr-icon" onClick={() => setScreen(screen === 'paused' ? 'playing' : 'paused')} aria-label={screen === 'paused' ? T('Reprendre', 'Resume') : 'Pause'}>{screen === 'paused' ? '▶' : 'Ⅱ'}</button>
+              <button className="mr-icon" onClick={toggleMute} aria-label={prefs.mute ? T('Activer le son', 'Unmute') : T('Couper le son', 'Mute')}>{prefs.mute ? '🔇' : '🔊'}</button>
             </div>
             <div className="mr-controls" aria-label="Commandes de conduite">
               <div className="mr-steer">
@@ -200,19 +204,19 @@ export default function MotoRush({ onExit, token, openDaily }) {
         {screen === 'count' && <div className="mr-count" aria-live="assertive">{count}</div>}
         {screen === 'menu' && gl === 'ok' && (
           <div className="mr-overlay">
-            <h2><img className="mr-logo" src="/assets/moto/logo.webp" alt="Moto Rush" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> <small>bêta</small></h2>
-            <p className="muted">Double les véhicules, évite les obstacles et atteins la ligne d’arrivée.</p>
+            <h2><img className="mr-logo" src="/assets/moto/logo.webp" alt="Moto Rush" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> <small>{T('bêta', 'beta')}</small></h2>
+            <p className="muted">{T('Double les véhicules, évite les obstacles et atteins la ligne d’arrivée.', 'Overtake vehicles, avoid obstacles and reach the finish line.')}</p>
             <ul className="mr-rules">
-              <li>Incline ton téléphone ou utilise ◀ ▶ pour diriger.</li>
-              <li><b>ACCÉLÉRER</b>, <b>FREIN</b>, et <b>BOOST</b> (réserve limitée, elle se recharge).</li>
-              <li><b>Aucune pièce sur la route.</b> Le jeton de victoire n’apparaît qu’à l’arrivée.</li>
+              <li>{T('Incline ton téléphone ou utilise ◀ ▶ pour diriger.', 'Tilt your phone or use ◀ ▶ to steer.')}</li>
+              <li>{T(<><b>ACCÉLÉRER</b>, <b>FREIN</b>, et <b>BOOST</b> (réserve limitée, elle se recharge).</>, <><b>ACCELERATE</b>, <b>BRAKE</b>, and <b>BOOST</b> (limited reserve, it recharges).</>)}</li>
+              <li>{T(<><b>Aucune pièce sur la route.</b> Le jeton de victoire n’apparaît qu’à l’arrivée.</>, <><b>No coins on the road.</b> The victory token only appears at the finish.</>)}</li>
             </ul>
             {token && (
               <div className="mr-daily">
-                <b>🔥 Course du jour</b>
-                <span>{dailyInfo ? `Niveau ${dailyInfo.level} · même parcours pour tous · essais ${dailyInfo.attemptsUsed}/${dailyInfo.attemptsMax}${dailyInfo.bestTicks ? ` · meilleur ${(dailyInfo.bestTicks / 60).toFixed(1)} s` : ''}` : 'Chargement…'}</span>
-                {dailyInfo && dailyInfo.sessionQiva > 0 && <small className="mr-note">{dailyInfo.sessionOpen ? `Session en cours : ${dailyInfo.sessionFails}/${dailyInfo.sessionFailsMax} échecs. Tu continues sans payer jusqu’au ${dailyInfo.sessionFailsMax}e échec.` : `Course de ${dailyInfo.sessionQiva} QIVA, pris sur ton solde. Tu peux échouer ${dailyInfo.sessionFailsMax - 1} fois et continuer ; au ${dailyInfo.sessionFailsMax}e échec la session est terminée, et il faut en lancer une nouvelle.`}</small>}
-                <button className="gold-btn wide" disabled={!dailyInfo || dailyInfo.attemptsUsed >= dailyInfo.attemptsMax} onClick={() => startDaily()}>{dailyInfo && dailyInfo.sessionQiva > 0 && !dailyInfo.sessionOpen ? `Courir · ${dailyInfo.sessionQiva} QIVA ▶` : 'Courir le défi du jour ▶'}</button>
+                <b>🔥 {T('Course du jour', 'Today’s race')}</b>
+                <span>{dailyInfo ? `${T('Niveau', 'Level')} ${dailyInfo.level} · ${T('même parcours pour tous', 'same course for everyone')} · ${T('essais', 'tries')} ${dailyInfo.attemptsUsed}/${dailyInfo.attemptsMax}${dailyInfo.bestTicks ? ` · ${T('meilleur', 'best')} ${(dailyInfo.bestTicks / 60).toFixed(1)} s` : ''}` : T('Chargement…', 'Loading…')}</span>
+                {dailyInfo && dailyInfo.sessionQiva > 0 && <small className="mr-note">{dailyInfo.sessionOpen ? T(`Session en cours : ${dailyInfo.sessionFails}/${dailyInfo.sessionFailsMax} échecs. Tu continues sans payer jusqu’au ${dailyInfo.sessionFailsMax}e échec.`, `Session in progress: ${dailyInfo.sessionFails}/${dailyInfo.sessionFailsMax} failures. You keep playing without paying until failure number ${dailyInfo.sessionFailsMax}.`) : T(`Course de ${dailyInfo.sessionQiva} QIVA, pris sur ton solde. Tu peux échouer ${dailyInfo.sessionFailsMax - 1} fois et continuer ; au ${dailyInfo.sessionFailsMax}e échec la session est terminée, et il faut en lancer une nouvelle.`, `Race costing ${dailyInfo.sessionQiva} QIVA, taken from your balance. You can fail ${dailyInfo.sessionFailsMax - 1} times and keep going; at failure number ${dailyInfo.sessionFailsMax} the session ends and you must start a new one.`)}</small>}
+                <button className="gold-btn wide" disabled={!dailyInfo || dailyInfo.attemptsUsed >= dailyInfo.attemptsMax} onClick={() => startDaily()}>{dailyInfo && dailyInfo.sessionQiva > 0 && !dailyInfo.sessionOpen ? `${T('Courir', 'Race')} · ${dailyInfo.sessionQiva} QIVA ▶` : T('Courir le défi du jour ▶', 'Run today’s challenge ▶')}</button>
                 {dailyErr && <small className="mr-note" role="alert">{dailyErr}</small>}
                 <DailyBoard token={token} refreshKey={dailyInfo?.attemptsUsed} />
               </div>
@@ -222,30 +226,30 @@ export default function MotoRush({ onExit, token, openDaily }) {
                 const n = i + 1, ok = n <= save.unlocked, b = save.best[n];
                 return (
                   <button key={l.name} className={`mr-level${ok ? '' : ' off'}`} disabled={!ok} onClick={() => (token && dailyInfo?.courses ? startDaily(n) : start(n))}>
-                    <b>{ok ? MOOD_ICON[moodForLevel(n)] : '🔒'}</b><span>{n}. {l.name}<small>{l.goal} m{dailyInfo?.courses?.[i] ? ` · ${dailyInfo.courses[i].open ? `session en cours ${dailyInfo.courses[i].fails}/${dailyInfo.sessionFailsMax}` : `${dailyInfo.courses[i].price} QIVA`}${dailyInfo.courses[i].daily ? ' · classée' : ''}` : ''}{b ? ` · ${'★'.repeat(b.stars)}${'☆'.repeat(3 - b.stars)}` : ''}</small></span>
+                    <b>{ok ? MOOD_ICON[moodForLevel(n)] : '🔒'}</b><span>{n}. {T(l.name, LV_EN[l.name] || l.name)}<small>{l.goal} m{dailyInfo?.courses?.[i] ? ` · ${dailyInfo.courses[i].open ? `${T('session en cours', 'session in progress')} ${dailyInfo.courses[i].fails}/${dailyInfo.sessionFailsMax}` : `${dailyInfo.courses[i].price} QIVA`}${dailyInfo.courses[i].daily ? T(' · classée', ' · ranked') : ''}` : ''}{b ? ` · ${'★'.repeat(b.stars)}${'☆'.repeat(3 - b.stars)}` : ''}</small></span>
                   </button>
                 );
               })}
             </div>
-            <button className="ghost-btn wide" onClick={enableTilt}>{tiltOn ? '✓ Capteur de mouvement activé' : 'ACTIVER LE CAPTEUR DE MOUVEMENT'}</button>
-            <label className="mr-sens">Sensibilité de l’inclinaison <b>{prefs.sens.toFixed(1)}</b>
+            <button className="ghost-btn wide" onClick={enableTilt}>{tiltOn ? T('✓ Capteur de mouvement activé', '✓ Motion sensor on') : T('ACTIVER LE CAPTEUR DE MOUVEMENT', 'ENABLE MOTION SENSOR')}</button>
+            <label className="mr-sens">{T('Sensibilité de l’inclinaison', 'Tilt sensitivity')} <b>{prefs.sens.toFixed(1)}</b>
               <input type="range" min="0.6" max="1.8" step="0.1" value={prefs.sens} onChange={(e) => setPrefs((p) => ({ ...p, sens: Number(e.target.value) }))} />
             </label>
             <p className="mr-note">{sensorMsg}</p>
             <div className="mr-row">
-              <button className="ghost-btn" onClick={toggleMute}>{prefs.mute ? '🔇 Son coupé' : '🔊 Son activé'}</button>
-              <button className="ghost-btn" onClick={onExit}>← Retour</button>
+              <button className="ghost-btn" onClick={toggleMute}>{prefs.mute ? T('🔇 Son coupé', '🔇 Sound off') : T('🔊 Son activé', '🔊 Sound on')}</button>
+              <button className="ghost-btn" onClick={onExit}>{T('← Retour', '← Back')}</button>
             </div>
-            <p className="mr-note">Sons synthétisés (moteur, vent, freins) : ce ne sont pas des enregistrements.</p>
+            <p className="mr-note">{T('Sons synthétisés (moteur, vent, freins) : ce ne sont pas des enregistrements.', 'Synthesized sounds (engine, wind, brakes): they are not recordings.')}</p>
           </div>
         )}
         {screen === 'paused' && (
           <div className="mr-overlay small">
             <h2>Pause</h2>
-            <button className="gold-btn wide" onClick={() => setScreen('playing')}>Reprendre</button>
-            {tiltOn && <button className="ghost-btn wide" onClick={() => { g.current.base = g.current.gamma; }}>Recalibrer l’inclinaison</button>}
-            <button className="ghost-btn wide" onClick={() => start(level)}>Recommencer</button>
-            <button className="ghost-btn wide" onClick={() => setScreen('menu')}>Niveaux</button>
+            <button className="gold-btn wide" onClick={() => setScreen('playing')}>{T('Reprendre', 'Resume')}</button>
+            {tiltOn && <button className="ghost-btn wide" onClick={() => { g.current.base = g.current.gamma; }}>{T('Recalibrer l’inclinaison', 'Recalibrate tilt')}</button>}
+            <button className="ghost-btn wide" onClick={() => start(level)}>{T('Recommencer', 'Restart')}</button>
+            <button className="ghost-btn wide" onClick={() => setScreen('menu')}>{T('Niveaux', 'Levels')}</button>
           </div>
         )}
         {screen === 'chest' && result && <ChestScene stars={result.stars} daily={isDaily} onDone={() => setScreen('result')} />}
@@ -254,25 +258,25 @@ export default function MotoRush({ onExit, token, openDaily }) {
             {result.won ? (
               <>
                 <div className="mr-token" aria-hidden="true">★</div>
-                <h2>Destination atteinte !</h2>
-                <p className="mr-stars" aria-label={`${result.stars} étoiles sur 3`}>{'★'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</p>
-                <p><b>Jeton de victoire</b> obtenu à l’arrivée. {result.hits === 0 ? 'Sans aucune collision !' : `${result.hits} collision${result.hits > 1 ? 's' : ''}.`}</p>
-                {dailyRes ? (dailyRes.error ? <p className="mr-note">Score non enregistré : {dailyRes.error}</p>
-                  : dailyRes.rejected ? <p className="mr-note">Course non validée par le serveur (temps ou jour invalide).</p>
-                  : !dailyRes.won && dailyRes.sessionLost ? <p className="mr-note">Session terminée : {dailyRes.sessionFailsMax} échecs. Pour continuer, lance une nouvelle session de course.</p>
-                  : !dailyRes.won && dailyRes.sessionFailsMax && dailyRes.sessionFails === dailyRes.sessionFailsMax - 1 ? <p className="mr-note">Attention : encore un échec et ta session est terminée. Tu peux continuer.</p>
-                  : <p className="mr-note">Temps validé : <b>{(dailyRes.ticks / 60).toFixed(1)} s</b>{dailyRes.bestTicks ? ` · meilleur du jour ${(dailyRes.bestTicks / 60).toFixed(1)} s` : ''}. Le lot QIVA du jour est partagé après minuit UTC, dans « Mon portefeuille ».</p>)
-                  : <p className="mr-note">Entraînement : récompense visuelle uniquement. Seule la « Course du jour » compte pour le lot.</p>}
+                <h2>{T('Destination atteinte !', 'Destination reached!')}</h2>
+                <p className="mr-stars" aria-label={`${result.stars} ${T('étoiles sur 3', 'stars out of 3')}`}>{'★'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</p>
+                <p>{T(<><b>Jeton de victoire</b> obtenu à l’arrivée.</>, <><b>Victory token</b> earned at the finish.</>)} {result.hits === 0 ? T('Sans aucune collision !', 'No collision at all!') : T(`${result.hits} collision${result.hits > 1 ? 's' : ''}.`, `${result.hits} collision${result.hits > 1 ? 's' : ''}.`)}</p>
+                {dailyRes ? (dailyRes.error ? <p className="mr-note">{T('Score non enregistré', 'Score not saved')} : {dailyRes.error}</p>
+                  : dailyRes.rejected ? <p className="mr-note">{T('Course non validée par le serveur (temps ou jour invalide).', 'Race not validated by the server (invalid time or day).')}</p>
+                  : !dailyRes.won && dailyRes.sessionLost ? <p className="mr-note">{T('Session terminée', 'Session over')} : {dailyRes.sessionFailsMax} {T('échecs. Pour continuer, lance une nouvelle session de course.', 'failures. To continue, start a new race session.')}</p>
+                  : !dailyRes.won && dailyRes.sessionFailsMax && dailyRes.sessionFails === dailyRes.sessionFailsMax - 1 ? <p className="mr-note">{T('Attention : encore un échec et ta session est terminée. Tu peux continuer.', 'Careful: one more failure and your session is over. You can keep going.')}</p>
+                  : <p className="mr-note">{T('Temps validé', 'Time validated')} : <b>{(dailyRes.ticks / 60).toFixed(1)} s</b>{dailyRes.bestTicks ? ` · ${T('meilleur du jour', 'best of the day')} ${(dailyRes.bestTicks / 60).toFixed(1)} s` : ''}. {T('Le classement du jour est arrêté après minuit UTC.', 'Today’s ranking closes after midnight UTC.')}</p>)
+                  : <p className="mr-note">{T('Entraînement : récompense visuelle uniquement. Seule la « Course du jour » compte pour le classement.', 'Practice: visual reward only. Only “Today’s race” counts for the ranking.')}</p>}
               </>
             ) : (
               <>
-                <h2>💥 Course terminée</h2>
-                <p>Plus de vies après {result.distance} m sur {result.goal} m. Réessaie pour atteindre l’arrivée.</p>{isDaily && <p className="mr-note">Course du jour non terminée : cet essai est compté, il t’en reste dans le menu.</p>}
+                <h2>💥 {T('Course terminée', 'Race over')}</h2>
+                <p>{T('Plus de vies après', 'Out of lives after')} {result.distance} m {T('sur', 'out of')} {result.goal} m. {T('Réessaie pour atteindre l’arrivée.', 'Try again to reach the finish.')}</p>{isDaily && <p className="mr-note">{T('Course du jour non terminée : cet essai est compté, il t’en reste dans le menu.', 'Today’s race not finished: this try counts, see the menu for the tries left.')}</p>}
               </>
             )}
-            {result.won && level < LEVELS.length && <button className="gold-btn wide" onClick={() => start(level + 1)}>Niveau suivant →</button>}
-            <button className={result.won ? 'ghost-btn wide' : 'gold-btn wide'} onClick={() => start(level)}>{result.won ? 'Rejouer' : 'Recommencer'}</button>
-            <button className="ghost-btn wide" onClick={() => setScreen('menu')}>Niveaux</button>
+            {result.won && level < LEVELS.length && <button className="gold-btn wide" onClick={() => start(level + 1)}>{T('Niveau suivant →', 'Next level →')}</button>}
+            <button className={result.won ? 'ghost-btn wide' : 'gold-btn wide'} onClick={() => start(level)}>{result.won ? T('Rejouer', 'Play again') : T('Recommencer', 'Restart')}</button>
+            <button className="ghost-btn wide" onClick={() => setScreen('menu')}>{T('Niveaux', 'Levels')}</button>
           </div>
         )}
       </div>

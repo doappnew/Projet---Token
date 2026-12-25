@@ -12,8 +12,9 @@ export const saleCfg = () => ({
   coinsPerQiva: Math.max(1, Math.floor(num(process.env.QIVA_COINS_PER_QIVA, 200))),
   refillDailyMax: Math.max(1, Math.floor(num(process.env.QIVA_REFILL_DAILY_MAX, 500))),
 });
-// Paquets de QIVA : le QIVA se dépense tir par tir, il faut donc de gros paquets (minimum 500).
-export const CHESTS = [500, 1000, 2500, 5000, 10000].map((qiva, i) => ({ id: `q${i + 1}`, qiva }));
+// Paquets de QIVA : 1 QIVA = 1 question du Quiz. 100 QIVA = une partie de 10 questions, de quoi essayer pour quelques centimes de π.
+// Les ids q1…q5 sont ceux des commandes déjà enregistrées : on ne les change pas. Deux petits paquets d'essai (s1, s2) s'ajoutent devant.
+export const CHESTS = [{ id: 's1', qiva: 100 }, { id: 's2', qiva: 250 }, ...[500, 1000, 2500, 5000, 10000].map((qiva, i) => ({ id: `q${i + 1}`, qiva }))];
 export const quotePi = (qiva, price, margin) => Math.max(0.0001, Math.ceil(qiva * price * (1 + margin) * 1e4) / 1e4);
 
 export function createReserve({ supabase, loadSdk = () => import('@stellar/stellar-sdk') }) {

@@ -90,7 +90,7 @@ test('espace admin : refusé sans pseudo autorisé', async () => {
 
 test('Moto Rush : session de course payée sur le solde, on continue après un échec, le 3e échec la termine, une nouvelle se paie', async () => {
   const day = new Date().toISOString().slice(0, 10);
-  const T = { challenge_runs: [], qiva_ledger: [{ player_id: 'p1', delta: 25, kind: 'adjust', ref: 'seed' }] };
+  const T = { challenge_runs: [], qiva_ledger: [{ player_id: 'p1', delta: 40, kind: 'adjust', ref: 'seed' }] };
   const bal = () => T.qiva_ledger.reduce((a, l) => a + l.delta, 0);
   let n = 0;
   const from = (t) => {
@@ -118,17 +118,17 @@ test('Moto Rush : session de course payée sur le solde, on continue après un �
   registerQivaRoutes(app, { supabase: { from, rpc }, requireAuth: (req, res, next) => { req.playerId = 'p1'; next(); } });
   const fail = async (id) => (await call(app, 'POST', `/api/challenges/moto/${id}/finish`, { inputs: [] })).body;
   const s1 = await call(app, 'POST', '/api/challenges/moto/start');
-  assert.equal(s1.status, 201); assert.equal(s1.body.charged, 10); assert.equal(bal(), 15);
+  assert.equal(s1.status, 201); const price = s1.body.charged; assert.ok(price >= 10 && price <= 20); assert.equal(bal(), 40 - price);   // le prix dépend du niveau du jour
   assert.equal((await fail(s1.body.runId)).sessionFails, 1);
   const s2 = await call(app, 'POST', '/api/challenges/moto/start');
-  assert.equal(s2.body.charged, 0); assert.equal(bal(), 15);                  // même pack : rien à payer
+  assert.equal(s2.body.charged, 0); assert.equal(bal(), 40 - price);                  // même pack : rien à payer
   assert.equal((await fail(s2.body.runId)).sessionFails, 2);
   const s3 = await call(app, 'POST', '/api/challenges/moto/start');
   assert.equal(s3.body.charged, 0);
   const f3 = await fail(s3.body.runId);
   assert.equal(f3.sessionLost, true); assert.equal(f3.sessionOpen, false);       // 3e échec : pack brûlé
   const s4 = await call(app, 'POST', '/api/challenges/moto/start');
-  assert.equal(s4.body.charged, 10); assert.equal(bal(), 5);                  // nouveau pack, payé sur le solde
+  assert.equal(s4.body.charged, price); assert.equal(bal(), 40 - 2 * price);                  // nouveau pack, payé sur le solde
   await fail(s4.body.runId);
   T.qiva_ledger.length = 0; T.qiva_ledger.push({ player_id: 'p1', delta: 3, kind: 'adjust', ref: 's' });
   for (const id of ['x']) void id;

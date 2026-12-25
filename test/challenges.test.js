@@ -12,7 +12,7 @@ test('chaque jeu a un défi, aucun montant promis, seul le Quiz est jouable', ()
   const l = challengesFor('2026-12-17');
   assert.deepEqual([...new Set(l.map((c) => c.game))].sort(), ['aqua', 'moto', 'quiz']);
   assert.ok(l.every((c) => !/\d+\s*(QIVA|π|Pi)/i.test(c.reward)));
-  assert.deepEqual(l.filter((c) => c.live).map((c) => c.game), ['quiz', 'moto', 'moto']);
+  assert.deepEqual(l.filter((c) => c.live).map((c) => c.game), ['quiz', 'quiz', 'quiz', 'quiz', 'moto', 'moto']);
 });
 test('compte à rebours : minuit UTC', () => {
   assert.equal(secondsToReset(Date.UTC(2026, 11, 17, 23, 0, 0)), 3600);

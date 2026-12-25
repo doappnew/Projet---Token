@@ -266,23 +266,16 @@ test('niveaux sans fin : la difficulté monte après le niveau 5 et la baleine d
   t.close();
 });
 
-test('mode développeur : plonge sans QIVA, tous les pistolets ; un joueur normal reste soumis aux règles', async () => {
+test('Mainnet : aucun mode développeur, même avec DEV_USERNAMES ; sans QIVA on ne plonge pas', async () => {
   const t = await setup();
-  process.env.DEV_USERNAMES = 'x, alicedev'; // comparé au pseudo Pi vérifié, sans tenir compte de la casse
+  process.env.DEV_USERNAMES = 'x, alicedev';
   try {
-    const dst = await t.call(t.alice, 'GET', '/api/aqua/state');
-    assert.equal(dst.body.dev, true); assert.equal(dst.body.weapon, 3);
-    t.fake.db.players.find((p) => p.id === t.bob.id).username = 'alicedev'; // le pseudo libre ne donne aucun droit
-    const s = await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 });
-    assert.equal(s.status, 201); assert.equal(s.body.budget, 10);
-    assert.equal(qbal(t, t.alice), 0);              // le développeur ne paie pas
-    const st = await t.call(t.bob, 'GET', '/api/aqua/state');
-    assert.equal(st.body.dev, false);
-    assert.equal((await t.call(t.bob, 'POST', '/api/aqua/sessions', { level: 1 })).status, 409);
+    const st = await t.call(t.alice, 'GET', '/api/aqua/state');
+    assert.equal(st.body.dev, false); assert.equal(st.body.weapon, 0);
+    assert.equal((await t.call(t.alice, 'POST', '/api/aqua/sessions', { level: 1 })).status, 409);
   } finally { delete process.env.DEV_USERNAMES; }
   t.close();
 });
-
 test('stratégie : poissons dorés (mise ×3), poissons blindés (piège) et bonus des gros pistolets sur les gros poissons', async () => {
   const { createSim: mk, step: st, ARMOR, MIN_SHOT_GAP: GAP } = await import('../shared/aquaSim.js');
   const kill = (mut, w) => { // abat un poisson placé devant le tireur et rend la partie

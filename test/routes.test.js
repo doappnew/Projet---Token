@@ -131,6 +131,22 @@ test('survie : la partie s’arrête à la 3e erreur', async () => {
   t.close();
 });
 
+test('défi du jour par niveau : une tentative par niveau, indépendante du défi mixte', async () => {
+  const t = await setup();
+  const mixed = await t.call(t.alice, 'POST', '/api/game/daily/start');
+  assert.equal(mixed.status, 201);
+  const lv = t.fake.db.questions.find((q) => q.level)?.level;
+  const r1 = await t.call(t.alice, 'POST', '/api/game/daily/start', { level: lv });
+  if (r1.status === 201) {
+    const g = t.fake.db.games.find((x) => x.id === r1.body.gameId);
+    assert.equal(g.level, lv);
+    assert.ok(g.question_ids.every((id) => t.fake.db.questions.find((q) => q.id === id).level === lv));
+    assert.equal((await t.call(t.alice, 'POST', '/api/game/daily/start', { level: lv })).status, 409);
+  } else assert.equal(r1.body.error, 'not_enough_questions');
+  assert.equal((await t.call(t.alice, 'POST', '/api/game/daily/start', { level: 'bidon' })).status, 409); // « bidon » retombe sur le défi mixte déjà joué
+  t.close();
+});
+
 test('défi du jour : mêmes questions pour tous, une seule tentative, XP doublée', async () => {
   const t = await setup();
   const before = await t.call(t.alice, 'GET', '/api/game/daily');
@@ -248,4 +264,55 @@ test('Quiz payant : 1 QIVA par question, refus sans QIVA, la partie va jusqu’a
     assert.equal(a2.body.finished, true); assert.equal(a2.body.result.reason, 'qiva'); assert.equal(bal(t.bob), 0);
     t.close();
   } finally { process.env.QUIZ_QIVA = '0'; }
+});
+
+test('catalogue de 60+ questions : une question déjà servie ne revient jamais ; petit catalogue : on recycle les plus anciennes', async () => {
+  const t = await setup();
+  // Petit catalogue (12 questions « afrique ») : après 10 vues, une nouvelle partie reste possible (les plus anciennes reviennent)
+  const small1 = await t.call(t.alice, 'POST', '/api/game/start', { category: 'afrique', mode: 'solo' });
+  assert.equal(small1.status, 201);
+  const sg = t.fake.db.games.find((g) => g.id === small1.body.gameId);
+  sg.question_ids.forEach((id, i) => { if (!t.fake.db.game_answers.find((a) => a.game_id === sg.id && a.question_id === id)) t.fake.db.game_answers.push({ game_id: sg.id, position: i + 1, question_id: id, option_order: [0, 1, 2, 3], served_at: new Date().toISOString() }); });
+  const small2 = await t.call(t.alice, 'POST', '/api/game/start', { category: 'afrique', mode: 'solo' });
+  assert.equal(small2.status, 201);
+  // Grand catalogue : on ajoute 60 questions « histoire », puis la règle devient stricte
+  for (let i = 0; i < 62; i++) t.fake.db.questions.push({ id: uid(), category: 'histoire', level: 'avance', status: 'publiee', question: `h ${i} ?`, options: ['A', 'B', 'C', 'D'], correct_index: 0, explanation: 'e', source_url: 'https://example.org' });
+  const seenIds = new Set();
+  const gid = uid(); t.fake.db.games.push({ id: gid, player_id: t.alice.id, question_ids: [], status: 'terminee', started_at: new Date().toISOString() });
+  for (let round = 0; round < 6; round++) {
+    const { data: ids } = await t.fake.rpc('pick_questions', { p_category: 'histoire', p_player: t.alice.id, p_count: 10 });
+    assert.equal(ids.length, 10);
+    ids.forEach((id, i) => { assert.ok(!seenIds.has(id), 'question revue'); seenIds.add(id); t.fake.db.game_answers.push({ game_id: gid, position: round * 10 + i + 1, question_id: id, option_order: [0, 1, 2, 3], served_at: new Date().toISOString() }); });
+  }
+  assert.equal(seenIds.size, 60);
+  const cats = await t.call(t.alice, 'GET', '/api/game/categories');
+  assert.equal(cats.body.categories.find((c) => c.id === 'histoire').questions, 2);
+  const last = await t.call(t.alice, 'POST', '/api/game/start', { category: 'histoire', mode: 'solo' });
+  assert.equal(last.status, 409);
+  assert.equal(last.body.error, 'not_enough_questions');
+  // Bob n'a rien vu : il joue normalement
+  assert.equal((await t.call(t.bob, 'POST', '/api/game/start', { category: 'histoire', mode: 'solo' })).status, 201);
+  t.close();
+});
+
+test('le temps d’une question démarre au clic « Question suivante » (une seule fois, jamais pour une question déjà répondue)', async () => {
+  const t = await setup();
+  const s = await t.call(t.alice, 'POST', '/api/game/start', { category: 'crypto', mode: 'solo' });
+  const gameId = s.body.gameId;
+  await t.call(t.alice, 'POST', `/api/game/${gameId}/answer`, { position: 1, choice: displayedCorrect(t.fake, gameId, 1) });
+  // l'explication est lue pendant 10 s : le serveur a déjà envoyé la question 2 il y a 10 s
+  const row = t.fake.db.game_answers.find((a) => a.game_id === gameId && a.position === 2);
+  row.served_at = new Date(Date.now() - 10_000).toISOString();
+  const r1 = await t.call(t.alice, 'POST', `/api/game/${gameId}/ready`, { position: 2 });
+  const lvl = t.fake.db.questions.find((x) => x.id === row.question_id).level;
+  assert.equal(r1.status, 200); assert.equal(r1.body.seconds, { debutant: 15, intermediaire: 14, avance: 12, expert: 12 }[lvl]); // temps complet du niveau, malgré les 10 s de lecture
+  const first = row.served_at;
+  row.served_at = new Date(Date.now() - 10_000).toISOString(); // un second appel ne doit rien redonner
+  const r2 = await t.call(t.alice, 'POST', `/api/game/${gameId}/ready`, { position: 2 });
+  assert.ok(r2.body.seconds <= r1.body.seconds - 9 && r2.body.seconds >= r1.body.seconds - 10, `seconds=${r2.body.seconds}`);
+  assert.notEqual(first, undefined);
+  assert.equal((await t.call(t.alice, 'POST', `/api/game/${gameId}/ready`, { position: 1 })).status, 409); // déjà répondue
+  assert.equal((await t.call(t.alice, 'POST', `/api/game/${gameId}/ready`, { position: 7 })).status, 404);
+  assert.equal((await t.call(t.bob, 'POST', `/api/game/${gameId}/ready`, { position: 2 })).status, 404);
+  t.close();
 });

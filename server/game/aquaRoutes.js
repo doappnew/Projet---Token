@@ -16,7 +16,7 @@ export const REFILL = { amount: 150, cooldownMin: 60 };
 // Mode développeur : les pseudos listés dans la variable d'environnement DEV_USERNAMES (séparés par des virgules,
 // définie sur le serveur, jamais côté navigateur) ne sont jamais bloqués : recharge sans attente, solde remis à niveau.
 export const DEV = { refill: 5000, floor: 1000 };
-const devNames = () => (process.env.DEV_USERNAMES || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+const devNames = () => []; // Mainnet : aucun mode développeur
 // LE QIVA SE DÉPENSE DANS LE JEU : le joueur engage une mise (en QIVA) avant de plonger ; chaque tir en coûte 1 (ou plus
 // selon le lanceur). Ce qui n'est pas tiré lui est rendu à la fin. Les captures donnent des points et des trophées,
 // jamais de QIVA (les gains de QIVA viennent des défis du jour, payés par la réserve).

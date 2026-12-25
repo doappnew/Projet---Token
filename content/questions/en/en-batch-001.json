@@ -1,0 +1,282 @@
+[
+ {
+  "question": "What is the official capital of Benin?",
+  "options": [
+   "Cotonou",
+   "Porto-Novo",
+   "Parakou",
+   "Abomey"
+  ],
+  "explanation": "Porto-Novo is the official capital of Benin. The seat of government is in Cotonou, which is also the country's most populous city and economic capital."
+ },
+ {
+  "question": "Which river is generally considered the longest in Africa?",
+  "options": [
+   "The Congo",
+   "The Niger",
+   "The Nile",
+   "The Zambezi"
+  ],
+  "explanation": "The Nile is about 7,000 km long by the most cited measurements (7,088 km), which generally makes it the longest river in Africa, and even in the world. Its exact length is still debated, depending on the measuring method."
+ },
+ {
+  "question": "What is the largest hot desert in the world?",
+  "options": [
+   "The Kalahari",
+   "The Sahara",
+   "The Namib",
+   "The Gobi"
+  ],
+  "explanation": "The Sahara covers about 9.2 million km². It stretches across much of North Africa."
+ },
+ {
+  "question": "In which country is Kilimanjaro, the highest mountain in Africa?",
+  "options": [
+   "Kenya",
+   "Uganda",
+   "Tanzania",
+   "Ethiopia"
+  ],
+  "explanation": "Kilimanjaro is in Tanzania. Its summit rises 5,895 meters above sea level."
+ },
+ {
+  "question": "What is the most populous country in Africa?",
+  "options": [
+   "Egypt",
+   "Ethiopia",
+   "Nigeria",
+   "South Africa"
+  ],
+  "explanation": "Nigeria is the most populous country in Africa, with about 242 million people according to the 2026 estimate."
+ },
+ {
+  "question": "What is the largest country in Africa by area?",
+  "options": [
+   "The Democratic Republic of the Congo",
+   "Sudan",
+   "Libya",
+   "Algeria"
+  ],
+  "explanation": "Algeria is the largest country in Africa, with an area of 2,381,741 km²."
+ },
+ {
+  "question": "In which city is the headquarters of the African Union Commission?",
+  "options": [
+   "Nairobi",
+   "Accra",
+   "Johannesburg",
+   "Addis Ababa"
+  ],
+  "explanation": "The African Union Commission is based in Addis Ababa, Ethiopia. The African Union was launched on July 9, 2002 in Durban, South Africa, to replace the Organisation of African Unity, created in 1963."
+ },
+ {
+  "question": "The Royal Palaces of Abomey, a UNESCO World Heritage Site since 1985, belonged to which kingdom?",
+  "options": [
+   "The Ashanti kingdom",
+   "The Kingdom of Dahomey",
+   "The Mali Empire",
+   "The Oyo kingdom"
+  ],
+  "explanation": "The Royal Palaces of Abomey, in Benin, were those of the kings of Dahomey. They were inscribed on the UNESCO World Heritage List in 1985."
+ },
+ {
+  "question": "In what year did Ghana become independent, the first sub-Saharan African country to do so?",
+  "options": [
+   "1947",
+   "1960",
+   "1957",
+   "1963"
+  ],
+  "explanation": "Ghana gained independence on March 6, 1957. It was the first colony in sub-Saharan Africa to become sovereign, and it became a republic on July 1, 1960."
+ },
+ {
+  "question": "Which empire did Mansa Musa rule, famous for his pilgrimage to Mecca in 1324?",
+  "options": [
+   "The Mali Empire",
+   "The Songhai Empire",
+   "The Ashanti Empire",
+   "The Ghana Empire"
+  ],
+  "explanation": "Mansa Musa ruled the Mali Empire. His pilgrimage to Mecca in 1324 remains famous in history."
+ },
+ {
+  "question": "In which country is Timbuktu, an ancient center of Islamic learning with the Sankore madrasa?",
+  "options": [
+   "Niger",
+   "Mauritania",
+   "Chad",
+   "Mali"
+  ],
+  "explanation": "Timbuktu is in Mali. The city was a major center of trans-Saharan trade (salt, gold, ivory) and of Islamic scholarship. It has been a UNESCO World Heritage Site since 1988."
+ },
+ {
+  "question": "Where does Madagascar rank among the largest islands in the world?",
+  "options": [
+   "2nd",
+   "4th",
+   "6th",
+   "8th"
+  ],
+  "explanation": "Madagascar is the fourth-largest island in the world. It is also the second-largest island country."
+ },
+ {
+  "question": "Which country, independent since 1980, is named after a site of stone ruins?",
+  "options": [
+   "Zambia",
+   "Botswana",
+   "Mozambique",
+   "Zimbabwe"
+  ],
+  "explanation": "Zimbabwe took its name from the Great Zimbabwe site when it became independent in 1980. \"Zimbabwe\" comes from Shona and is thought to mean \"stone houses\" or \"venerated houses\"."
+ },
+ {
+  "question": "Which European power did Menelik II's Ethiopia defeat at the Battle of Adwa on March 1, 1896?",
+  "options": [
+   "France",
+   "Italy",
+   "The United Kingdom",
+   "Portugal"
+  ],
+  "explanation": "At Adwa, the Ethiopian empire led by Menelik II won a decisive victory over an Italian colonial force commanded by General Oreste Baratieri."
+ },
+ {
+  "question": "Under what pseudonym is the creator of Bitcoin known?",
+  "options": [
+   "Vitalik Buterin",
+   "Satoshi Nakamoto",
+   "Hal Finney",
+   "Nick Szabo"
+  ],
+  "explanation": "Bitcoin was created by a person or group using the pseudonym Satoshi Nakamoto, whose identity remains unknown. The Bitcoin white paper was published on October 31, 2008."
+ },
+ {
+  "question": "What is the maximum number of bitcoins that can ever exist?",
+  "options": [
+   "100 million",
+   "21 million",
+   "1 billion",
+   "An unlimited number"
+  ],
+  "explanation": "Bitcoin's maximum supply is set at 21 million units. This limit is written into the protocol's rules."
+ },
+ {
+  "question": "In a blockchain, what links each block to the previous block?",
+  "options": [
+   "A shared password",
+   "The cryptographic hash of the previous block",
+   "An email address",
+   "A paper contract"
+  ],
+  "explanation": "Each block contains the cryptographic hash of the previous block. This is what forms the chain: changing one block would force you to change all the following blocks, which makes tampering very difficult."
+ },
+ {
+  "question": "What should you do with the recovery phrase of your crypto wallet?",
+  "options": [
+   "Share it with support if there is a problem",
+   "Save it on your computer",
+   "Write it down and keep it somewhere safe, for yourself only",
+   "Post it on social media"
+  ],
+  "explanation": "The recovery phrase is the only way to get a wallet back. You should write it down and keep it somewhere safe, without storing it on a computer. No one else needs to know it: in crypto, you alone are responsible for your keys, and there is no customer service that can give them back."
+ },
+ {
+  "question": "Someone promises to multiply your crypto if you send them some. What do you do?",
+  "options": [
+   "Send a small amount to test",
+   "Accept if they present themselves as a celebrity",
+   "Refuse: it is very likely a scam",
+   "Send everything to double your gains"
+  ],
+  "explanation": "No one can guarantee gains in crypto: promising to multiply your funds is the classic sign of a scam. Crypto payments are almost always impossible to reverse, so money you send is usually lost."
+ },
+ {
+  "question": "What does the acronym NFT stand for?",
+  "options": [
+   "New Financial Transaction",
+   "Non-fungible token",
+   "Network of Temporary Files",
+   "Fixed Transfer Number"
+  ],
+  "explanation": "NFT stands for \"non-fungible token\". \"Non-fungible\" means each token is unique, unlike ETH for example, where every unit is identical and interchangeable."
+ },
+ {
+  "question": "After how many blocks is the Bitcoin mining reward cut in half?",
+  "options": [
+   "21,000",
+   "210,000",
+   "2,100,000",
+   "1,000,000"
+  ],
+  "explanation": "The Bitcoin block reward is cut in half every 210,000 blocks: this is the \"halving\". This mechanism is why the total number of bitcoins is capped at 21 million."
+ },
+ {
+  "question": "In what year was the Ethereum network launched?",
+  "options": [
+   "2009",
+   "2013",
+   "2015",
+   "2017"
+  ],
+  "explanation": "The Ethereum network started on July 30, 2015. Vitalik Buterin had described it in a white paper at the end of 2013, with the idea of being able to run programs called smart contracts."
+ },
+ {
+  "question": "In decentralized finance (DeFi), what replaces banks and other intermediaries?",
+  "options": [
+   "Bank cards",
+   "Online brokers",
+   "Smart contracts",
+   "Insurers"
+  ],
+  "explanation": "In DeFi, smart contracts replace intermediaries. They are programs on the blockchain that hold funds and send or return them when conditions set in advance are met. Once deployed, they run as programmed and anyone can inspect them."
+ },
+ {
+  "question": "What distinguishes a decentralized exchange (DEX) from a centralized exchange?",
+  "options": [
+   "It is reserved for banks",
+   "Trades happen through smart contracts or liquidity pools, without a company matching the orders",
+   "It guarantees profits",
+   "It only works with euros"
+  ],
+  "explanation": "On a DEX, trades happen directly between users, through smart contracts or liquidity pools (AMM), whereas a centralized exchange relies on a company that matches orders and holds the funds. You often do not need to deposit your assets with the platform."
+ },
+ {
+  "question": "In what year was Pi Network launched, on Pi Day (March 14)?",
+  "options": [
+   "2017",
+   "2021",
+   "2019",
+   "2025"
+  ],
+  "explanation": "Pi Network was launched on March 14, 2019, Pi Day, by Stanford University alumni, including Nicolas Kokkalis and Chengdiao Fan."
+ },
+ {
+  "question": "What major change did Ethereum make on September 15, 2022?",
+  "options": [
+   "The switch from proof of work to proof of stake",
+   "The doubling of its token supply",
+   "The abandonment of smart contracts",
+   "The merger with Bitcoin"
+  ],
+  "explanation": "On September 15, 2022, Ethereum moved from proof of work (mining) to proof of stake (validators). This operation, called \"The Merge\", cut the network's energy consumption by more than 99%."
+ },
+ {
+  "question": "What is \"gas\" used for on Ethereum?",
+  "options": [
+   "To measure and pay for the computing effort of a transaction",
+   "To store passwords",
+   "To create NFTs for free",
+   "To replace the blockchain"
+  ],
+  "explanation": "Gas measures the computing effort needed to run an operation on Ethereum. Every transaction must pay for it, which keeps the network from being spammed. Fees are paid in ETH, often expressed in gwei, even if the transaction fails."
+ },
+ {
+  "question": "How many satoshis are there in one bitcoin?",
+  "options": [
+   "1 million",
+   "10 million",
+   "100 million",
+   "1 billion"
+  ],
+  "explanation": "One bitcoin equals 100 million satoshis. The satoshi is the smallest unit of Bitcoin: one hundred-millionth of a bitcoin, or 0.00000001 BTC."
+ }
+]
