@@ -1166,3 +1166,18 @@ html,body{max-width:100%;overflow-x:hidden}
 
 /* Textes dégradés : les thèmes réécrivent « background » et perdaient le détourage du texte (bloc doré plein). */
 .esp-hero h1 span, .wordmark, .gs-main h1 { -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent; }
+
+/* En-tête de l'accueil : tout reste visible sur petit écran (plus de boutons coupés) */
+.esp-top { min-width: 0; }
+.esp-me { min-width: 0; flex-wrap: nowrap; }
+@media (max-width: 560px) {
+  .esp-top { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .esp-me { gap: 6px; }
+  .esp-me > b { display: none; }
+  .esp-wallet span { display: none; }
+  .esp-me .lang-toggle button { padding: 6px 9px; }
+  .esp-me .esp-out { padding-left: 10px; padding-right: 10px; }
+}
+@media (max-width: 560px) { .esp-me { max-width: calc(100vw - 140px); } .esp-me .esp-avatar { width: 28px; height: 28px; } }
+@media (max-width: 560px) { .esp-me > * { flex: none; } .esp-me { max-width: calc(100vw - 118px); } .esp-me .lang-toggle button { padding: 6px 8px; font-size: 12px; } }
+@media (max-width: 560px) { .esp-me { max-width: none; } .esp-top .brand small { display: none; } .esp-top .brand { min-width: 0; } .esp-top .brand-logo { width: 38px !important; height: 38px !important; } }
