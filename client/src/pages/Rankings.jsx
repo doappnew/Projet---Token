@@ -20,7 +20,7 @@ export default function Rankings({ token }) {
       <div className="page-heading"><span className="eyebrow">{tr('MES PERFORMANCES', 'MY PERFORMANCE')}</span><h1>{tr('Classements', 'Rankings')}</h1><p>{tr('Classement par XP gagnée. Les XP sont plafonnées à 600 par jour pour garder le jeu équitable.', 'Ranking by XP earned. XP is capped at 600 per day to keep the game fair.')}</p></div>
       <div className="panel">
         <div className="tab-row" role="tablist">
-          {TABS.map((x) => (
+          {TABS.filter((x) => !x.soon).map((x) => (
             <button key={x.id} role="tab" aria-selected={tab === x.id} className={tab === x.id ? 'selected' : ''} disabled={x.soon} onClick={() => setTab(x.id)}>
               {lang === 'en' ? x.en : x.label}{x.soon && <small> · {tr('bientôt', 'soon')}</small>}
             </button>
